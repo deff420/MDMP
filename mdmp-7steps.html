@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2e1065">
+<title>🟣 สรุป (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%237c3aed%27 stroke=%27%23f59e0b%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27%23ede9fe%27/%3E%3C/svg%3E">
+<style>
+
+  :root {
+    --bg: #f5f3fa;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --army-dark: #1f103d;
+    --army-mid: #5b21b6;
+    --army-light: #ede9fe;
+    --gold: #f59e0b;
+
+    --c1: #2563eb; --c1-bg: #eff6ff; --c1-bd: #bfdbfe;
+    --c2: #059669; --c2-bg: #ecfdf5; --c2-bd: #a7f3d0;
+    --c3: #d97706; --c3-bg: #fffbeb; --c3-bd: #fde68a;
+    --c4: #dc2626; --c4-bg: #fef2f2; --c4-bd: #fecaca;
+    --c5: #7c3aed; --c5-bg: #f5f3ff; --c5-bd: #ddd6fe;
+    --c6: #0d9488; --c6-bg: #f0fdfa; --c6-bd: #99f6e4;
+    --c7: #b45309; --c7-bg: #fefce8; --c7-bd: #fde047;
+
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Thai", "Sarabun", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", "Leelawadee UI", "Segoe UI", Roboto, Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button, a, .mm-node, .ch-head, .fc-card, input, label {
+    touch-action: manipulation;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #160a2e 0%, #2e1065 52%, #5b21b6 100%);
+    color: #fff;
+    padding: 10px 20px 11px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.16);
+    border-bottom: 3px solid #f59e0b;
+    position: relative;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(1.06rem, 2.1vw, 1.36rem);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.83rem;
+    color: #ddd6fe;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .creator-credit {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fde68a;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(253, 230, 138, 0.35);
+    padding: 1px 9px;
+    border-radius: 999px;
+    line-height: 1.5;
+    user-select: none;
+  }
+  .header-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .btn-top {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-top:hover { background: rgba(255,255,255,0.26); transform: translateY(-1px); }
+  .btn-top.active-mode { background: #d97706; border-color: #fbbf24; font-weight: 700; }
+  .btn-top.btn-home {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fef3c7;
+  }
+  .btn-top.btn-home:hover {
+    background: #f59e0b;
+    color: #0d211a;
+  }
+
+  /* Tabs */
+  .tabs-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+  }
+  .tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 7px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab-btn:hover { background: #f5f3ff; color: var(--army-mid); }
+  .tab-btn.active {
+    background: var(--army-dark);
+    color: #fff;
+    border-bottom: 3px solid #f59e0b;
+    box-shadow: 0 3px 10px rgba(31,16,61,0.3);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1200px;
+    margin: 22px auto 48px;
+    padding: 0 16px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-intro {
+    background: var(--surface);
+    border-left: 5px solid var(--army-mid);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-intro h2 { margin: 0 0 2px; font-size: 1.14rem; color: var(--army-dark); }
+  .section-intro p { margin: 0; font-size: 0.91rem; color: var(--muted); }
+
+  /* ================= TAB 1: MIND MAP ================= */
+  .mindmap-layout {
+    display: grid;
+    grid-template-columns: 1.68fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .mindmap-canvas-wrap {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 14px;
+    overflow: hidden;
+  }
+  .mm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .mm-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mm-pill {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-height: 34px;
+  }
+  .mm-pill:hover, .mm-pill.active { color: #fff; border-color: transparent; }
+  .mm-pill[data-ch="0"].active, .mm-pill[data-ch="0"]:hover { background: var(--army-dark); }
+  .mm-pill[data-ch="1"].active, .mm-pill[data-ch="1"]:hover { background: var(--c1); }
+  .mm-pill[data-ch="2"].active, .mm-pill[data-ch="2"]:hover { background: var(--c2); }
+  .mm-pill[data-ch="3"].active, .mm-pill[data-ch="3"]:hover { background: var(--c3); }
+  .mm-pill[data-ch="4"].active, .mm-pill[data-ch="4"]:hover { background: var(--c4); }
+  .mm-pill[data-ch="5"].active, .mm-pill[data-ch="5"]:hover { background: var(--c5); }
+  .mm-pill[data-ch="6"].active, .mm-pill[data-ch="6"]:hover { background: var(--c6); }
+  .mm-pill[data-ch="7"].active, .mm-pill[data-ch="7"]:hover { background: var(--c7); }
+
+  .mm-svg-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mm-scroll-hint {
+    display: none;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 4px 0 8px;
+  }
+  svg#mindmapSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: inherit;
+  }
+  .mm-node { cursor: pointer; transition: opacity 0.18s ease, filter 0.18s ease; outline: none; }
+  .mm-node:hover { filter: brightness(0.96) drop-shadow(0 4px 8px rgba(0,0,0,0.12)); }
+  .mm-node:focus-visible rect { stroke-width: 4; }
+  .mm-node.selected rect, .mm-node.selected circle { stroke-width: 4; filter: drop-shadow(0 0 9px rgba(15,23,42,0.26)); }
+
+  .mm-detail-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 68px;
+  }
+  @media (max-width: 1024px) {
+    .mindmap-layout { grid-template-columns: 1fr; }
+    .mm-detail-card { position: static; top: auto; }
+  }
+  @media (max-width: 640px) {
+    .mm-scroll-hint { display: block; }
+    svg#mindmapSvg { min-width: 620px; }
+    .mindmap-canvas-wrap { padding: 10px; }
+    .tabs-bar { top: 0; position: -webkit-sticky; position: sticky; }
+  }
+  .detail-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .mm-detail-card h3 { margin: 4px 0 10px; font-size: 1.2rem; line-height: 1.35; color: var(--army-dark); }
+  .mm-detail-list { padding-left: 18px; margin: 8px 0 14px; }
+  .mm-detail-list li { margin-bottom: 6px; font-size: 0.94rem; }
+  .exam-tip {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.91rem;
+    color: #78350f;
+  }
+  .exam-tip strong { color: #92400e; display: block; margin-bottom: 3px; }
+
+  .subnodes-quick {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .subnodes-quick-title { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
+  .subnode-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .subnode-chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.83rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.15s;
+    color: var(--text);
+  }
+  .subnode-chip:hover { background: #e2e8f0; }
+
+  /* ================= TAB 2: TABLES ================= */
+  .table-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .table-card-header {
+    padding: 13px 18px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.03rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    min-width: 620px;
+  }
+  table.styled-table th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  table.styled-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: top;
+  }
+  table.styled-table tr:nth-child(even) td { background: #faf8ff; }
+  table.styled-table tr:hover td { background: #f1f5f9; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    margin: 1px 2px;
+  }
+  .tag-blue { background: var(--c1-bg); color: var(--c1); }
+  .tag-green { background: var(--c2-bg); color: var(--c2); }
+  .tag-amber { background: var(--c3-bg); color: #b45309; }
+  .tag-red { background: var(--c4-bg); color: var(--c4); }
+  .tag-purple { background: var(--c5-bg); color: var(--c5); }
+
+  /* ================= TAB 3: CHAPTERS & CHECKLIST ================= */
+  .checklist-bar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  body.checklist-on .checklist-bar { display: flex; }
+  .chk-box-wrap {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--army-dark);
+    font-size: 0.88rem;
+  }
+  body.checklist-on .chk-box-wrap { display: inline-flex; }
+  .study-chk {
+    width: 17px;
+    height: 17px;
+    accent-color: #059669;
+    cursor: pointer;
+  }
+  .step-item.checked-item {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+  }
+
+  .chapter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+  }
+  .search-input:focus { outline: 2px solid var(--army-mid); border-color: transparent; }
+  .btn-ctrl {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.89rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-ctrl:hover { background: #f1f5f9; }
+
+  .ch-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 15px;
+    overflow: hidden;
+  }
+  .ch-head {
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+    user-select: none;
+  }
+  .ch-head h3 { margin: 0; font-size: 1.06rem; display: flex; align-items: center; gap: 10px; }
+  .ch-toggle { font-size: 1.15rem; font-weight: 700; transition: transform 0.2s; }
+  .ch-card.open .ch-toggle { transform: rotate(180deg); }
+  .ch-body { display: none; padding: 18px 20px; }
+  .ch-card.open .ch-body { display: block; }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .step-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.93rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .callout {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 12px;
+    font-size: 0.92rem;
+  }
+  .callout-warn { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; color: #7f1d1d; }
+  .callout-info { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .callout-ok   { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; color: #064e3b; }
+
+  /* ================= TAB 4: FLASHCARDS ================= */
+  .fc-stats-bar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .progress-wrap { flex: 1; min-width: 200px; }
+  .progress-label { font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #059669, #10b981); width: 0%; transition: width 0.3s ease; }
+
+  .fc-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fc-filter-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fc-filter-btn.active { background: var(--army-dark); color: #fff; border-color: var(--army-dark); }
+
+  .fc-stage {
+    max-width: 740px;
+    margin: 0 auto 22px;
+    -webkit-perspective: 1100px;
+    perspective: 1100px;
+  }
+  .fc-card {
+    width: 100%;
+    display: grid;
+    position: relative;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .fc-card.flipped {
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+  }
+  .fc-face {
+    grid-area: 1 / 1;
+    min-height: 265px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+  }
+  .fc-front {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #cbd5e1;
+    -webkit-transform: rotateY(0deg);
+    transform: rotateY(0deg);
+  }
+  .fc-back {
+    background: linear-gradient(145deg, #160a2e 0%, #4c1d95 100%);
+    color: #fff;
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+    border: 2px solid #f59e0b;
+  }
+  @media (max-width: 520px) {
+    .fc-face { padding: 18px 18px; min-height: 240px; }
+    .step-grid, .cheat-grid { grid-template-columns: 1fr; }
+    main { padding: 0 12px; }
+  }
+  .fc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .fc-question {
+    font-size: clamp(1.1rem, 2.2vw, 1.34rem);
+    font-weight: 700;
+    text-align: center;
+    margin: 14px 0;
+    color: var(--army-dark);
+  }
+  .fc-answer {
+    font-size: clamp(1rem, 1.95vw, 1.18rem);
+    text-align: center;
+    margin: 12px 0;
+    line-height: 1.6;
+  }
+  .fc-hint { text-align: center; font-size: 0.82rem; opacity: 0.72; }
+
+  .fc-nav {
+    max-width: 740px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .fc-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .fc-btn:hover { background: #f1f5f9; }
+  .fc-btn-known { background: #059669; color: #fff; border-color: #059669; }
+  .fc-btn-known:hover { background: #047857; }
+  .fc-btn-review { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+  .fc-btn-review:hover { background: #d97706; }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 12px;
+  }
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--army-mid);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .cheat-q { font-weight: 700; color: var(--army-dark); font-size: 0.95rem; margin-bottom: 5px; }
+  .cheat-a { font-size: 0.92rem; color: #334155; }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    border-top: 3px solid #5b21b6;
+    background: #fff;
+  }
+
+  /* Print styles */
+  @media print {
+    header { position: static; background: #2e1065 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tabs-bar, .header-actions, .chapter-controls, .fc-stage, .fc-nav, .fc-stats-bar, .mm-toolbar, .checklist-bar { display: none !important; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    .ch-body { display: block !important; }
+    .ch-card, .table-card, .cheat-card { break-inside: avoid; box-shadow: none; }
+  }
+
+  /* Clean Footer & Responsive Header */
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    align-items: center;
+  }
+  .footer-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    transition: all 0.18s;
+  }
+  .footer-link-pill:hover { background: #e2e8f0; }
+  @media (max-width: 720px) {
+    .header-right { width: 100%; align-items: flex-start; }
+    .creator-credit { align-self: flex-end; }
+  }
+  @media print {
+    .btn-home, .footer-links { display: none !important; }
+  }
+
+  .tag-teal { background: var(--c6-bg); color: var(--c6); }
+  .tag-gold { background: var(--c7-bg); color: var(--c7); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🟣 สรุป (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</h1>
+      <p>โรงเรียนเสนาธิการทหารบก • ผสานหลักนิยม ทบ.ไทย (4 กลุ่มงาน) + สากล FM 5-0 (7 ขั้นตอน) • ADM • RDSP • ผนวก ก–ถ</p>
+    </div>
+    <div class="header-right">
+      <div class="creator-credit">DEFF THANAWAT</div>
+      <div class="header-actions">
+        <a class="btn-top btn-home" href="index.html" title="กลับหน้าหลักรวม 3 ตำรา">🏠 หน้าหลัก</a>
+        <button type="button" class="btn-top" id="btnChecklistMode" onclick="toggleChecklistMode()">☑️ เช็กลิสต์อ่านสอบ</button>
+        <button type="button" class="btn-top" onclick="window.print()">🖨️ พิมพ์ / PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-bar" aria-label="หมวดหมู่เนื้อหา">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="mindmap">🗺️ มายแมพภาพรวม (ครบทั้งเล่ม)</button>
+    <button class="tab-btn" data-tab="tables">📊 ตารางเปรียบเทียบ (6 ตาราง)</button>
+    <button class="tab-btn" data-tab="chapters">📖 สรุปรายบท &amp; ผนวก (32 หัวข้อ)</button>
+    <button class="tab-btn" data-tab="flashcards">⚡ สูตรจำด่วน &amp; บัตรคำศัพท์ (30 ใบ)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: MIND MAP ==================== -->
+  <section id="tab-mindmap" class="tab-panel active">
+    <div class="section-intro">
+      <div>
+        <h2>🗺️ มายแมพภาพรวม (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</h2>
+        <p>คลิกที่โหนดใดก็ได้บนแผนผัง หรือเลือกปุ่มลัดด้านบน เพื่อดูสรุปใจความสำคัญและจุดออกสอบทางด้านขวา</p>
+      </div>
+    </div>
+
+    <div class="mindmap-layout">
+      <div class="mindmap-canvas-wrap">
+        <div class="mm-toolbar">
+          <div class="mm-pills" id="mmPills">
+            <button type="button" class="mm-pill active" data-ch="0">ศูนย์กลาง 4 กลุ่ม 7 ขั้น</button>
+            <button type="button" class="mm-pill" data-ch="1">บทที่ 1 ภาพรวม/วางแผน</button>
+            <button type="button" class="mm-pill" data-ch="2">บทที่ 2 ADM</button>
+            <button type="button" class="mm-pill" data-ch="3">กลุ่ม 1 (ขั้น 1–2)</button>
+            <button type="button" class="mm-pill" data-ch="4">กลุ่ม 2 (ขั้น 3)</button>
+            <button type="button" class="mm-pill" data-ch="5">กลุ่ม 3 (ขั้น 4)</button>
+            <button type="button" class="mm-pill" data-ch="6">กลุ่ม 4 (ขั้น 5–7)</button>
+            <button type="button" class="mm-pill" data-ch="7">ผนวก ก–ถ</button>
+          </div>
+        </div>
+
+        <div class="mm-scroll-hint">↔️ เลื่อนซ้าย–ขวาเพื่อดูแผนผังครบทุกสาขา</div>
+        <div class="mm-svg-scroll">
+          <svg id="mindmapSvg" viewBox="0 0 920 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="มายแมพ 4 กลุ่มงาน 7 ขั้นตอน">
+            <!-- Connector lines -->
+            <g fill="none" stroke-width="3.8" stroke-linecap="round" opacity="0.78">
+              <!-- Center to Left branches -->
+              <path d="M 352 360 C 330 360, 336 96, 316 96" stroke="#2563eb"/>
+              <path d="M 352 360 C 332 360, 334 272, 316 272" stroke="#059669"/>
+              <path d="M 352 360 C 332 360, 334 448, 316 448" stroke="#d97706"/>
+              <path d="M 352 360 C 330 360, 336 624, 316 624" stroke="#dc2626"/>
+              <!-- Center to Right branches -->
+              <path d="M 568 360 C 590 360, 584 126, 604 126" stroke="#7c3aed"/>
+              <path d="M 568 360 C 588 360, 586 360, 604 360" stroke="#0d9488"/>
+              <path d="M 568 360 C 590 360, 584 594, 604 594" stroke="#b45309"/>
+            </g>
+
+            <!-- Center Node -->
+            <g class="mm-node selected" data-node="0" role="button" tabindex="0" aria-label="ศูนย์กลาง ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน" transform="translate(460, 360)">
+              <rect x="-108" y="-92" width="216" height="184" rx="24" fill="#1f103d" stroke="#f59e0b" stroke-width="3.8"/>
+              <text x="0" y="-48" text-anchor="middle" fill="#fde68a" font-size="16" font-weight="700">ร่าง รส. รร.สธ.ทบ.</text>
+              <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="800">MDMP ใหม่</text>
+              <text x="0" y="32" text-anchor="middle" fill="#ddd6fe" font-size="16.5" font-weight="700">4 กลุ่มงาน • 7 ขั้นตอน</text>
+              <text x="0" y="58" text-anchor="middle" fill="#fcd34d" font-size="14.5">(ผสาน ทบ.ไทย + FM 5-0)</text>
+            </g>
+
+            <!-- Node 1: บทที่ 1 -->
+            <g class="mm-node" data-node="1" role="button" tabindex="0" aria-label="บทที่ 1 ภาพรวมการวางแผน" transform="translate(164, 96)">
+              <rect x="-152" y="-70" width="304" height="140" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2.8"/>
+              <text x="0" y="-26" text-anchor="middle" fill="#1d4ed8" font-size="19.5" font-weight="800">🔵 บทที่ 1 ภาพรวมวางแผน</text>
+              <text x="0" y="8" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="600">กระบวนการปฏิบัติการ 4 ขั้น</text>
+              <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">5 วิธีวางแผน • กิจกรรม ผบ. 6 ข้อ</text>
+            </g>
+
+            <!-- Node 2: บทที่ 2 ADM -->
+            <g class="mm-node" data-node="2" role="button" tabindex="0" aria-label="บทที่ 2 ADM การออกแบบ ทบ." transform="translate(164, 272)">
+              <rect x="-152" y="-70" width="304" height="140" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.8"/>
+              <text x="0" y="-26" text-anchor="middle" fill="#047857" font-size="19.5" font-weight="800">🟢 บทที่ 2 การออกแบบ ADM</text>
+              <text x="0" y="8" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="600">PMESII-PT • 3 กรอบแนวคิด</text>
+              <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">วางแผนวนซ้ำ • Reframing</text>
+            </g>
+
+            <!-- Node 3: กลุ่มงาน 1 (ขั้น 1-2) -->
+            <g class="mm-node" data-node="3" role="button" tabindex="0" aria-label="กลุ่มงาน 1 วิเคราะห์ภารกิจ" transform="translate(164, 448)">
+              <rect x="-152" y="-70" width="304" height="140" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2.8"/>
+              <text x="0" y="-30" text-anchor="middle" fill="#b45309" font-size="19.5" font-weight="800">🟠 กลุ่มงาน 1 วิเคราะห์ภารกิจ</text>
+              <text x="0" y="2" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">ขั้น 1 รับภารกิจ (6) + WARNORD 1</text>
+              <text x="0" y="28" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">ขั้น 2 วิเคราะห์ (17) + WARNORD 2</text>
+              <text x="0" y="52" text-anchor="middle" fill="#475569" font-size="14.5">กฎ 1/3–2/3 • Problem Statement</text>
+            </g>
+
+            <!-- Node 4: กลุ่มงาน 2 (ขั้น 3) -->
+            <g class="mm-node" data-node="4" role="button" tabindex="0" aria-label="กลุ่มงาน 2 พัฒนา หป." transform="translate(164, 624)">
+              <rect x="-152" y="-70" width="304" height="140" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="2.8"/>
+              <text x="0" y="-26" text-anchor="middle" fill="#b91c1c" font-size="19.5" font-weight="800">🔴 กลุ่มงาน 2 พัฒนา หป.</text>
+              <text x="0" y="8" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="600">ขั้น 3 พัฒนา หป. (8 ขั้นย่อย)</text>
+              <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">เกณฑ์คัดกรอง 5 ข้อ • ข้อความ+ภาพ</text>
+            </g>
+
+            <!-- Node 5: กลุ่มงาน 3 (ขั้น 4) -->
+            <g class="mm-node" data-node="5" role="button" tabindex="0" aria-label="กลุ่มงาน 3 วิเคราะห์ หป." transform="translate(756, 126)">
+              <rect x="-152" y="-82" width="304" height="164" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.8"/>
+              <text x="0" y="-34" text-anchor="middle" fill="#6d28d9" font-size="19.5" font-weight="800">🟣 กลุ่มงาน 3 วิเคราะห์ หป.</text>
+              <text x="0" y="2" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="600">ขั้น 4 วาดภาพการรบ (8 ขั้นย่อย)</text>
+              <text x="0" y="30" text-anchor="middle" fill="#475569" font-size="15">ปฏิบัติ–ตอบโต้–ต่อต้าน • 3 วิธี</text>
+              <text x="0" y="56" text-anchor="middle" fill="#475569" font-size="14.5">Branch / Sequel • ตารางประสาน</text>
+            </g>
+
+            <!-- Node 6: กลุ่มงาน 4 (ขั้น 5-7) -->
+            <g class="mm-node" data-node="6" role="button" tabindex="0" aria-label="กลุ่มงาน 4 ตกลงใจและปฏิบัติ" transform="translate(756, 360)">
+              <rect x="-152" y="-84" width="304" height="168" rx="18" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.8"/>
+              <text x="0" y="-36" text-anchor="middle" fill="#0f766e" font-size="19.5" font-weight="800">🟢 กลุ่มงาน 4 ตกลงใจ–ปฏิบัติ</text>
+              <text x="0" y="0" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">ขั้น 5 เปรียบเทียบ หป. (3 ขั้นย่อย)</text>
+              <text x="0" y="28" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">ขั้น 6 ตกลงใจเลือก + WARNORD 3</text>
+              <text x="0" y="56" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">ขั้น 7 ออกคำสั่ง &amp; เปลี่ยนผ่าน</text>
+            </g>
+
+            <!-- Node 7: ผนวก ก-ถ -->
+            <g class="mm-node" data-node="7" role="button" tabindex="0" aria-label="ผนวก ก ถึง ถ เครื่องมือสนาม" transform="translate(756, 594)">
+              <rect x="-152" y="-82" width="304" height="164" rx="18" fill="#fefce8" stroke="#b45309" stroke-width="2.8"/>
+              <text x="0" y="-34" text-anchor="middle" fill="#92400e" font-size="19.5" font-weight="800">📚 ผนวก ก–ถ เครื่องมือสนาม</text>
+              <text x="0" y="2" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="600">RDSP • บรรยายสรุป 5 ครั้ง</text>
+              <text x="0" y="30" text-anchor="middle" fill="#475569" font-size="15">กิจทางยุทธวิธี • การซักซ้อม</text>
+              <text x="0" y="56" text-anchor="middle" fill="#475569" font-size="14.5">แก้ปัญหา 7 ขั้น (APS) • ยุทธศิลป์</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="mm-detail-card" aria-live="polite">
+        <span class="detail-badge" id="detailBadge" style="background:#1f103d;">ศูนย์กลางตำรา</span>
+        <h3 id="detailTitle">(ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</h3>
+        <ul class="mm-detail-list" id="detailList"></ul>
+        <div class="exam-tip">
+          <strong>🎯 จุดเน้นออกสอบ / หลักจำ:</strong>
+          <span id="detailTip"></span>
+        </div>
+        <div class="subnodes-quick">
+          <div class="subnodes-quick-title">เจาะลึกหัวข้อที่เกี่ยวข้อง:</div>
+          <div class="subnode-chips" id="subnodeChips"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TABLES ==================== -->
+  <section id="tab-tables" class="tab-panel">
+    <div class="section-intro">
+      <div>
+        <h2>📊 ตารางเปรียบเทียบสำคัญ (6 ตารางสรุปออกสอบ)</h2>
+        <p>รวบรวมความสัมพันธ์ 4 กลุ่มงาน 7 ขั้นตอน, 5 วิธีวางแผน ทบ., คำสั่งเตือน 3 ฉบับ, บริหารเวลา/ความเสี่ยง และผนวกสำคัญ</p>
+      </div>
+    </div>
+
+    <!-- Table 1 -->
+    <div class="table-card">
+      <div class="table-card-header" style="background:linear-gradient(90deg,#1f103d,#5b21b6);">
+        <span>ตารางที่ 1 : เทียบความสัมพันธ์ 4 กลุ่มงาน (ทบ.ไทย) กับ 7 ขั้นตอน (FM 5-0 สหรัฐฯ)</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">หัวใจข้อสอบ</span>
+      </div>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">4 กลุ่มงาน (ทบ.ไทย)</th>
+              <th style="width:22%;">7 ขั้นตอน (FM 5-0)</th>
+              <th style="width:30%;">ขั้นตอนย่อย / กิจกรรมสำคัญ</th>
+              <th style="width:30%;">ผลผลิตหลักที่สำคัญ (Outputs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>กลุ่มงานที่ 1</strong><br>การวิเคราะห์ภารกิจ</td>
+              <td><span class="tag tag-amber">ขั้นที่ 1</span><br><strong>การรับมอบภารกิจ</strong><br><em>(6 ขั้นย่อย)</em></td>
+              <td>แจ้งเตือน ฝสธ. • รวบรวมเครื่องมือ • ปรับปรุงประมาณการต่อเนื่อง • ประเมินขั้นต้น • จัดสรรเวลา (กฎ 1/3–2/3) • แนวทางวางแผนขั้นต้น</td>
+              <td>แนวทางวางแผนขั้นต้น ผบ., แผนการใช้เวลา, <strong>คำสั่งเตือนฉบับที่ 1 (WARNORD 1)</strong></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-amber">ขั้นที่ 2</span><br><strong>การวิเคราะห์ภารกิจ</strong><br><em>(17 ขั้นย่อย)</em></td>
+              <td>วิเคราะห์คำสั่งหน่วยเหนือ • IPB ขั้นต้น • กิจเฉพาะ/แฝง/สำคัญยิ่ง • ทบทวนกำลัง/เครื่องมือ • ข้อจำกัด • ข้อเท็จจริง/สมมุติฐาน • บริหารความเสี่ยง 5 ขั้น • CCIR/EEFI • ปัญหา • ภารกิจแถลงใหม่ • บรรยายสรุป</td>
+              <td>IPB ขั้นต้น, <strong>ส่วนข้อความของปัญหา (Problem Statement)</strong>, ภารกิจแถลงใหม่, เจตนารมณ์ขั้นต้น ผบ., เกณฑ์ประเมิน หป., <strong>คำสั่งเตือนฉบับที่ 2 (WARNORD 2)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>กลุ่มงานที่ 2</strong><br>การพัฒนาหนทางปฏิบัติ</td>
+              <td><span class="tag tag-red">ขั้นที่ 3</span><br><strong>การพัฒนา หป.</strong><br><em>(8 ขั้นย่อย)</em></td>
+              <td>ประเมินอำนาจกำลังรบเปรียบเทียบ • สร้างทางเลือก • จัดกำลังขั้นต้น • พัฒนาแนวความคิดปฏิบัติ • กำหนดการควบคุมบังคับบัญชา • ตรวจสอบเกณฑ์ 5 ประการ (FASDC) • บรรยายสรุป หป.</td>
+              <td>ข้อความและภาพสังเขป หป. ฝ่ายเราที่ผ่านเกณฑ์คัดกรอง 5 ประการ และได้รับอนุมัติให้นำไปวาดภาพการรบ</td>
+            </tr>
+            <tr>
+              <td><strong>กลุ่มงานที่ 3</strong><br>การวิเคราะห์หนทางปฏิบัติ</td>
+              <td><span class="tag tag-purple">ขั้นที่ 4</span><br><strong>การวิเคราะห์ หป.</strong><br><em>(8 ขั้นย่อย)</em></td>
+              <td>รวบรวมเครื่องมือ • ระบุเหตุการณ์วิกฤต • เลือกวิธีวาดภาพ (Belt/Avenue/Box) • ดำเนินรอบ <strong>ปฏิบัติ–ตอบโต้–ต่อต้าน</strong> (สธ.2 เป็น ผบ.ข้าศึก) • บันทึกผลและปรับปรุง หป.</td>
+              <td>ผลการวาดภาพการรบ (War-game Worksheet), ตารางประสานสอดคล้อง, แผนเผชิญเหตุ (Branch) / แผนตามลำดับขั้น (Sequel), <strong>แผ่นภาพ/ตารางตกลงใจ (DST)</strong></td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong>กลุ่มงานที่ 4</strong><br>การตกลงใจและปฏิบัติ</td>
+              <td><span class="tag tag-teal">ขั้นที่ 5</span><br><strong>การเปรียบเทียบ หป.</strong><br><em>(3 ขั้นย่อย)</em></td>
+              <td>วิเคราะห์ข้อดี–ข้อเสียแต่ละ หป. • เปรียบเทียบด้วยเกณฑ์ประเมิน (เมตริกซ์ตัดสินใจเชิงตัวเลข/ถ่วงน้ำหนัก) • ประชุมสรุปเลือก หป. ที่ดีที่สุดเสนอ ผบ.</td>
+              <td>ตารางเปรียบเทียบ หป. (Decision Matrix), ข้อดี–ข้อเสีย และ หป. ที่ ฝสธ. เสนอแนะในการบรรยายสรุปเพื่อตกลงใจ</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-teal">ขั้นที่ 6</span><br><strong>การตกลงใจเลือก หป.</strong></td>
+              <td>ผบ. ตกลงใจเลือก ดัดแปลง หรือสั่งพัฒนา หป. ใหม่ • ออกแนวทางวางแผนขั้นสุดท้าย • ปรับปรุงเจตนารมณ์และ CCIR/EEFI</td>
+              <td>หป. ที่ตกลงใจ, แนวทางวางแผนขั้นสุดท้าย, <strong>คำสั่งเตือนฉบับที่ 3 (WARNORD 3)</strong></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-teal">ขั้นที่ 7</span><br><strong>จัดทำ แจกจ่าย &amp; เปลี่ยนผ่าน</strong></td>
+              <td>จัดทำ OPORD/OPLAN ตรวจสอบความสอดคล้อง • แจกจ่ายให้หน่วยรอง • <strong>เปลี่ยนผ่านจากแผนสู่การปฏิบัติ</strong> และซักซ้อม (Rehearsals)</td>
+              <td>แผน/คำสั่งยุทธการฉบับสมบูรณ์พร้อมผนวก, การบรรยายสรุปยืนยัน (Confirmation Brief) และการซักซ้อมพร้อมปฏิบัติ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table 2 -->
+    <div class="table-card">
+      <div class="table-card-header" style="background:linear-gradient(90deg,#1d4ed8,#2563eb);">
+        <span>ตารางที่ 2 : เปรียบเทียบ 5 วิธีการวางแผนและแก้ปัญหาของกองทัพบก</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">บทที่ 1–2</span>
+      </div>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>วิธีการวางแผน</th>
+              <th>ลักษณะหลัก</th>
+              <th>ระดับหน่วย / เงื่อนไขการใช้งาน</th>
+              <th>ผลผลิตสำคัญ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ADM</strong><br>วิธีการออกแบบของกองทัพบก</td>
+              <td>วางแผนแนวความคิด (Conceptual) แบบวนซ้ำ ใช้คิดเชิงวิพากษ์+สร้างสรรค์</td>
+              <td>ระดับที่มี ฝสธ. (ใช้ได้ถึง กองพล/กรม) เมื่อปัญหาซับซ้อน ไม่ชัดเจน หรือแผนระยะยาว</td>
+              <td>กรอบสภาพแวดล้อม (PMESII-PT), กรอบปัญหา, แนวทางการปฏิบัติการ (ส่งต่อเข้า MDMP)</td>
+            </tr>
+            <tr>
+              <td><strong>2. MDMP</strong><br>กระบวนการแสวงข้อตกลงใจทางทหาร</td>
+              <td>วางแผนรายละเอียด (Detailed) มีขั้นตอนชัดเจนเป็นระบบ (4 กลุ่ม 7 ขั้น)</td>
+              <td>หน่วยระดับกองพันขึ้นไปที่มีฝ่ายเสนาธิการ และมีเวลาวางแผนพอสมควร</td>
+              <td>แผนยุทธการ (OPLAN) / คำสั่งยุทธการ (OPORD) ที่สมบูรณ์พร้อมปฏิบัติ</td>
+            </tr>
+            <tr>
+              <td><strong>3. TLP</strong><br>ระเบียบการนำหน่วย</td>
+              <td>วางแผนแบบคล่องตัว 8 ขั้นตอน โดย ผบ.หน่วย นำการวางแผนเอง</td>
+              <td>หน่วยขนาดเล็ก (ระดับกองร้อยลงมา) ที่<strong>ไม่มี</strong>ฝ่ายเสนาธิการ</td>
+              <td>คำสั่งยุทธการด้วยวาจา/ลายลักษณ์อักษรระดับหน่วยเล็ก</td>
+            </tr>
+            <tr>
+              <td><strong>4. RDSP</strong><br>ประสานสอดคล้องและตกลงใจเร่งด่วน</td>
+              <td>ตกลงใจรวดเร็วขณะกำลังรบ อาศัยประสบการณ์ ผบ. + ประมาณการต่อเนื่อง</td>
+              <td>เมื่อเวลาจำกัดมากระหว่างการปฏิบัติการ ไม่สามารถทำ MDMP เต็มรูปแบบได้</td>
+              <td>คำสั่งเป็นส่วนๆ (FRAGO) ปรับแผนทันต่อสถานการณ์</td>
+            </tr>
+            <tr>
+              <td><strong>5. APS</strong><br>การแก้ปัญหาทางทหาร</td>
+              <td>กระบวนการคิดอย่างเป็นระบบ 7 ขั้นตอนสำหรับปัญหาทั่วไป/ธุรการ/นโยบาย</td>
+              <td>ใช้แก้ปัญหาที่ไม่ใช่การวางแผนยุทธการโดยตรงในทุกระดับหน่วย</td>
+              <td>แนวทางแก้ปัญหาที่ผ่านการวิเคราะห์เปรียบเทียบพร้อมข้อเสนอแนะ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table 3 -->
+    <div class="table-card">
+      <div class="table-card-header" style="background:linear-gradient(90deg,#047857,#059669);">
+        <span>ตารางที่ 3 : คำสั่งเตือน (WARNORD) 3 ฉบับ และการบรรยายสรุป 5 ครั้งตลอด MDMP</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">ออกสอบบ่อย</span>
+      </div>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>จุดในกระบวนการ</th>
+              <th>คำสั่งเตือน (WARNORD)</th>
+              <th>การบรรยายสรุปสำคัญ</th>
+              <th>สาระสำคัญที่ต้องแจ้งให้หน่วยรอง/ผบ. ทราบ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>หลังขั้นที่ 1</strong><br>(รับมอบภารกิจ)</td>
+              <td><span class="tag tag-amber">WARNORD ฉบับที่ 1</span></td>
+              <td>— *(แจ้งเตือน ฝสธ.)*</td>
+              <td>ประเภทการปฏิบัติการ, ที่ตั้งทั่วไป, กำหนดเวลาขั้นต้น, การลาดตระเวน/เคลื่อนย้ายขั้นต้น</td>
+            </tr>
+            <tr>
+              <td><strong>ระหว่าง/หลังขั้นที่ 2</strong><br>(วิเคราะห์ภารกิจ)</td>
+              <td><span class="tag tag-amber">WARNORD ฉบับที่ 2</span></td>
+              <td><strong>1. บรรยายสรุปวิเคราะห์ภารกิจ</strong></td>
+              <td>ภารกิจแถลงใหม่, เจตนารมณ์ ผบ., การจัดเฉพาะกิจ, แนวความคิดขั้นต้น, CCIR/EEFI ล่าสุด, แผนรวบรวมข่าวสาร</td>
+            </tr>
+            <tr>
+              <td><strong>หลังขั้นที่ 3</strong><br>(พัฒนา หป.)</td>
+              <td>—</td>
+              <td><strong>2. บรรยายสรุปหนทางปฏิบัติ</strong></td>
+              <td>ข้อความและภาพสังเขปแต่ละ หป. เพื่อให้ ผบ. คัดเลือก/ปรับปรุง หป. ที่จะนำไปวาดภาพการรบ</td>
+            </tr>
+            <tr>
+              <td><strong>หลังขั้นที่ 4</strong><br>(วิเคราะห์ หป.)</td>
+              <td>—</td>
+              <td><strong>3. บรรยายสรุปผลการวาดภาพการรบ</strong> *(ตามความจำเป็น)*</td>
+              <td>สรุปข้อค้นพบ เหตุการณ์วิกฤต Branch/Sequel และการปรับปรุง หป. หลังจำลองยุทธ์</td>
+            </tr>
+            <tr>
+              <td><strong>หลังขั้นที่ 5–6</strong><br>(เปรียบเทียบ/ตกลงใจ)</td>
+              <td><span class="tag tag-amber">WARNORD ฉบับที่ 3</span></td>
+              <td><strong>4. บรรยายสรุปเพื่อตกลงใจ</strong></td>
+              <td>แจ้ง หป. ที่ ผบ. อนุมัติแล้ว, ภารกิจหน่วยรอง, เจตนารมณ์ฉบับปรับปรุง เพื่อเริ่มเตรียมการก่อน OPORD ออก</td>
+            </tr>
+            <tr>
+              <td><strong>ขั้นที่ 7</strong><br>(จัดทำ/เปลี่ยนผ่าน)</td>
+              <td>*(ออก OPORD ฉบับเต็ม)*</td>
+              <td><strong>5. บรรยายสรุปคำสั่ง &amp; ยืนยันความเข้าใจ</strong></td>
+              <td>แจกจ่าย OPORD และให้ ผบ.หน่วยรองบรรยายสรุปยืนยัน (Confirmation Brief) เพื่อให้เข้าใจตรงกัน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table 4 -->
+    <div class="table-card">
+      <div class="table-card-header" style="background:linear-gradient(90deg,#b45309,#d97706);">
+        <span>ตารางที่ 4 : การบริหารเวลากฎ 1/3 – 2/3 (ตัวอย่าง 48 ชม.) &amp; การจัดการเกณฑ์เสี่ยง 5 ขั้น</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">ขั้นที่ 1–2</span>
+      </div>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th style="width:50%;">⏱️ ตัวอย่างการจัดสรรเวลาวางแผน (มีเวลา 48 ชม. → บก.ใช้ 16 ชม. = 1/3)</th>
+              <th style="width:50%;">🛡️ กระบวนการบริหารเกณฑ์เสี่ยง 5 ขั้นตอน (Risk Management)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ขั้นที่ 1 รับมอบภารกิจ:</strong> ~5% (≈ 45 นาที – 1 ชม.)</td>
+              <td><strong>ขั้นที่ 1 พิสูจน์ทราบอันตราย (Identify Hazards):</strong> ระบุภัยจากข้าศึกและอุบัติเหตุ</td>
+            </tr>
+            <tr>
+              <td><strong>ขั้นที่ 2 วิเคราะห์ภารกิจ:</strong> ~30% (≈ 4.5 – 5 ชม.)</td>
+              <td><strong>ขั้นที่ 2 ประเมินอันตราย (Assess Hazards):</strong> ดูความน่าจะเป็น × ความรุนแรง (ต่ำ/กลาง/สูง/สูงมาก)</td>
+            </tr>
+            <tr>
+              <td><strong>ขั้นที่ 3 พัฒนา หป.:</strong> ~20% (≈ 3 ชม.)</td>
+              <td><strong>ขั้นที่ 3 พัฒนามาตรการควบคุมและตกลงใจ:</strong> กำหนดวิธีลดความเสี่ยงและขออนุมัติระดับที่ยอมรับได้</td>
+            </tr>
+            <tr>
+              <td><strong>ขั้นที่ 4 วาดภาพการรบ:</strong> ~20% (≈ 3 ชม.)</td>
+              <td><strong>ขั้นที่ 4 นำมาตรการควบคุมไปปฏิบัติ:</strong> บรรจุลงในแผน คำสั่ง และการซักซ้อม</td>
+            </tr>
+            <tr>
+              <td><strong>ขั้นที่ 5–6 เปรียบเทียบ &amp; ตกลงใจ:</strong> ~10% (≈ 1.5 ชม.)<br><strong>ขั้นที่ 7 จัดทำ/แจกจ่ายคำสั่ง:</strong> ~15% (≈ 2.5 ชม.)<br><em>*อีก 32 ชม. (2/3) มอบให้หน่วยรองวางแผนและเตรียมการ*</em></td>
+              <td><strong>ขั้นที่ 5 กำกับดูแลและประเมินผล:</strong> ติดตามการปฏิบัติจริงและปรับมาตรการต่อเนื่อง</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table 5 -->
+    <div class="table-card">
+      <div class="table-card-header" style="background:linear-gradient(90deg,#b91c1c,#dc2626);">
+        <span>ตารางที่ 5 : เกณฑ์คัดกรอง หป. 5 ประการ (FASDC) • วิธีวาดภาพการรบ 3 วิธี • Branch vs Sequel</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">ขั้นที่ 3–4</span>
+      </div>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>เกณฑ์คัดกรอง หป. 5 ประการ (ขั้นที่ 3)</th>
+              <th>วิธีวาดภาพการรบ 3 วิธี (ขั้นที่ 4)</th>
+              <th>แผนเผชิญเหตุ (Branch) vs แผนตามลำดับขั้น (Sequel)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. เหมาะสม (Suitable):</strong> บรรลุภารกิจและสอดคล้องเจตนารมณ์ ผบ.</td>
+              <td rowspan="2"><strong>1. ตามแนวกว้าง (Belt):</strong> แบ่งสนามรบเป็นแถบตามแนวกว้าง <em>(เหมาะกับตั้งรับหรือรุกผ่านภูมิประเทศหลายแนว — ใช้มากที่สุด)</em></td>
+              <td rowspan="2"><strong>แผนเผชิญเหตุ (Branch):</strong><br>ทางเลือกสำรอง <em>"ระหว่าง"</em> ขั้นการปฏิบัติปัจจุบัน เมื่อเกิดเหตุไม่คาดคิด (เช่น ข้าศึกตีโต้เร็วกว่าคาด หรือสะพานถูกทำลาย)</td>
+            </tr>
+            <tr>
+              <td><strong>2. เป็นไปได้ (Feasible):</strong> ทำได้จริงภายใต้เวลา พื้นที่ และทรัพยากรที่มี</td>
+            </tr>
+            <tr>
+              <td><strong>3. ยอมรับได้ (Acceptable):</strong> ผลได้ทางยุทธวิธีคุ้มค่ากับความเสี่ยงและความสูญเสีย</td>
+              <td rowspan="2"><strong>2. ตามแนวทางเคลื่อนที่ (Avenue-in-Depth):</strong> ไล่ทีละแนวทางเคลื่อนที่ตั้งแต่ต้นจนจบ <em>(เหมาะกับการรุกที่มีแนวทางชัดเจน)</em></td>
+              <td rowspan="3"><strong>แผนตามลำดับขั้น (Sequel):</strong><br>แผนสำหรับ <em>"ขั้นการปฏิบัติถัดไป"</em> ต่อยอดจากผลของขั้นปัจจุบัน (เช่น เมื่อยึดที่หมายสำเร็จ → ขยายผลไล่ติดตาม หรือเปลี่ยนเป็นตั้งรับ)</td>
+            </tr>
+            <tr>
+              <td><strong>4. แตกต่างกัน (Distinguishable):</strong> แตกต่างจาก หป. อื่นอย่างมีนัยสำคัญ (ไม่ใช่เปลี่ยนแค่เล็กน้อย)</td>
+            </tr>
+            <tr>
+              <td><strong>5. สมบูรณ์ (Complete):</strong> ตอบครบ ใคร ทำอะไร เมื่อใด ที่ไหน อย่างไร และเพื่ออะไร</td>
+              <td><strong>3. เฉพาะพื้นที่สำคัญ (Box):</strong> เจาะลึกเฉพาะพื้นที่วิกฤต เช่น พื้นที่สังหาร/จุดข้ามลำน้ำ <em>(เหมาะเมื่อเวลาจำกัดมาก)</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table 6 -->
+    <div class="table-card">
+      <div class="table-card-header" style="background:linear-gradient(90deg,#0f766e,#0d9488);">
+        <span>ตารางที่ 6 : สรุปผนวกสำคัญ ก–ถ (เครื่องมือประกอบการวางแผนและปฏิบัติ)</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">ผนวก ก–ถ</span>
+      </div>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">หมวดผนวก</th>
+              <th style="width:40%;">สาระสำคัญ</th>
+              <th style="width:36%;">การใช้งานจริง / จุดออกสอบ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ผนวก ก : RDSP</strong></td>
+              <td>กระบวนการประสานสอดคล้องและตกลงใจเร่งด่วน (5 ขั้นตอนย่อย)</td>
+              <td>ใช้ขณะปฏิบัติการเมื่อเวลาจำกัดมาก เน้นเปรียบเทียบ หป. เดียวที่แก้ปัญหาได้เร็ว</td>
+            </tr>
+            <tr>
+              <td><strong>แนวทางบรรยายสรุป 5 ครั้ง</strong></td>
+              <td>วิเคราะห์ภารกิจ → พัฒนา หป. → วาดภาพการรบ → เพื่อตกลงใจ → คำสั่ง/ยืนยัน</td>
+              <td>กำหนดบทบาทผู้บรรยาย (เสธ., สธ.2, สธ.3, ฝอ.สายงาน) ให้กระชับตรงประเด็น</td>
+            </tr>
+            <tr>
+              <td><strong>กิจทางยุทธวิธี &amp; เครื่องหมายทางทหาร</strong></td>
+              <td>นิยามกิจมาตรฐาน (ตี, ยึด, ตรึง, ทำลาย, สกัดกั้น, คุ้มกัน, ระวังป้องกัน ฯลฯ)</td>
+              <td>ใช้เขียนภารกิจหน่วยรองและแผนภาพสังเขป หป. ให้สื่อความหมายตรงกัน 100%</td>
+            </tr>
+            <tr>
+              <td><strong>ข้อมูลวาดภาพ &amp; อัตราส่วนกำลังรบ</strong></td>
+              <td>อัตราส่วนกำลังรบมาตรฐาน (เช่น ตีที่มั่นเตรียมไว้ 3:1, เร่งด่วน 2.5:1, ตั้งรับ 1:3)</td>
+              <td>ใช้ตรวจสอบความเป็นไปได้ในขั้นที่ 3 และตัดสินผลการปะทะในขั้นที่ 4</td>
+            </tr>
+            <tr>
+              <td><strong>OPORD &amp; การจัดเฉพาะกิจ</strong></td>
+              <td>แบบฟอร์มคำสั่งยุทธการ 5 ข้อ และลำดับการเขียนการจัดเฉพาะกิจ</td>
+              <td>ผลผลิตขั้นที่ 7 ต้องสอดคล้องระหว่างตัวคำสั่ง แผ่นบริวาร และผนวกทุกฉบับ</td>
+            </tr>
+            <tr>
+              <td><strong>การซักซ้อม (Rehearsals)</strong></td>
+              <td>รูปแบบการซักซ้อม (เต็มรูปแบบ, ลดกำลัง, โต๊ะทราย/ภูมิประเทศจำลอง, แผนที่, เครือข่ายวิทยุ)</td>
+              <td>หัวใจของการเปลี่ยนผ่านจากแผนสู่การปฏิบัติในขั้นที่ 7</td>
+            </tr>
+            <tr>
+              <td><strong>APS 7 ขั้น &amp; ยุทธศิลป์</strong></td>
+              <td>การแก้ปัญหาทางทหาร 7 ขั้นตอน และองค์ประกอบยุทธศิลป์ (CG, DP, จุดเสื่อมโทรม ฯลฯ)</td>
+              <td>เสริมการคิดเชิงระบบและเชื่อมโยง ADM สู่ MDMP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: CHAPTERS & CHECKLIST ==================== -->
+  <section id="tab-chapters" class="tab-panel">
+    <div class="section-intro">
+      <div>
+        <h2>📖 สรุปรายบทครบทั้งเล่ม (บทที่ 1–3 และผนวก ก–ถ)</h2>
+        <p>คลิกหัวข้อบทเพื่อพับ/กางเนื้อหา ใช้ช่องค้นหาเพื่อหาคำสำคัญ หรือเปิดโหมด "เช็กลิสต์อ่านสอบ" เพื่อติ๊กความคืบหน้า</p>
+      </div>
+    </div>
+
+    <div class="checklist-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>📋 ความคืบหน้าเช็กลิสต์อ่านสอบ (ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน)</span>
+          <span id="chkProgressText">อ่านครบแล้ว 0 / 32 หัวข้อ (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="chkProgressFill"></div></div>
+      </div>
+      <button type="button" class="btn-ctrl" onclick="resetChecklist()">🔄 รีเซ็ตเช็กลิสต์</button>
+    </div>
+
+    <div class="chapter-controls">
+      <input type="text" class="search-input" id="chapterSearch" placeholder="🔍 ค้นหาคำสำคัญ เช่น ADM, PMESII-PT, WARNORD, Reframing, RDSP, Branch, 17 ขั้นย่อย...">
+      <button type="button" class="btn-ctrl" onclick="expandAllChapters(true)">📂 กางทุกบท</button>
+      <button type="button" class="btn-ctrl" onclick="expandAllChapters(false)">📁 พับทุกบท</button>
+    </div>
+
+    <!-- Chapter 1 -->
+    <div class="ch-card open">
+      <div class="ch-head" style="background:linear-gradient(90deg,#1d4ed8,#2563eb);" onclick="toggleChapter(this)">
+        <h3>📘 บทที่ 1 : กระบวนการปฏิบัติการ บทบาท ผบ.หน่วย และภาพรวมการวางแผน</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m1_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#2563eb;">1</span><strong>กระบวนการปฏิบัติการ 4 ขั้น:</strong> <strong>วางแผน (Plan) → เตรียมการ (Prepare) → ปฏิบัติ (Execute) → ประเมินผล (Assess)</strong> โดยมี "การประเมินผล" ทำต่อเนื่องตลอดทุกขั้น</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m1_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#2563eb;">2</span><strong>กิจกรรมของ ผบ.หน่วย 6 ประการ:</strong> เข้าใจ (Understand) → มองเห็นภาพ (Visualize) → อธิบาย (Describe) → สั่งการ (Direct) → นำหน่วย (Lead) → ประเมินผล (Assess)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m1_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#2563eb;">3</span><strong>การวางแผน 2 มิติที่ต้องผสานกัน:</strong> การวางแผนแนวความคิด (Conceptual Planning — ใช้ ADM) คู่กับการวางแผนรายละเอียด (Detailed Planning — ใช้ MDMP)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m1_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#2563eb;">4</span><strong>5 วิธีวางแผนของ ทบ.:</strong> เลือกใช้ตามปัญหา เวลา และ ฝอ. ได้แก่ <strong>ADM, MDMP, TLP, RDSP และ APS</strong></div>
+          </div>
+        </div>
+        <div class="callout callout-info">
+          <strong>💡 จุดมุ่งหมายการปรับปรุงตำรา (รร.สธ.ทบ.):</strong> คงกรอบ <strong>4 กลุ่มงาน</strong> ตามหลักนิยม ทบ.ไทย แต่จัดเรียงย่อยเป็น <strong>7 ขั้นตอน</strong> ตรงตาม FM 5-0 (2022) ของสหรัฐฯ เพื่อให้ทำงานได้ทั้งในประเทศและในการปฏิบัติการร่วมกับกองกำลังมิตรประเทศ
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 2: ADM -->
+    <div class="ch-card open">
+      <div class="ch-head" style="background:linear-gradient(90deg,#047857,#059669);" onclick="toggleChapter(this)">
+        <h3>📗 บทที่ 2 : วิธีการออกแบบของกองทัพบก (Army Design Methodology : ADM)</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m2_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#059669;">1</span><strong>นิยามและธรรมชาติของ ADM:</strong> ประยุกต์ใช้ <em>ความคิดเชิงวิพากษ์ + ความคิดเชิงสร้างสรรค์</em> สนับสนุน <strong>ยุทธศิลป์</strong> มีลักษณะ <strong>วางแผนแบบวนซ้ำ (Iterative)</strong> ไม่ตายตัวลำดับขั้นตอน เหมาะกับปัญหาซับซ้อนและแผนระยะยาว</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m2_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#059669;">2</span><strong>กรอบสภาพแวดล้อม (Operational Environment):</strong> วิเคราะห์สภาพปัจจุบัน vs สภาพที่ต้องการ ด้วยตัวแปร <strong>PMESII-PT</strong> (การเมือง ทหาร เศรษฐกิจ สังคม ข่าวสาร โครงสร้างพื้นฐาน กายภาพ เวลา)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m2_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#059669;">3</span><strong>กรอบปัญหา (Framing Problems):</strong> หาความตึงเครียดและอุปสรรคที่ขวางการเปลี่ยนจากสภาพปัจจุบันไปสู่สภาพที่ต้องการ แล้วสรุปเป็น <strong>ส่วนข้อความของปัญหา (Problem Statement)</strong></div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m2_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#059669;">4</span><strong>แนวทางการปฏิบัติการ &amp; Reframing:</strong> กำหนดแนวทางกว้างๆ (Operational Approach) เพื่อส่งต่อเข้าสู่ MDMP และทำ <strong>การกำหนดกรอบใหม่ (Reframing)</strong> เมื่อสถานการณ์/สมมุติฐานเปลี่ยนแปลงไปจากเดิม</div>
+          </div>
+        </div>
+        <div class="callout callout-ok">
+          <strong>✅ การเชื่อม ADM สู่ MDMP:</strong> ผลผลิตจาก ADM ทั้ง 3 กรอบ (กรอบสภาพแวดล้อม + กรอบปัญหา + แนวทางการปฏิบัติการ) จะกลายเป็นแนวทางนำเข้าสู่ MDMP เพื่อจัดทำแผนและคำสั่งรายละเอียดที่ปฏิบัติได้จริง (ใช้ได้ถึงระดับยุทธวิธี เช่น กองพล/กรม)
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 3 Group 1 -->
+    <div class="ch-card open">
+      <div class="ch-head" style="background:linear-gradient(90deg,#b45309,#d97706);" onclick="toggleChapter(this)">
+        <h3>📙 บทที่ 3 (กลุ่มงานที่ 1) : ขั้นตอนที่ 1 รับมอบภารกิจ (6) &amp; ขั้นตอนที่ 2 วิเคราะห์ภารกิจ (17)</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">1.1</span><strong>ขั้นที่ 1 รับมอบภารกิจ (6 ขั้นย่อย):</strong> แจ้งเตือน ฝสธ. → รวบรวมเครื่องมือ → ปรับปรุงประมาณการต่อเนื่อง → ประเมินขั้นต้น → จัดสรรเวลา (กฎ 1/3–2/3) → ออก <strong>WARNORD ฉบับที่ 1</strong></div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.1</span><strong>วิเคราะห์คำสั่งหน่วยเหนือ &amp; IPB ขั้นต้น:</strong> ดูเจตนารมณ์เหนือขึ้นไป 2 ระดับ ระบุพื้นที่ปฏิบัติการ/พื้นที่สนใจ ภัยคุกคาม และภูมิประเทศ (OCOKA/OAKOC)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.2</span><strong>กิจ 3 ประเภท &amp; ทบทวนกำลังที่มี:</strong> แยก <strong>กิจเฉพาะ</strong> (สั่งตรง), <strong>กิจแฝง</strong> (ต้องทำเพื่อให้สำเร็จ), <strong>กิจสำคัญยิ่ง</strong> (คัดไปเขียนภารกิจแถลงใหม่) พร้อมตรวจความขาดแคลนกำลัง/เครื่องมือ</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.3</span><strong>ข้อจำกัด ข้อเท็จจริง &amp; สมมุติฐาน:</strong> ข้อจำกัด = ข้อบังคับให้ทำ + ข้อห้ามทำ / สมมุติฐานต้องผ่านทดสอบ <em>ความถูกต้อง</em> และ <em>ความจำเป็น</em></div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_5"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.4</span><strong>บริหารเกณฑ์เสี่ยง 5 ขั้น &amp; CCIR/EEFI:</strong> ประเมินความเสี่ยงทางยุทธวิธีและอุบัติเหตุ กำหนด <strong>CCIR (PIR + FFIR)</strong> และ <strong>EEFI</strong> (ข้อมูลฝ่ายเราที่ต้องปกปิด) พร้อมแผนรวบรวมข่าวสารขั้นต้น</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_6"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.5</span><strong>ส่วนข้อความของปัญหา &amp; ภารกิจแถลงใหม่:</strong> เขียน <strong>Problem Statement</strong> (ประเด็นที่ต้องแก้) และ <strong>Restated Mission</strong> ครบ 5W (ใคร ทำอะไร เมื่อใด ที่ไหน เพื่ออะไร)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_7"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.6</span><strong>บรรยายสรุปวิเคราะห์ภารกิจ &amp; เจตนารมณ์ขั้นต้น:</strong> เสนอข้อสรุปต่อ ผบ. → ผบ. อนุมัติภารกิจแถลงใหม่, ให้เจตนารมณ์ขั้นต้น (ความมุ่งหมาย+กิจสำคัญ+สภาวะสุดท้าย) และแนวทางวางแผน</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m3_8"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#d97706;">2.7</span><strong>เกณฑ์ประเมิน หป. &amp; WARNORD 2:</strong> ฝสธ. เสนอเกณฑ์ประเมิน หป. (5 ช่อง: ชื่อเกณฑ์–นิยาม–วิธีวัด–มาตรฐาน–น้ำหนัก) เพื่อใช้ในขั้นที่ 5 และออก <strong>คำสั่งเตือนฉบับที่ 2</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 3 Group 2 -->
+    <div class="ch-card">
+      <div class="ch-head" style="background:linear-gradient(90deg,#b91c1c,#dc2626);" onclick="toggleChapter(this)">
+        <h3>📕 บทที่ 3 (กลุ่มงานที่ 2) : ขั้นตอนที่ 3 การพัฒนาหนทางปฏิบัติ (8 ขั้นตอนย่อย)</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m4_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#dc2626;">1</span><strong>ประเมินอำนาจกำลังรบเปรียบเทียบ:</strong> เทียบทั้งเชิงปริมาณ (อัตราส่วนกำลังรบ) และเชิงคุณภาพ (ขวัญ การฝึก อาวุธ ผู้นำ ข่าวสาร) เพื่อหาจุดแข็ง–จุดอ่อน</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m4_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#dc2626;">2</span><strong>สร้างทางเลือก (Generate Options):</strong> ระดมความคิดกำหนดการปฏิบัติแตกหัก (Decisive Operation), การปฏิบัติเกื้อกูล (Shaping) และการปฏิบัติดำรงสภาพ (Sustaining)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m4_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#dc2626;">3</span><strong>วางกำลังขั้นต้น &amp; พัฒนาแนวความคิด:</strong> จัดสรรกำลังดำเนินกลยุทธ์/สสก./สสช. ขั้นต้น (ยังไม่ลงชื่อหน่วยเฉพาะเจาะจง) แล้วพัฒนาแนวความคิดการปฏิบัติให้สอดคล้องกัน</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m4_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#dc2626;">4</span><strong>จัดสายการบังคับบัญชา &amp; ตรวจสอบ FASDC:</strong> กำหนด บก.ควบคุม จัดทำ <strong>ส่วนข้อความและภาพสังเขป หป.</strong> และตรวจสอบให้ผ่านเกณฑ์คัดกรอง <strong>5 ประการ (เหมาะสม เป็นไปได้ ยอมรับได้ แตกต่าง สมบูรณ์)</strong> แล้วบรรยายสรุป หป.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 3 Group 3 -->
+    <div class="ch-card">
+      <div class="ch-head" style="background:linear-gradient(90deg,#6d28d9,#7c3aed);" onclick="toggleChapter(this)">
+        <h3>📓 บทที่ 3 (กลุ่มงานที่ 3) : ขั้นตอนที่ 4 การวิเคราะห์หนทางปฏิบัติ / วาดภาพการรบ (8 ขั้นตอนย่อย)</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m5_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#7c3aed;">1</span><strong>ลักษณะสำคัญของการวาดภาพการรบ:</strong> เป็นกระบวนการที่มีวินัย กฎ และขั้นตอนชัดเจน ไม่เข้าข้างตนเอง (เป็นกลาง) และห้ามเปรียบเทียบ หป. ฝ่ายเราข้ามกันระหว่างกำลังวาดภาพ</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m5_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#7c3aed;">2</span><strong>เตรียมการ &amp; เลือกวิธีวาดภาพ 3 วิธี:</strong> รวบรวมเครื่องมือ ระบุเหตุการณ์วิกฤตและจุดตกลงใจ เลือกวิธี <strong>แนวกว้าง (Belt)</strong>, <strong>แนวทางเคลื่อนที่ (Avenue-in-Depth)</strong> หรือ <strong>เฉพาะพื้นที่สำคัญ (Box)</strong></div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m5_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#7c3aed;">3</span><strong>วงรอบ ปฏิบัติ–ตอบโต้–ต่อต้าน:</strong> ดำเนินรอบ Action → Reaction → Counteraction โดยมี <strong>เสธ.</strong> ควบคุมการประชุม และ <strong>สธ.2</strong> สวมบทบาท ผบ.ข้าศึก</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m5_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#7c3aed;">4</span><strong>การบันทึกผล &amp; ผลผลิตสำคัญ:</strong> บันทึกลง War-game Worksheet และ <strong>ตารางประสานสอดคล้อง (Sync Matrix)</strong> ปรับปรุง หป. กำหนด <strong>Branch / Sequel</strong> และจัดทำ <strong>แผ่นภาพ/ตารางตกลงใจ (DST)</strong></div>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          <strong>⚠️ กฎเหล็กข้อสอบวาดภาพการรบ:</strong> ห้ามนำ หป. ที่ 1 ไปเปรียบเทียบกับ หป. ที่ 2 ระหว่างขั้นที่ 4! การเปรียบเทียบ หป. ฝ่ายเราต้องทำใน <strong>ขั้นตอนที่ 5</strong> เท่านั้น
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 3 Group 4 -->
+    <div class="ch-card">
+      <div class="ch-head" style="background:linear-gradient(90deg,#0f766e,#0d9488);" onclick="toggleChapter(this)">
+        <h3>📒 บทที่ 3 (กลุ่มงานที่ 4) : ขั้นที่ 5 เปรียบเทียบ • ขั้นที่ 6 ตกลงใจ • ขั้นที่ 7 จัดทำ/แจกจ่าย &amp; เปลี่ยนผ่าน</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m6_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#0d9488;">5.1</span><strong>ขั้นที่ 5 เปรียบเทียบ หป. (3 ขั้นย่อย):</strong> 1) วิเคราะห์ข้อดี–ข้อเสียของแต่ละ หป. 2) เปรียบเทียบด้วยเกณฑ์ประเมินที่ ผบ. อนุมัติ (ตาราง Decision Matrix ถ่วงน้ำหนัก) 3) บรรยายสรุปเพื่อตกลงใจเสนอ หป. ที่ดีที่สุด</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m6_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#0d9488;">6.1</span><strong>ขั้นที่ 6 ตกลงใจเลือก หป.:</strong> ผบ. ตัดสินใจเลือก หป. (หรือดัดแปลง/ผสมผสาน/สั่งพัฒนาใหม่), ให้แนวทางวางแผนขั้นสุดท้าย, ยืนยัน CCIR และออก <strong>คำสั่งเตือนฉบับที่ 3 (WARNORD 3)</strong></div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m6_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#0d9488;">7.1</span><strong>ขั้นที่ 7 จัดทำและตรวจสอบคำสั่ง:</strong> จัดทำ OPORD/OPLAN ครบ 5 ข้อ + ผนวก ตรวจสอบความสอดคล้องแนวดิ่ง (หน่วยเหนือ–รอง) และแนวระดับ (ระหว่างผนวก/แผ่นบริวาร) ก่อนขออนุมัติลงนาม</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m6_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#0d9488;">7.2</span><strong>การเปลี่ยนผ่านสู่การปฏิบัติ (Transition):</strong> จุดเด่นของหลักนิยมใหม่! ส่งมอบแผนจากส่วนวางแผนสู่ส่วนปฏิบัติการ ทำการบรรยายสรุปคำสั่ง ยืนยันความเข้าใจ (Confirmation Brief) และดำเนินการ <strong>ซักซ้อม (Rehearsals)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appendices -->
+    <div class="ch-card">
+      <div class="ch-head" style="background:linear-gradient(90deg,#92400e,#b45309);" onclick="toggleChapter(this)">
+        <h3>📚 ผนวก ก–ถ : RDSP • การบรรยายสรุป • กิจยุทธวิธี • การซักซ้อม • APS 7 ขั้น • ยุทธศิลป์</h3>
+        <span class="ch-toggle">▼</span>
+      </div>
+      <div class="ch-body">
+        <div class="step-grid">
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m7_1"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#b45309;">ก</span><strong>RDSP (ประสานสอดคล้องและตกลงใจเร่งด่วน):</strong> ใช้ขณะรบเมื่อเวลาจำกัด เน้นเปรียบเทียบสถานการณ์ปัจจุบันกับแผนเดิม → พัฒนา หป. เดียวที่แก้ปัญหาได้เร็ว → ประสานสอดคล้อง → ออก FRAGO</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m7_2"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#b45309;">ข</span><strong>การบรรยายสรุป 5 ครั้ง &amp; กิจทางยุทธวิธี:</strong> ใช้คำนิยามกิจทางยุทธวิธีมาตรฐาน (เช่น ตี, ยึด, ตรึง, สกัดกั้น, ทำลาย, คุ้มกัน) เพื่อสื่อสารเจตนารมณ์ ผบ. ได้ตรงกันทุกหน่วย</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m7_3"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#b45309;">ค</span><strong>การซักซ้อม (Rehearsals):</strong> มี 4 ประเภทหลัก (ยืนยันความเข้าใจ, ลาดตระเวนกลับ, เฉพาะกิจสนับสนุน, การรบประสานเหล่า) และหลายเทคนิค (เต็มกำลัง, ลดกำลัง, โต๊ะทราย, แผนที่, วิทยุ)</div>
+          </div>
+          <div class="step-item">
+            <label class="chk-box-wrap"><input type="checkbox" class="study-chk" data-id="m7_4"> อ่านเข้าใจแล้ว</label>
+            <div><span class="step-num" style="background:#b45309;">ง</span><strong>การแก้ปัญหาทางทหาร 7 ขั้น (APS) &amp; ยุทธศิลป์:</strong> APS 7 ขั้น (รวบรวมข้อมูล → ระบุปัญหา → พัฒนาเกณฑ์ → สร้างทางเลือก → วิเคราะห์ → เปรียบเทียบ → ตกลงใจ) และองค์ประกอบยุทธศิลป์ (CG, DP, จังหวะการรบ, จุดเสื่อมโทรม)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: FLASHCARDS ==================== -->
+  <section id="tab-flashcards" class="tab-panel">
+    <div class="section-intro">
+      <div>
+        <h2>⚡ สูตรจำด่วน &amp; บัตรคำศัพท์ทบทวนสอบ 4 กลุ่มงาน 7 ขั้นตอน (30 ใบ)</h2>
+        <p>คลิกที่บัตร (หรือกด Spacebar) เพื่อพลิกดูเฉลย • ใช้ลูกศร ⬅️ / ➡️ เพื่อเลื่อนข้อ ระบบบันทึกสถานะการจำอัตโนมัติ</p>
+      </div>
+    </div>
+
+    <div class="fc-stats-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>ความคืบหน้าการจำ</span>
+          <span id="fcProgressText">จำได้แล้ว 0 / 30 ใบ (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fcProgressFill"></div></div>
+      </div>
+      <div class="fc-filters">
+        <button type="button" class="fc-filter-btn active" data-filter="all">ทั้งหมด (30)</button>
+        <button type="button" class="fc-filter-btn" data-filter="unknown">🔄 ยังไม่แม่น</button>
+        <button type="button" class="fc-filter-btn" data-filter="known">✅ จำได้แล้ว</button>
+        <button type="button" class="fc-filter-btn" onclick="shuffleFlashcards()">🔀 สุ่มลำดับ</button>
+        <button type="button" class="fc-filter-btn" onclick="resetFlashcards()">รีเซ็ต</button>
+      </div>
+    </div>
+
+    <div class="fc-stage">
+      <div class="fc-card" id="fcCard" onclick="flipCard()">
+        <div class="fc-face fc-front">
+          <div class="fc-meta">
+            <span id="fcCategory" style="color:#5b21b6;">บทที่ 1</span>
+            <span id="fcStatusTag">🔄 รอทบทวน</span>
+            <span id="fcCounter">1 / 30</span>
+          </div>
+          <div class="fc-question" id="fcQuestion">คำถาม...</div>
+          <div class="fc-hint">👆 คลิกที่การ์ด (หรือกด Spacebar) เพื่อดูเฉลย</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-meta">
+            <span style="color:#fde68a;">✅ เฉลย &amp; หลักจำ</span>
+            <span>4 กลุ่มงาน 7 ขั้นตอน</span>
+          </div>
+          <div class="fc-answer" id="fcAnswer">เฉลย...</div>
+          <div class="fc-hint">คลิกอีกครั้งเพื่อพลิกกลับ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-nav">
+      <button type="button" class="fc-btn" onclick="prevCard()">⬅️ ข้อก่อนหน้า</button>
+      <button type="button" class="fc-btn fc-btn-review" onclick="markCard(false)">🔄 ยังไม่แม่น (ข้าม)</button>
+      <button type="button" class="fc-btn fc-btn-known" onclick="markCard(true)">✅ จำได้แล้ว!</button>
+      <button type="button" class="fc-btn" onclick="nextCard()">ข้อถัดไป ➡️</button>
+    </div>
+
+    <div class="section-intro">
+      <div>
+        <h2>📋 โพยทบทวนด่วนทั้ง 30 ข้อ (สแกนอ่านก่อนเข้าห้องสอบ)</h2>
+        <p>รวมคำถาม-คำตอบสั้นกระชับ ครอบคลุมประเด็นออกสอบบ่อยครบทุกบทใน (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน</p>
+      </div>
+    </div>
+
+    <div class="cheat-grid" id="cheatGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div>🟣 <strong>สรุป (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</strong> ครบทั้ง 3 บท + ผนวก ก–ถ • จัดทำโดย <strong>DEFF THANAWAT</strong></div>
+  <div class="footer-links">
+    <a class="footer-link-pill" href="index.html">🏠 กลับหน้าหลัก</a>
+    <a class="footer-link-pill" href="ns100-9.html">🟢 นส. 100-9 (MDMP)</a>
+    <a class="footer-link-pill" href="rs101-5.html">🔵 รส. 101-5 (ฝ่ายอำนวยการ)</a>
+  </div>
+</footer>
+
+<script>
+// ================= SAFE STORAGE =================
+const _memStore = {};
+function safeGetJSON(key, fallback) {
+  try {
+    const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return _memStore[key] ? JSON.parse(_memStore[key]) : fallback;
+  }
+}
+function safeSetJSON(key, val) {
+  const s = JSON.stringify(val);
+  _memStore[key] = s;
+  try {
+    if (window.localStorage) window.localStorage.setItem(key, s);
+  } catch (e) {}
+}
+function safeRemoveKey(key) {
+  delete _memStore[key];
+  try {
+    if (window.localStorage) window.localStorage.removeItem(key);
+  } catch (e) {}
+}
+
+// ================= DATA: MIND MAP =================
+const mindmapData = {
+  "0": {
+    badge: "ศูนย์กลางตำรา", color: "#1f103d",
+    title: "(ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)",
+    points: [
+      "รร.สธ.ทบ. ปรับปรุงหลักนิยมโดยคงโครงสร้าง '4 กลุ่มงาน' ของ ทบ.ไทย ควบคู่กับ '7 ขั้นตอนย่อย' ตาม FM 5-0 (2022) ของสหรัฐฯ",
+      "เป้าหมายเพื่อให้ ผบ. และ ฝสธ. ปฏิบัติงานได้ทั้งภายใน ทบ.ไทย และการปฏิบัติการร่วมกับกองกำลังมิตรประเทศ",
+      "ผสานการวางแผนแนวความคิด (ADM) เข้ากับการวางแผนรายละเอียด (MDMP) พร้อมเครื่องมือสนามในผนวก ก–ถ"
+    ],
+    tip: "จำรหัสจับคู่ 4 กลุ่ม 7 ขั้นให้แม่น: กลุ่ม 1 = ขั้น 1–2 | กลุ่ม 2 = ขั้น 3 | กลุ่ม 3 = ขั้น 4 | กลุ่ม 4 = ขั้น 5–7",
+    subs: [{id:"1",label:"บทที่ 1 ภาพรวม"},{id:"2",label:"บทที่ 2 ADM"},{id:"3",label:"กลุ่ม 1 (ขั้น 1–2)"},{id:"4",label:"กลุ่ม 2 (ขั้น 3)"},{id:"5",label:"กลุ่ม 3 (ขั้น 4)"},{id:"6",label:"กลุ่ม 4 (ขั้น 5–7)"},{id:"7",label:"ผนวก ก–ถ"}]
+  },
+  "1": {
+    badge: "บทที่ 1 • ภาพรวม", color: "#2563eb",
+    title: "กระบวนการปฏิบัติการ บทบาท ผบ. และ 5 วิธีวางแผนของ ทบ.",
+    points: [
+      "กระบวนการปฏิบัติการ 4 ขั้น: วางแผน → เตรียมการ → ปฏิบัติ → ประเมินผล (ประเมินทำต่อเนื่องตลอดเวลา)",
+      "กิจกรรม ผบ.หน่วย 6 ประการ: เข้าใจ → มองเห็นภาพ → อธิบาย → สั่งการ → นำหน่วย → ประเมินผล",
+      "วิธีการวางแผน 5 วิธีของ ทบ.: ADM, MDMP, TLP, RDSP และ APS เลือกผสมตามปัญหา เวลา และ ฝอ."
+    ],
+    tip: "ความสำเร็จในการวางแผนต้องผสานทั้ง Conceptual Planning (ADM) และ Detailed Planning (MDMP) เข้าด้วยกัน",
+    subs: [{id:"2",label:"เจาะลึก ADM"},{id:"7",label:"เจาะลึก RDSP & APS"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  },
+  "2": {
+    badge: "บทที่ 2 • ADM", color: "#059669",
+    title: "วิธีการออกแบบของกองทัพบก (Army Design Methodology : ADM)",
+    points: [
+      "ใช้ความคิดเชิงวิพากษ์และความคิดเชิงสร้างสรรค์ เพื่อเข้าใจ มองเห็นภาพ และอธิบายปัญหาที่ซับซ้อน",
+      "วางแผนแบบวนซ้ำ (Iterative) ผ่าน 3 กรอบ: กรอบสภาพแวดล้อม (PMESII-PT) → กรอบปัญหา (Problem Statement) → แนวทางการปฏิบัติการ",
+      "มีการกำหนดกรอบใหม่ (Reframing) เมื่อสมมุติฐานเดิมไม่เป็นจริงหรือสถานการณ์เปลี่ยนไปอย่างมีนัยสำคัญ"
+    ],
+    tip: "PMESII-PT = การเมือง ทหาร เศรษฐกิจ สังคม ข่าวสาร โครงสร้างพื้นฐาน กายภาพ เวลา (ใช้ได้ถึงระดับกองพล/กรม)",
+    subs: [{id:"3",label:"ส่งต่อเข้ากลุ่ม 1"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  },
+  "3": {
+    badge: "กลุ่มงานที่ 1 • ขั้นที่ 1–2", color: "#d97706",
+    title: "ขั้นตอนที่ 1 รับมอบภารกิจ (6 ขั้นย่อย) & ขั้นตอนที่ 2 วิเคราะห์ภารกิจ (17 ขั้นย่อย)",
+    points: [
+      "ขั้นที่ 1: แจ้งเตือน ฝสธ. ปรับประมาณการต่อเนื่อง แบ่งเวลาด้วยกฎ 1/3–2/3 และออกคำสั่งเตือนฉบับที่ 1 (WARNORD 1)",
+      "ขั้นที่ 2 (17 ขั้นย่อย): วิเคราะห์คำสั่งเหนือ, IPB ขั้นต้น, กิจเฉพาะ/แฝง/สำคัญยิ่ง, ข้อจำกัด, บริหารความเสี่ยง 5 ขั้น, CCIR/EEFI, Problem Statement, ภารกิจแถลงใหม่",
+      "จบขั้นที่ 2 ด้วยการบรรยายสรุปวิเคราะห์ภารกิจ รับเจตนารมณ์/เกณฑ์ประเมิน หป. และออกคำสั่งเตือนฉบับที่ 2 (WARNORD 2)"
+    ],
+    tip: "จำให้แม่น! WARNORD 1 ออกหลังขั้นที่ 1 และ WARNORD 2 ออกหลังขั้นที่ 2 (ขั้นที่ 2 มี 17 ขั้นย่อยและใช้เวลามากที่สุด ~30%)",
+    subs: [{id:"4",label:"ไปกลุ่ม 2 (ขั้น 3)"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  },
+  "4": {
+    badge: "กลุ่มงานที่ 2 • ขั้นที่ 3", color: "#dc2626",
+    title: "ขั้นตอนที่ 3 การพัฒนาหนทางปฏิบัติ (8 ขั้นตอนย่อย)",
+    points: [
+      "ประเมินอำนาจกำลังรบเปรียบเทียบ (เชิงปริมาณ + เชิงคุณภาพ) เพื่อหาจุดแข็ง–จุดอ่อน",
+      "สร้างทางเลือก วางกำลังขั้นต้น พัฒนาแนวความคิดปฏิบัติ และจัดสายการควบคุมบังคับบัญชา",
+      "จัดทำส่วนข้อความ + ภาพสังเขป หป. ที่ผ่านเกณฑ์คัดกรอง 5 ประการ (FASDC) แล้วบรรยายสรุปขออนุมัติ ผบ."
+    ],
+    tip: "เกณฑ์คัดกรอง หป. 5 ข้อ (FASDC): เหมาะสม – เป็นไปได้ – ยอมรับได้ – แตกต่างกัน – สมบูรณ์",
+    subs: [{id:"5",label:"ไปกลุ่ม 3 (ขั้น 4)"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  },
+  "5": {
+    badge: "กลุ่มงานที่ 3 • ขั้นที่ 4", color: "#7c3aed",
+    title: "ขั้นตอนที่ 4 การวิเคราะห์หนทางปฏิบัติ / วาดภาพการรบ (8 ขั้นตอนย่อย)",
+    points: [
+      "ดำเนินรอบ ปฏิบัติ (Action) → ตอบโต้ (Reaction) → ต่อต้าน (Counteraction) โดยมี สธ.2 สวมบทบาท ผบ.ข้าศึก",
+      "เลือกวิธีวาดภาพการรบ 3 วิธี: แนวกว้าง (Belt), แนวทางเคลื่อนที่ (Avenue-in-Depth) หรือ เฉพาะพื้นที่สำคัญ (Box)",
+      "ผลผลิตสำคัญ: ตารางประสานสอดคล้อง, แผ่นภาพ/ตารางตกลงใจ (DST), แผนเผชิญเหตุ (Branch) และแผนตามลำดับขั้น (Sequel)"
+    ],
+    tip: "กฎเหล็ก: ห้ามเปรียบเทียบ หป. ฝ่ายเราข้ามกันในขั้นที่ 4! วาดภาพเพื่อหาช่องโหว่และปรับปรุงแต่ละ หป. ให้สมบูรณ์ก่อน",
+    subs: [{id:"6",label:"ไปกลุ่ม 4 (ขั้น 5–7)"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  },
+  "6": {
+    badge: "กลุ่มงานที่ 4 • ขั้นที่ 5–7", color: "#0d9488",
+    title: "ขั้นที่ 5 เปรียบเทียบ • ขั้นที่ 6 ตกลงใจ • ขั้นที่ 7 จัดทำคำสั่ง & เปลี่ยนผ่าน",
+    points: [
+      "ขั้นที่ 5 (3 ขั้นย่อย): วิเคราะห์ข้อดี–ข้อเสีย เปรียบเทียบด้วยตาราง Decision Matrix และบรรยายสรุปเพื่อตกลงใจ",
+      "ขั้นที่ 6: ผบ. ตกลงใจเลือก/ดัดแปลง หป. ออกแนวทางวางแผนขั้นสุดท้าย และออกคำสั่งเตือนฉบับที่ 3 (WARNORD 3)",
+      "ขั้นที่ 7: จัดทำและตรวจสอบความสอดคล้อง OPORD/OPLAN แจกจ่าย และ 'เปลี่ยนผ่านสู่การปฏิบัติ' พร้อมการซักซ้อม"
+    ],
+    tip: "จุดเด่นของหลักนิยมใหม่ในขั้นที่ 7 คือเน้น 'การเปลี่ยนผ่านจากแผนสู่การปฏิบัติ (Transition)' และ Confirmation Brief + ซักซ้อม",
+    subs: [{id:"7",label:"ดูผนวก ก–ถ"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  },
+  "7": {
+    badge: "ผนวก ก–ถ • เครื่องมือสนาม", color: "#b45309",
+    title: "RDSP • บรรยายสรุป 5 ครั้ง • กิจยุทธวิธี • ซักซ้อม • APS 7 ขั้น • ยุทธศิลป์",
+    points: [
+      "ผนวก ก (RDSP): กระบวนการประสานสอดคล้องและตกลงใจเร่งด่วน ใช้ขณะกำลังรบเมื่อเวลาจำกัดมาก",
+      "รวบรวมแนวทางบรรยายสรุป 5 ครั้ง, กิจทางยุทธวิธี, อัตราส่วนกำลังรบ, รูปแบบ OPORD และเทคนิคการซักซ้อม",
+      "เสริมด้วยกระบวนการแก้ปัญหาทางทหาร 7 ขั้นตอน (APS) และหลักยุทธศิลป์ (CG, DP, จุดเสื่อมโทรม)"
+    ],
+    tip: "จำความต่าง RDSP กับ MDMP: RDSP ไม่สร้างหลาย หป. มาแข่งกัน แต่หา หป. เดียวที่แก้ปัญหาเฉพาะหน้าได้เร็วแล้วออก FRAGO ทันที",
+    subs: [{id:"1",label:"กลับบทที่ 1"},{id:"0",label:"⬅️ กลับศูนย์กลาง"}]
+  }
+};
+
+// ================= DATA: FLASHCARDS (30 CARDS) =================
+const flashcardsData = [
+  { id: 1, cat: "บทที่ 1 • ภาพรวม", q: "เหตุผลหลักที่ รร.สธ.ทบ. ปรับปรุงตำราเป็น '4 กลุ่มงาน 7 ขั้นตอน' คืออะไร?", a: "คงหลักนิยม 4 กลุ่มงานของ ทบ.ไทย ควบคู่กับ 7 ขั้นตอนย่อยตามสากล (FM 5-0) เพื่อให้ปฏิบัติงานได้ทั้งภายใน ทบ. และร่วมกับกองกำลังมิตรประเทศ" },
+  { id: 2, cat: "บทที่ 1 • ภาพรวม", q: "วิธีการวางแผนของกองทัพบก 5 วิธี มีอะไรบ้าง?", a: "1. ADM (วิธีการออกแบบ ทบ.) 2. MDMP 3. TLP (ระเบียบการนำหน่วย) 4. RDSP 5. APS (การแก้ปัญหาทางทหาร)" },
+  { id: 3, cat: "บทที่ 1 • ปฏิบัติการ", q: "กระบวนการปฏิบัติการ 4 ขั้นตอน และกิจกรรมของ ผบ.หน่วย 6 ประการ มีอะไรบ้าง?", a: "ปฏิบัติการ 4 ขั้น: วางแผน → เตรียมการ → ปฏิบัติ → ประเมินผล<br>กิจกรรม ผบ. 6 ข้อ: เข้าใจ → มองเห็นภาพ → อธิบาย → สั่งการ → นำหน่วย → ประเมินผล" },
+  { id: 4, cat: "บทที่ 2 • ADM", q: "ความแตกต่างสำคัญระหว่าง ADM กับ MDMP คืออะไร?", a: "ADM เป็นการวางแผนแนวความคิด (Conceptual) แบบวนซ้ำสำหรับปัญหาซับซ้อน ส่วน MDMP เป็นการวางแผนรายละเอียด (Detailed) ที่มีขั้นตอนชัดเจนเพื่อออกแผน/คำสั่ง" },
+  { id: 5, cat: "บทที่ 2 • ADM", q: "ตัวแปรสภาพแวดล้อมการปฏิบัติการ PMESII-PT ใน ADM ประกอบด้วยอะไรบ้าง?", a: "P-การเมือง, M-การทหาร, E-เศรษฐกิจ, S-สังคม, I-ข่าวสาร, I-โครงสร้างพื้นฐาน, P-สภาพแวดล้อมทางกายภาพ, T-เวลา" },
+  { id: 6, cat: "บทที่ 2 • ADM", q: "กิจกรรมหลัก 3 กรอบของ ADM และ Reframing คืออะไร?", a: "3 กรอบ: 1) กรอบสภาพแวดล้อม → 2) กรอบปัญหา → 3) แนวทางการปฏิบัติการ<br>Reframing: การกำหนดกรอบความคิดใหม่เมื่อสมมุติฐานเดิมไม่เป็นจริงหรือสถานการณ์เปลี่ยนไปมาก" },
+  { id: 7, cat: "บทที่ 3 • โครงสร้าง", q: "กลุ่มงานที่ 1 (การวิเคราะห์ภารกิจ) ตรงกับขั้นตอนใดในระบบ 7 ขั้นตอน?", a: "ตรงกับ ขั้นตอนที่ 1 การรับมอบภารกิจ (6 ขั้นย่อย) และ ขั้นตอนที่ 2 การวิเคราะห์ภารกิจ (17 ขั้นย่อย)" },
+  { id: 8, cat: "บทที่ 3 • โครงสร้าง", q: "กลุ่มงานที่ 2 และกลุ่มงานที่ 3 ตรงกับขั้นตอนใดในระบบ 7 ขั้นตอน?", a: "กลุ่มงานที่ 2 = ขั้นตอนที่ 3 การพัฒนา หป. (8 ขั้นย่อย)<br>กลุ่มงานที่ 3 = ขั้นตอนที่ 4 การวิเคราะห์ หป. / วาดภาพการรบ (8 ขั้นย่อย)" },
+  { id: 9, cat: "บทที่ 3 • โครงสร้าง", q: "กลุ่มงานที่ 4 (การตกลงใจและปฏิบัติ) ตรงกับขั้นตอนใดบ้าง?", a: "ตรงกับ 3 ขั้นตอนสุดท้าย: ขั้นที่ 5 เปรียบเทียบ หป., ขั้นที่ 6 ตกลงใจเลือก หป., และ ขั้นที่ 7 จัดทำ/แจกจ่ายแผน-คำสั่ง และการเปลี่ยนผ่าน" },
+  { id: 10, cat: "ขั้นที่ 1 • เวลา", q: "กฎการแบ่งเวลาวางแผนมาตรฐานคืออะไร และหากมีเวลา 48 ชม. บก.ใช้ได้ไม่เกินกี่ ชม.?", a: "กฎ 1/3 – 2/3: บก.ใช้ไม่เกิน 1/3 (16 ชม.) และมอบให้หน่วยรองเตรียมการอย่างน้อย 2/3 (32 ชม.)" },
+  { id: 11, cat: "ขั้นที่ 1–6 • WARNORD", q: "ตลอดกระบวนการ MDMP 7 ขั้นตอน มีการออกคำสั่งเตือน (WARNORD) กี่ฉบับ และออกหลังขั้นใด?", a: "ออก 3 ฉบับ: ฉบับที่ 1 หลังขั้นที่ 1 (รับภารกิจ), ฉบับที่ 2 หลังขั้นที่ 2 (วิเคราะห์ภารกิจ), ฉบับที่ 3 หลังขั้นที่ 6 (ตกลงใจเลือก หป.)" },
+  { id: 12, cat: "ขั้นที่ 2 • วิเคราะห์", q: "ผลผลิตสำคัญของขั้นที่ 2 ที่เชื่อมโยงแนวคิดจาก ADM คืออะไร?", a: "ส่วนข้อความของปัญหา (Problem Statement) ใช้ระบุปัญหาหลักที่หน่วยต้องแก้ไข ควบคู่กับภารกิจแถลงใหม่ (Restated Mission)" },
+  { id: 13, cat: "ขั้นที่ 2 • วิเคราะห์", q: "กิจ 3 ประเภทในการวิเคราะห์ภารกิจ มีอะไรบ้าง และกิจใดที่นำไปเขียนภารกิจแถลงใหม่?", a: "1. กิจเฉพาะ (สั่งระบุชัด) 2. กิจแฝง (ไม่ได้สั่งตรงแต่ต้องทำ) 3. กิจสำคัญยิ่ง (Essential Tasks — คัดเฉพาะกิจนี้ไปเขียนภารกิจแถลงใหม่)" },
+  { id: 14, cat: "ขั้นที่ 2 • วิเคราะห์", q: "ข้อจำกัด (Constraints) แบ่งออกเป็น 2 ลักษณะใด?", a: "1. ข้อบังคับให้กระทำ (สิ่งที่ต้องทำ) และ 2. ข้อห้ามมิให้กระทำ (สิ่งที่ห้ามทำ)" },
+  { id: 15, cat: "ขั้นที่ 2 • ข่าวสาร", q: "องค์ประกอบของ CCIR คืออะไร และแตกต่างจาก EEFI อย่างไร?", a: "CCIR = PIR (ข่าวสารสำคัญเกี่ยวกับข้าศึก/พื้นที่) + FFIR (ข่าวสารสำคัญเกี่ยวกับฝ่ายเรา)<br>EEFI = ข้อมูลสำคัญของฝ่ายเราที่ต้องปกปิดไม่ให้ข้าศึกรู้" },
+  { id: 16, cat: "ขั้นที่ 2 • ความเสี่ยง", q: "กระบวนการบริหารเกณฑ์เสี่ยง (Risk Management) มีกี่ขั้นตอน อะไรบ้าง?", a: "5 ขั้นตอน: 1. พิสูจน์ทราบอันตราย 2. ประเมินอันตราย 3. พัฒนามาตรการควบคุมและตกลงใจ 4. นำไปปฏิบัติ 5. กำกับดูแลและประเมินผล" },
+  { id: 17, cat: "ขั้นที่ 2 • เจตนารมณ์", q: "เจตนารมณ์ ผบ.หน่วย (Commander's Intent) ประกอบด้วยองค์ประกอบหลัก 3 ส่วนใด?", a: "1. ความมุ่งหมายขยายความ (Expanded Purpose) 2. กิจสำคัญ (Key Tasks) 3. สภาวะสุดท้ายที่ต้องการ (End State)" },
+  { id: 18, cat: "ขั้นที่ 2 • เกณฑ์ประเมิน", q: "เกณฑ์ประเมิน หป. (Evaluation Criteria) ถูกกำหนดขึ้นในขั้นตอนใด และนำไปใช้ในขั้นตอนใด?", a: "กำหนดขึ้นใน ขั้นตอนที่ 2 (วิเคราะห์ภารกิจ) โดย ผบ.อนุมัติ และนำไปใช้ให้คะแนนเปรียบเทียบ หป. ใน ขั้นตอนที่ 5 (เปรียบเทียบ หป.)" },
+  { id: 19, cat: "ขั้นที่ 3 • พัฒนา หป.", q: "เกณฑ์คัดกรองหนทางปฏิบัติ 5 ประการ (FASDC) มีอะไรบ้าง?", a: "1. เหมาะสม (Suitable) 2. เป็นไปได้ (Feasible) 3. ยอมรับได้ (Acceptable) 4. แตกต่างกัน (Distinguishable) 5. สมบูรณ์ (Complete)" },
+  { id: 20, cat: "ขั้นที่ 3 • พัฒนา หป.", q: "ผลผลิตหลักของขั้นตอนที่ 3 (การพัฒนา หป.) คืออะไร?", a: "ส่วนข้อความและภาพสังเขปหนทางปฏิบัติฝ่ายเรา (COA Statements & Sketches) ที่ผ่านเกณฑ์คัดกรอง 5 ประการและ ผบ. อนุมัติให้นำไปวาดภาพการรบ" },
+  { id: 21, cat: "ขั้นที่ 4 • วาดภาพ", q: "วงรอบการวาดภาพการรบ (War-gaming) 1 รอบ และผู้สวมบทบาท ผบ.ข้าศึก คือใคร?", a: "วงรอบ: ปฏิบัติ (Action) → ตอบโต้ (Reaction) → ต่อต้าน (Counteraction) โดยมี สธ.2 สวมบทบาท ผบ.ข้าศึก และ เสธ. ควบคุมการประชุม" },
+  { id: 22, cat: "ขั้นที่ 4 • วาดภาพ", q: "วิธีวาดภาพการรบ 3 วิธี มีอะไรบ้าง และวิธีใดเหมาะเมื่อเวลาจำกัดมาก?", a: "1. ตามแนวกว้าง (Belt) 2. ตามแนวทางเคลื่อนที่ (Avenue-in-Depth) 3. เฉพาะพื้นที่สำคัญ (Box — เหมาะเมื่อเวลาจำกัดมาก)" },
+  { id: 23, cat: "ขั้นที่ 4 • วาดภาพ", q: "ความแตกต่างระหว่าง แผนเผชิญเหตุ (Branch) กับ แผนตามลำดับขั้น (Sequel) คืออะไร?", a: "Branch = แผนสำรองรับเหตุการณ์ไม่คาดคิด 'ระหว่าง' ขั้นการปฏิบัติปัจจุบัน<br>Sequel = แผนสำหรับ 'ขั้นการปฏิบัติถัดไป' ต่อยอดจากผลของขั้นปัจจุบัน" },
+  { id: 24, cat: "ขั้นที่ 4 • ผลผลิต", q: "ผลผลิตสำคัญ 2 อย่างที่ได้จากการวาดภาพการรบเพื่อใช้ควบคุมการรบคืออะไร?", a: "1. ตารางประสานสอดคล้อง (Synchronization Matrix) และ 2. แผ่นภาพ/ตารางตกลงใจ (Decision Support Template / Matrix : DST/DSM)" },
+  { id: 25, cat: "ขั้นที่ 5 • เปรียบเทียบ", q: "ขั้นตอนที่ 5 (เปรียบเทียบ หป.) มี 3 ขั้นตอนย่อยอะไรบ้าง?", a: "1. วิเคราะห์ข้อดี–ข้อเสียของแต่ละ หป. 2. เปรียบเทียบ หป. ด้วยเกณฑ์ประเมิน (Decision Matrix) 3. บรรยายสรุปเพื่อตกลงใจเสนอ หป. ที่ดีที่สุด" },
+  { id: 26, cat: "ขั้นที่ 6 • ตกลงใจ", q: "ในขั้นตอนที่ 6 เมื่อ ผบ. รับฟังการบรรยายสรุปเพื่อตกลงใจแล้ว สามารถตัดสินใจได้กี่ทาง?", a: "เลือก หป. ที่เสนอแนะ, ดัดแปลง/ผสมผสาน หป., หรือปฏิเสธทั้งหมดแล้วสั่งให้ ฝสธ. พัฒนา หป. ใหม่ (เมื่ออนุมัติแล้วให้ออก WARNORD ฉบับที่ 3)" },
+  { id: 27, cat: "ขั้นที่ 7 • เปลี่ยนผ่าน", q: "จุดเน้นที่เพิ่มเติมเด่นชัดในขั้นตอนที่ 7 ของหลักนิยมใหม่คืออะไร?", a: "การเปลี่ยนผ่านจากแผนสู่การปฏิบัติ (Plans-to-Operations Transition) รวมถึงการบรรยายสรุปยืนยัน (Confirmation Brief) และการซักซ้อม (Rehearsals)" },
+  { id: 28, cat: "ผนวก ก • RDSP", q: "RDSP ใช้ในสถานการณ์ใด และต่างจาก MDMP อย่างไร?", a: "ใช้ระหว่างการปฏิบัติการเมื่อเวลาจำกัดมาก ต่างจาก MDMP ตรงที่ไม่พัฒนาหลาย หป. มาแข่งขัน แต่หา หป. เดียวที่แก้ปัญหาได้เร็วแล้วประสานออก FRAGO ทันที" },
+  { id: 29, cat: "ผนวก • ซักซ้อม", q: "เทคนิคการซักซ้อม (Rehearsals) จากละเอียดมากไปน้อย (ใช้เวลามากไปน้อย) มีอะไรบ้าง?", a: "ซักซ้อมเต็มกำลัง → ซักซ้อมลดกำลัง → ซักซ้อมบนโต๊ะทราย/ภูมิประเทศจำลอง → ซักซ้อมบนแผนที่ → ซักซ้อมทางเครือข่ายวิทยุ" },
+  { id: 30, cat: "บทที่ 1–3 • ต่อเนื่อง", q: "ประมาณการต่อเนื่อง (Running Estimates) มีบทบาทอย่างไรตลอด 7 ขั้นตอนของ MDMP?", a: "ฝอ. แต่ละสายงานต้องปรับปรุงข้อมูลและข้อสรุปให้ทันสมัยตลอดเวลา เพื่อป้อนเข้าสู่ทุกขั้นตอนของ MDMP และพร้อมใช้ทันทีเมื่อต้องทำ RDSP" }
+];
+
+// ================= TAB SWITCHING =================
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// ================= MIND MAP INTERACTION =================
+function selectMindMapNode(id) {
+  const data = mindmapData[id] || mindmapData["0"];
+  document.querySelectorAll(".mm-node").forEach(n => n.classList.toggle("selected", n.dataset.node === id));
+  const rootId = id.split(".")[0];
+  document.querySelectorAll(".mm-pill").forEach(p => p.classList.toggle("active", p.dataset.ch === rootId));
+
+  const badge = document.getElementById("detailBadge");
+  badge.textContent = data.badge;
+  badge.style.background = data.color;
+  document.getElementById("detailTitle").textContent = data.title;
+  document.getElementById("detailList").innerHTML = data.points.map(p => `<li>${p}</li>`).join("");
+  document.getElementById("detailTip").textContent = data.tip;
+
+  const subChips = document.getElementById("subnodeChips");
+  if (data.subs && data.subs.length) {
+    subChips.innerHTML = data.subs.map(s => `<button type="button" class="subnode-chip" onclick="selectMindMapNode('${s.id}')">${s.label}</button>`).join("");
+  } else {
+    subChips.innerHTML = `<button type="button" class="subnode-chip" onclick="selectMindMapNode('0')">⬅️ กลับศูนย์กลาง</button>`;
+  }
+}
+
+document.querySelectorAll(".mm-node").forEach(node => {
+  node.setAttribute("tabindex", "0");
+  node.addEventListener("click", () => selectMindMapNode(node.dataset.node));
+  node.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectMindMapNode(node.dataset.node); }
+  });
+});
+
+document.querySelectorAll(".mm-pill").forEach(pill => {
+  pill.addEventListener("click", () => selectMindMapNode(pill.dataset.ch));
+});
+
+selectMindMapNode("0");
+
+// ================= CHAPTERS ACCORDION, SEARCH & CHECKLIST =================
+function toggleChapter(head) {
+  head.parentElement.classList.toggle("open");
+}
+function expandAllChapters(open) {
+  document.querySelectorAll(".ch-card").forEach(c => c.classList.toggle("open", open));
+}
+
+const searchInput = document.getElementById("chapterSearch");
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    document.querySelectorAll(".ch-card").forEach(card => {
+      const match = !q || card.textContent.toLowerCase().includes(q);
+      card.style.display = match ? "" : "none";
+      if (q && match) card.classList.add("open");
+    });
+  });
+}
+
+const CHK_KEY = "mdmp7_checklist_v1";
+let chkState = safeGetJSON(CHK_KEY, {});
+
+function syncChecklistUI() {
+  const allBoxes = document.querySelectorAll(".study-chk");
+  let checked = 0;
+  allBoxes.forEach(cb => {
+    const isOn = !!chkState[cb.dataset.id];
+    cb.checked = isOn;
+    const item = cb.closest(".step-item");
+    if (item) item.classList.toggle("checked-item", isOn);
+    if (isOn) checked++;
+  });
+  const total = allBoxes.length;
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  const txt = document.getElementById("chkProgressText");
+  const fill = document.getElementById("chkProgressFill");
+  if (txt) txt.textContent = `อ่านครบแล้ว ${checked} / ${total} หัวข้อ (${pct}%)`;
+  if (fill) fill.style.width = pct + "%";
+}
+
+document.querySelectorAll(".study-chk").forEach(cb => {
+  cb.addEventListener("change", () => {
+    if (cb.checked) chkState[cb.dataset.id] = true;
+    else delete chkState[cb.dataset.id];
+    safeSetJSON(CHK_KEY, chkState);
+    syncChecklistUI();
+  });
+});
+
+function toggleChecklistMode() {
+  document.body.classList.toggle("checklist-on");
+  const btn = document.getElementById("btnChecklistMode");
+  const active = document.body.classList.contains("checklist-on");
+  btn.classList.toggle("active-mode", active);
+  btn.textContent = active ? "☑️ ปิดเช็กลิสต์" : "☑️ เช็กลิสต์อ่านสอบ";
+  if (active) {
+    document.querySelector('.tab-btn[data-tab="chapters"]').click();
+  }
+}
+
+function resetChecklist() {
+  chkState = {};
+  safeRemoveKey(CHK_KEY);
+  syncChecklistUI();
+}
+
+syncChecklistUI();
+
+// ================= FLASHCARDS =================
+const FC_KEY = "mdmp7_fc_30_v1";
+let fcKnown = safeGetJSON(FC_KEY, {});
+let fcFilter = "all";
+let fcIndex = 0;
+let fcOrder = flashcardsData.map(c => c.id);
+
+function getFilteredCards() {
+  const ordered = fcOrder.map(id => flashcardsData.find(c => c.id === id)).filter(Boolean);
+  if (fcFilter === "known") return ordered.filter(c => !!fcKnown[c.id]);
+  if (fcFilter === "unknown") return ordered.filter(c => !fcKnown[c.id]);
+  return ordered;
+}
+
+function updateFcStats() {
+  const total = flashcardsData.length;
+  const knownCount = Object.keys(fcKnown).filter(k => fcKnown[k]).length;
+  const pct = Math.round((knownCount / total) * 100);
+  document.getElementById("fcProgressText").textContent = `จำได้แล้ว ${knownCount} / ${total} ใบ (${pct}%)`;
+  document.getElementById("fcProgressFill").style.width = pct + "%";
+}
+
+function renderFlashcard() {
+  updateFcStats();
+  const list = getFilteredCards();
+  const cardEl = document.getElementById("fcCard");
+  cardEl.classList.remove("flipped");
+
+  if (!list.length) {
+    document.getElementById("fcCategory").textContent = "ไม่มีรายการในหมวดนี้";
+    document.getElementById("fcCounter").textContent = "0 / 0";
+    document.getElementById("fcQuestion").textContent = fcFilter === "unknown"
+      ? "🎉 เยี่ยมมาก! คุณจำได้ครบทั้ง 30 ข้อแล้ว"
+      : "ยังไม่มีบัตรในหมวด 'จำได้แล้ว' ลองกดทำเครื่องหมายดูครับ";
+    document.getElementById("fcAnswer").textContent = "เปลี่ยนตัวกรองเป็น 'ทั้งหมด' เพื่อทบทวนใหม่ได้ทุกเมื่อ";
+    document.getElementById("fcStatusTag").textContent = "✅ ครบแล้ว";
+    return;
+  }
+
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const card = list[fcIndex];
+  const isKnown = !!fcKnown[card.id];
+
+  document.getElementById("fcCategory").textContent = card.cat;
+  document.getElementById("fcCounter").textContent = `${fcIndex + 1} / ${list.length}`;
+  document.getElementById("fcQuestion").innerHTML = card.q;
+  document.getElementById("fcAnswer").innerHTML = card.a;
+  document.getElementById("fcStatusTag").textContent = isKnown ? "✅ จำได้แล้ว" : "🔄 รอทบทวน";
+}
+
+function flipCard() { document.getElementById("fcCard").classList.toggle("flipped"); }
+function nextCard() { fcIndex++; renderFlashcard(); }
+function prevCard() { fcIndex--; renderFlashcard(); }
+
+function shuffleFlashcards() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+function markCard(known) {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  const card = list[fcIndex];
+  if (known) fcKnown[card.id] = true;
+  else delete fcKnown[card.id];
+  safeSetJSON(FC_KEY, fcKnown);
+  fcIndex++;
+  renderFlashcard();
+}
+
+function resetFlashcards() {
+  fcKnown = {};
+  safeRemoveKey(FC_KEY);
+  fcOrder = flashcardsData.map(c => c.id);
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+document.querySelectorAll(".fc-filter-btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".fc-filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    fcFilter = btn.dataset.filter;
+    fcIndex = 0;
+    renderFlashcard();
+  });
+});
+
+document.addEventListener("keydown", (e) => {
+  const inFlashcards = document.getElementById("tab-flashcards").classList.contains("active");
+  const isInput = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
+  if (!inFlashcards || isInput) return;
+  if (e.code === "Space" && document.activeElement.tagName !== "BUTTON") {
+    e.preventDefault();
+    flipCard();
+  } else if (e.code === "ArrowRight") {
+    e.preventDefault();
+    nextCard();
+  } else if (e.code === "ArrowLeft") {
+    e.preventDefault();
+    prevCard();
+  }
+});
+
+document.getElementById("cheatGrid").innerHTML = flashcardsData.map(c => `
+  <div class="cheat-card">
+    <div class="cheat-q">${c.id}. ${c.q}</div>
+    <div class="cheat-a">→ ${c.a}</div>
+  </div>
+`).join("");
+
+renderFlashcard();
+</script>
+</body>
+</html>

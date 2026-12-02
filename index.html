@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1c1917">
+<title>🟡 คลังสรุปตำราเสนาธิการ &amp; MDMP ครบชุด 3 ตำรา • DEFF THANAWAT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23d97706%27 stroke=%27%231c1917%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27%23fef3c7%27/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --dark: #1c1917;
+    --gold: #f59e0b;
+
+    --g-dark: #132a22; --g-mid: #1e4635; --g-light: #ecfdf5; --g-bd: #a7f3d0;
+    --b-dark: #0b1736; --b-mid: #1e3a8a; --b-light: #eff6ff; --b-bd: #bfdbfe;
+    --p-dark: #1f103d; --p-mid: #5b21b6; --p-light: #f5f3ff; --p-bd: #ddd6fe;
+
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Thai", "Sarabun", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", "Leelawadee UI", "Segoe UI", Roboto, Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero Header */
+  header {
+    background: linear-gradient(135deg, #1c1917 0%, #292524 52%, #44403c 100%);
+    color: #fff;
+    padding: 22px 20px 26px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .hero-brand h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.6vw, 1.72rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+  }
+  .hero-brand p {
+    margin: 5px 0 0;
+    font-size: 0.94rem;
+    color: #e7e5e4;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .creator-credit {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #fde68a;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    padding: 3px 12px;
+    border-radius: 999px;
+    user-select: none;
+  }
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fefce8;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    min-height: 34px;
+  }
+  .pill-badge:hover {
+    background: rgba(245, 158, 11, 0.28);
+    border-color: #fbbf24;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .pill-badge:active { transform: translateY(0); }
+
+  /* Main */
+  main {
+    max-width: 1180px;
+    margin: 26px auto 52px;
+    padding: 0 18px;
+  }
+
+  /* Overall Dashboard Strip */
+  .overview-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: center;
+  }
+  .ov-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ov-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .ov-value {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--dark);
+  }
+  .progress-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .fill-green { background: linear-gradient(90deg, #059669, #10b981); }
+  .fill-blue { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+  .fill-purple { background: linear-gradient(90deg, #5b21b6, #8b5cf6); }
+  .fill-gold { background: linear-gradient(90deg, #d97706, #f59e0b); }
+
+  /* Section Title */
+  .sec-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0 14px;
+  }
+  .sec-title h2 {
+    margin: 0;
+    font-size: 1.18rem;
+    color: var(--dark);
+  }
+  .sec-title p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* 3 Book Cards */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .book-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+  }
+  .book-head {
+    padding: 18px 20px;
+    color: #fff;
+    border-bottom: 3px solid var(--gold);
+  }
+  .book-head.theme-green { background: linear-gradient(135deg, #0d211a 0%, #1e4635 100%); }
+  .book-head.theme-blue  { background: linear-gradient(135deg, #07122b 0%, #1e3a8a 100%); }
+  .book-head.theme-purple{ background: linear-gradient(135deg, #160a2e 0%, #5b21b6 100%); }
+
+  .book-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fef3c7;
+    margin-bottom: 7px;
+  }
+  .book-head h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+  .book-head p {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    opacity: 0.88;
+  }
+  .book-body {
+    padding: 18px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .book-highlights {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.91rem;
+    color: #334155;
+  }
+  .book-highlights li { margin-bottom: 5px; }
+
+  .book-progress-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bp-row { display: flex; flex-direction: column; gap: 4px; }
+  .bp-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .book-cta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.96rem;
+    padding: 11px 16px;
+    border-radius: 12px;
+    transition: filter 0.18s ease, transform 0.15s ease;
+  }
+  .book-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .cta-green { background: linear-gradient(90deg, #132a22, #1e4635); }
+  .cta-blue  { background: linear-gradient(90deg, #0b1736, #1e3a8a); }
+  .cta-purple{ background: linear-gradient(90deg, #1f103d, #5b21b6); }
+
+  /* Comparison Table */
+  .card-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .card-panel-head {
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    color: #fff;
+    padding: 13px 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 660px;
+  }
+  th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Study Roadmap */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 18px;
+  }
+  .road-step {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.91rem;
+  }
+  .road-step strong { display: block; color: var(--dark); margin-bottom: 4px; font-size: 0.96rem; }
+
+  /* Utility bar */
+  .util-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+  .btn-reset {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-reset:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+  footer {
+    text-align: center;
+    padding: 22px 16px 26px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    background: #fff;
+    border-top: 3px solid var(--gold);
+  }
+  .footer-links {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .footer-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #f5f5f4;
+    border: 1px solid #d6d3d1;
+    color: #1c1917;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.15s ease;
+    min-height: 36px;
+  }
+  .footer-link-pill:hover {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #78350f;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 720px) {
+    .header-right { width: 100%; align-items: flex-start; }
+    .creator-credit { align-self: flex-end; }
+    .books-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="hero-brand">
+      <h1>🎖️ คลังสรุปตำราเสนาธิการ &amp; MDMP (ครบชุด 3 ตำรา)</h1>
+      <p>ทบทวนสอบแบบโต้ตอบ • มายแมพ • ตารางเปรียบเทียบ • เช็กลิสต์อ่านสอบ 95 หัวข้อ • บัตรคำศัพท์ 90 ใบ</p>
+    </div>
+    <div class="header-right">
+      <div class="creator-credit">DEFF THANAWAT</div>
+      <div class="header-badges">
+        <a class="pill-badge" href="ns100-9.html" title="เปิดเว็บสรุป นส. 100-9 (MDMP)">🟢 นส. 100-9</a>
+        <a class="pill-badge" href="rs101-5.html" title="เปิดเว็บสรุป รส. 101-5 (ฝ่ายอำนวยการ)">🔵 รส. 101-5</a>
+        <a class="pill-badge" href="mdmp-7steps.html" title="เปิดเว็บสรุป (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน">🟣 4 กลุ่ม 7 ขั้น</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Overall Progress Bar -->
+  <section class="overview-bar" aria-label="สถิติความคืบหน้ารวม">
+    <div class="ov-metric">
+      <div class="ov-label">
+        <span>📋 ความคืบหน้าเช็กลิสต์รวมทั้ง 3 เล่ม</span>
+        <span id="totalChkPct">0%</span>
+      </div>
+      <div class="ov-value" id="totalChkText">0 / 95 หัวข้อ</div>
+      <div class="progress-track"><div class="progress-fill fill-green" id="totalChkFill"></div></div>
+    </div>
+
+    <div class="ov-metric">
+      <div class="ov-label">
+        <span>⚡ ความคืบหน้าบัตรคำศัพท์รวมทั้ง 3 เล่ม</span>
+        <span id="totalFcPct">0%</span>
+      </div>
+      <div class="ov-value" id="totalFcText">0 / 90 ใบ</div>
+      <div class="progress-track"><div class="progress-fill fill-gold" id="totalFcFill"></div></div>
+    </div>
+
+    <div class="ov-metric">
+      <div class="ov-label">
+        <span>🎯 คะแนนความพร้อมรวมทั้งหมด</span>
+        <span id="overallPct">0%</span>
+      </div>
+      <div class="ov-value" id="overallStatus">พร้อมเริ่มทบทวน!</div>
+      <div class="progress-track"><div class="progress-fill fill-blue" id="overallFill"></div></div>
+    </div>
+  </section>
+
+  <div class="sec-title">
+    <div>
+      <h2>📚 เลือกตำราที่ต้องการทบทวน</h2>
+      <p>ระบบดึงสถิติการอ่านและบัตรคำศัพท์ที่บันทึกไว้ในเครื่องของท่านมาแสดงอัตโนมัติ</p>
+    </div>
+    <button type="button" class="btn-reset" onclick="resetAllProgress()">🗑️ รีเซ็ตสถิติทั้งหมด</button>
+  </div>
+
+  <!-- 3 Book Cards -->
+  <section class="books-grid">
+    <!-- Book 1: NS 100-9 -->
+    <article class="book-card">
+      <div class="book-head theme-green">
+        <span class="book-tag">ตำราที่ 1 • โทนเขียวทหาร–ทอง</span>
+        <h3>🟢 นส. 100-9 : การประมาณสถานการณ์ของกองบัญชาการ (MDMP)</h3>
+        <p>ครบทั้ง 6 บท • DDMP/CDMP/QDMP • 4 กลุ่มงาน • IPB 4 ขั้นตอน</p>
+      </div>
+      <div class="book-body">
+        <ul class="book-highlights">
+          <li><strong>บทที่ 1–5:</strong> ภาพรวม MDMP, วิเคราะห์ภารกิจ 14 ขั้น, พัฒนา หป., วาดภาพการรบ (Belt/Avenue/Box) และตกลงใจ/DST</li>
+          <li><strong>บทที่ 6 (IPB):</strong> เส้นเลือดใหญ่ 4 ขั้นตอน (AO/AI → OCOKA/MCOO → HVT 13 ประเภท → Situation/Event Template)</li>
+          <li><strong>เครื่องมือครบ:</strong> มายแมพ 6 บท + 6 ตาราง + เช็กลิสต์ 35 หัวข้อ + บัตรคำศัพท์ 30 ใบ</li>
+        </ul>
+
+        <div class="book-progress-box">
+          <div class="bp-row">
+            <div class="bp-meta"><span>☑️ เช็กลิสต์อ่านสอบ</span><span id="nsChkText">0 / 35 (0%)</span></div>
+            <div class="progress-track"><div class="progress-fill fill-green" id="nsChkFill"></div></div>
+          </div>
+          <div class="bp-row">
+            <div class="bp-meta"><span>⚡ บัตรคำศัพท์จำได้แล้ว</span><span id="nsFcText">0 / 30 (0%)</span></div>
+            <div class="progress-track"><div class="progress-fill fill-gold" id="nsFcFill"></div></div>
+          </div>
+        </div>
+
+        <a class="book-cta cta-green" href="ns100-9.html">📖 เปิดอ่าน นส. 100-9 →</a>
+      </div>
+    </article>
+
+    <!-- Book 2: RS 101-5 -->
+    <article class="book-card">
+      <div class="book-head theme-blue">
+        <span class="book-tag">ตำราที่ 2 • โทนน้ำเงิน–ทอง</span>
+        <h3>🔵 รส. 101-5 : การจัดและการดำเนินงานของฝ่ายอำนวยการ (พ.ศ. 2535)</h3>
+        <p>ครบทั้ง 8 บท + ผนวก ก–ฉ • หน้าที่ ฝอ. • แผน/คำสั่ง • ศปย.</p>
+      </div>
+      <div class="book-body">
+        <ul class="book-highlights">
+          <li><strong>บทที่ 1–4:</strong> ความสัมพันธ์ ผบ.–ฝอ., สมทบ vs OPCON, การจัด ฝอ. 3 กลุ่ม, หน้าที่ สธ.1–5, บชร. และ Completed Staff Work</li>
+          <li><strong>บทที่ 5–8 + ผนวก:</strong> แสวงข้อตกลงใจ, แผน 9 ขั้น, คำสั่ง OPORD/WARNORD/FRAGO, ทก.ยว./หลัก/สำรอง/หลัง และแผ่นบริวาร</li>
+          <li><strong>เครื่องมือครบ:</strong> มายแมพ 9 โหนด + ตารางเปรียบเทียบ + เช็กลิสต์ 28 หัวข้อ + บัตรคำศัพท์ 30 ใบ</li>
+        </ul>
+
+        <div class="book-progress-box">
+          <div class="bp-row">
+            <div class="bp-meta"><span>☑️ เช็กลิสต์อ่านสอบ</span><span id="rsChkText">0 / 28 (0%)</span></div>
+            <div class="progress-track"><div class="progress-fill fill-blue" id="rsChkFill"></div></div>
+          </div>
+          <div class="bp-row">
+            <div class="bp-meta"><span>⚡ บัตรคำศัพท์จำได้แล้ว</span><span id="rsFcText">0 / 30 (0%)</span></div>
+            <div class="progress-track"><div class="progress-fill fill-gold" id="rsFcFill"></div></div>
+          </div>
+        </div>
+
+        <a class="book-cta cta-blue" href="rs101-5.html">📖 เปิดอ่าน รส. 101-5 →</a>
+      </div>
+    </article>
+
+    <!-- Book 3: MDMP 4 Groups 7 Steps -->
+    <article class="book-card">
+      <div class="book-head theme-purple">
+        <span class="book-tag">ตำราที่ 3 • โทนม่วง–ทอง (หลักนิยมใหม่)</span>
+        <h3>🟣 (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</h3>
+        <p>ครบทั้ง 3 บท + ผนวก ก–ถ • ADM (PMESII-PT) • FM 5-0 • RDSP</p>
+      </div>
+      <div class="book-body">
+        <ul class="book-highlights">
+          <li><strong>บทที่ 1–2:</strong> กระบวนการปฏิบัติการ 4 ขั้น, 5 วิธีวางแผน ทบ., วิธีการออกแบบ ทบ. (ADM), PMESII-PT และ Reframing</li>
+          <li><strong>บทที่ 3 + ผนวก ก–ถ:</strong> เทียบชัด 4 กลุ่มงานกับ 7 ขั้นตอน (ขั้น 1–7), WARNORD 3 ฉบับ, การเปลี่ยนผ่านสู่การปฏิบัติ, RDSP และ APS 7 ขั้น</li>
+          <li><strong>เครื่องมือครบ:</strong> มายแมพ 7 โหนด + 6 ตาราง + เช็กลิสต์ 32 หัวข้อ + บัตรคำศัพท์ 30 ใบ</li>
+        </ul>
+
+        <div class="book-progress-box">
+          <div class="bp-row">
+            <div class="bp-meta"><span>☑️ เช็กลิสต์อ่านสอบ</span><span id="m7ChkText">0 / 32 (0%)</span></div>
+            <div class="progress-track"><div class="progress-fill fill-purple" id="m7ChkFill"></div></div>
+          </div>
+          <div class="bp-row">
+            <div class="bp-meta"><span>⚡ บัตรคำศัพท์จำได้แล้ว</span><span id="m7FcText">0 / 30 (0%)</span></div>
+            <div class="progress-track"><div class="progress-fill fill-gold" id="m7FcFill"></div></div>
+          </div>
+        </div>
+
+        <a class="book-cta cta-purple" href="mdmp-7steps.html">📖 เปิดอ่าน 4 กลุ่มงาน 7 ขั้นตอน →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Cross-Manual Comparison Table -->
+  <section class="card-panel">
+    <div class="card-panel-head">
+      <span>⚖️ ตารางเปรียบเทียบความเชื่อมโยงทั้ง 3 ตำรา (เข้าใจภาพใหญ่ก่อนลงลึก)</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:19%;">ประเด็นเปรียบเทียบ</th>
+            <th style="width:27%;">🔵 รส. 101-5 (พ.ศ. 2535)</th>
+            <th style="width:27%;">🟢 นส. 100-9 (MDMP เดิม)</th>
+            <th style="width:27%;">🟣 (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>บทบาทหลักของตำรา</strong></td>
+            <td>รากฐานการจัด ฝอ., หน้าที่ สธ.1–5, หลักดำเนินงาน, แผน/คำสั่ง และ ทก.</td>
+            <td>ขยายรายละเอียดขั้นตอนการประมาณสถานการณ์ (MDMP 4 กลุ่มงาน + IPB)</td>
+            <td>ปรับปรุงทันสมัย ผสาน 4 กลุ่มงาน ทบ.ไทย + 7 ขั้นตอน FM 5-0 + ADM/RDSP</td>
+          </tr>
+          <tr>
+            <td><strong>โครงสร้างกระบวนการ</strong></td>
+            <td>ขั้นตอนการแสวงข้อตกลงใจพื้นฐาน + ประมาณการ 5 ข้อ + แผน 9 ขั้น</td>
+            <td>4 กลุ่มงานหลัก (DDMP / CDMP / QDMP) มี IPB 4 ขั้นหล่อเลี้ยงตลอดเวลา</td>
+            <td>4 กลุ่มงาน 7 ขั้นตอนย่อย (ขั้น 1–2 / ขั้น 3 / ขั้น 4 / ขั้น 5–7) + เปลี่ยนผ่าน</td>
+          </tr>
+          <tr>
+            <td><strong>การวางแผนแนวความคิด</strong></td>
+            <td>แนวทางวางแผนของ ผบ.หน่วย</td>
+            <td>เจตนารมณ์ ผบ. + จุดศูนย์ดุลย์ (CG) / จุดแตกหัก (DP)</td>
+            <td>เพิ่ม <strong>ADM</strong> (PMESII-PT → กรอบสภาพแวดล้อม/ปัญหา/แนวทาง + Reframing)</td>
+          </tr>
+          <tr>
+            <td><strong>การเร่งรัดเวลา / ระหว่างรบ</strong></td>
+            <td>กฎเวลา 2/3 ให้หน่วยรอง + คำสั่งเป็นส่วนๆ (FRAGO)</td>
+            <td>กฎ 1/3–2/3 + ลดระดับเป็น CDMP / QDMP</td>
+            <td>กฎ 1/3–2/3 + <strong>WARNORD 3 ฉบับ</strong> + <strong>RDSP</strong> (ผนวก ก)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Recommended Study Path -->
+  <section class="card-panel">
+    <div class="card-panel-head">
+      <span>🧭 เส้นทางอ่านสอบแนะนำ (อ่านเรียงลำดับนี้จำง่ายและเชื่อมโยงได้ไวที่สุด)</span>
+    </div>
+    <div class="roadmap-grid">
+      <div class="road-step" style="border-left-color:#2563eb;">
+        <strong>ขั้นที่ 1 : ปูพื้นฐานด้วย 🔵 รส. 101-5</strong>
+        ทำความเข้าใจโครงสร้าง ฝอ. 3 กลุ่ม, หน้าที่ สธ.1–5, อำนาจสมทบ/OPCON, ทก. และโครงสร้างคำสั่งยุทธการ 5 ข้อให้แม่นก่อน
+      </div>
+      <div class="road-step" style="border-left-color:#059669;">
+        <strong>ขั้นที่ 2 : เจาะกลไก MDMP &amp; IPB ใน 🟢 นส. 100-9</strong>
+        เข้าใจลำดับ 4 กลุ่มงาน, กฎ 1/3–2/3, วิธีวาดภาพการรบ 3 แบบ, DST และ IPB 4 ขั้นตอนอย่างละเอียด
+      </div>
+      <div class="road-step" style="border-left-color:#7c3aed;">
+        <strong>ขั้นที่ 3 : อัปเดตหลักนิยมใหม่ใน 🟣 4 กลุ่มงาน 7 ขั้นตอน</strong>
+        จับคู่ 4 กลุ่มงานกับ 7 ขั้นตอน (FM 5-0), จำ ADM (PMESII-PT), WARNORD 3 ฉบับ, การเปลี่ยนผ่าน และ RDSP
+      </div>
+      <div class="road-step" style="border-left-color:#f59e0b;">
+        <strong>ขั้นที่ 4 : ตะลุยบัตรคำศัพท์ครบ 90 ใบ</strong>
+        ใช้โหมด "สุ่มลำดับ" และตัวกรอง "ยังไม่แม่น" ในทั้ง 3 ตำราจนขึ้น 100% บนหน้าหลักนี้ก่อนเข้าห้องสอบ!
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>🎖️ <strong>คลังสรุปตำราเสนาธิการ &amp; MDMP ครบชุด 3 ตำรา</strong> (นส. 100-9 • รส. 101-5 • ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน) • จัดทำโดย <strong>DEFF THANAWAT</strong></div>
+  <div class="footer-links">
+    <a class="footer-link-pill" href="ns100-9.html">🟢 นส. 100-9 (MDMP)</a>
+    <a class="footer-link-pill" href="rs101-5.html">🔵 รส. 101-5 (ฝ่ายอำนวยการ)</a>
+    <a class="footer-link-pill" href="mdmp-7steps.html">🟣 ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน</a>
+  </div>
+</footer>
+
+<script>
+function safeGetJSON(key, fallback) {
+  try {
+    const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function countTrue(obj) {
+  if (!obj || typeof obj !== "object") return 0;
+  return Object.keys(obj).filter(k => !!obj[k]).length;
+}
+
+const BOOKS = [
+  { prefix: "ns", chkKey: "ns100_9_checklist_v1", chkTotal: 35, fcKey: "ns100_9_fc_30_v1", fcTotal: 30 },
+  { prefix: "rs", chkKey: "rs101_5_checklist_v1", chkTotal: 28, fcKey: "rs101_5_fc_30_v1", fcTotal: 30 },
+  { prefix: "m7", chkKey: "mdmp7_checklist_v1",   chkTotal: 32, fcKey: "mdmp7_fc_30_v1",   fcTotal: 30 }
+];
+
+function refreshDashboard() {
+  let sumChk = 0, maxChk = 0, sumFc = 0, maxFc = 0;
+
+  BOOKS.forEach(b => {
+    const c = Math.min(countTrue(safeGetJSON(b.chkKey, {})), b.chkTotal);
+    const f = Math.min(countTrue(safeGetJSON(b.fcKey, {})), b.fcTotal);
+    const cPct = Math.round((c / b.chkTotal) * 100);
+    const fPct = Math.round((f / b.fcTotal) * 100);
+
+    document.getElementById(b.prefix + "ChkText").textContent = `${c} / ${b.chkTotal} (${cPct}%)`;
+    document.getElementById(b.prefix + "ChkFill").style.width = cPct + "%";
+    document.getElementById(b.prefix + "FcText").textContent = `${f} / ${b.fcTotal} (${fPct}%)`;
+    document.getElementById(b.prefix + "FcFill").style.width = fPct + "%";
+
+    sumChk += c; maxChk += b.chkTotal;
+    sumFc += f;  maxFc += b.fcTotal;
+  });
+
+  const chkPct = Math.round((sumChk / maxChk) * 100);
+  const fcPct = Math.round((sumFc / maxFc) * 100);
+  const allPct = Math.round(((sumChk + sumFc) / (maxChk + maxFc)) * 100);
+
+  document.getElementById("totalChkText").textContent = `${sumChk} / ${maxChk} หัวข้อ`;
+  document.getElementById("totalChkPct").textContent = `${chkPct}%`;
+  document.getElementById("totalChkFill").style.width = chkPct + "%";
+
+  document.getElementById("totalFcText").textContent = `${sumFc} / ${maxFc} ใบ`;
+  document.getElementById("totalFcPct").textContent = `${fcPct}%`;
+  document.getElementById("totalFcFill").style.width = fcPct + "%";
+
+  document.getElementById("overallPct").textContent = `${allPct}%`;
+  document.getElementById("overallFill").style.width = allPct + "%";
+
+  let status = "พร้อมเริ่มทบทวน!";
+  if (allPct === 100) status = "🏆 ครบ 100% พร้อมลุยสอบ!";
+  else if (allPct >= 75) status = "🔥 แม่นยำมาก ใกล้ครบแล้ว!";
+  else if (allPct >= 40) status = "💪 ก้าวหน้าดี เดินหน้าต่อ!";
+  else if (allPct > 0) status = "🚀 เริ่มต้นได้ดี ลุยต่อเลย!";
+  document.getElementById("overallStatus").textContent = status;
+}
+
+function resetAllProgress() {
+  if (!confirm("ต้องการรีเซ็ตสถิติเช็กลิสต์และบัตรคำศัพท์ของทั้ง 3 ตำราใช่หรือไม่?")) return;
+  BOOKS.forEach(b => {
+    try {
+      window.localStorage.removeItem(b.chkKey);
+      window.localStorage.removeItem(b.fcKey);
+    } catch (e) {}
+  });
+  refreshDashboard();
+}
+
+window.addEventListener("focus", refreshDashboard);
+window.addEventListener("storage", refreshDashboard);
+refreshDashboard();
+</script>
+</body>
+</html>
