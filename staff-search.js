@@ -1,9 +1,10 @@
 /**
- * Staff OS — Cross-System Search & Live AI Analyst v2.1
+ * Staff OS — Cross-System Search & Live AI Analyst v2.2
  * รองรับทั้ง W1 (ตำรา 3 เล่ม: นส. 100-9, รส. 101-5, ร่าง รส. 7 ขั้นตอน)
  * และ W2 (OPS Hub: ops-hub, ops-adm, ops-s2, ops-s3)
  * ปุ่มมุมขวาบนแบบที่ 4 (Split Dual-Action Pill): 🔍 ค้นหา | ✨ ใช้ AI ช่วยวิเคราะห์
- * อัปเดตโมเดลเริ่มต้นเป็น gemini-3.5-flash-lite
+ * ล็อกตำแหน่งชิดมุมขวาบนเดิมเสมอ (วางแถวบนคู่ DEFF THANAWAT ไม่ดันแถบปุ่มตกมาซ้าย)
+ * อัปเดตโมเดลเป็น gemini-3.5-flash-lite ครบทุกจุด
  */
 (function () {
   "use strict";
@@ -461,28 +462,48 @@
     const style = document.createElement("style");
     style.id = "sos-v2-styles";
     style.textContent = `
-      /* Style 4: Split Dual-Action Pill Trigger (ค้นหา | ใช้ AI ช่วยวิเคราะห์) */
+      /* Style 4: Split Dual-Action Pill Trigger (ค้นหา | ใช้ AI ช่วยวิเคราะห์) — Top-Right Locked */
       @keyframes sosLivePulse {
         0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
         50% { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(52, 211, 153, 0); }
+      }
+      /* Lock W1 header layout so right-side controls stay pinned top-right without wrapping left */
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+      .header-inner .brand {
+        flex: 1 1 360px;
+        min-width: 0;
+      }
+      .header-inner .header-right {
+        margin-left: auto;
+        flex-shrink: 0;
+        align-items: flex-end;
+      }
+      .sos-header-top-row {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: nowrap;
       }
       .sos-trigger-group {
         display: inline-flex;
         align-items: stretch;
         border-radius: 999px;
-        border: 1px solid rgba(253, 230, 138, 0.45);
-        background: rgba(15, 23, 42, 0.34);
+        border: 1px solid rgba(253, 230, 138, 0.48);
+        background: rgba(15, 23, 42, 0.36);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         overflow: hidden;
         flex-shrink: 0;
         transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         font-family: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
       }
       .sos-trigger-group:hover {
-        border-color: rgba(253, 230, 138, 0.82);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(251, 191, 36, 0.2);
+        border-color: rgba(253, 230, 138, 0.85);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(251, 191, 36, 0.2);
         transform: translateY(-1px);
       }
       .sos-trigger-part {
@@ -493,13 +514,13 @@
         background: transparent;
         color: #ffffff;
         font-family: inherit;
-        font-size: 0.82rem;
+        font-size: 0.79rem;
         font-weight: 700;
         line-height: 1.2;
-        padding: 6px 11px 6px 12px;
+        padding: 5px 10px 5px 11px;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         cursor: pointer;
         white-space: nowrap;
         transition: background 0.16s ease, color 0.16s ease;
@@ -510,12 +531,12 @@
         outline-offset: -2px;
       }
       .sos-trigger-part svg {
-        width: 15px;
-        height: 15px;
+        width: 14px;
+        height: 14px;
         flex-shrink: 0;
         stroke: currentColor;
         fill: none;
-        stroke-width: 2.2;
+        stroke-width: 2.25;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
@@ -528,15 +549,15 @@
       }
       .sos-trigger-divider {
         width: 1px;
-        background: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.24);
         align-self: stretch;
-        margin: 5px 0;
+        margin: 4px 0;
         flex-shrink: 0;
       }
       .sos-part-ai {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(217, 119, 6, 0.22));
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.36), rgba(217, 119, 6, 0.24));
         color: #fef3c7;
-        padding: 6px 13px 6px 11px;
+        padding: 5px 11px 5px 10px;
       }
       .sos-part-ai:hover {
         background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -545,12 +566,12 @@
       .sos-part-ai svg {
         fill: currentColor;
         stroke: none;
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
       }
       .sos-ai-live-dot {
-        width: 7px;
-        height: 7px;
+        width: 6.5px;
+        height: 6.5px;
         border-radius: 999px;
         background: #34d399;
         box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.45);
@@ -562,18 +583,8 @@
         box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
       }
       .sos-ai-label-short { display: none; }
-      .sos-kbd-hint {
-        font-size: 0.66rem;
-        font-weight: 700;
-        padding: 1px 5px;
-        border-radius: 5px;
-        background: rgba(255, 255, 255, 0.13);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: rgba(255, 255, 255, 0.82);
-        margin-left: 1px;
-      }
 
-      /* Floating fallback for W2 or pages without .header-actions */
+      /* Floating fallback for W2 or pages without standard header container */
       .sos-trigger-group.sos-trigger-floating {
         position: fixed;
         top: 14px;
@@ -588,11 +599,17 @@
         border-color: #fbbf24;
       }
 
-      @media (max-width: 760px) {
-        .sos-kbd-hint { display: none; }
+      @media (max-width: 900px) {
+        .header-inner { flex-wrap: wrap; }
+        .header-inner .header-right { margin-left: auto; align-items: flex-end; }
+      }
+      @media (max-width: 720px) {
+        .header-inner .header-right { width: 100%; align-items: flex-end !important; }
+        .header-inner .header-actions { justify-content: flex-end; }
+        .sos-header-top-row { width: 100%; justify-content: space-between; }
       }
       @media (max-width: 520px) {
-        .sos-trigger-part { font-size: 0.78rem; padding: 5px 9px; gap: 5px; }
+        .sos-trigger-part { font-size: 0.76rem; padding: 4.5px 9px; gap: 4.5px; }
         .sos-ai-label-full { display: none; }
         .sos-ai-label-short { display: inline; }
         .sos-trigger-group.sos-trigger-floating { top: 10px; right: 10px; }
@@ -1127,7 +1144,7 @@
     document.head.appendChild(style);
   }
 
-  // ==================== BUILD TRIGGER BUTTON (STYLE 4: SPLIT DUAL-ACTION PILL) ====================
+  // ==================== BUILD TRIGGER BUTTON (STYLE 4: SPLIT DUAL-ACTION PILL — TOP-RIGHT LOCKED) ====================
   function mountTriggerButton() {
     if (document.getElementById("sos-trigger-btn")) return;
 
@@ -1143,7 +1160,6 @@
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
         <span>ค้นหา</span>
-        <span class="sos-kbd-hint">Ctrl+K</span>
       </button>
       <span class="sos-trigger-divider" aria-hidden="true"></span>
       <button type="button" class="sos-trigger-part sos-part-ai" id="sosTriggerAi" title="เปิดห้องแชต AI อาจารย์เสนาธิการช่วยวิเคราะห์สด" aria-label="ใช้ AI ช่วยวิเคราะห์">
@@ -1166,7 +1182,20 @@
       return;
     }
 
-    // 2. W1 Textbook headers (.header-actions) or Topbar actions (.topbar-actions / .nav-actions)
+    // 2. W1 Textbook pages (.header-right with .creator-credit): place top-right beside creator badge
+    //    so .header-right stays compact (~345px) and never wraps to the left side.
+    const headerRight = document.querySelector(".header-right");
+    const creatorCredit = headerRight ? headerRight.querySelector(".creator-credit") : null;
+    if (headerRight && creatorCredit) {
+      const topRow = document.createElement("div");
+      topRow.className = "sos-header-top-row";
+      headerRight.insertBefore(topRow, creatorCredit);
+      topRow.appendChild(creatorCredit);
+      topRow.appendChild(group);
+      return;
+    }
+
+    // 3. Other headers (.header-actions / .topbar-actions / .nav-actions / .hub-actions)
     const targetContainer =
       document.querySelector(".header-actions") ||
       document.querySelector(".topbar-actions") ||
@@ -1178,7 +1207,7 @@
       return;
     }
 
-    // 3. Clean top-right fixed dual-action pill for any W2 page without standard header-actions
+    // 4. Clean top-right fixed dual-action pill for any W2 page without standard header container
     group.classList.add("sos-trigger-floating");
     document.body.appendChild(group);
   }
@@ -1254,7 +1283,7 @@
         </div>
 
         <div class="sos-foot-hint">
-          <span>ฐานข้อมูลกลาง W1 (ตำรา 3 เล่ม) + W2 (ADM / ฝอ.2 / ฝอ.3) • เชื่อมต่อ AI สดผ่าน Gemini 2.5 Flash</span>
+          <span>ฐานข้อมูลกลาง W1 (ตำรา 3 เล่ม) + W2 (ADM / ฝอ.2 / ฝอ.3) • เชื่อมต่อ AI สดผ่าน Gemini 3.5 Flash-Lite</span>
           <span>คีย์ลัด: <strong>Ctrl+K</strong> เปิด • <strong>Esc</strong> ปิด</span>
         </div>
       </div>
@@ -1499,7 +1528,7 @@
     if (!chatMessages.length) {
       chatScrollEl.innerHTML = `
         <div class="sos-welcome-box">
-          <div class="sos-welcome-title">🎖️ อาจารย์เสนาธิการ AI (วิเคราะห์สดด้วย Gemini 2.5 Flash + ฐานข้อมูล W1 & W2)</div>
+          <div class="sos-welcome-title">🎖️ อาจารย์เสนาธิการ AI (วิเคราะห์สดด้วย Gemini 3.5 Flash-Lite + ฐานข้อมูล W1 & W2)</div>
           <div class="sos-welcome-sub">
             พิมพ์โจทย์คำนวณเวลา, เปรียบเทียบตำรา, ตรวจร่าง Problem Statement/Mission Statement หรือถามต่อยอดได้ต่อเนื่อง ระบบจะดึงหลักนิยมที่เกี่ยวข้องจากตำรา 3 เล่ม + ห้องปฏิบัติการ W2 ไปประกอบการคิดวิเคราะห์จริงให้ครับ
           </div>
