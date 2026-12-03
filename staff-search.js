@@ -1,10 +1,10 @@
 /**
- * Staff OS — Cross-System Search & Live AI Analyst v2.2
- * รองรับทั้ง W1 (ตำรา 3 เล่ม: นส. 100-9, รส. 101-5, ร่าง รส. 7 ขั้นตอน)
+ * Staff OS — Cross-System Search & Live AI Analyst v2.3
+ * รองรับทั้ง W1 (index.html + ตำรา 3 เล่ม: นส. 100-9, รส. 101-5, ร่าง รส. 7 ขั้นตอน)
  * และ W2 (OPS Hub: ops-hub, ops-adm, ops-s2, ops-s3)
  * ปุ่มมุมขวาบนแบบที่ 4 (Split Dual-Action Pill): 🔍 ค้นหา | ✨ ใช้ AI ช่วยวิเคราะห์
- * ล็อกตำแหน่งชิดมุมขวาบนเดิมเสมอ (วางแถวบนคู่ DEFF THANAWAT ไม่ดันแถบปุ่มตกมาซ้าย)
- * อัปเดตโมเดลเป็น gemini-3.5-flash-lite ครบทุกจุด
+ * ล็อกชิดมุมขวาบน 100% ทุกหน้าจอ (Desktop / Laptop / Mobile) ไม่ดันปุ่มไปฝั่งซ้าย
+ * โมเดลเริ่มต้น: gemini-3.5-flash-lite
  */
 (function () {
   "use strict";
@@ -462,37 +462,74 @@
     const style = document.createElement("style");
     style.id = "sos-v2-styles";
     style.textContent = `
-      /* Style 4: Split Dual-Action Pill Trigger (ค้นหา | ใช้ AI ช่วยวิเคราะห์) — Top-Right Locked */
+      /* Style 4: Split Dual-Action Pill Trigger — Strictly Pinned Top-Right */
       @keyframes sosLivePulse {
         0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
         50% { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(52, 211, 153, 0); }
       }
-      /* Lock W1 header layout so right-side controls stay pinned top-right without wrapping left */
-      .header-inner {
-        flex-wrap: nowrap;
+
+      /* Keep W1 header (.header-inner) left-brand + right-controls pinned top-right */
+      header .header-inner {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
       }
-      .header-inner .brand {
-        flex: 1 1 360px;
-        min-width: 0;
+      header .header-inner > .brand,
+      header .header-inner > .hero-brand {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
       }
-      .header-inner .header-right {
-        margin-left: auto;
-        flex-shrink: 0;
-        align-items: flex-end;
+      header .header-inner > .header-right {
+        margin-left: auto !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        gap: 6px !important;
+      }
+      header .header-right .header-actions,
+      header .header-right .header-badges {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
       }
       .sos-header-top-row {
-        display: inline-flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 8px;
-        flex-wrap: nowrap;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
       }
+      .sos-header-top-row .creator-credit {
+        align-self: center !important;
+        flex-shrink: 0 !important;
+      }
+
+      /* W2 Top Mode Bar right-slot support */
+      .top-mode-bar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+      }
+      .sos-trigger-group.sos-in-topmode {
+        margin-left: auto !important;
+        background: rgba(15, 23, 42, 0.72);
+        border-color: rgba(251, 191, 36, 0.52);
+      }
+
       .sos-trigger-group {
         display: inline-flex;
         align-items: stretch;
         border-radius: 999px;
-        border: 1px solid rgba(253, 230, 138, 0.48);
-        background: rgba(15, 23, 42, 0.36);
+        border: 1px solid rgba(253, 230, 138, 0.5);
+        background: rgba(15, 23, 42, 0.38);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -502,8 +539,8 @@
         font-family: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
       }
       .sos-trigger-group:hover {
-        border-color: rgba(253, 230, 138, 0.85);
-        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(251, 191, 36, 0.2);
+        border-color: rgba(253, 230, 138, 0.88);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(251, 191, 36, 0.22);
         transform: translateY(-1px);
       }
       .sos-trigger-part {
@@ -514,10 +551,10 @@
         background: transparent;
         color: #ffffff;
         font-family: inherit;
-        font-size: 0.79rem;
+        font-size: 0.78rem;
         font-weight: 700;
         line-height: 1.2;
-        padding: 5px 10px 5px 11px;
+        padding: 4.5px 10px 4.5px 11px;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -531,12 +568,12 @@
         outline-offset: -2px;
       }
       .sos-trigger-part svg {
-        width: 14px;
-        height: 14px;
+        width: 13.5px;
+        height: 13.5px;
         flex-shrink: 0;
         stroke: currentColor;
         fill: none;
-        stroke-width: 2.25;
+        stroke-width: 2.3;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
@@ -555,9 +592,9 @@
         flex-shrink: 0;
       }
       .sos-part-ai {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.36), rgba(217, 119, 6, 0.24));
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.38), rgba(217, 119, 6, 0.25));
         color: #fef3c7;
-        padding: 5px 11px 5px 10px;
+        padding: 4.5px 11px 4.5px 10px;
       }
       .sos-part-ai:hover {
         background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -566,8 +603,8 @@
       .sos-part-ai svg {
         fill: currentColor;
         stroke: none;
-        width: 13px;
-        height: 13px;
+        width: 12.5px;
+        height: 12.5px;
       }
       .sos-ai-live-dot {
         width: 6.5px;
@@ -584,11 +621,11 @@
       }
       .sos-ai-label-short { display: none; }
 
-      /* Floating fallback for W2 or pages without standard header container */
+      /* Floating fallback for pages without standard header container */
       .sos-trigger-group.sos-trigger-floating {
         position: fixed;
-        top: 14px;
-        right: 16px;
+        top: 12px;
+        right: 14px;
         z-index: 9990;
         background: rgba(15, 23, 42, 0.92);
         border: 1.5px solid rgba(251, 191, 36, 0.55);
@@ -599,17 +636,27 @@
         border-color: #fbbf24;
       }
 
-      @media (max-width: 900px) {
-        .header-inner { flex-wrap: wrap; }
-        .header-inner .header-right { margin-left: auto; align-items: flex-end; }
-      }
-      @media (max-width: 720px) {
-        .header-inner .header-right { width: 100%; align-items: flex-end !important; }
-        .header-inner .header-actions { justify-content: flex-end; }
-        .sos-header-top-row { width: 100%; justify-content: space-between; }
+      /* Responsive: keep everything right-aligned even on tablet & phone */
+      @media (max-width: 860px) {
+        header .header-inner {
+          flex-wrap: wrap !important;
+        }
+        header .header-inner > .brand,
+        header .header-inner > .hero-brand {
+          flex: 1 1 100% !important;
+        }
+        header .header-inner > .header-right {
+          width: 100% !important;
+          margin-left: auto !important;
+          align-items: flex-end !important;
+        }
+        .sos-header-top-row {
+          width: 100% !important;
+          justify-content: flex-end !important;
+        }
       }
       @media (max-width: 520px) {
-        .sos-trigger-part { font-size: 0.76rem; padding: 4.5px 9px; gap: 4.5px; }
+        .sos-trigger-part { font-size: 0.75rem; padding: 4px 8.5px; gap: 4px; }
         .sos-ai-label-full { display: none; }
         .sos-ai-label-short { display: inline; }
         .sos-trigger-group.sos-trigger-floating { top: 10px; right: 10px; }
@@ -1182,20 +1229,31 @@
       return;
     }
 
-    // 2. W1 Textbook pages (.header-right with .creator-credit): place top-right beside creator badge
-    //    so .header-right stays compact (~345px) and never wraps to the left side.
+    // 2. W1 pages (index.html + 3 textbooks): place top-right beside .creator-credit
     const headerRight = document.querySelector(".header-right");
-    const creatorCredit = headerRight ? headerRight.querySelector(".creator-credit") : null;
-    if (headerRight && creatorCredit) {
-      const topRow = document.createElement("div");
-      topRow.className = "sos-header-top-row";
-      headerRight.insertBefore(topRow, creatorCredit);
-      topRow.appendChild(creatorCredit);
-      topRow.appendChild(group);
+    if (headerRight) {
+      const creatorCredit = headerRight.querySelector(".creator-credit");
+      if (creatorCredit) {
+        const topRow = document.createElement("div");
+        topRow.className = "sos-header-top-row";
+        headerRight.insertBefore(topRow, creatorCredit);
+        topRow.appendChild(creatorCredit);
+        topRow.appendChild(group);
+      } else {
+        headerRight.insertBefore(group, headerRight.firstChild);
+      }
       return;
     }
 
-    // 3. Other headers (.header-actions / .topbar-actions / .nav-actions / .hub-actions)
+    // 3. W2 pages (.top-mode-bar): place at the top-right end of the top bar
+    const topModeBar = document.querySelector(".top-mode-bar");
+    if (topModeBar) {
+      group.classList.add("sos-in-topmode");
+      topModeBar.appendChild(group);
+      return;
+    }
+
+    // 4. Other headers (.header-actions / .topbar-actions / .nav-actions / .hub-actions)
     const targetContainer =
       document.querySelector(".header-actions") ||
       document.querySelector(".topbar-actions") ||
@@ -1207,7 +1265,7 @@
       return;
     }
 
-    // 4. Clean top-right fixed dual-action pill for any W2 page without standard header container
+    // 5. Clean top-right fixed dual-action pill fallback
     group.classList.add("sos-trigger-floating");
     document.body.appendChild(group);
   }
