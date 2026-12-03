@@ -206,138 +206,706 @@
   .section-intro h2 { margin: 0 0 2px; font-size: 1.14rem; color: var(--army-dark); }
   .section-intro p { margin: 0; font-size: 0.91rem; color: var(--muted); }
 
-  /* ================= TAB 1: MIND MAP ================= */
-  .mindmap-layout {
+  /* ================= TAB 1: BILATERAL MIND MAP & TTS v3 ================= */
+  .mm-workspace {
     display: grid;
-    grid-template-columns: 1.68fr 1fr;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1.48fr) minmax(350px, 0.92fr);
+    gap: 16px;
     align-items: start;
   }
-  .mindmap-canvas-wrap {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    padding: 14px;
-    overflow: hidden;
+  @media (max-width: 1080px) {
+    .mm-workspace {
+      grid-template-columns: 1fr;
+    }
   }
-  .mm-toolbar {
+
+  /* Quick Chapter Jump Bar */
+  .mm-quickbar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 12px;
     align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    box-shadow: var(--shadow);
   }
-  .mm-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mm-pills { display: flex; flex-wrap: wrap; gap: 5px; }
   .mm-pill {
     border: 1px solid var(--border);
     background: #f8fafc;
     color: var(--text);
     border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    padding: 4px 10px;
+    font-size: 0.81rem;
+    font-weight: 700;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.15s;
-    min-height: 34px;
   }
   .mm-pill:hover, .mm-pill.active { color: #fff; border-color: transparent; }
-  .mm-pill[data-ch="0"].active, .mm-pill[data-ch="0"]:hover { background: var(--army-dark); }
-  .mm-pill[data-ch="1"].active, .mm-pill[data-ch="1"]:hover { background: var(--c1); }
-  .mm-pill[data-ch="2"].active, .mm-pill[data-ch="2"]:hover { background: var(--c2); }
-  .mm-pill[data-ch="3"].active, .mm-pill[data-ch="3"]:hover { background: var(--c3); }
-  .mm-pill[data-ch="4"].active, .mm-pill[data-ch="4"]:hover { background: var(--c4); }
-  .mm-pill[data-ch="5"].active, .mm-pill[data-ch="5"]:hover { background: var(--c5); }
-  .mm-pill[data-ch="6"].active, .mm-pill[data-ch="6"]:hover { background: #b45309; }
+  .mm-pill[data-node-jump="1"].active, .mm-pill[data-node-jump="1"]:hover { background: var(--army-dark); }
+  .mm-pill[data-node-jump="2"].active, .mm-pill[data-node-jump="2"]:hover { background: var(--c1); }
+  .mm-pill[data-node-jump="8"].active, .mm-pill[data-node-jump="8"]:hover { background: var(--c2); }
+  .mm-pill[data-node-jump="21"].active, .mm-pill[data-node-jump="21"]:hover { background: var(--c3); }
+  .mm-pill[data-node-jump="29"].active, .mm-pill[data-node-jump="29"]:hover { background: var(--c4); }
+  .mm-pill[data-node-jump="35"].active, .mm-pill[data-node-jump="35"]:hover { background: var(--c5); }
+  .mm-pill[data-node-jump="40"].active, .mm-pill[data-node-jump="40"]:hover { background: #b45309; }
 
-  .mm-svg-scroll {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .mm-top-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
   }
-  .mm-scroll-hint {
-    display: none;
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin: 4px 0 8px;
+  .progress-chip {
+    background: var(--army-light);
+    color: var(--army-dark);
+    border: 1px solid #a7f3d0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
   }
-  svg#mindmapSvg {
+  .btn-index {
+    background: var(--army-dark);
+    color: #fde68a;
+    border: 1px solid #f59e0b;
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-index:hover {
+    background: #f59e0b;
+    color: #0d211a;
+  }
+
+  /* LEFT: DARK TACTICAL MIND MAP BOARD */
+  .map-panel {
+    background: #132a22;
+    border: 1.5px solid rgba(251, 191, 36, 0.42);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .map-panel.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    border-radius: 0;
+    border: none;
+  }
+  .map-panel.is-fullscreen .map-viewport {
+    height: calc(100vh - 44px);
+    max-height: none;
+  }
+
+  .map-toolbar {
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: #e2e8f0;
+  }
+  .map-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot-root {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #f59e0b; border: 1.5px solid #fff;
+  }
+  .dot-branch {
+    width: 10px; height: 10px; border-radius: 3px;
+    background: #ffffff; border: 1.5px solid #059669;
+  }
+  .dot-active {
+    width: 10px; height: 10px; border-radius: 3px;
+    background: #fef3c7; border: 2px solid #f59e0b;
+  }
+
+  .howto-card {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: #f1f5f9;
+  }
+  .howto-steps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .howto-steps.hidden { display: none; }
+  .howto-toggle {
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: #fde68a;
+    font-family: inherit;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .map-viewport {
+    position: relative;
     width: 100%;
-    height: auto;
-    display: block;
+    height: 70vh;
+    min-height: 520px;
+    max-height: 760px;
+    overflow: auto;
+    background-color: #132a22;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      radial-gradient(rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px, 96px 96px;
+    background-position: 0 0, 12px 12px;
+    cursor: grab;
+    touch-action: pan-x pan-y;
     user-select: none;
     -webkit-user-select: none;
-    font-family: inherit;
   }
-  .mm-node { cursor: pointer; transition: opacity 0.18s ease, filter 0.18s ease; outline: none; }
-  .mm-node:hover { filter: brightness(0.96) drop-shadow(0 4px 8px rgba(0,0,0,0.12)); }
-  .mm-node:focus-visible rect { stroke-width: 4; }
-  .mm-node.selected rect, .mm-node.selected circle { stroke-width: 4; filter: drop-shadow(0 0 9px rgba(15,23,42,0.26)); }
+  .map-viewport:active { cursor: grabbing; }
 
-  .mm-detail-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    padding: 20px;
-    position: -webkit-sticky;
-    position: sticky;
-    top: 68px;
+  .map-zoom-wrapper {
+    transform-origin: 0 0;
+    position: relative;
   }
-  @media (max-width: 1024px) {
-    .mindmap-layout { grid-template-columns: 1fr; }
-    .mm-detail-card { position: static; top: auto; }
+  .map-stage {
+    position: relative;
   }
-  @media (max-width: 640px) {
-    .mm-scroll-hint { display: block; }
-    svg#mindmapSvg { min-width: 620px; }
-    .mindmap-canvas-wrap { padding: 10px; }
-    .tabs-bar { top: 0; position: -webkit-sticky; position: sticky; }
+  .map-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
   }
-  .detail-badge {
-    display: inline-block;
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 8px;
-  }
-  .mm-detail-card h3 { margin: 4px 0 10px; font-size: 1.2rem; line-height: 1.35; color: var(--army-dark); }
-  .mm-detail-list { padding-left: 18px; margin: 8px 0 14px; }
-  .mm-detail-list li { margin-bottom: 6px; font-size: 0.94rem; }
-  .exam-tip {
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
-    border-left: 4px solid #d97706;
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 0.91rem;
-    color: #78350f;
-  }
-  .exam-tip strong { color: #92400e; display: block; margin-bottom: 3px; }
 
-  .subnodes-quick {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border);
-  }
-  .subnodes-quick-title { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
-  .subnode-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .subnode-chip {
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 0.83rem;
-    font-family: inherit;
+  /* MIND MAP NODE CARDS */
+  .mm-node {
+    position: absolute;
+    border-radius: 12px;
+    padding: 8px 11px;
     cursor: pointer;
-    transition: 0.15s;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    will-change: left, top, transform, opacity;
+  }
+  .mm-node:hover {
+    z-index: 25;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  }
+  .mm-node.level-0 {
+    background: linear-gradient(145deg, #1e4635 0%, #132a22 100%);
+    color: #ffffff;
+    border: 2.5px solid #f59e0b;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(245, 158, 11, 0.2);
+    text-align: center;
+    padding: 11px 14px;
+    z-index: 15;
+  }
+  .mm-node.level-0 .node-top-row { justify-content: center; gap: 8px; }
+  .mm-node.level-0 .node-num { background: #f59e0b; color: #111827; }
+  .mm-node.level-0 .node-title { color: #ffffff; font-size: 0.96rem; font-weight: 800; }
+  .mm-node.level-0 .node-sub { color: #fde68a; font-size: 0.73rem; font-weight: 600; }
+
+  .mm-node.level-1 {
+    background: #ffffff;
+    color: var(--text);
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    z-index: 12;
+  }
+  .mm-node.level-1 .node-num {
+    background: #d1fae5;
+    color: #132a22;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .mm-node.level-2, .mm-node.level-3, .mm-node.level-4 {
+    background: #ffffff;
+    color: var(--text);
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+    z-index: 10;
+  }
+  .mm-node.side-right.level-2, .mm-node.side-right.level-3, .mm-node.side-right.level-4 { border-left-width: 5px; }
+  .mm-node.side-left.level-2, .mm-node.side-left.level-3, .mm-node.side-left.level-4 { border-right-width: 5px; }
+  .mm-node.level-3 { background: #f8fafc; }
+
+  .mm-node.is-active:not(.level-0) {
+    background: #fffbeb !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 3.5px rgba(245, 158, 11, 0.45), 0 10px 26px rgba(0, 0, 0, 0.42) !important;
+    z-index: 30;
+  }
+  .mm-node.level-0.is-active {
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.5), 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+  .mm-node.is-expanded:not(.level-0):not(.is-active) {
+    background: #f8fafc;
+    border-color: #059669;
+  }
+
+  .node-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 3px;
+  }
+  .node-num {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+  .node-branch-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .mm-node.is-expanded .node-branch-pill {
+    background: #132a22;
+    color: #fde68a;
+  }
+  .node-title {
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.28;
     color: var(--text);
   }
-  .subnode-chip:hover { background: #e2e8f0; }
+  .node-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+  .node-read-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    margin-left: 4px;
+  }
+
+  .zoom-controls {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 5px 8px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  .zoom-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .zoom-btn:hover {
+    background: #f59e0b;
+    color: #111827;
+    border-color: #f59e0b;
+  }
+  .zoom-level-tag {
+    color: #fde68a;
+    font-size: 0.74rem;
+    font-weight: 800;
+    min-width: 38px;
+    text-align: center;
+  }
+
+  /* RIGHT: SYNCHRONIZED EXPLANATION & TTS PANEL */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 62px;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .detail-panel {
+      position: static;
+      max-height: none;
+    }
+  }
+  .detail-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 11px;
+  }
+  .detail-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+  .detail-seq-badge {
+    background: #132a22;
+    color: #fde68a;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+  .detail-side-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e8f3ee;
+    color: #132a22;
+  }
+  .detail-breadcrumb {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .detail-title {
+    margin: 2px 0 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #132a22;
+    line-height: 1.35;
+  }
+
+  .step-nav-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .step-nav-btn {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .step-nav-btn:hover:not(:disabled) {
+    background: #e8f3ee;
+    border-color: #059669;
+  }
+  .step-nav-btn.primary {
+    background: #132a22;
+    color: #ffffff;
+    border-color: #132a22;
+  }
+  .step-nav-btn.primary:hover:not(:disabled) {
+    background: #1e4635;
+  }
+  .step-nav-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+  }
+  .info-box h4 {
+    margin: 0 0 5px;
+    font-size: 0.89rem;
+    color: #0369a1;
+  }
+  .info-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+  }
+  .info-box li { margin-bottom: 4px; }
+  .info-box li:last-child { margin-bottom: 0; }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    font-size: 0.87rem;
+  }
+  .example-box h4 {
+    margin: 0 0 4px;
+    font-size: 0.88rem;
+    color: #15803d;
+  }
+
+  .exam-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 11px;
+    font-size: 0.87rem;
+  }
+  .exam-box h4 {
+    margin: 0 0 4px;
+    font-size: 0.88rem;
+    color: #b45309;
+  }
+
+  .audio-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .audio-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .audio-btns {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tts-btn {
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+  .tts-btn:hover { background: #f1f5f9; }
+  .tts-btn.active {
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
+  }
+  .tts-btn.speaking {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+  }
+  .voice-controls-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .voice-select {
+    font-family: inherit;
+    font-size: 0.75rem;
+    padding: 4px 7px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    max-width: 210px;
+  }
+  .voice-status {
+    margin-top: 5px;
+    font-size: 0.74rem;
+    padding: 4px 8px;
+    border-radius: 7px;
+    line-height: 1.4;
+  }
+  .voice-status.ok {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .voice-status.warn {
+    background: #fefce8;
+    color: #854d0e;
+    border: 1px solid #fde047;
+  }
+  .script-preview {
+    margin-top: 6px;
+    padding: 7px 9px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    color: #334155;
+    display: none;
+  }
+  .script-preview.show { display: block; }
+
+  /* MODAL: QUICK INDEX */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 13px 18px;
+    background: #132a22;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #f59e0b;
+  }
+  .modal-head h3 { margin: 0; font-size: 1.02rem; }
+  .modal-close {
+    background: rgba(255,255,255,0.16);
+    border: none;
+    color: #ffffff;
+    font-size: 1.05rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .modal-search-bar {
+    padding: 10px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .modal-search-input {
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  .modal-body {
+    padding: 12px 18px 16px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 8px;
+  }
+  .idx-item {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    transition: all 0.14s;
+  }
+  .idx-item:hover { background: #e8f3ee; border-color: #059669; }
+  .idx-item.current { background: #fffbeb; border-color: #f59e0b; font-weight: 700; }
+  .idx-code {
+    background: #132a22;
+    color: #fde68a;
+    font-weight: 800;
+    font-size: 0.73rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .idx-side {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
 
   /* ================= TAB 2: TABLES ================= */
   .table-card {
@@ -747,109 +1315,119 @@
 </nav>
 
 <main>
-  <!-- ==================== TAB 1: MIND MAP ==================== -->
+  <!-- ==================== TAB 1: BILATERAL MIND MAP ==================== -->
   <section id="tab-mindmap" class="tab-panel active">
-    <div class="section-intro">
-      <div>
-        <h2>🗺️ มายแมพโครงสร้าง นส. 100-9 (คลิกที่โหนดเพื่อดูสรุปและจุดเน้นออกสอบ)</h2>
-        <p>แยกสี 6 บทชัดเจน แสดงความเชื่อมโยงตั้งแต่กรอบ MDMP 4 กลุ่มงาน จนถึงระบบ IPB ที่เปรียบเสมือนเส้นเลือดใหญ่</p>
+    <div class="mm-quickbar">
+      <div class="mm-pills" id="mmPills">
+        <button type="button" class="mm-pill active" data-node-jump="1" onclick="selectNode(1, true, false)">🧭 ศูนย์กลาง (#01)</button>
+        <button type="button" class="mm-pill" data-node-jump="2" onclick="selectNode(2, true, false)">🔵 บทที่ 1 (#02)</button>
+        <button type="button" class="mm-pill" data-node-jump="8" onclick="selectNode(8, true, false)">🟢 บทที่ 2 (#08)</button>
+        <button type="button" class="mm-pill" data-node-jump="21" onclick="selectNode(21, true, false)">🟠 บทที่ 3 (#21)</button>
+        <button type="button" class="mm-pill" data-node-jump="29" onclick="selectNode(29, true, false)">🔴 บทที่ 4 (#29)</button>
+        <button type="button" class="mm-pill" data-node-jump="35" onclick="selectNode(35, true, false)">🟣 บทที่ 5 (#35)</button>
+        <button type="button" class="mm-pill" data-node-jump="40" onclick="selectNode(40, true, false)">🟡 บทที่ 6 (#40)</button>
+      </div>
+      <div class="mm-top-tools">
+        <span class="progress-chip" id="progressChip">✅ ศึกษาแล้ว 1 / 46 จุด</span>
+        <button type="button" class="btn-index" onclick="openIndexModal()">🗺️ สารบัญ (46 จุด)</button>
       </div>
     </div>
 
-    <div class="mindmap-layout">
-      <div class="mindmap-canvas-wrap">
-        <div class="mm-toolbar">
-          <div class="mm-pills" id="mmPills">
-            <button class="mm-pill active" data-ch="0">ศูนย์กลาง นส. 100-9</button>
-            <button class="mm-pill" data-ch="1">บทที่ 1 ภาพรวม MDMP</button>
-            <button class="mm-pill" data-ch="2">บทที่ 2 วิเคราะห์ภารกิจ</button>
-            <button class="mm-pill" data-ch="3">บทที่ 3 พัฒนา หป.</button>
-            <button class="mm-pill" data-ch="4">บทที่ 4 วิเคราะห์ หป.</button>
-            <button class="mm-pill" data-ch="5">บทที่ 5 ตกลงใจ-ปฏิบัติ</button>
-            <button class="mm-pill" data-ch="6">บทที่ 6 งานข่าว IPB</button>
+    <div class="mm-workspace">
+      <!-- LEFT: BILATERAL MIND MAP CANVAS -->
+      <section class="map-panel" id="mapPanel" aria-label="แผนผังความคิด 2 ฝั่ง ซ้าย-ขวา">
+        <div class="map-toolbar">
+          <div class="map-legend">
+            <span class="legend-item"><span class="dot-root"></span> หัวข้อหลัก (ตรงกลาง)</span>
+            <span class="legend-item"><span class="dot-branch"></span> แตกกิ่ง 2 ฝั่ง (ซ้าย ◀ / ขวา ▶)</span>
+            <span class="legend-item"><span class="dot-active"></span> จุดที่กำลังศึกษา</span>
+          </div>
+
+          <div class="howto-card" id="howtoCard">
+            <span style="font-weight:800; color:#fde68a;">💡 วิธีใช้:</span>
+            <div class="howto-steps" id="howtoSteps">
+              <span>1️⃣ คลิกกิ่งซ้าย/ขวาเพื่อขยาย</span>
+              <span>2️⃣ คีบ 2 นิ้วหรือลากกระดาน</span>
+              <span>3️⃣ กดถัดไป (#01→#46)</span>
+            </div>
+            <button type="button" class="howto-toggle" onclick="toggleHowto()" id="howtoToggleBtn">ซ่อน</button>
           </div>
         </div>
 
-        <div class="mm-scroll-hint">↔️ บนมือถือสามารถปัดเลื่อนแผนผังซ้าย–ขวา หรือแตะปุ่มบทด้านบนได้ทันที</div>
-        <div class="mm-svg-scroll">
-        <svg id="mindmapSvg" viewBox="0 0 880 640" role="img" aria-label="มายแมพสรุป นส. 100-9">
-          <!-- Curved Connectors -->
-          <g fill="none" stroke-width="4" stroke-linecap="round" opacity="0.78">
-            <!-- Left side: Ch1, Ch2, Ch3 -->
-            <path d="M 334 320 C 306 320, 312 104, 284 104" stroke="#2563eb"/>
-            <path d="M 334 320 C 312 320, 306 320, 284 320" stroke="#059669"/>
-            <path d="M 334 320 C 306 320, 312 536, 284 536" stroke="#d97706"/>
+        <div class="map-viewport" id="mapViewport">
+          <div class="map-zoom-wrapper" id="mapZoomWrapper">
+            <div class="map-stage" id="mapStage">
+              <svg class="map-svg" id="mapSvg"></svg>
+              <div id="mapNodesLayer"></div>
+            </div>
+          </div>
 
-            <!-- Right side: Ch4, Ch5, Ch6 -->
-            <path d="M 546 320 C 574 320, 568 104, 596 104" stroke="#dc2626"/>
-            <path d="M 546 320 C 568 320, 574 320, 596 320" stroke="#7c3aed"/>
-            <path d="M 546 320 C 574 320, 568 536, 596 536" stroke="#ca8a04"/>
-          </g>
-
-          <!-- Center Node -->
-          <g class="mm-node selected" data-node="0" role="button" tabindex="0" aria-label="ศูนย์กลาง นส. 100-9" transform="translate(440, 320)">
-            <rect x="-106" y="-82" width="212" height="164" rx="24" fill="#132a22" stroke="#f59e0b" stroke-width="3.8"/>
-            <text x="0" y="-42" text-anchor="middle" fill="#fde68a" font-size="16" font-weight="700">MDMP • 4 กลุ่มงาน • 6 บท</text>
-            <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800">นส. 100-9</text>
-            <text x="0" y="34" text-anchor="middle" fill="#a7f3d0" font-size="16" font-weight="700">ตกลงใจเร็วกว่าข้าศึก</text>
-            <text x="0" y="58" text-anchor="middle" fill="#d1fae5" font-size="15">(IPB เส้นเลือดใหญ่)</text>
-          </g>
-
-          <!-- Left Nodes (1-3) -->
-          <g class="mm-node" data-node="1" role="button" tabindex="0" aria-label="บทที่ 1 ภาพรวม MDMP" transform="translate(146, 104)">
-            <rect x="-138" y="-66" width="276" height="132" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2.8"/>
-            <text x="0" y="-24" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="800">🔵 บทที่ 1 ภาพรวม MDMP</text>
-            <text x="0" y="10" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="600">4 กลุ่มงาน • DDMP/CDMP/QDMP</text>
-            <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">4 เทคนิคลดเวลาวางแผน</text>
-          </g>
-
-          <g class="mm-node" data-node="2" role="button" tabindex="0" aria-label="บทที่ 2 วิเคราะห์ภารกิจ" transform="translate(146, 320)">
-            <rect x="-138" y="-66" width="276" height="132" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.8"/>
-            <text x="0" y="-24" text-anchor="middle" fill="#047857" font-size="20" font-weight="800">🟢 บทที่ 2 วิเคราะห์ภารกิจ</text>
-            <text x="0" y="10" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="600">กลุ่มงาน 1 • 14 ขั้น • กฎ 1/3–2/3</text>
-            <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">CG/DP • CCIR • 5W • ซักซ้อม 6 แบบ</text>
-          </g>
-
-          <g class="mm-node" data-node="3" role="button" tabindex="0" aria-label="บทที่ 3 พัฒนา หป." transform="translate(146, 536)">
-            <rect x="-138" y="-66" width="276" height="132" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2.8"/>
-            <text x="0" y="-24" text-anchor="middle" fill="#b45309" font-size="20" font-weight="800">🟠 บทที่ 3 พัฒนา หป.</text>
-            <text x="0" y="10" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="600">กลุ่มงาน 2 • 6 ขั้น • ปัจจัย 5 ข้อ</text>
-            <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">วางกำลังต่ำ 2 ระดับ • คบ. 2–5 หน่วย</text>
-          </g>
-
-          <!-- Right Nodes (4-6) -->
-          <g class="mm-node" data-node="4" role="button" tabindex="0" aria-label="บทที่ 4 วิเคราะห์ หป." transform="translate(734, 104)">
-            <rect x="-138" y="-66" width="276" height="132" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="2.8"/>
-            <text x="0" y="-24" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="800">🔴 บทที่ 4 วิเคราะห์ หป.</text>
-            <text x="0" y="10" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="600">กลุ่มงาน 3 • วาดภาพ 8 ขั้นตอน</text>
-            <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">Belt/Avenue/Box • ปฏิบัติ–ตอบโต้</text>
-          </g>
-
-          <g class="mm-node" data-node="5" role="button" tabindex="0" aria-label="บทที่ 5 ตกลงใจ-ปฏิบัติ" transform="translate(734, 320)">
-            <rect x="-138" y="-66" width="276" height="132" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.8"/>
-            <text x="0" y="-24" text-anchor="middle" fill="#6d28d9" font-size="20" font-weight="800">🟣 บทที่ 5 ตกลงใจ–ปฏิบัติ</text>
-            <text x="0" y="10" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="600">กลุ่มงาน 4 • 4 ขั้น • เทียบ 3 วิธี</text>
-            <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">Branches/Sequels • DST • OPORD</text>
-          </g>
-
-          <g class="mm-node" data-node="6" role="button" tabindex="0" aria-label="บทที่ 6 งานข่าว IPB" transform="translate(734, 536)">
-            <rect x="-138" y="-66" width="276" height="132" rx="18" fill="#fefce8" stroke="#ca8a04" stroke-width="2.8"/>
-            <text x="0" y="-24" text-anchor="middle" fill="#a16207" font-size="20" font-weight="800">🟡 บทที่ 6 งานข่าว IPB</text>
-            <text x="0" y="10" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="600">เส้นเลือดใหญ่ • 4 ขั้น • OCOKA→MCOO</text>
-            <text x="0" y="38" text-anchor="middle" fill="#475569" font-size="15">HVT 13 ประเภท • NAI / TAI</text>
-          </g>
-        </svg>
+          <!-- FLOATING ZOOM / CENTER / FULLSCREEN CONTROLS -->
+          <div class="zoom-controls">
+            <button type="button" class="zoom-btn" onclick="changeZoom(-0.12)" title="ซูมออก">➖</button>
+            <span class="zoom-level-tag" id="zoomTag">100%</span>
+            <button type="button" class="zoom-btn" onclick="changeZoom(0.12)" title="ซูมเข้า">➕</button>
+            <button type="button" class="zoom-btn" onclick="centerOnRoot()" title="จัดกลางหัวข้อหลัก">🎯 จัดกลาง</button>
+            <button type="button" class="zoom-btn" onclick="toggleFullscreen()" id="btnFullscreen" title="ขยายเต็มจอ">⛶ เต็มจอ</button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <aside class="mm-detail-card" id="mmDetailCard">
-        <span class="detail-badge" id="mmBadge" style="background:#132a22;">ศูนย์กลางตำรา</span>
-        <h3 id="mmTitle">นส. 100-9 : การประมาณสถานการณ์ของกองบัญชาการ (MDMP)</h3>
-        <ul class="mm-detail-list" id="mmList"></ul>
-        <div class="exam-tip" id="mmTip"></div>
-        <div class="subnodes-quick">
-          <div class="subnodes-quick-title">🔗 เชื่อมโยงไปยังบทที่เกี่ยวข้อง:</div>
-          <div class="subnode-chips" id="mmSubs"></div>
+      <!-- RIGHT: SYNCHRONIZED EXPLANATION & EXAM PANEL -->
+      <aside class="detail-panel" aria-label="รายละเอียดและเก็งข้อสอบ">
+        <div class="detail-header">
+          <div class="detail-meta-row">
+            <span class="detail-seq-badge" id="detailSeq">#01 / 46</span>
+            <span class="detail-side-tag" id="detailSideTag">🧭 ศูนย์กลางตำรา</span>
+          </div>
+          <div class="detail-breadcrumb" id="detailBreadcrumb">ภาพรวมตำรา</div>
+          <h2 class="detail-title" id="detailTitle">นส. 100-9 : การประมาณสถานการณ์ของกองบัญชาการ (MDMP)</h2>
+        </div>
+
+        <!-- PREV / NEXT SEQUENCE BUTTONS -->
+        <div class="step-nav-bar">
+          <button type="button" class="step-nav-btn" id="btnPrev" onclick="goStep(-1)">⬅️ ก่อนหน้า</button>
+          <button type="button" class="step-nav-btn primary" id="btnNext" onclick="goStep(1)">ถัดไป (#02) ➡️</button>
+        </div>
+
+        <!-- BOX 1: 30-SEC SUMMARY -->
+        <div class="info-box">
+          <h4>📖 สรุปสาระสำคัญ (อ่านจบใน 30 วินาที)</h4>
+          <ul id="detailSummary"></ul>
+        </div>
+
+        <!-- BOX 2: FIELD / STAFF EXAMPLE -->
+        <div class="example-box">
+          <h4>💡 ตัวอย่างประกอบความเข้าใจ (หน้างาน ฝอ.)</h4>
+          <div id="detailExample"></div>
+        </div>
+
+        <!-- BOX 3: EXAM TRAP & KEY RULES -->
+        <div class="exam-box">
+          <h4>🔥 เก็งข้อสอบ &amp; จุดที่อาจารย์ชอบออกหลอก</h4>
+          <div id="detailExam"></div>
+        </div>
+
+        <!-- AUDIO / TEACHER VOICE SECTION (TTS v3 OFFLINE-READY) -->
+        <div class="audio-card">
+          <div class="audio-top">
+            <div class="audio-btns">
+              <button type="button" class="tts-btn" id="btnSpeakOnce" onclick="speakCurrentNode()">▶️ ฟังอาจารย์อธิบาย</button>
+              <button type="button" class="tts-btn" id="btnAutoSpeak" onclick="toggleAutoSpeak()">🔇 คลิกปุ๊บพูดปั๊บ: ปิด</button>
+              <button type="button" class="tts-btn" id="btnToggleScript" onclick="toggleScriptPreview()">📜 บทพูด</button>
+            </div>
+          </div>
+          <div class="voice-controls-row">
+            <select id="voiceSelect" class="voice-select" onchange="onVoiceChange()" title="เลือกเสียงบรรยาย"></select>
+            <select id="speechRateSelect" class="voice-select" onchange="onRateChange()" title="ความเร็วเสียงพูด">
+              <option value="1.0">ความเร็ว 1.0x</option>
+              <option value="1.2">ความเร็ว 1.2x</option>
+              <option value="1.4" selected>ความเร็ว 1.4x</option>
+              <option value="1.6">ความเร็ว 1.6x</option>
+            </select>
+          </div>
+          <div class="voice-status ok" id="voiceStatus">พร้อมใช้งานแบบออฟไลน์ 100% (กดปุ่มฟังอาจารย์อธิบายได้ทันที)</div>
+          <div class="script-preview" id="scriptPreview"></div>
         </div>
       </aside>
     </div>
@@ -1447,6 +2025,20 @@
   </div>
 </footer>
 
+<!-- QUICK JUMP MODAL -->
+<div class="modal-backdrop" id="indexModal" onclick="if(event.target===this) closeIndexModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🗺️ สารบัญลำดับการเรียนรู้ นส. 100-9 (46 จุด)</h3>
+      <button type="button" class="modal-close" onclick="closeIndexModal()">✕</button>
+    </div>
+    <div class="modal-search-bar">
+      <input type="text" id="indexSearchInput" class="modal-search-input" placeholder="🔍 ค้นหาหัวข้อ คำย่อ หรือเลขจุด เช่น IPB, CCIR, สธ.3, OCOKA, Belt..." oninput="filterIndexModal()" />
+    </div>
+    <div class="modal-body" id="indexGrid"></div>
+  </div>
+</div>
+
 <script>
 // ================= SAFE STORAGE (ALL OS / BROWSERS / PRIVATE / OFFLINE) =================
 const _memStore = {};
@@ -1472,117 +2064,1806 @@ function safeRemoveKey(key) {
   } catch (e) {}
 }
 
-// ================= DATA: MIND MAP =================
-const mindmapData = {
-  "0": {
-    badge: "ศูนย์กลางตำรา", color: "#132a22",
-    title: "นส. 100-9 : การประมาณสถานการณ์ของกองบัญชาการ (MDMP)",
-    points: [
-      "พัฒนาขึ้นจากการขยายรายละเอียดขั้นตอนใน รส. 101-5 และอ้างอิงจาก ST 100-9 (The Command Estimate)",
-      "ตั้งอยู่บนพื้นฐานหลักนิยมการรบอากาศ–พื้นดิน มุ่งเน้นการครองความริเริ่ม คาดการณ์สนามรบ และตกลงใจได้เร็วกว่าข้าศึก",
-      "แบ่งเป็น 4 กลุ่มงานหลัก เชื่อมกับหัวข้อประมาณการ 5 ข้อ โดยมี IPB เป็นเส้นเลือดใหญ่หล่อเลี้ยงตลอดเวลา"
+// ================= BILATERAL MIND MAP DATASET (46 NODES) =================
+const STORAGE_KEY = "ns100_9_bilateral_visited_v2";
+const BOOK_ACCENT = "#059669";
+const BOOK_LINE_MUTED = "#86b8a5";
+const NODES = [
+  {
+    "id": 1,
+    "parent": null,
+    "level": 0,
+    "side": "center",
+    "icon": "🎖️",
+    "stepColor": "#132a22",
+    "shortTitle": "นส. 100-9 การประมาณสถานการณ์ (MDMP)",
+    "subLabel": "4 กลุ่มงาน • 6 บท • ตกลงใจเร็วกว่าข้าศึก",
+    "breadcrumb": [
+      "นส. 100-9 (ศูนย์กลางตำรา)"
     ],
-    tip: "หัวใจของ นส. 100-9: IPB เปรียบเสมือน 'เส้นเลือดใหญ่ที่หล่อเลี้ยงร่างกาย' ทำต่อเนื่องตลอดเวลา และฝอ.ต้องชำนาญ DDMP ก่อนจึงจะลดเวลาเป็น CDMP/QDMP ได้อย่างมีประสิทธิภาพ",
-    subs: [{id:"1",label:"บทที่ 1 ภาพรวม"},{id:"2",label:"บทที่ 2 วิเคราะห์ภารกิจ"},{id:"3",label:"บทที่ 3 พัฒนา หป."},{id:"4",label:"บทที่ 4 วิเคราะห์ หป."},{id:"5",label:"บทที่ 5 ตกลงใจ-ปฏิบัติ"},{id:"6",label:"บทที่ 6 IPB"}]
+    "summary": [
+      "พัฒนาขึ้นจากการขยายรายละเอียดขั้นตอนใน <strong>รส. 101-5</strong> และอ้างอิงหลักนิยมจาก <strong>ST 100-9 (The Command Estimate)</strong>",
+      "มุ่งเน้นการครองความริเริ่ม คาดการณ์สนามรบ และช่วยให้ ผบ. กับ ฝอ. <strong>ตกลงใจได้เร็วและแม่นยำกว่าข้าศึก</strong>",
+      "แบ่งกระบวนการเป็น <strong>4 กลุ่มงานหลัก</strong> (เชื่อมกับหัวข้อประมาณการ 5 ข้อ) โดยมี <strong>IPB เป็นเส้นเลือดใหญ่</strong> หล่อเลี้ยงตลอดเวลา"
+    ],
+    "example": "เมื่อกองพลได้รับคำสั่งยุทธการจากกองทัพภาค ผบ.พล. และ ฝอ. จะเดินเครื่อง MDMP ครบทั้ง 4 กลุ่มงานควบคู่กับการทำ IPB ต่อเนื่อง เพื่อแปลงภารกิจหน่วยเหนือให้เป็นคำสั่งยุทธการ (OPORD) ส่งลงสู่กรม/พัน. ได้ทันเวลา",
+    "examTip": "<strong>หัวใจหลักของตำรา:</strong> IPB เปรียบเสมือน <em>'เส้นเลือดใหญ่ที่หล่อเลี้ยงร่างกาย'</em> ต้องทำต่อเนื่องตลอดเวลา และ ฝอ. ต้องฝึก MDMP แบบประณีต (DDMP) ให้ชำนาญก่อน จึงจะลดขั้นตอนเป็น CDMP/QDMP ได้อย่างไม่ผิดพลาด",
+    "speech": "หนังสือราชการสนาม หนึ่งร้อย ขีด เก้า เรื่อง การประมาณสถานการณ์ของกองบัญชาการ หรือ เอ็ม ดี เอ็ม พี พัฒนาต่อยอดจาก รส. หนึ่งร้อยเอ็ด ขีด ห้า แบ่งออกเป็น สี่ กลุ่มงานหลัก ครอบคลุมหกบท โดยมีงานข่าว ไอ พี บี เปรียบเสมือนเส้นเลือดใหญ่ที่หล่อเลี้ยงการวางแผนตลอดเวลาครับ",
+    "code": "#01"
   },
-  "1": {
-    badge: "บทที่ 1 • ภาพรวม MDMP", color: "#2563eb",
-    title: "กรรมวิธีแสวงข้อตกลงใจทางทหาร (MDMP) 4 กลุ่มงาน • 3 รูปแบบ",
-    points: [
-      "4 กลุ่มงานหลัก: (1) วิเคราะห์ภารกิจ → (2) พัฒนา หป. → (3) วิเคราะห์ หป. → (4) ตกลงใจและปฏิบัติ",
-      "ประยุกต์ใช้ 3 ลักษณะประกอบกัน: DDMP (ประณีต/พัน.ขึ้นไป), CDMP (ขณะสู้รบ/ร้อย.ขึ้นไป), QDMP (เร่งด่วน/ทุกระดับ)",
-      "4 เทคนิคลดเวลาวางแผน: เพิ่มบทบาท ผบ. / ให้แนวทางเฉพาะเจาะจงขึ้น / จำกัด หป. ข้าศึก (เป็นไปได้มากสุด+อันตรายสุด) / วางแผนคู่ขนาน"
+  {
+    "id": 2,
+    "parent": 1,
+    "level": 1,
+    "side": "left",
+    "icon": "🔵",
+    "stepColor": "#2563eb",
+    "shortTitle": "บทที่ 1 : ภาพรวม MDMP",
+    "subLabel": "4 กลุ่มงาน • DDMP / CDMP / QDMP • ลดเวลา 4 วิธี",
+    "breadcrumb": [
+      "นส. 100-9",
+      "บทที่ 1 ภาพรวม MDMP"
     ],
-    tip: "ข้อสอบชอบถาม 4 เทคนิคลดเวลาวางแผน และการเลือกใช้ DDMP / CDMP / QDMP ให้เหมาะกับระดับหน่วยและห้วงเวลา",
-    subs: [{id:"2",label:"ไปบทที่ 2"},{id:"6",label:"ดู IPB บทที่ 6"}]
+    "summary": [
+      "อธิบายความหมาย หลักพื้นฐาน และโครงสร้างของ <strong>กรรมวิธีแสวงข้อตกลงใจทางทหาร (MDMP) 4 กลุ่มงาน</strong>",
+      "จำแนกการประยุกต์ใช้ 3 ลักษณะตามเวลาและระดับหน่วย: <strong>DDMP (ประณีต), CDMP (ขณะสู้รบ), QDMP (เร่งด่วน)</strong>",
+      "กำหนดบทบาทความรับผิดชอบของ <strong>ผบ. – เสธ. – ฝอ.</strong> และ <strong>4 เทคนิคลดเวลาวางแผน</strong> เมื่อเวลาจำกัด"
+    ],
+    "example": "ในการฝึก CPX กองพลที่มีเวลา 24 ชั่วโมง ฝอ. ใช้ DDMP เต็มรูปแบบ แต่เมื่อเข้าสู่ขั้นการยุทธ์จริงและข้าศึกเปลี่ยนแผนกะทันหัน ฝอ. ปรับใช้ CDMP และเทคนิคจำกัด หป. ข้าศึกเหลือเฉพาะที่อันตรายที่สุด",
+    "examTip": "<strong>จุดเน้นออกสอบบทที่ 1:</strong> แยกความแตกต่างระหว่าง <strong>DDMP / CDMP / QDMP</strong> ให้ขาด และจำ <strong>4 เทคนิคลดเวลาวางแผน</strong> รวมถึงข้อเสียของการลดเวลา (ความเสี่ยงสูงขึ้น, ไม่ละเอียดรอบคอบ)",
+    "speech": "บทที่หนึ่ง ภาพรวม เอ็ม ดี เอ็ม พี ปูพื้นฐานสี่กลุ่มงานหลัก รูปแบบการวางแผนสามระดับ คือ ดี ดี เอ็ม พี ซี ดี เอ็ม พี และ คิว ดี เอ็ม พี รวมถึงเทคนิคลดเวลาวางแผนสี่ประการครับ",
+    "code": "#02"
   },
-  "2": {
-    badge: "บทที่ 2 • กลุ่มงานที่ 1", color: "#059669",
-    title: "การวิเคราะห์ภารกิจ (Mission Analysis — 14 ขั้นตอน)",
-    points: [
-      "กฎแบ่งเวลา 1/3 – 2/3 (บก. ใช้ไม่เกิน 1/3 ให้หน่วยรองอย่างน้อย 2/3) + ออกคำสั่งเตือนฉบับแรกทันที",
-      "วิเคราะห์หน่วยเหนือทางดิ่ง (ขึ้น 2 / ลง 2 ระดับ) และทางระดับ (หน่วยข้างเคียง) + หา CG (CC-CR-CV) และ DP",
-      "War Stopper 5 ด้าน (ยังไม่เทียบข้าศึก) • Limitations (Restrictions บังคับทำ vs Constraints ห้ามทำ)",
-      "CCIR = PIR (สธ.2) + FFIR (สธ.3) เชื่อม EEFI • ภารกิจแถลงใหม่ครบ 5W • เจตนารมณ์ ผบ. 3 ส่วน • ซักซ้อม 6 แบบ"
+  {
+    "id": 3,
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "icon": "📘",
+    "stepColor": "#2563eb",
+    "shortTitle": "ที่มา & หลักนิยมรบอากาศ–พื้นดิน",
+    "subLabel": "ST 100-9 • ขยาย รส. 101-5 • IPB เส้นเลือดใหญ่",
+    "breadcrumb": [
+      "บทที่ 1 ภาพรวม MDMP",
+      "ที่มา & หลักนิยม"
     ],
-    tip: "กฎเหล็กบทที่ 2: สมมุติฐานหน่วยเหนือ = ข้อเท็จจริงหน่วยรอง (ไม่ต้องทดสอบซ้ำ) และ 'การซักซ้อมไม่สามารถทดแทนการวาดภาพการรบได้'",
-    subs: [{id:"3",label:"ไปบทที่ 3"},{id:"6",label:"ดู IPB ขั้นต้น"}]
+    "summary": [
+      "นส. 100-9 พัฒนาจาก <strong>ST 100-9 (The Command Estimate)</strong> เพื่อขยายรายละเอียดขั้นตอนการประมาณสถานการณ์ใน <strong>รส. 101-5</strong>",
+      "ตั้งอยู่บนพื้นฐาน <strong>หลักนิยมการรบอากาศ–พื้นดิน (AirLand Battle)</strong> เน้นการริเริ่ม ความคล่องแคล่ว การประสานสอดคล้อง และความลึกของสนามรบ",
+      "เปรียบเทียบ <strong>IPB เป็นเส้นเลือดใหญ่</strong> ที่หล่อเลี้ยงข้อมูลข่าวกรองเข้าสู่ทุกขั้นตอนของ MDMP อย่างไม่หยุดนิ่ง"
+    ],
+    "example": "รส. 101-5 บอกโครงสร้างกว้างๆ ว่า ฝอ. ต้องทำประมาณการ 5 ข้อ แต่นส. 100-9 เจาะลึกลงไปถึงวิธีทำทีละขั้น เช่น วิธีเขียนภารกิจแถลงใหม่ วิธีวาดภาพการรบ และวิธีสร้างแผ่นภาพตกลงใจ",
+    "examTip": "หากข้อสอบถามว่าตำราใดขยายรายละเอียดการประมาณสถานการณ์จาก รส. 101-5 และยึดหลักนิยมการรบอากาศ–พื้นดิน คำตอบคือ <strong>นส. 100-9</strong> (อ้างอิง ST 100-9)",
+    "speech": "นส. หนึ่งร้อย ขีด เก้า อ้างอิงจาก เอส ที หนึ่งร้อย ขีด เก้า ขยายรายละเอียดจาก รส. หนึ่งร้อยเอ็ด ขีด ห้า บนพื้นฐานหลักนิยมการรบอากาศพื้นดิน โดยมี ไอ พี บี เป็นเส้นเลือดใหญ่หล่อเลี้ยงตลอดเวลาครับ",
+    "code": "#03"
   },
-  "3": {
-    badge: "บทที่ 3 • กลุ่มงานที่ 2", color: "#d97706",
-    title: "การพัฒนาหนทางปฏิบัติ (COA Development — 6 ขั้นตอน)",
-    points: [
-      "ปัจจัยตรวจสอบ หป. 5 ประการ: เหมาะสม (ศิลปะ) / เป็นไปได้ (ศาสตร์) / ยอมรับได้ / แตกต่างกัน (5 ประเด็น) / สมบูรณ์ (5W+How)",
-      "6 ขั้นตอน: (1) อำนาจกำลังรบเปรียบเทียบ → (2) กำหนด หป. → (3) วางกำลังขั้นต้นต่ำลง 2 ระดับ → (4) แผนดำเนินกลยุทธ์ → (5) คบ. 2–5 หน่วย → (6) ข้อความ+ภาพสังเขป",
-      "อัตราส่วนกำลังรบหลักนิยม: รั้งหน่วง 1:6 / ตั้งรับดัดแปลง 1:3 / ตั้งรับเร่งด่วน 1:2.5 / เข้าตีดัดแปลง 3:1 / เข้าตีเร่งด่วน 2.5:1 / ตีโต้ตอบ 1:1"
+  {
+    "id": 4,
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "icon": "🔄",
+    "stepColor": "#2563eb",
+    "shortTitle": "4 กลุ่มงานหลัก & ประมาณการ 5 ข้อ",
+    "subLabel": "ความเชื่อมโยง MDMP กับหัวข้อประมาณการ",
+    "breadcrumb": [
+      "บทที่ 1 ภาพรวม MDMP",
+      "4 กลุ่มงาน & ประมาณการ 5 ข้อ"
     ],
-    tip: "จำความต่าง Suitability (ศิลปะ/ตรงเจตนารมณ์) vs Feasibility (ศาสตร์/เวลา-พื้นที่-ทรัพยากร) และวางกำลังขั้นต้นต่ำลง 2 ระดับ (ยังไม่ระบุนามหน่วย)",
-    subs: [{id:"4",label:"ไปบทที่ 4"},{id:"2",label:"กลับบทที่ 2"}]
+    "summary": [
+      "<strong>กลุ่มงานที่ 1 : การวิเคราะห์ภารกิจ</strong> (Mission Analysis — 14 ขั้นตอน) → เชื่อมกับประมาณการข้อ 1 (ภารกิจ)",
+      "<strong>กลุ่มงานที่ 2 : การพัฒนาหนทางปฏิบัติ</strong> (COA Development — 6 ขั้นตอน) → เชื่อมกับประมาณการข้อ 2–3 (สถานการณ์และ หป.)",
+      "<strong>กลุ่มงานที่ 3 : การวิเคราะห์หนทางปฏิบัติ</strong> (COA Analysis / Wargaming — 8 ขั้นตอน) → เชื่อมกับประมาณการข้อ 3 (วิเคราะห์ หป.)",
+      "<strong>กลุ่มงานที่ 4 : การตกลงใจและการปฏิบัติ</strong> (Decision & Execution — 4 ขั้นตอน) → เชื่อมกับประมาณการข้อ 4–5 (เปรียบเทียบและข้อเสนอแนะ)"
+    ],
+    "example": "ฝอ.ทุกสายงาน (สธ.1–สธ.5) ไม่ได้แยกกันทำคนละทิศทาง แต่เดินพร้อมกันตามจังหวะ 4 กลุ่มงาน เพื่อนำข้อมูลมาหลอมรวมในการบรรยายสรุปแต่ละครั้ง",
+    "examTip": "จำตัวเลขจำนวนขั้นตอนย่อยของแต่ละกลุ่มงานให้แม่น: <strong>14 – 6 – 8 – 4</strong> (รวม 32 ขั้นตอนย่อยใน 4 กลุ่มงาน)",
+    "speech": "เอ็ม ดี เอ็ม พี แบ่งเป็นสี่กลุ่มงานหลัก ได้แก่ หนึ่ง วิเคราะห์ภารกิจ สิบสี่ขั้นตอน สอง พัฒนาหนทางปฏิบัติ หกขั้นตอน สาม วิเคราะห์หนทางปฏิบัติ แปดขั้นตอน และสี่ ตกลงใจและปฏิบัติ สี่ขั้นตอนครับ",
+    "code": "#04"
   },
-  "4": {
-    badge: "บทที่ 4 • กลุ่มงานที่ 3", color: "#dc2626",
-    title: "การวิเคราะห์หนทางปฏิบัติ / การวาดภาพการรบ (8 ขั้นตอน)",
-    points: [
-      "กฎเหล็ก: ห้ามเปรียบเทียบ หป. ระหว่างวาดภาพการรบ และ สธ.2 ต้องเล่นเป็น ผบ.ข้าศึกที่ไม่สมยอม",
-      "3 วิธีวาดภาพการรบ: Belt (แนวกว้างพื้นที่) / Avenue-in-Depth (ตามแนวทางเคลื่อนที่) / Box (เฉพาะพื้นที่สำคัญ — ใช้เมื่อเวลาจำกัด/QDMP)",
-      "วงรอบวาดภาพ: ปฏิบัติ (Action) → ตอบโต้ (Reaction) → ต่อต้าน (Counteraction) วิเคราะห์กิจต่ำ 1 ระดับ / เครื่องมือต่ำ 2 ระดับ + จัดการเกณฑ์เสี่ยง"
+  {
+    "id": 5,
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "icon": "⏱️",
+    "stepColor": "#2563eb",
+    "shortTitle": "3 รูปแบบ: DDMP / CDMP / QDMP",
+    "subLabel": "ประณีต • ขณะสู้รบ • เร่งด่วน",
+    "breadcrumb": [
+      "บทที่ 1 ภาพรวม MDMP",
+      "DDMP / CDMP / QDMP"
     ],
-    tip: "Synchronization Matrix จากขั้นที่ 7 สามารถนำไปแปลงเป็น แผ่นภาพตกลงใจ (DST) ได้ทันที!",
-    subs: [{id:"5",label:"ไปบทที่ 5"},{id:"3",label:"กลับบทที่ 3"}]
+    "summary": [
+      "<strong>DDMP (Deliberate Decision Making Process) :</strong> กรรมวิธีแบบประณีต ทำครบทุกขั้นตอนอย่างละเอียด ใช้ในระดับ <strong>กองพันขึ้นไป</strong> เมื่อมีเวลาเพียงพอ",
+      "<strong>CDMP (Combat Decision Making Process) :</strong> กรรมวิธีขณะทำการสู้รบ ปรับลดขั้นตอนให้กระชับ ใช้ในระดับ <strong>กองร้อยขึ้นไป</strong> ระหว่างการรบ",
+      "<strong>QDMP (Quick Decision Making Process) :</strong> กรรมวิธีแบบเร่งด่วน ใช้ใน<strong>ทุกระดับหน่วย</strong> (ตั้งแต่หมู่/หมวดขึ้นไป) เมื่อเวลาบีบคั้นวิกฤต"
+    ],
+    "example": "ก่อนเปิดยุทธการ 48 ชั่วโมง บก.กรม ใช้ DDMP ครบถ้วน แต่ระหว่างเข้าตีเมื่อพบแนวต้านทานไม่คาดคิด ผบ.พัน. ใช้ CDMP สั่งปรับรูปขบวน และ ผบ.ร้อย. หน้าแนวใช้ QDMP สั่งยิงข่มและโอบปีกทันที",
+    "examTip": "<strong>ระวังจุดหลอกระดับหน่วย:</strong> DDMP = <strong>พัน.ขึ้นไป</strong> / CDMP = <strong>ร้อย.ขึ้นไป</strong> / QDMP = <strong>ทุกระดับหน่วย</strong> (ผบ.หน่วยเป็นผู้ตกลงใจเลือกใช้เองในใจเป็นส่วนใหญ่)",
+    "speech": "รูปแบบการประยุกต์ใช้มีสามแบบ คือ ดี ดี เอ็ม พี แบบประณีต ใช้ระดับกองพันขึ้นไป ซี ดี เอ็ม พี ขณะสู้รบ ใช้ระดับกองร้อยขึ้นไป และ คิว ดี เอ็ม พี แบบเร่งด่วน ใช้ได้ในทุกระดับหน่วยครับ",
+    "code": "#05"
   },
-  "5": {
-    badge: "บทที่ 5 • กลุ่มงานที่ 4", color: "#7c3aed",
-    title: "การตกลงใจและการปฏิบัติ (Decision & Execution — 4 ขั้นตอน)",
-    points: [
-      "3 วิธีเปรียบเทียบ หป.: เชิงตัวเลข / ปัจจัยทั่วไป (+, 0, - นิยมใช้ใน สธ.1, สธ.4, สธ.5) / ปัจจัยเฉพาะ (ข้อดี–ข้อเสีย)",
-      "เสนาธิการเป็นผู้สรุปรวมผลการเปรียบเทียบ (และชี้ขาดหาก ฝอ. เห็นต่าง)",
-      "ผบ. ตกลงใจเลือก หป. + พัฒนาแผนสำรอง (Branches) และแผนตามลำดับขั้น (Sequels) → ทำ DST, OPORD, FRAGO → ซักซ้อมและกำกับดูแล"
+  {
+    "id": 6,
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "icon": "⚡",
+    "stepColor": "#2563eb",
+    "shortTitle": "4 เทคนิคลดเวลาวางแผน",
+    "subLabel": "วิธีเร่งรัด MDMP เมื่อเวลาจำกัด",
+    "breadcrumb": [
+      "บทที่ 1 ภาพรวม MDMP",
+      "4 เทคนิคลดเวลาวางแผน"
     ],
-    tip: "แยกให้ออก: Branches = แผนสำรอง (เผชิญเหตุการณ์ที่เปลี่ยนไป เช่น ข้าศึกทำต่างจากคาด) / Sequels = แผนปฏิบัติตามลำดับขั้นถัดไปหลังจบขั้นปัจจุบัน",
-    subs: [{id:"4",label:"กลับบทที่ 4"},{id:"6",label:"ดูบทที่ 6"}]
+    "summary": [
+      "<strong>1. เพิ่มบทบาทของ ผบ. :</strong> ผบ. ลงมาร่วมคิดและชี้ขาดในกระบวนการวางแผนมากขึ้น ไม่รอให้ ฝอ. ทำเสนอทุกขั้น",
+      "<strong>2. ผบ. ให้แนวทางวางแผนที่เฉพาะเจาะจงขึ้น :</strong> กำหนดกรอบ หป. ฝ่ายเราให้แคบและชัดเจนตั้งแต่ต้น ลดการคิด หป. ที่ไม่ตรงใจ",
+      "<strong>3. จำกัดจำนวน หป. ของข้าศึก :</strong> วิเคราะห์เฉพาะ หป. ข้าศึกที่<strong>เป็นไปได้มากที่สุด (Most Probable)</strong> และ<strong>อันตรายที่สุด (Most Dangerous)</strong>",
+      "<strong>4. การวางแผนคู่ขนาน (Parallel Planning) :</strong> ออกคำสั่งเตือน (WARNO) ส่งข้อมูลให้หน่วยรองวางแผนไปพร้อมๆ กับหน่วยเหนือ"
+    ],
+    "example": "แทนที่จะให้ ฝอ. คิด หป. ฝ่ายเรา 3 แบบ และวิเคราะห์ หป. ข้าศึก 4 แบบ ผบ.พล. สั่งเจาะจงแนวเข้าตีหลักและให้วาดภาพการรบเทียบกับ หป. ข้าศึกที่อันตรายที่สุดเพียง 1–2 แบบ ช่วยลดเวลาได้เกินครึ่ง",
+    "examTip": "<strong>ออกสอบบ่อยมาก!</strong> 4 เทคนิคลดเวลาวางแผน และ <strong>ผลเสียของการลดเวลา</strong> คือ ผบ./ฝอ. มีเวลาพิจารณารายละเอียดน้อยลง พลาดโอกาสสร้างสรรค์ หป. ใหม่ๆ และอาจเกิดข้อผิดพลาดในการประสานงาน",
+    "speech": "สี่เทคนิคลดเวลาวางแผน ได้แก่ หนึ่ง เพิ่มบทบาทผู้บังคับบัญชา สอง ให้แนวทางวางแผนเฉพาะเจาะจงขึ้น สาม จำกัดหนทางปฏิบัติข้าศึก และสี่ การวางแผนคู่ขนานผ่านคำสั่งเตือนครับ",
+    "code": "#06"
   },
-  "6": {
-    badge: "บทที่ 6 • เส้นเลือดใหญ่", color: "#ca8a04",
-    title: "การเตรียมสนามรบด้านการข่าว (IPB — 4 ขั้นตอน)",
-    points: [
-      "ขั้น 1 กำหนดสภาพแวดล้อม: กำหนด AO, ห้วงมิติการรบ, AI, ห้วงเวลา, ช่องว่างข่าวสาร และสมมุติฐาน",
-      "ขั้น 2 อธิบายผลกระทบสภาพแวดล้อม: วิเคราะห์ภูมิประเทศตาม OCOKA และลมฟ้าอากาศ → ได้ MCOO",
-      "ขั้น 3 ประเมินค่าภัยคุกคาม: ศึกษาหลักนิยม การจัดหน่วย ขีดความสามารถ และกำหนด HVT (13 ประเภท) → ได้ Doctrinal Template",
-      "ขั้น 4 พิจารณาเลือก หป. ภัยคุกคาม: ทาบ Doctrinal Template ลงบน MCOO กำหนด NAI / TAI → ได้ Situation Template & Event Template/Matrix → DST"
+  {
+    "id": 7,
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "icon": "👥",
+    "stepColor": "#2563eb",
+    "shortTitle": "บทบาท ผบ.–เสธ.–ฝอ. & กฎ 1/3–2/3",
+    "subLabel": "แบ่งหน้าที่ & บริหารเวลาวางแผน",
+    "breadcrumb": [
+      "บทที่ 1 ภาพรวม MDMP",
+      "บทบาท & กฎ 1/3–2/3"
     ],
-    tip: "จำลำดับผลผลิต IPB 4 ขั้น: (1) ความต้องการข่าวกรองเบื้องต้น → (2) MCOO → (3) Doctrinal Template & HVT 13 ประเภท → (4) Situation Template & Event Template/Matrix",
-    subs: [{id:"0",label:"กลับศูนย์กลาง"},{id:"1",label:"กลับบทที่ 1"}]
+    "summary": [
+      "<strong>ผบ. (Commander) :</strong> เป็นผู้รับผิดชอบสูงสุด กำหนดเจตนารมณ์ แนวทางวางแผน และเป็นผู้ <strong>ตกลงใจเลือก หป.</strong>",
+      "<strong>เสธ. (Chief of Staff / XO) :</strong> อำนวยการ ประสานงาน ควบคุมตารางเวลาของ ฝอ. และสรุปรวม/ชี้ขาดผลการเปรียบเทียบ หป.",
+      "<strong>ฝอ. (Staff) :</strong> รวบรวมข้อมูล วิเคราะห์ พัฒนา หป. วาดภาพการรบ และให้ข้อเสนอแนะที่ถูกต้องตามความเป็นจริง",
+      "<strong>กฎแบ่งเวลา 1/3 – 2/3 :</strong> บก. ใช้เวลาวางแผนไม่เกิน <strong>1/3</strong> ของเวลาที่มีอยู่ และต้องให้เวลาหน่วยรองอย่างน้อย <strong>2/3</strong>"
+    ],
+    "example": "หากได้รับภารกิจเวลา 0600 และต้องออกปฏิบัติการเวลา 1800 (มีเวลา 12 ชม.) บก. ต้องออกคำสั่งยุทธการให้หน่วยรองไม่เกิน 1000 (ใช้เวลา 4 ชม. = 1/3) เพื่อให้หน่วยรองมีเวลาเตรียมตัว 8 ชม. (2/3)",
+    "examTip": "<strong>กฎเหล็กการแบ่งเวลา:</strong> หน่วยเหนือใช้ <strong>1/3</strong> ให้หน่วยรอง <strong>2/3</strong> (ไม่นับรวมเวลาเคลื่อนย้ายเข้าสู่ที่รวมพล/แนวออกตีซึ่งต้องหักออกก่อนคำนวณ)",
+    "speech": "ผู้บังคับบัญชาเป็นผู้ตกลงใจ เสนาธิการเป็นผู้ประสานและกำกับเวลา ฝ่ายอำนวยการเป็นผู้วิเคราะห์และเสนอแนะ โดยยึดกฎแบ่งเวลา หนึ่งส่วนสาม สำหรับกองบัญชาการ และ สองส่วนสาม สำหรับหน่วยรองครับ",
+    "code": "#07"
+  },
+  {
+    "id": 8,
+    "parent": 1,
+    "level": 1,
+    "side": "left",
+    "icon": "🟢",
+    "stepColor": "#059669",
+    "shortTitle": "บทที่ 2 : วิเคราะห์ภารกิจ (14 ขั้น)",
+    "subLabel": "กลุ่มงานที่ 1 • กฎ 1/3–2/3 • CG/DP • CCIR • ซักซ้อม 6 แบบ",
+    "breadcrumb": [
+      "นส. 100-9",
+      "บทที่ 2 วิเคราะห์ภารกิจ"
+    ],
+    "summary": [
+      "เป็น<strong>กลุ่มงานที่ 1 ของ MDMP</strong> มีทั้งหมด <strong>14 ขั้นตอนย่อย</strong> เพื่อให้ ผบ. และ ฝอ. เข้าใจภารกิจอย่างถ่องแท้ตรงกัน",
+      "ครอบคลุมการวิเคราะห์คำสั่งหน่วยเหนือ, หา <strong>CG/DP</strong>, แยกกิจ 3 ประเภท, เช็ก <strong>War Stopper 5 ด้าน</strong>, ข้อจำกัด, สมมุติฐาน และ <strong>CCIR/EEFI</strong>",
+      "ปิดท้ายด้วยการเขียน <strong>ภารกิจแถลงใหม่ (ครบ 5W)</strong>, <strong>เจตนารมณ์ ผบ. (3 ส่วน)</strong>, แนวทางวางแผน และออก <strong>คำสั่งเตือน (WARNO)</strong>"
+    ],
+    "example": "เมื่อได้รับ OPORD หน่วยเหนือ ฝอ. ทุกฝ่ายรีบแกะคำสั่งภายใน 1–2 ชม. แรก เพื่อสรุปว่า 'หน่วยเหนือสั่งให้เราทำอะไร เพื่อความมุ่งหมายใด' ก่อนเสนอให้ ผบ. อนุมัติภารกิจแถลงใหม่",
+    "examTip": "<strong>บทที่ 2 ออกสอบเยอะที่สุด!</strong> ต้องแม่นลำดับ 14 ขั้นตอน ความต่างของกิจ 3 ประเภท, War Stopper 5 ด้าน, Restrictions vs Constraints, CCIR = PIR + FFIR และซักซ้อม 6 แบบ",
+    "speech": "บทที่สอง การวิเคราะห์ภารกิจ เป็นกลุ่มงานที่หนึ่ง มีสิบสี่ขั้นตอนย่อย เพื่อตีความคำสั่งหน่วยเหนือ กำหนดจุดศูนย์ดุล ซี ซี ไอ อาร์ ภารกิจแถลงใหม่ และเจตนารมณ์ของผู้บังคับบัญชาครับ",
+    "code": "#08"
+  },
+  {
+    "id": 9,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "1️⃣",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 1–2 : วิเคราะห์หน่วยเหนือ & ประเมินขั้นต้น",
+    "subLabel": "ขึ้น 2 / ลง 2 ระดับ • หน่วยข้างเคียง • ข่าวกรองขั้นต้น",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 1–2 วิเคราะห์หน่วยเหนือ"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 1 วิเคราะห์คำสั่งหน่วยเหนือ :</strong> อ่านคำสั่งและเจตนารมณ์หน่วยเหนือ <strong>ขึ้นไป 2 ระดับ</strong> และดูหน่วยรอง <strong>ลงไป 2 ระดับ</strong> รวมถึงหน่วยข้างเคียง",
+      "<strong>ขั้นที่ 2 ทำการประเมินสถานการณ์ขั้นต้น :</strong> ฝอ. รวบรวมสถานภาพกำลังพล ยุทโธปกรณ์ สิ่งอุปกรณ์ และแผนการรบปัจจุบัน",
+      "ออก <strong>คำสั่งเตือน (WARNO) ฉบับที่ 1</strong> ทันทีที่ได้รับภารกิจ เพื่อแจ้งให้หน่วยรองเตรียมตัวคู่ขนาน"
+    ],
+    "example": "ผบ.พัน. อ่านคำสั่งกรม (ขึ้น 1 ระดับ) และคำสั่งกองพล (ขึ้น 2 ระดับ) เพื่อให้รู้ว่าชัยชนะของกองพันไปช่วยให้การรบแตกหักของกองพลสำเร็จได้อย่างไร",
+    "examTip": "จำหลักการวิเคราะห์หน่วยเหนือ: ต้องดูเจตนารมณ์หน่วยเหนือ <strong>ขึ้นไป 2 ระดับ</strong> เสมอ เพื่อไม่ให้ปฏิบัติภารกิจขัดกับภาพใหญ่ของหน่วยเหนือ",
+    "speech": "ขั้นที่หนึ่งและสอง วิเคราะห์คำสั่งหน่วยเหนือขึ้นไปสองระดับและลงไปสองระดับ พร้อมประเมินสถานภาพขั้นต้นของฝ่ายเรา และออกคำสั่งเตือนฉบับแรกทันทีครับ",
+    "code": "#09"
+  },
+  {
+    "id": 10,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "2️⃣",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 3 : เตรียมการข่าว & สนามรบเบื้องต้น",
+    "subLabel": "IPB ขั้นต้น • สภาพแวดล้อม & หป. ภัยคุกคาม",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 3 IPB ขั้นต้น"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 3 เตรียมการข่าวและเตรียมสนามรบเบื้องต้น (Initial IPB) :</strong> สธ.2 นำผล IPB มาวิเคราะห์สภาพแวดล้อมและข้าศึกในพื้นที่ปฏิบัติการ",
+      "ระบุผลกระทบของภูมิประเทศและลมฟ้าอากาศ (OCOKA) ต่อทั้งฝ่ายเราและข้าศึก รวมถึงประเมิน <strong>หป. ของข้าศึก</strong>",
+      "ชี้ให้เห็น <strong>ช่องว่างข่าวสาร (Information Gaps)</strong> ที่ต้องรีบหาคำตอบเพื่อนำไปกำหนดความต้องการข่าวกรอง"
+    ],
+    "example": "สธ.2 แจ้งในที่ประชุมวิเคราะห์ภารกิจว่า สะพานข้ามคลองหลักรับน้ำหนักรถถังไม่ได้ และฝนจะตกหนักคืนนี้ ทำให้ข้าศึกมีแนวโน้มเคลื่อนที่ตามถนนสายหลักเพียงเส้นเดียว",
+    "examTip": "ขั้นที่ 3 คือจุดเชื่อมต่อโดยตรงระหว่าง <strong>บทที่ 2 (วิเคราะห์ภารกิจ)</strong> กับ <strong>บทที่ 6 (IPB)</strong> แสดงให้เห็นว่า IPB ทำงานตั้งแต่ต้น",
+    "speech": "ขั้นที่สาม เตรียมการข่าวและเตรียมสนามรบเบื้องต้น โดยเสนาธิการสองนำผล ไอ พี บี มาชี้ผลกระทบภูมิประเทศ ลมฟ้าอากาศ และหนทางปฏิบัติของข้าศึกครับ",
+    "code": "#10"
+  },
+  {
+    "id": 11,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "🎯",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 4 : จุดศูนย์ดุล (CG) & จุดแตกหัก (DP)",
+    "subLabel": "CC – CR – CV • Decisive Points",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 4 CG & DP"
+    ],
+    "summary": [
+      "<strong>จุดศูนย์ดุล (Center of Gravity : CG) :</strong> แหล่งที่มาของพลังอำนาจ ความเข้มแข็งทางกายภาพหรือจิตใจ ที่ทำให้ฝ่ายนั้นบรรลุภารกิจได้",
+      "<strong>องค์ประกอบวิเคราะห์ CG (3C) :</strong> ขีดความสามารถวิกฤต (<strong>CC</strong>) → ความต้องการวิกฤต (<strong>CR</strong>) → จุดอ่อนวิกฤต (<strong>CV</strong>)",
+      "<strong>จุดแตกหัก (Decisive Point : DP) :</strong> สถานที่ทางภูมิศาสตร์ เหตุการณ์สำคัญ หรือระบบที่เมื่อควบคุม/ทำลายได้ จะทำให้ได้เปรียบข้าศึกอย่างเด็ดขาดและเข้าถึง CG ได้"
+    ],
+    "example": "CG ของข้าศึกคือกองพันรถถังหลัก (CC = เจาะแนวตั้งรับ), CR = น้ำมันเชื้อเพลิงและกระสุน, CV = ขบวนส่งกำลังบำรุงที่ไม่มีการคุ้มกันทางอากาศ ดังนั้นจุดสะพานส่งกำลังจึงเป็น Decisive Point",
+    "examTip": "<strong>ออกสอบประจำ!</strong> ความสัมพันธ์ของ <strong>CG → CC → CR → CV</strong> และความแตกต่างระหว่าง <strong>CG</strong> (แหล่งพลังหลัก) กับ <strong>DP</strong> (กุญแจเปิดทางเข้าตี CG)",
+    "speech": "ขั้นที่สี่ วิเคราะห์จุดศูนย์ดุล ซี จี ของข้าศึกและฝ่ายเรา ผ่านหลัก ซี ซี ซี อาร์ และ ซี วี เพื่อค้นหาจุดอ่อนวิกฤต และกำหนดจุดแตกหัก ดี พี ที่นำไปสู่ชัยชนะครับ",
+    "code": "#11"
+  },
+  {
+    "id": 12,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "📋",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 5 : กิจ 3 ประเภท (Specified/Implied/Essential)",
+    "subLabel": "กิจเฉพาะเจาะจง • กิจแฝง • กิจสำคัญยิ่ง",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 5 กิจ 3 ประเภท"
+    ],
+    "summary": [
+      "<strong>1. กิจเฉพาะเจาะจง (Specified Tasks) :</strong> กิจที่หน่วยเหนือระบุสั่งไว้ชัดเจนในคำสั่งยุทธการ (เช่น ข้อ 2 ภารกิจ, ข้อ 3 การปฏิบัติ, ผนวกต่างๆ)",
+      "<strong>2. กิจแฝง (Implied Tasks) :</strong> กิจที่<strong>ไม่ได้เขียนสั่งไว้ตรงๆ</strong> แต่หน่วยต้องทำเพื่อให้กิจเฉพาะเจาะจงสำเร็จ (ไม่นับกิจตาม รปจ. ปกติ)",
+      "<strong>3. กิจสำคัญยิ่ง (Essential Tasks) :</strong> กิจที่คัดเลือกมาจากกิจเฉพาะเจาะจงและกิจแฝง <strong>ซึ่งหากทำไม่สำเร็จ ภารกิจของหน่วยจะล้มเหลวทันที</strong>"
+    ],
+    "example": "หน่วยเหนือสั่ง 'ยึดเนิน 450' (Specified) → แต่มีลำน้ำขวางอยู่ หน่วยจึงต้อง 'ข้ามลำน้ำ' (Implied) → และ 'ยึดเนิน 450' คือหัวใจของภารกิจ จึงเป็น Essential Task ที่ต้องนำไปใส่ในภารกิจแถลงใหม่",
+    "examTip": "<strong>จุดหลอกข้อสอบ:</strong> กิจที่เป็น <strong>รปจ. (SOP)</strong> เช่น การจัดเวรยาม ตรวจอาวุธ <em>ไม่ถือเป็น Implied Task</em> และเฉพาะ <strong>Essential Tasks</strong> เท่านั้นที่นำไปเขียนในภารกิจแถลงใหม่!",
+    "speech": "ขั้นที่ห้า ระบุกิจสามประเภท คือ กิจเฉพาะเจาะจงที่หน่วยเหนือสั่ง กิจแฝงที่ไม่ได้สั่งตรงๆ แต่ต้องทำ และคัดเลือกกิจสำคัญยิ่งที่ขาดไม่ได้ไปใส่ในภารกิจแถลงใหม่ครับ",
+    "code": "#12"
+  },
+  {
+    "id": 13,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "🛑",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 6 : ทบทวนทรัพยากร & War Stopper 5 ด้าน",
+    "subLabel": "กำลังรบ • สสก. • สสช. • คบ. • เวลา (ยังไม่เทียบข้าศึก)",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 6 War Stopper 5 ด้าน"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 6 ทบทวนทรัพยากรที่มีอยู่ :</strong> ตรวจสอบการจัดเฉพาะกิจ (สมทบ/ขึ้นควบคุมทางยุทธการ) และค้นหา <strong>ปัจจัยหยุดยั้งการรบ (War Stopper) 5 ด้าน</strong>",
+      "<strong>War Stopper 5 ด้าน :</strong> (1) กำลังรบ (2) ส่วนสนับสนุนการรบ/สสก. (3) ส่วนสนับสนุนการช่วยรบ/สสช. (4) การควบคุมบังคับบัญชา/คบ. (5) เวลา",
+      "<strong>หลักสำคัญ :</strong> ขั้นนี้เป็นการ <strong>ประเมินขีดความสามารถฝ่ายเราล้วนๆ ยังไม่เปรียบเทียบกับข้าศึก</strong> (การเทียบกับข้าศึกจะทำในบทที่ 3)"
+    ],
+    "example": "พบว่ากองพันมีรถถัง 1 กองร้อย มีกระสุนครบ มีเวลา 10 ชม. ซึ่งเพียงพอต่อการเคลื่อนที่ไปยึดที่หมาย (ไม่มี War Stopper) จึงดำเนินการวางแผนต่อได้",
+    "examTip": "<strong>ข้อสอบชอบหลอก:</strong> ขั้นที่ 6 ทบทวนทรัพยากร <strong>เปรียบเทียบกับอำนาจกำลังรบข้าศึกหรือไม่?</strong> ตอบ: <strong>ไม่!</strong> ดูเฉพาะปัจจัยหยุดยั้งการรบ 5 ด้านของฝ่ายเราเทียบกับงานที่ต้องทำเท่านั้น",
+    "speech": "ขั้นที่หก ทบทวนทรัพยากรและปัจจัยหยุดยั้งการรบห้าด้าน คือ กำลังรบ ส่วนสนับสนุนการรบ ส่วนสนับสนุนการช่วยรบ การควบคุมบังคับบัญชา และเวลา โดยยังไม่เปรียบเทียบกับข้าศึกครับ",
+    "code": "#13"
+  },
+  {
+    "id": 14,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "🚧",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 7 : ข้อจำกัด (Restrictions vs Constraints)",
+    "subLabel": "สิ่งบังคับให้ทำ vs สิ่งที่ห้ามทำ",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 7 ข้อจำกัด"
+    ],
+    "summary": [
+      "<strong>ข้อจำกัด (Limitations)</strong> คือเงื่อนไขที่หน่วยเหนือกำหนดเพื่อจำกัดเสรีภาพในการปฏิบัติของ ผบ. แบ่งเป็น 2 ประเภท:",
+      "<strong>1. สิ่งบังคับให้ทำ (Restrictions / Must Do) :</strong> คำสั่งที่บังคับว่าหน่วย<strong>ต้องปฏิบัติ</strong> (เช่น ต้องรักษากองหนุนไว้อย่างน้อย 1 กองร้อย, ต้องผ่านแนวออกตีเวลา 0500)",
+      "<strong>2. สิ่งที่ห้ามทำ (Constraints / Cannot Do) :</strong> คำสั่งที่<strong>ห้ามมิให้ปฏิบัติ</strong> (เช่น ห้ามยิงปืนใหญ่ใส่วัดและโบราณสถาน, ห้ามข้ามเส้นแบ่งเขตก่อนได้รับคำสั่ง)"
+    ],
+    "example": "คำสั่ง 'ต้องวางกำลังระวังป้องกันปีกขวาตลอดเวลา' เป็น Restriction ส่วน 'ห้ามใช้อาวุธเคมีหรือทำลายสะพานหมายเลข 2' เป็น Constraint",
+    "examTip": "จำคำแปลภาษาอังกฤษและไทยคู่กันให้แม่น: <strong>Restrictions = บังคับให้ทำ</strong> / <strong>Constraints = ห้ามทำ</strong> (อย่าสลับกันเด็ดขาด!)",
+    "speech": "ขั้นที่เจ็ด ระบุข้อจำกัด แบ่งเป็นสองอย่าง คือ รีสตริกชัน สิ่งที่บังคับให้หน่วยต้องทำ และ คอนสเตรนต์ สิ่งที่ห้ามมิให้หน่วยทำครับ",
+    "code": "#14"
+  },
+  {
+    "id": 15,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "📌",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 8–9 : ข้อเท็จจริง สมมุติฐาน & ความเสี่ยง",
+    "subLabel": "2 เงื่อนไขสมมุติฐาน • สมมุติฐานหน่วยเหนือ = ข้อเท็จจริง",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 8–9 สมมุติฐาน & ความเสี่ยง"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 8 ระบุข้อเท็จจริงและสมมุติฐาน :</strong> ข้อเท็จจริงคือข้อมูลที่พิสูจน์แล้ว ส่วนสมมุติฐานต้องผ่าน <strong>2 เงื่อนไข: (1) เป็นไปได้ (Valid) และ (2) จำเป็นต้องมี (Necessary)</strong>",
+      "<strong>กฎทอง :</strong> <em>สมมุติฐานของหน่วยเหนือ ถือเป็นข้อเท็จจริงของหน่วยรอง</em> (หน่วยรองไม่ต้องทดสอบซ้ำ แต่ต้องทำแผนสำรองรองรับ)",
+      "<strong>ขั้นที่ 9 ประเมินความเสี่ยงเบื้องต้น :</strong> แยก 2 ประเภท คือ <strong>ความเสี่ยงทางยุทธวิธี</strong> (จากข้าศึก) และ <strong>ความเสี่ยงจากอุบัติเหตุ</strong> (จากความผิดพลาดฝ่ายเรา)"
+    ],
+    "example": "กองพลตั้งสมมุติฐานว่า 'ฝนจะไม่ตกหนักจนน้ำท่วมลำน้ำใน 24 ชม.' เมื่อสั่งการลงมาที่กองพัน กองพันถือเรื่องนี้เป็นข้อเท็จจริงเพื่อวางแผนต่อ แต่เตรียมแผนสำรองกรณีสะพานขาดไว้ด้วย",
+    "examTip": "<strong>ออกสอบบ่อย:</strong> เงื่อนไขของสมมุติฐาน 2 ข้อ (เป็นไปได้ + จำเป็น) และกฎที่ว่า <strong>สมมุติฐานหน่วยเหนือ = ข้อเท็จจริงหน่วยรอง</strong>",
+    "speech": "ขั้นที่แปดและเก้า ระบุข้อเท็จจริงและสมมุติฐานซึ่งต้องเป็นไปได้และจำเป็น โดยสมมุติฐานหน่วยเหนือถือเป็นข้อเท็จจริงหน่วยรอง พร้อมประเมินความเสี่ยงทางยุทธวิธีและอุบัติเหตุครับ",
+    "code": "#15"
+  },
+  {
+    "id": 16,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "📡",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 10 : CCIR (PIR + FFIR) & EEFI",
+    "subLabel": "ข่าวสารวิกฤตของ ผบ. & การรักษาความลับฝ่ายเรา",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 10 CCIR & EEFI"
+    ],
+    "summary": [
+      "<strong>CCIR (Commander's Critical Information Requirements) :</strong> ความต้องการข่าวสารที่สำคัญยิ่งของ ผบ. ที่จำเป็นต่อการตกลงใจ แบ่งเป็น 2 ส่วนหลัก:",
+      "<strong>1. PIR (Priority Intelligence Requirements) :</strong> ความต้องการข่าวกรองเร่งด่วนเกี่ยวกับ <strong>ข้าศึกและสภาพแวดล้อม</strong> (สธ.2 รับผิดชอบ)",
+      "<strong>2. FFIR (Friendly Force Information Requirements) :</strong> ความต้องการข่าวสารเกี่ยวกับ <strong>สถานภาพกำลังฝ่ายเรา</strong> (สธ.3 รับผิดชอบ)",
+      "<strong>EEFI (Essential Elements of Friendly Information) :</strong> สาระสำคัญข่าวสารฝ่ายเราที่<strong>ต้องปกปิดไม่ให้ข้าศึกรู้</strong> (เช่น ที่ตั้งกองหนุน เวลาเข้าตี)"
+    ],
+    "example": "PIR: 'ข้าศึกเคลื่อนย้ายกองพันรถถังข้ามคลองหรือไม่?' / FFIR: 'กระสุน ป. ของเราลดลงต่ำกว่า 50% หรือไม่?' / EEFI: 'จุดข้ามลำน้ำจริงของกองพล'",
+    "examTip": "<strong>สูตรจำสั้น:</strong> <strong>CCIR = PIR (สธ.2/ข้าศึก) + FFIR (สธ.3/ฝ่ายเรา)</strong> ส่วน <strong>EEFI</strong> ไม่ใช่ส่วนหนึ่งของ CCIR แต่เป็นความลับฝ่ายเราที่ต้องป้องกัน",
+    "speech": "ขั้นที่สิบ กำหนด ซี ซี ไอ อาร์ ประกอบด้วย พี ไอ อาร์ ด้านข้าศึกโดยเสนาธิการสอง และ เอฟ เอฟ ไอ อาร์ ด้านฝ่ายเราโดยเสนาธิการสาม พร้อมกำหนด อี อี เอฟ ไอ เพื่อปกปิดความลับฝ่ายเราครับ",
+    "code": "#16"
+  },
+  {
+    "id": 17,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "🗓️",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 11–12 : แผน ลว. เบื้องต้น & ตารางเวลา",
+    "subLabel": "Initial R&S Plan • ปฏิทินเวลาปฏิบัติการ",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 11–12 แผน ลว. & ตารางเวลา"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 11 พัฒนาแผนการลาดตระเวนและเฝ้าตรวจเบื้องต้น (Initial R&S Plan) :</strong> สธ.2 และ สธ.3 ร่วมกันจัดหน่วย ลว. เฝ้าตรวจพื้นที่สนใจกำหนด (NAI) เพื่อตอบ PIR และอุดช่องว่างข่าวสาร",
+      "<strong>ขั้นที่ 12 ปรับปรุงตารางเวลาขั้นต้น :</strong> ตรวจสอบกฎ 1/3 – 2/3 กำหนดเวลาบรรยายสรุป เวลาซักซ้อม เวลาเคลื่อนย้าย และวัน ว เวลา น. (D-Day / H-Hour)"
+    ],
+    "example": "สธ.2 เสนอส่งหมวด ลว.ระยะไกล ไปเฝ้าตรวจทางแยกหลัก (NAI 1) ตั้งแต่คืนนี้เพื่อยืนยันว่าข้าศึกเสริมกำลังหรือไม่ และ สธ.3 กำหนดเวลาบรรยายสรุป หป. พรุ่งนี้ 0900",
+    "examTip": "การส่งหน่วย ลว. ออกไปหาข่าวทำได้ทันทีตั้งแต่จบขั้นที่ 11 โดยไม่ต้องรอให้เขียน OPORD เสร็จ เพื่อลดความไม่แน่นอนก่อนวาดภาพการรบ",
+    "speech": "ขั้นที่สิบเอ็ดและสิบสอง จัดทำแผนลาดตระเวนและเฝ้าตรวจเบื้องต้นเพื่อตอบ พี ไอ อาร์ และปรับปรุงตารางเวลาปฏิบัติการให้สอดคล้องกับกฎหนึ่งส่วนสาม สองส่วนสาม ครับ",
+    "code": "#17"
+  },
+  {
+    "id": 18,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "✍️",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 13 : ภารกิจแถลงใหม่ (5W) & บรรยายสรุป",
+    "subLabel": "ใคร • ทำอะไร • เมื่อใด • ที่ไหน • เพื่ออะไร",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 13 ภารกิจแถลงใหม่ 5W"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 13 แถลงภารกิจใหม่ (Restated Mission) :</strong> นำเฉพาะ <strong>กิจสำคัญยิ่ง (Essential Tasks)</strong> มาเขียนเป็นประโยคเดียวที่ชัดเจน ครบองค์ประกอบ <strong>5W</strong>",
+      "<strong>องค์ประกอบ 5W :</strong> (1) <strong>Who</strong> ใคร (หน่วยใด) (2) <strong>What</strong> ทำอะไร (กิจทางยุทธวิธี) (3) <strong>When</strong> เมื่อใด (4) <strong>Where</strong> ที่ไหน (5) <strong>Why</strong> เพื่อความมุ่งหมายใด (สำคัญที่สุด!)",
+      "จากนั้น ฝอ. <strong>บรรยายสรุปการวิเคราะห์ภารกิจ</strong> เพื่อขออนุมัติภารกิจแถลงใหม่จาก ผบ."
+    ],
+    "example": "'พัน.ร.1 (Who) เข้าตียึดเนิน 450 (What & Where) ใน 150600 ก.ย. 69 (When) เพื่อเปิดเส้นทางให้กรมทหารราบที่ 1 ผ่านแนวเข้าตีต่อไป (Why)'",
+    "examTip": "<strong>จุดเน้นออกสอบ:</strong> ภารกิจแถลงใหม่ต้องมี <strong>5W</strong> (<em>ไม่มี How</em> เพราะ How จะไปอยู่ในแนวความคิดในการปฏิบัติ) และหัวใจสำคัญที่สุดของ 5W คือ <strong>Why (เพื่อความมุ่งหมายใด)</strong>",
+    "speech": "ขั้นที่สิบสาม เขียนภารกิจแถลงใหม่จากกิจสำคัญยิ่งให้ครบ ห้า ดับเบิลยู คือ ใคร ทำอะไร เมื่อใด ที่ไหน และเพื่ออะไร โดยเน้นคำว่าเพื่ออะไรเป็นหัวใจสำคัญ แล้วบรรยายสรุปขออนุมัติครับ",
+    "code": "#18"
+  },
+  {
+    "id": 19,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "🧭",
+    "stepColor": "#059669",
+    "shortTitle": "ขั้น 14 : เจตนารมณ์ ผบ. (3 ส่วน) & แนวทาง 11 ข้อ",
+    "subLabel": "ความมุ่งหมาย • กิจสำคัญยิ่ง • สภาพสุดท้ายที่ต้องการ",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "ขั้น 14 เจตนารมณ์ & แนวทาง ผบ."
+    ],
+    "summary": [
+      "<strong>เจตนารมณ์ของ ผบ. (Commander's Intent) :</strong> คำแถลงส่วนตัวที่ชัดเจนและกระชับของ ผบ. ประกอบด้วย <strong>3 ส่วนหลัก</strong>:",
+      "1. <strong>ความมุ่งหมาย (Purpose)</strong> 2. <strong>กิจสำคัญยิ่ง (Key Tasks)</strong> 3. <strong>สภาพสุดท้ายที่ต้องการ (End State)</strong> (ฝ่ายเรา, ข้าศึก, ภูมิประเทศ/ประชาชน)",
+      "<strong>แนวทางในการวางแผนของ ผบ. (Commander's Planning Guidance) :</strong> ครอบคลุม <strong>11 ประเด็นหลัก</strong> (เช่น หป. ที่ต้องการ, การลวง, การสนับสนุนการยิง, ความเสี่ยงที่ยอมรับได้)"
+    ],
+    "example": "ผบ.พล. แถลงเจตนารมณ์ว่า 'ความมุ่งหมายเพื่อทำลายกำลังรบหลักข้าศึกหน้าแนว กิจสำคัญยิ่งคือการยึดหัวสะพานและสกัดกองหนุน สภาพสุดท้ายคือข้าศึกถอนตัวพ้นลำน้ำและฝ่ายเรายึดหัวสะพานมั่นคง'",
+    "examTip": "<strong>ออกสอบทุกปี!</strong> องค์ประกอบ 3 ส่วนของเจตนารมณ์ ผบ. (<strong>ความมุ่งหมาย – กิจสำคัญยิ่ง – สภาพสุดท้ายที่ต้องการ</strong>) และเจตนารมณ์ ผบ. ช่วยให้หน่วยรองริเริ่มปฏิบัติได้แม้การสื่อสารขาดหาย",
+    "speech": "ขั้นที่สิบสี่ ผู้บังคับบัญชาแถลงเจตนารมณ์สามส่วน คือ ความมุ่งหมาย กิจสำคัญยิ่ง และสภาพสุดท้ายที่ต้องการ พร้อมให้แนวทางในการวางแผนสิบเอ็ดประเด็นแก่ฝ่ายอำนวยการครับ",
+    "code": "#19"
+  },
+  {
+    "id": 20,
+    "parent": 8,
+    "level": 2,
+    "side": "left",
+    "icon": "📣",
+    "stepColor": "#059669",
+    "shortTitle": "คำสั่งเตือน (WARNO) & การซักซ้อม 6 แบบ",
+    "subLabel": "กฎเหล็ก: ซักซ้อมทดแทนการวาดภาพการรบไม่ได้",
+    "breadcrumb": [
+      "บทที่ 2 วิเคราะห์ภารกิจ",
+      "WARNO & ซักซ้อม 6 แบบ"
+    ],
+    "summary": [
+      "<strong>คำสั่งเตือน (WARNO) :</strong> ออกเมื่อจบวิเคราะห์ภารกิจ เพื่อแจ้งภารกิจแถลงใหม่ เจตนารมณ์ ผบ. แนวทางวางแผน และตารางเวลาให้หน่วยรอง",
+      "<strong>การซักซ้อม (Rehearsal) 6 รูปแบบ (เรียงจากใช้ทรัพยากรมาก→น้อย) :</strong> (1) เต็มกำลัง (2) ลดกำลัง (3) ภูมิประเทศจำลอง (4) ภาพร่าง/แผนที่ (5) แผนที่ (6) ข่ายการสื่อสาร",
+      "<strong>กฎเหล็ก :</strong> <em>'การซักซ้อมไม่สามารถทดแทนการวาดภาพการรบได้'</em> (Wargaming ใช้ทดสอบแผนก่อนตกลงใจ ส่วน Rehearsal ใช้ฝึกซ้อมแผนที่ตกลงใจแล้ว)"
+    ],
+    "example": "เมื่อมีเวลาจำกัดและรักษาความลับสูง กองพันเลือกใช้ 'การซักซ้อมบนภูมิประเทศจำลอง (กระบะทราย)' ร่วมกับ ผบ.ร้อย. และ ฝอ. เพื่อซ้อมจังหวะการยิงและการผ่านแนว",
+    "examTip": "<strong>จุดเน้นข้อสอบ:</strong> ไล่ลำดับการซักซ้อม 6 แบบให้ถูก และจำประโยคทอง: <strong>การซักซ้อมไม่สามารถทดแทนการวาดภาพการรบได้</strong>",
+    "speech": "ปิดท้ายบทที่สองด้วยการออกคำสั่งเตือน และทำความเข้าใจการซักซ้อมหกแบบ โดยจำกฎเหล็กว่า การซักซ้อมไม่สามารถทดแทนการวาดภาพการรบได้ครับ",
+    "code": "#20"
+  },
+  {
+    "id": 21,
+    "parent": 1,
+    "level": 1,
+    "side": "left",
+    "icon": "🟠",
+    "stepColor": "#d97706",
+    "shortTitle": "บทที่ 3 : พัฒนาหนทางปฏิบัติ (6 ขั้น)",
+    "subLabel": "กลุ่มงานที่ 2 • ปัจจัย 5 ข้อ • วางกำลังต่ำ 2 ระดับ",
+    "breadcrumb": [
+      "นส. 100-9",
+      "บทที่ 3 พัฒนา หป."
+    ],
+    "summary": [
+      "เป็น<strong>กลุ่มงานที่ 2 ของ MDMP</strong> มี <strong>6 ขั้นตอนย่อย</strong> เพื่อสร้างทางเลือกในการปฏิบัติ (Courses of Action : COAs) ที่หลากหลายและเป็นไปได้",
+      "ทุก หป. ที่สร้างขึ้นต้องผ่าน <strong>ปัจจัยตรวจสอบ 5 ประการ</strong>: เหมาะสม, เป็นไปได้, ยอมรับได้, แตกต่างกัน และสมบูรณ์",
+      "ใช้หลัก <strong>วิเคราะห์อำนาจกำลังรบเปรียบเทียบ</strong> และจัดวางกำลังขั้นต้น <strong>ต่ำลงไป 2 ระดับ</strong> โดยยังไม่ระบุนามหน่วย"
+    ],
+    "example": "ฝอ. ร่วมกันพัฒนา 2 ทางเลือก คือ หป.1 เข้าตีโอบปีกซ้ายผ่านภูมิประเทศปิดบัง และ หป.2 เข้าตีเจาะตรงกลางด้วยการยิงปืนใหญ่หนาแน่น โดยแต่ละแบบระบุ 5W+How ครบถ้วน",
+    "examTip": "<strong>จุดเน้นออกสอบบทที่ 3:</strong> ปัจจัยตรวจสอบ หป. 5 ประการ (โดยเฉพาะ ความเหมาะสม vs ความเป็นไปได้), อัตราส่วนกำลังรบหลักนิยม และวางกำลังขั้นต้นต่ำลง 2 ระดับ",
+    "speech": "บทที่สาม การพัฒนาหนทางปฏิบัติ เป็นกลุ่มงานที่สอง มีหกขั้นตอนย่อย โดยหนทางปฏิบัติที่ดีต้องผ่านปัจจัยตรวจสอบห้าประการและวางกำลังขั้นต้นต่ำลงสองระดับครับ",
+    "code": "#21"
+  },
+  {
+    "id": 22,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "✅",
+    "stepColor": "#d97706",
+    "shortTitle": "ปัจจัยตรวจสอบ หป. 5 ประการ",
+    "subLabel": "เหมาะสม • เป็นไปได้ • ยอมรับได้ • แตกต่างกัน • สมบูรณ์",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ปัจจัยตรวจสอบ 5 ประการ"
+    ],
+    "summary": [
+      "<strong>1. ความเหมาะสม (Suitability — ศิลปะ) :</strong> บรรลุภารกิจและสอดคล้องกับเจตนารมณ์และแนวทางของ ผบ. หรือไม่",
+      "<strong>2. ความเป็นไปได้ (Feasibility — ศาสตร์) :</strong> มีเวลา พื้นที่ และทรัพยากร (กำลังพล/ยุทโธปกรณ์) เพียงพอที่จะปฏิบัติให้สำเร็จหรือไม่",
+      "<strong>3. ความยอมรับได้ (Acceptability) :</strong> ความได้เปรียบทางยุทธวิธีคุ้มค่ากับความสูญเสียและทรัพยากรที่เสียไปหรือไม่",
+      "<strong>4. ความแตกต่างกัน (Distinguishability) :</strong> แต่ละ หป. ต้องแตกต่างกันอย่างมีนัยสำคัญ (5 ประเด็น: จุดมุ่งหมาย/ความพยายามหลัก, ที่ตั้ง/เวลา, การดำเนินกลยุทธ์, กองหนุน, การจัดเฉพาะกิจ)",
+      "<strong>5. ความสมบูรณ์ (Completeness) :</strong> ตอบคำถาม <strong>5W + How</strong> (ใคร ทำอะไร เมื่อใด ที่ไหน อย่างไร และเพื่ออะไร) ได้ครบถ้วน"
+    ],
+    "example": "หป. ที่สั่งเข้าตีตรงหน้าด้วยกำลัง 1 ต่อ 1 ผ่านทุ่งโล่งอาจ 'เหมาะสม' กับภารกิจ แต่ 'ไม่เป็นไปได้' และ 'ไม่ยอมรับได้' เพราะสูญเสียสูงเกินไป",
+    "examTip": "<strong>ออกสอบบ่อยมาก!</strong> แยกให้ออก: <strong>Suitability = ศิลปะ</strong> (ตรงภารกิจ/เจตนารมณ์) vs <strong>Feasibility = ศาสตร์</strong> (เวลา พื้นที่ ทรัพยากรพอไหม) และ <strong>Completeness</strong> ต้องมี <strong>How</strong> เพิ่มจากภารกิจแถลงใหม่",
+    "speech": "ปัจจัยตรวจสอบหนทางปฏิบัติห้าประการ ได้แก่ หนึ่ง ความเหมาะสมซึ่งเป็นศิลปะ สอง ความเป็นไปได้ซึ่งเป็นศาสตร์ สาม ความยอมรับได้ สี่ ความแตกต่างกัน และห้า ความสมบูรณ์ครบห้าดับเบิลยูบวกฮาวครับ",
+    "code": "#22"
+  },
+  {
+    "id": 23,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "⚖️",
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้น 1 : อำนาจกำลังรบเปรียบเทียบ",
+    "subLabel": "รั้งหน่วง 1:6 • ตั้งรับ 1:3 • เข้าตี 3:1 • ตีโต้ตอบ 1:1",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ขั้น 1 อำนาจกำลังรบ"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 1 วิเคราะห์อำนาจกำลังรบเปรียบเทียบ :</strong> ประเมินทั้ง<strong>เชิงปริมาณ</strong> (นับจำนวนหน่วย/อาวุธหลัก) และ<strong>เชิงคุณภาพ</strong> (ขวัญ การฝึก ผู้นำ ภูมิประเทศ)",
+      "<strong>อัตราส่วนกำลังรบตามหลักนิยม (ฝ่ายเรา : ข้าศึก) :</strong>",
+      "• <strong>การรบหน่วงเวลา :</strong> 1 : 6 | <strong>ตั้งรับดัดแปลง :</strong> 1 : 3 | <strong>ตั้งรับเร่งด่วน :</strong> 1 : 2.5",
+      "• <strong>เข้าตีดัดแปลง :</strong> 3 : 1 | <strong>เข้าตีเร่งด่วน :</strong> 2.5 : 1 | <strong>ตีโต้ตอบ :</strong> 1 : 1"
+    ],
+    "example": "หากข้าศึกตั้งรับดัดแปลงด้วยกำลัง 1 กองพัน ฝ่ายเราต้องทุ่มอำนาจกำลังรบ ณ จุดแตกหักให้ได้อัตราส่วนอย่างน้อย 3 ต่อ 1 (ประมาณ 1 กรม) จึงจะมีโอกาสเจาะแนวสำเร็จ",
+    "examTip": "<strong>ท่องตารางอัตราส่วนนี้ให้ขึ้นใจ!</strong> จุดที่ชอบออกหลอกคือ <strong>ตั้งรับดัดแปลง (1:3) vs ตั้งรับเร่งด่วน (1:2.5)</strong> และ <strong>ตีโต้ตอบ (1:1)</strong>",
+    "speech": "ขั้นที่หนึ่ง วิเคราะห์อำนาจกำลังรบเปรียบเทียบทั้งปริมาณและคุณภาพ จำอัตราส่วนหลักนิยมคือ รั้งหน่วงหนึ่งต่อหก ตั้งรับดัดแปลงหนึ่งต่อสาม เข้าตีดัดแปลงสามต่อหนึ่ง และตีโต้ตอบหนึ่งต่อหนึ่งครับ",
+    "code": "#23"
+  },
+  {
+    "id": 24,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "💡",
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้น 2 : พัฒนาทางเลือก / กำหนด หป.",
+    "subLabel": "แนวความคิดในการปฏิบัติ • ระดมสมอง ฝอ.",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ขั้น 2 กำหนด หป."
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 2 พัฒนาทางเลือก (Generate Options) :</strong> ฝอ. ร่วมกันระดมความคิดเพื่อกำหนดแนวทางบรรลุภารกิจตามเจตนารมณ์และแนวทางของ ผบ.",
+      "กำหนด <strong>จุดแตกหัก (Decisive Points)</strong> ที่ต้องการเข้ากระทำ และสร้างแนวความคิดในการปฏิบัติ (Concept of Operations) ที่แตกต่างกัน",
+      "คัดกรองตัดทางเลือกที่ไม่สอดคล้องกับแนวทาง ผบ. ออก เหลือเฉพาะ หป. ที่มีความเป็นไปได้สูง"
+    ],
+    "example": "จากจุดอ่อนปีกซ้ายของข้าศึก ฝอ. เสนอทางเลือก 2 แบบ: แบบที่ 1 โอบปีกซ้ายด้วยยานเกราะเป็นความพยายามหลัก แบบที่ 2 ลวงเข้าตีปีกขวาแล้วเจาะตรงกลางด้วยทหารราบ",
+    "examTip": "ในขั้นนี้ ฝอ. ต้องคิดอย่างสร้างสรรค์ภายใต้กรอบแนวทางของ ผบ. และต้องคำนึงถึง <strong>ความแตกต่างกัน 5 ประเด็น</strong> ตั้งแต่เริ่มออกแบบ",
+    "speech": "ขั้นที่สอง พัฒนาทางเลือก ฝ่ายอำนวยการระดมสมองสร้างแนวความคิดในการปฏิบัติที่แตกต่างกัน เพื่อเข้ากระทำต่อจุดแตกหักตามเจตนารมณ์ของผู้บังคับบัญชาครับ",
+    "code": "#24"
+  },
+  {
+    "id": 25,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "🪖",
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้น 3 : วางกำลังขั้นต้น (ต่ำลง 2 ระดับ)",
+    "subLabel": "คำนวณกำลังต่อภารกิจ • ยังไม่ระบุนามหน่วย",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ขั้น 3 วางกำลังขั้นต้น"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 3 การวางกำลังขั้นต้น (Initial Force Array) :</strong> กำหนดจำนวนกำลังรบที่จำเป็นต้องใช้ในแต่ละภารกิจย่อย (ความพยายามหลัก, ความพยายามรอง, กองหนุน)",
+      "<strong>กฎเหล็ก 2 ข้อในขั้นที่ 3 :</strong>",
+      "1. วางกำลัง<strong>ต่ำลงไป 2 ระดับ</strong> จากระดับหน่วยที่วางแผน (เช่น กองพล วางกำลังถึงระดับ <strong>กองพัน</strong> / กรม วางกำลังถึงระดับ <strong>กองร้อย</strong>)",
+      "2. ใช้สัญลักษณ์แสดงประเภทหน่วย <strong>โดยยังไม่ระบุนามหน่วยเฉพาะเจาะจง</strong> (ยังไม่เขียนว่า พัน.1 หรือ พัน.2 จนกว่าจะถึงขั้นจัดเฉพาะกิจ)"
+    ],
+    "example": "ฝอ.กองพล วางกำลังในขั้นที่ 3 ว่า 'ความพยายามหลักใช้ 3 กองพันทหารราบยานเกราะ และ 1 กองพันรถถัง' โดยยังไม่ระบุหมายเลขกองพัน",
+    "examTip": "<strong>ออกสอบบ่อยมาก!</strong> วางกำลังขั้นต้นทำ <strong>ต่ำลงกี่ระดับ? (2 ระดับ)</strong> และ <strong>ระบุนามหน่วยหรือไม่? (ยังไม่ระบุนามหน่วย)</strong>",
+    "speech": "ขั้นที่สาม การวางกำลังขั้นต้น ให้วางกำลังต่ำลงไปสองระดับจากหน่วยที่วางแผน และใช้สัญลักษณ์ประเภทหน่วยโดยยังไม่ระบุนามหน่วยครับ",
+    "code": "#25"
+  },
+  {
+    "id": 26,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "🗺️",
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้น 4 : พัฒนาแผนการดำเนินกลยุทธ์",
+    "subLabel": "ความพยายามหลัก–รอง • กองหนุน • ตชด. • ระวังป้องกัน",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ขั้น 4 แผนดำเนินกลยุทธ์"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 4 พัฒนาแผนการดำเนินกลยุทธ์ (Develop Scheme of Maneuver) :</strong> อธิบายว่ากำลังรบที่วางไว้ในขั้นที่ 3 จะเคลื่อนที่และรบอย่างไรตั้งแต่ต้นจนจบ",
+      "<strong>องค์ประกอบสำคัญ :</strong> ระบุ <strong>ความพยายามหลัก (Main Effort)</strong>, <strong>ความพยายามรอง (Supporting Effort)</strong>, <strong>กองหนุน (Reserve)</strong> และ <strong>พื้นที่ระวังป้องกัน</strong>",
+      "กำหนดมาตรการควบคุมทางยุทธวิธีบนแผนที่ เช่น <strong>แนวออกตี (LD), เส้นแบ่งเขต (Boundary), ที่หมาย (OBJ)</strong> และการสอดประสาน สสก./สสช."
+    ],
+    "example": "กำหนดให้ปีกซ้ายเป็นความพยายามหลักเข้ายึดที่หมาย ก. ส่วนปีกขวาเป็นความพยายามรองเข้าตีตรึงข้าศึกที่ที่หมาย ข. และจัด 1 กองพันเป็นกองหนุนเคลื่อนที่ตามหลังความพยายามหลัก",
+    "examTip": "จำไว้ว่าทุก หป. มี <strong>ความพยายามหลัก (Main Effort) ได้เพียงหนึ่งเดียวในแต่ละห้วงเวลา</strong> เพื่อให้ทุ่มเทอำนาจกำลังรบและสนับสนุนได้สูงสุด",
+    "speech": "ขั้นที่สี่ พัฒนาแผนการดำเนินกลยุทธ์ กำหนดความพยายามหลัก ความพยายามรอง กองหนุน พื้นที่ระวังป้องกัน และมาตรการควบคุมทางยุทธวิธีตั้งแต่ต้นจนจบภารกิจครับ",
+    "code": "#26"
+  },
+  {
+    "id": 27,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "📻",
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้น 5 : การควบคุมบังคับบัญชา (คบ. 2–5 หน่วย)",
+    "subLabel": "จัดเฉพาะกิจ (ระบุนามหน่วย) • ช่วงการบังคับบัญชา • ที่ตั้ง ทก.",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ขั้น 5 การควบคุมบังคับบัญชา"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 5 กำหนดการควบคุมบังคับบัญชา (Assign Headquarters) :</strong> จัดตั้งกองบัญชาการควบคุมหน่วยต่างๆ (Task Organization) และ <strong>เริ่มระบุนามหน่วยจริง</strong>",
+      "<strong>ช่วงการบังคับบัญชาที่เหมาะสม (Span of Control) :</strong> บก. หนึ่งแห่งควรควบคุมหน่วยรองโดยตรง <strong>2 – 5 หน่วย</strong> (เหมาะสมที่สุดคือ 3–4 หน่วย)",
+      "กำหนดความสัมพันธ์ในการบังคับบัญชา (ขึ้นสมทบ, ขึ้นควบคุมทางยุทธการ) และ<strong>ที่ตั้งของที่บังคับการ (ทก.หลัก / ทก.ยว. / ทก.หลัง)</strong>"
+    ],
+    "example": "กรมทหารราบจัดเฉพาะกิจให้ พัน.ร.1 ขึ้นควบคุมทางยุทธการ พัน.ถ.1 (รวมควบคุม 3 กองพันหลัก) และตั้ง ทก.ยว. เคลื่อนที่ตามความพยายามหลัก",
+    "examTip": "<strong>ตัวเลขออกสอบ:</strong> ช่วงการบังคับบัญชาที่เหมาะสมคือ <strong>2–5 หน่วย</strong> และขั้นที่ 5 นี้เองที่เป็นขั้นแรกที่ <strong>ระบุนามหน่วยเฉพาะเจาะจง</strong> (ต่างจากขั้นที่ 3)",
+    "speech": "ขั้นที่ห้า การควบคุมบังคับบัญชา จัดเฉพาะกิจและเริ่มระบุนามหน่วยจริง โดยยึดช่วงการบังคับบัญชาที่เหมาะสม สอง ถึง ห้า หน่วย พร้อมกำหนดที่ตั้งที่บังคับการครับ",
+    "code": "#27"
+  },
+  {
+    "id": 28,
+    "parent": 21,
+    "level": 2,
+    "side": "left",
+    "icon": "📝",
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้น 6 : ข้อความและภาพสังเขป หป. (5W+How)",
+    "subLabel": "COA Statement & Sketch • บรรยายสรุป หป.",
+    "breadcrumb": [
+      "บทที่ 3 พัฒนา หป.",
+      "ขั้น 6 ข้อความ & ภาพสังเขป"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 6 จัดทำข้อความและภาพสังเขป หป. (Prepare COA Statement and Sketch) :</strong> เขียนสรุปแนวความคิดของแต่ละ หป. ให้ชัดเจน",
+      "<strong>ข้อความ หป. (COA Statement) :</strong> อธิบายภาพรวมการปฏิบัติของหน่วยให้ครบ <strong>5W + How</strong> (ใคร ทำอะไร เมื่อใด ที่ไหน อย่างไร และเพื่ออะไร)",
+      "<strong>ภาพสังเขป หป. (COA Sketch) :</strong> เขียนเครื่องหมายทางทหารแสดงการวางกำลัง เส้นแบ่งเขต ที่หมาย ทก. และทิศทางเข้าตีลงบนแผ่นบริวาร"
+    ],
+    "example": "ฝอ. นำข้อความและภาพสังเขปของ หป.1 และ หป.2 มาติดบอร์ดบรรยายสรุปให้ ผบ. อนุมัติก่อนนำไปเข้าสู่การวาดภาพการรบในบทที่ 4",
+    "examTip": "เปรียบเทียบให้แม่น: <strong>ภารกิจแถลงใหม่ = 5W</strong> (ไม่มี How) / <strong>ข้อความ หป. = 5W + How</strong>",
+    "speech": "ขั้นที่หก จัดทำข้อความและภาพสังเขปหนทางปฏิบัติ โดยเขียนข้อความให้ครบ ห้า ดับเบิลยู บวก ฮาว และวาดแผ่นบริวารแสดงการวางกำลังและแนวทางการดำเนินกลยุทธ์ครับ",
+    "code": "#28"
+  },
+  {
+    "id": 29,
+    "parent": 1,
+    "level": 1,
+    "side": "right",
+    "icon": "🔴",
+    "stepColor": "#dc2626",
+    "shortTitle": "บทที่ 4 : วิเคราะห์ หป. / วาดภาพการรบ (8 ขั้น)",
+    "subLabel": "กลุ่มงานที่ 3 • Belt / Avenue / Box • ปฏิบัติ–ตอบโต้–ต่อต้าน",
+    "breadcrumb": [
+      "นส. 100-9",
+      "บทที่ 4 วิเคราะห์ หป."
+    ],
+    "summary": [
+      "เป็น<strong>กลุ่มงานที่ 3 ของ MDMP</strong> มี <strong>8 ขั้นตอนย่อย</strong> เพื่อนำ หป. ฝ่ายเรามาทดสอบปะทะกับ หป. ข้าศึกบนแผนที่/ภูมิประเทศจำลอง",
+      "เลือกวิธีวาดภาพการรบ 3 แบบ: <strong>Belt (แนวกว้าง), Avenue-in-Depth (แนวทางเคลื่อนที่), Box (พื้นที่สำคัญ)</strong>",
+      "ใช้กลไก <strong>ปฏิบัติ (Action) – ตอบโต้ (Reaction) – ต่อต้าน (Counteraction)</strong> และบันทึกผลลงใน <strong>Synchronization Matrix</strong>"
+    ],
+    "example": "ฝอ. ทั้งกองบัญชาการล้อมวงรอบกระบะทราย สธ.3 เดินหมากฝ่ายเรา สธ.2 เดินหมากข้าศึก ส่วน สธ.1 สธ.4 ฝป. ช. บันทึกความต้องการและปัญหาในแต่ละห้วงเวลา",
+    "examTip": "<strong>กฎเหล็กบทที่ 4:</strong> (1) <strong>ห้ามเปรียบเทียบ หป. ระหว่างวาดภาพการรบ</strong> (2) สธ.2 ต้องเล่นเป็น ผบ.ข้าศึกที่ไม่สมยอม (3) Synchronization Matrix แปลงเป็น <strong>DST</strong> ได้ทันที",
+    "speech": "บทที่สี่ การวิเคราะห์หนทางปฏิบัติ หรือการวาดภาพการรบ เป็นกลุ่มงานที่สาม มีแปดขั้นตอนย่อย เพื่อทดสอบแต่ละหนทางปฏิบัติกับข้าศึกผ่านวงรอบ ปฏิบัติ ตอบโต้ และต่อต้านครับ",
+    "code": "#29"
+  },
+  {
+    "id": 30,
+    "parent": 29,
+    "level": 2,
+    "side": "right",
+    "icon": "⚖️",
+    "stepColor": "#dc2626",
+    "shortTitle": "กฎเหล็กการวาดภาพการรบ & บทบาท ฝอ.",
+    "subLabel": "ห้ามเปรียบเทียบ หป. • สธ.2 เป็น ผบ.ข้าศึกไม่สมยอม",
+    "breadcrumb": [
+      "บทที่ 4 วิเคราะห์ หป.",
+      "กฎเหล็ก & บทบาท ฝอ."
+    ],
+    "summary": [
+      "<strong>กฎเหล็กข้อ 1 :</strong> <strong>ห้ามเปรียบเทียบ หป. หนึ่งกับอีก หป. หนึ่งระหว่างการวาดภาพการรบ</strong> (ต้องวิเคราะห์ทีละ หป. อย่างเป็นกลาง จนจบครบทุก หป. ก่อน)",
+      "<strong>กฎเหล็กข้อ 2 :</strong> รักษาความเป็นกลาง ไม่เข้าข้าง หป. ที่ตนเองเป็นคนร่าง และต้องปรับปรุง หป. ให้สมบูรณ์ขึ้นระหว่างการเล่น",
+      "<strong>บทบาทเฉพาะ :</strong> <strong>เสธ.</strong> เป็นผู้อำนวยการวาดภาพ / <strong>สธ.2</strong> เล่นเป็น ผบ.ข้าศึกที่ไม่ยอมจำนน / <strong>สธ.3</strong> เดินหมากฝ่ายเรา / <strong>ฝอ.อื่น</strong> บันทึกผลสายงานตน"
+    ],
+    "example": "ระหว่างเล่น หป.1 ห้ามพูดว่า 'หป.1 แย่กว่า หป.2 เยอะเลย' แต่ให้บันทึกข้อดี–ข้อเสียของ หป.1 ไว้ใน Worksheet เพื่อนำไปเปรียบเทียบในบทที่ 5",
+    "examTip": "<strong>ออกสอบบ่อย:</strong> ใครทำหน้าที่เล่นเป็น ผบ.ข้าศึกในการวาดภาพการรบ? ตอบ: <strong>สธ.2 (ฝ่ายการข่าว)</strong> และห้ามเปรียบเทียบ หป. ในขั้นนี้เด็ดขาด",
+    "speech": "กฎเหล็กการวาดภาพการรบ คือ ห้ามเปรียบเทียบหนทางปฏิบัติระหว่างการเล่น เสนาธิการเป็นผู้อำนวยการ เสนาธิการสองสวมบทผู้บังคับบัญชาข้าศึก และเสนาธิการสามเดินหมากฝ่ายเราครับ",
+    "code": "#30"
+  },
+  {
+    "id": 31,
+    "parent": 29,
+    "level": 2,
+    "side": "right",
+    "icon": "1️⃣",
+    "stepColor": "#dc2626",
+    "shortTitle": "ขั้น 1–3 : เตรียมข้อมูล เหตุการณ์วิกฤต & เกณฑ์",
+    "subLabel": "รวบรวมกำลังรบ • สมมุติฐาน • Critical Events & DP",
+    "breadcrumb": [
+      "บทที่ 4 วิเคราะห์ หป.",
+      "ขั้น 1–3 เตรียมวาดภาพ"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 1 รวบรวมกำลังรบ (Gather the Tools) :</strong> เตรียมแผนที่/กระบะทราย กำลังรบฝ่ายเรา ข้าศึก MCOO และ หป. ที่จะวาดภาพ",
+      "<strong>ขั้นที่ 2 จัดทำรายการสมมุติฐาน :</strong> ทบทวนสมมุติฐานเดิมและเพิ่มสมมุติฐานใหม่ที่จำเป็นสำหรับการรบ",
+      "<strong>ขั้นที่ 3 ระบุเหตุการณ์วิกฤตและจุดตกลงใจ (Critical Events & DP) :</strong> กำหนดเหตุการณ์สำคัญที่มีผลต่อความสำเร็จ (เช่น การผ่านแนว, ข้ามลำน้ำ, ยึดที่หมาย) และกำหนด <strong>เกณฑ์ประเมินผล (Evaluation Criteria)</strong> ที่ ผบ. ใช้ตัดสินใจ"
+    ],
+    "example": "กำหนดเหตุการณ์วิกฤต 3 ช่วง คือ (1) เคลื่อนที่ผ่านแนวออกตี (2) เจาะแนวต้านทานหลัก (3) ยึดที่หมายและตั้งรับป้องกันการตีโต้ตอบ",
+    "examTip": "<strong>เกณฑ์ประเมินผล (Evaluation Criteria)</strong> ต้องกำหนดให้เสร็จก่อนเริ่มวาดภาพการรบ เพื่อใช้เป็นไม้บรรทัดเดียวกันในการเปรียบเทียบทุก หป. ในบทที่ 5",
+    "speech": "ขั้นที่หนึ่งถึงสาม รวบรวมเครื่องมือและกำลังรบ ทบทวนสมมุติฐาน และกำหนดเหตุการณ์วิกฤต จุดตกลงใจ รวมถึงเกณฑ์ประเมินผลก่อนเริ่มเล่นครับ",
+    "code": "#31"
+  },
+  {
+    "id": 32,
+    "parent": 29,
+    "level": 2,
+    "side": "right",
+    "icon": "📐",
+    "stepColor": "#dc2626",
+    "shortTitle": "ขั้น 4 : วิธีวาดภาพการรบ 3 วิธี (Belt / Avenue / Box)",
+    "subLabel": "แนวกว้าง • แนวทางเคลื่อนที่ • เฉพาะพื้นที่สำคัญ",
+    "breadcrumb": [
+      "บทที่ 4 วิเคราะห์ หป.",
+      "ขั้น 4 วิธีวาดภาพ 3 วิธี"
+    ],
+    "summary": [
+      "<strong>1. วิธีแถบพื้นที่ (Belt Technique) :</strong> แบ่งสนามรบเป็นแถบตามความกว้างของพื้นที่ปฏิบัติการ เหมาะกับการรบตามแนวขั้น หรือพื้นที่ที่มีภูมิประเทศแบ่งเป็นแนวชัดเจน",
+      "<strong>2. วิธีตามแนวทางเคลื่อนที่ (Avenue-in-Depth) :</strong> วาดภาพไล่ตามแนวทางเคลื่อนที่หนึ่งๆ ตั้งแต่ต้นจนจบ เหมาะกับการเข้าตีตามแนวทางเคลื่อนที่หลัก หรือการตั้งรับที่มีแนวทางเข้าตีชัดเจน",
+      "<strong>3. วิธีกรอบพื้นที่ (Box Technique) :</strong> เจาะลึกเฉพาะพื้นที่สำคัญยิ่งหรือจุดแตกหัก (เช่น จุดข้ามลำน้ำ, ที่หมายหลัก) <strong>เหมาะที่สุดเมื่อมีเวลาจำกัด (CDMP/QDMP)</strong>"
+    ],
+    "example": "เมื่อมีเวลาวางแผนเพียง 2 ชั่วโมง (QDMP) ฝอ. เลือกใช้ Box Technique วาดภาพการรบเฉพาะจุดข้ามลำน้ำหลักซึ่งเป็นคอขวดสำคัญที่สุดแทนการเล่นทั้งสนามรบ",
+    "examTip": "<strong>ออกสอบประจำ!</strong> เปรียบเทียบ 3 วิธี: <strong>Belt</strong> = แบ่งเป็นแถบแนวกว้าง / <strong>Avenue-in-Depth</strong> = ไล่ลึกตามแนวทางเคลื่อนที่ / <strong>Box</strong> = เจาะจุดสำคัญเมื่อ <strong>เวลาจำกัด</strong>",
+    "speech": "ขั้นที่สี่ เลือกวิธีการวาดภาพการรบสามวิธี ได้แก่ วิธีแถบพื้นที่ เบลต์ วิธีตามแนวทางเคลื่อนที่ อเวนิว อิน เดปธ์ และวิธีกรอบพื้นที่ บ็อกซ์ ซึ่งใช้เมื่อเวลาจำกัดครับ",
+    "code": "#32"
+  },
+  {
+    "id": 33,
+    "parent": 29,
+    "level": 2,
+    "side": "right",
+    "icon": "🔄",
+    "stepColor": "#dc2626",
+    "shortTitle": "ขั้น 5–6 : วงรอบ ปฏิบัติ–ตอบโต้–ต่อต้าน",
+    "subLabel": "Action–Reaction–Counteraction • กิจต่ำ 1 / เครื่องมือต่ำ 2",
+    "breadcrumb": [
+      "บทที่ 4 วิเคราะห์ หป.",
+      "ขั้น 5–6 ปฏิบัติ–ตอบโต้–ต่อต้าน"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 5 เลือกวิธีบันทึกผล :</strong> นิยมใช้ <strong>ผังการประสานสอดคล้อง (Synchronization Matrix)</strong> (แกนนอน = เวลา/ขั้น, แกนตั้ง = ระบบปฏิบัติการในสนามรบ) หรือ Sketch Note",
+      "<strong>ขั้นที่ 6 ทำการวาดภาพการรบ :</strong> ดำเนินเกมตามวงรอบ <strong>ปฏิบัติ (Action) → ตอบโต้ (Reaction) → ต่อต้าน (Counteraction)</strong> จนจบเหตุการณ์วิกฤต",
+      "<strong>ระดับความละเอียดในการเล่น :</strong> วิเคราะห์<strong>กิจ (Tasks) ต่ำลงไป 1 ระดับ</strong> และวิเคราะห์<strong>เครื่องมือ/ยุทโธปกรณ์ ต่ำลงไป 2 ระดับ</strong>"
+    ],
+    "example": "ฝ่ายเราเข้าตีปีกซ้าย (Action) → ข้าศึกยิง ป. สกัดและส่งกองหนุนมาปิด (Reaction) → ฝ่ายเราใช้ ป. ยิงข่มปืนใหญ่ข้าศึกและส่งกำลังโอบตัดหลัง (Counteraction)",
+    "examTip": "<strong>จุดเน้นข้อสอบ:</strong> วงรอบ <strong>Action – Reaction – Counteraction</strong> และระดับความละเอียด: <strong>กิจต่ำ 1 ระดับ / เครื่องมือต่ำ 2 ระดับ</strong>",
+    "speech": "ขั้นที่ห้าและหก บันทึกผลลงในผังการประสานสอดคล้อง และวาดภาพการรบตามวงรอบ ปฏิบัติ ตอบโต้ ต่อต้าน โดยวิเคราะห์กิจต่ำหนึ่งระดับ และเครื่องมือต่ำสองระดับครับ",
+    "code": "#33"
+  },
+  {
+    "id": 34,
+    "parent": 29,
+    "level": 2,
+    "side": "right",
+    "icon": "📊",
+    "stepColor": "#dc2626",
+    "shortTitle": "ขั้น 7–8 : แปลงผลเป็น DST & บรรยายสรุป",
+    "subLabel": "Synchronization Matrix → DST • ปรับปรุง หป. & CCIR",
+    "breadcrumb": [
+      "บทที่ 4 วิเคราะห์ หป.",
+      "ขั้น 7–8 DST & บรรยายสรุป"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 7 ประเมินผลและแปลงข้อมูล :</strong> นำผลจาก Synchronization Matrix มาปรับปรุง หป., ปรับปรุง CCIR, ระบุ <strong>NAI / TAI</strong> และ <strong>จุดตกลงใจ (DP)</strong>",
+      "<strong>ผลผลิตสำคัญ :</strong> ข้อมูลจาก Synchronization Matrix สามารถนำไปสร้างเป็น <strong>แผ่นภาพตกลงใจ (Decision Support Template : DST)</strong> ได้ทันที",
+      "<strong>ขั้นที่ 8 บรรยายสรุปผลการวาดภาพการรบ :</strong> ฝอ. สรุปผลจุดแข็ง จุดอ่อน ความเสี่ยง และข้อปรับปรุงของแต่ละ หป. ให้ ผบ. และ เสธ. รับทราบ"
+    ],
+    "example": "จากการวาดภาพการรบพบว่า ถ้าข้าศึกส่งกองหนุนผ่าน NAI 2 ก่อนเวลา น.+2 ผบ. ต้องสั่งยิงสกัดที่ TAI 2 ทันที ข้อมูลนี้ถูกบันทึกลงใน DST ของ ผบ.",
+    "examTip": "จำความเชื่อมโยงทองคำ: <strong>Synchronization Matrix (บทที่ 4) → แปลงเป็น แผ่นภาพตกลงใจ DST (บทที่ 4–5)</strong>",
+    "speech": "ขั้นที่เจ็ดและแปด นำผังการประสานสอดคล้องมาปรับปรุงหนทางปฏิบัติ กำหนดจุดตกลงใจ และแปลงเป็นแผ่นภาพตกลงใจ ดี เอส ที พร้อมบรรยายสรุปผลการวาดภาพการรบครับ",
+    "code": "#34"
+  },
+  {
+    "id": 35,
+    "parent": 1,
+    "level": 1,
+    "side": "right",
+    "icon": "🟣",
+    "stepColor": "#7c3aed",
+    "shortTitle": "บทที่ 5 : ตกลงใจและปฏิบัติ (4 ขั้น)",
+    "subLabel": "กลุ่มงานที่ 4 • เทียบ 3 วิธี • Branches & Sequels • OPORD",
+    "breadcrumb": [
+      "นส. 100-9",
+      "บทที่ 5 ตกลงใจและปฏิบัติ"
+    ],
+    "summary": [
+      "เป็น<strong>กลุ่มงานที่ 4 ของ MDMP</strong> มี <strong>4 ขั้นตอนย่อย</strong> เพื่อเปรียบเทียบ หป. นำเสนอให้ ผบ. ตกลงใจ และแปลงข้อตกลงใจเป็นคำสั่งปฏิบัติ",
+      "เปรียบเทียบ หป. ได้ <strong>3 วิธี</strong>: (1) เชิงตัวเลข (2) ปัจจัยทั่วไป (+, 0, -) (3) ปัจจัยเฉพาะ (ข้อดี–ข้อเสีย)",
+      "พัฒนา <strong>แผนสำรอง (Branches)</strong> และ <strong>แผนตามลำดับขั้น (Sequels)</strong> ก่อนออก <strong>OPORD / DST / FRAGO</strong> และกำกับดูแล"
+    ],
+    "example": "เสธ. สรุปรวมตารางเปรียบเทียบ หป.1 กับ หป.2 เสนอ ผบ.พล. เมื่อ ผบ. ตกลงใจเลือก หป.1 แล้ว ฝอ. รีบเขียน OPORD 5 ข้อ และซักซ้อมกับ ผบ.กรม ทันที",
+    "examTip": "<strong>จุดเน้นออกสอบบทที่ 5:</strong> วิธีเปรียบเทียบ หป. 3 วิธี (วิธีใดใช้ใน สธ.1,4,5?), บทบาทของ <strong>เสธ.</strong> ในการสรุป/ชี้ขาด และความต่างของ <strong>Branches vs Sequels</strong>",
+    "speech": "บทที่ห้า การตกลงใจและการปฏิบัติ เป็นกลุ่มงานที่สี่ มีสี่ขั้นตอนย่อย เริ่มจากเปรียบเทียบหนทางปฏิบัติสามวิธี การตกลงใจของผู้บังคับบัญชา การทำแผนสำรองและแผนตามลำดับขั้น จนถึงออกคำสั่งยุทธการครับ",
+    "code": "#35"
+  },
+  {
+    "id": 36,
+    "parent": 35,
+    "level": 2,
+    "side": "right",
+    "icon": "🧮",
+    "stepColor": "#7c3aed",
+    "shortTitle": "ขั้น 1 : เปรียบเทียบ หป. 3 วิธี & บทบาท เสธ.",
+    "subLabel": "เชิงตัวเลข • ปัจจัยทั่วไป (+, 0, -) • ปัจจัยเฉพาะ",
+    "breadcrumb": [
+      "บทที่ 5 ตกลงใจและปฏิบัติ",
+      "ขั้น 1 เปรียบเทียบ 3 วิธี"
+    ],
+    "summary": [
+      "<strong>1. วิธีวิเคราะห์เชิงตัวเลข (Numerical Analysis) :</strong> กำหนดค่าน้ำหนักเกณฑ์แต่ละข้อแล้วให้คะแนนคูณน้ำหนัก <em>(ระวัง: อาจบิดเบือนได้หากตั้งน้ำหนักไม่เหมาะสม)</em>",
+      "<strong>2. วิธีปัจจัยทั่วไป (Broad Categories) :</strong> ใช้สัญลักษณ์ <strong>+, 0, -</strong> หรือ ดี/ปานกลาง/แย่ เปรียบเทียบตามหัวข้อกว้างๆ <strong>นิยมใช้ในสายงาน สธ.1, สธ.4, สธ.5</strong>",
+      "<strong>3. วิธีปัจจัยเฉพาะ (Specific Factors / ข้อดี–ข้อเสีย) :</strong> อธิบายข้อได้เปรียบและข้อเสียเปรียบของแต่ละ หป. อย่างตรงไปตรงมา",
+      "<strong>บทบาท เสธ. :</strong> เสนาธิการเป็นผู้สรุปรวมผลการเปรียบเทียบของ ฝอ. ทุกฝ่าย และ<strong>เป็นผู้ชี้ขาดหาก ฝอ. มีความเห็นขัดแย้งกัน</strong>"
+    ],
+    "example": "สธ.4 เปรียบเทียบการส่งกำลังบำรุงระหว่าง หป.1 (+) กับ หป.2 (-) แล้วส่งให้ เสธ. รวมตารางกับ สธ.1, สธ.2, สธ.3 เพื่อเสนอข้อแนะนำรวมต่อ ผบ.",
+    "examTip": "<strong>ออกสอบบ่อย!</strong> (1) วิธี <strong>+, 0, - (ปัจจัยทั่วไป)</strong> นิยมใช้กับสายงานใด? ตอบ: <strong>สธ.1, สธ.4, สธ.5</strong> (2) ใครสรุปและชี้ขาดข้อเสนอแนะของ ฝอ.? ตอบ: <strong>เสนาธิการ (เสธ.)</strong>",
+    "speech": "ขั้นที่หนึ่ง เปรียบเทียบหนทางปฏิบัติสามวิธี คือ เชิงตัวเลข ปัจจัยทั่วไป บวก ศูนย์ ลบ ซึ่งนิยมใช้ใน สธ.หนึ่ง สี่ ห้า และปัจจัยเฉพาะข้อดีข้อเสีย โดยมีเสนาธิการเป็นผู้สรุปและชี้ขาดครับ",
+    "code": "#36"
+  },
+  {
+    "id": 37,
+    "parent": 35,
+    "level": 2,
+    "side": "right",
+    "icon": "🎖️",
+    "stepColor": "#7c3aed",
+    "shortTitle": "ขั้น 2 : บรรยายสรุป & ผบ. ตกลงใจเลือก หป.",
+    "subLabel": "Decision Briefing • ปรับปรุงแนวทางสุดท้าย",
+    "breadcrumb": [
+      "บทที่ 5 ตกลงใจและปฏิบัติ",
+      "ขั้น 2 ผบ. ตกลงใจ"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 2 บรรยายสรุปข้อตกลงใจ (Decision Briefing) :</strong> ฝอ. นำเสนอผลการเปรียบเทียบ หป. และข้อเสนอแนะที่ผ่านการกลั่นกรองจาก เสธ. ให้ ผบ.",
+      "<strong>การตกลงใจของ ผบ. :</strong> ผบ. สามารถเลือก หป. ใด หป. หนึ่ง, ปรับปรุงผสมผสาน หป., หรือสั่งให้พัฒนา หป. ใหม่ทั้งหมด",
+      "เมื่อ ผบ. ตกลงใจแล้ว ผบ. จะแถลง <strong>เจตนารมณ์สุดท้าย</strong> และแนวทางเพิ่มเติม เพื่อออก <strong>คำสั่งเตือน (WARNO)</strong> ให้หน่วยรองเตรียมปฏิบัติ"
+    ],
+    "example": "ผบ.พล. ฟังบรรยายสรุปแล้วตกลงใจเลือก หป.1 แต่สั่งปรับเพิ่มกำลังปืนใหญ่สนับสนุนปีกซ้ายและย้ำเกณฑ์ความเสี่ยงที่ยอมรับได้",
+    "examTip": "หาก ฝอ. เสนอแนะ หป.1 แต่ ผบ. ตกลงใจเลือก หป.2 ฝอ. ต้องน้อมรับและเร่งจัดทำแผน/คำสั่งตาม หป.2 อย่างเต็มความสามารถ (ไม่โต้แย้งหลังตกลงใจ)",
+    "speech": "ขั้นที่สอง บรรยายสรุปข้อตกลงใจให้ผู้บังคับบัญชาพิจารณาเลือกหนทางปฏิบัติ ปรับปรุงเจตนารมณ์สุดท้าย และออกคำสั่งเตือนแจ้งหน่วยรองครับ",
+    "code": "#37"
+  },
+  {
+    "id": 38,
+    "parent": 35,
+    "level": 2,
+    "side": "right",
+    "icon": "🌿",
+    "stepColor": "#7c3aed",
+    "shortTitle": "แผนสำรอง (Branches) & แผนตามลำดับขั้น (Sequels)",
+    "subLabel": "ความยืดหยุ่นของแผน • What-if vs What's Next",
+    "breadcrumb": [
+      "บทที่ 5 ตกลงใจและปฏิบัติ",
+      "Branches & Sequels"
+    ],
+    "summary": [
+      "<strong>แผนสำรอง (Branches) :</strong> ทางเลือกหรือแผนที่เตรียมไว้ล่วงหน้าเพื่อ<strong>รองรับเหตุการณ์ที่เปลี่ยนแปลงไปในขั้นการปฏิบัติปัจจุบัน</strong> (เช่น ข้าศึกปฏิบัติต่างจากที่คาด ภูมิอากาศเปลี่ยน หรือฝ่ายเราสำเร็จ/ล้มเหลวเร็วกว่ากำหนด)",
+      "<strong>แผนปฏิบัติตามลำดับขั้น (Sequels) :</strong> แผนการปฏิบัติ<strong>ในขั้นถัดไป</strong> ต่อเนื่องจากผลลัพธ์ของขั้นปัจจุบัน (เช่น แผนขยายผลหลังยึดที่หมายได้ หรือแผนถอนตัวหากไม่สำเร็จ)",
+      "ทั้ง Branches และ Sequels ช่วยให้ ผบ. เปลี่ยนจังหวะการรบได้ทันทีโดยไม่ต้องเริ่ม MDMP ใหม่ทั้งหมด"
+    ],
+    "example": "ระหว่างเข้าตี (ขั้นปัจจุบัน) ถ้าสะพานหลักถูกทำลาย ให้ใช้ Branch A ข้ามทางลุยแทน และเมื่อยึดที่หมายได้แล้ว ให้ใช้ Sequel 1 ขยายผลไล่ติดตามข้าศึกต่อ",
+    "examTip": "<strong>สูตรจำสั้นไม่สับสน:</strong> <strong>Branches = แผนสำรอง (ในขั้นเดิม เมื่อเหตุเปลี่ยน)</strong> / <strong>Sequels = แผนขั้นถัดไป (ทำต่อเมื่อจบขั้นเดิม)</strong>",
+    "speech": "แยกความแตกต่างให้แม่น แบรนช์ คือแผนสำรองในขั้นปฏิบัติปัจจุบันเมื่อสถานการณ์เปลี่ยนไป ส่วน ซีเควล คือแผนปฏิบัติตามลำดับขั้นถัดไปหลังจากจบขั้นปัจจุบันครับ",
+    "code": "#38"
+  },
+  {
+    "id": 39,
+    "parent": 35,
+    "level": 2,
+    "side": "right",
+    "icon": "📜",
+    "stepColor": "#7c3aed",
+    "shortTitle": "ขั้น 3–4 : OPORD 5 ข้อ, DST, FRAGO & กำกับดูแล",
+    "subLabel": "แปลงข้อตกลงใจเป็นคำสั่ง • ซักซ้อม • ควบคุมการปฏิบัติ",
+    "breadcrumb": [
+      "บทที่ 5 ตกลงใจและปฏิบัติ",
+      "ขั้น 3–4 OPORD & กำกับดูแล"
+    ],
+    "summary": [
+      "<strong>ขั้นที่ 3 จัดทำแผน/คำสั่ง (Prepare Plans & Orders) :</strong> เขียน <strong>คำสั่งยุทธการ (OPORD) 5 ข้อ</strong> (1.สถานการณ์ 2.ภารกิจ 3.การปฏิบัติ 4.การช่วยรบ 5.การบังคับบัญชาและการสื่อสาร) พร้อม <strong>DST</strong> และ <strong>Synchronization Matrix</strong>",
+      "<strong>คำสั่งเป็นส่วนๆ (FRAGO) :</strong> ใช้สั่งการปรับแก้เฉพาะจุดเร่งด่วนระหว่างการรบโดยไม่ออก OPORD ใหม่ทั้งฉบับ",
+      "<strong>ขั้นที่ 4 การซักซ้อมและกำกับดูแล :</strong> จัดซักซ้อม (Rehearsal) เพื่อเช็กความเข้าใจของหน่วยรอง และกำกับดูแลให้ปฏิบัติตามเจตนารมณ์ ผบ."
+    ],
+    "example": "สธ.3 รวบรวมผนวกจากทุกฝ่ายประกอบเป็น OPORD ฉบับสมบูรณ์ พร้อมแนบ DST ให้ ผบ. ใช้คุมจังหวะการยิงและการใช้กองหนุนใน ศปย.",
+    "examTip": "จำโครงสร้าง OPORD 5 ข้อ และหน้าที่ของ <strong>FRAGO</strong> (คำสั่งเป็นส่วนๆ แก้ไขเฉพาะข้อที่เปลี่ยน เพื่อให้สั่งการได้รวดเร็วระหว่างการรบ)",
+    "speech": "ขั้นที่สามและสี่ จัดทำคำสั่งยุทธการห้าข้อ แผ่นภาพตกลงใจ ดี เอส ที และคำสั่งเป็นส่วนๆ แฟรโก พร้อมจัดซักซ้อมและกำกับดูแลการปฏิบัติจนบรรลุภารกิจครับ",
+    "code": "#39"
+  },
+  {
+    "id": 40,
+    "parent": 1,
+    "level": 1,
+    "side": "right",
+    "icon": "🟡",
+    "stepColor": "#ca8a04",
+    "shortTitle": "บทที่ 6 : เตรียมสนามรบด้านการข่าว (IPB 4 ขั้น)",
+    "subLabel": "เส้นเลือดใหญ่ MDMP • OCOKA→MCOO • HVT 13 ประเภท • NAI/TAI",
+    "breadcrumb": [
+      "นส. 100-9",
+      "บทที่ 6 งานข่าว IPB"
+    ],
+    "summary": [
+      "<strong>IPB (Intelligence Preparation of the Battlefield)</strong> คือกระบวนการวิเคราะห์สภาพแวดล้อมและภัยคุกคามอย่างต่อเนื่อง <strong>เปรียบเสมือนเส้นเลือดใหญ่ของ MDMP</strong>",
+      "ประกอบด้วย <strong>4 ขั้นตอนหลัก</strong>: (1) กำหนดสภาพแวดล้อม (2) อธิบายผลกระทบ (3) ประเมินค่าภัยคุกคาม (4) พิจารณาเลือก หป. ภัยคุกคาม",
+      "สร้างผลผลิตสำคัญ ได้แก่ <strong>MCOO, Doctrinal Template, HVT 13 ประเภท, Situation Template และ Event Template/Matrix</strong>"
+    ],
+    "example": "สธ.2 ทำงานร่วมกับ ฝอ. ทุกฝ่ายเพื่อทำ IPB ตั้งแต่ก่อนได้รับภารกิจ และอัปเดตภาพสนามรบตลอดเวลาทุกครั้งที่มีรายงานจากหน่วยลาดตระเวน",
+    "examTip": "<strong>ออกสอบเยอะมาก!</strong> ต้องจำชื่อ 4 ขั้นตอนของ IPB และ <strong>ผลผลิต (Outputs)</strong> ของแต่ละขั้นให้แม่นยำ รวมถึง HVT 13 ประเภท และ NAI vs TAI",
+    "speech": "บทที่หก การเตรียมสนามรบด้านการข่าว หรือ ไอ พี บี เปรียบเสมือนเส้นเลือดใหญ่ของ เอ็ม ดี เอ็ม พี แบ่งเป็นสี่ขั้นตอนหลัก ตั้งแต่วิเคราะห์พื้นที่ โอ โค ค่า เอ็ม ซี โอ โอ ไปจนถึง เอ็น เอ ไอ และ ที เอ ไอ ครับ",
+    "code": "#40"
+  },
+  {
+    "id": 41,
+    "parent": 40,
+    "level": 2,
+    "side": "right",
+    "icon": "🩸",
+    "stepColor": "#ca8a04",
+    "shortTitle": "บทบาท IPB & ความเชื่อมโยงกับ MDMP",
+    "subLabel": "ทำต่อเนื่องตลอดเวลา • สนับสนุนทุกกลุ่มงาน",
+    "breadcrumb": [
+      "บทที่ 6 งานข่าว IPB",
+      "บทบาท IPB"
+    ],
+    "summary": [
+      "<strong>ไม่ใช่หน้าที่ของ สธ.2 เพียงคนเดียว :</strong> แม้ สธ.2 เป็นผู้รับผิดชอบหลัก แต่ ฝอ. ทุกสายงาน (เช่น ช., ป., สธ.3, สธ.4) ต้องร่วมให้ข้อมูลและวิเคราะห์",
+      "<strong>ทำต่อเนื่องตลอดเวลา (Continuous Process) :</strong> ทำทั้งก่อน ระหว่าง และหลังปฏิบัติการ เพื่อลดความไม่แน่นอนในสนามรบ",
+      "เชื่อมโยงกับ MDMP ทุกกลุ่มงาน: ป้อนข้อมูลเข้าวิเคราะห์ภารกิจ → ช่วยกำหนด หป. → เป็นฐานวาดภาพการรบ → ช่วย ผบ. ตกลงใจผ่าน DST"
+    ],
+    "example": "นายทหารฝ่ายการช่าง (ฝช.) ช่วยวิเคราะห์ความสามารถในการรับน้ำหนักสะพานและพื้นดินในขั้นที่ 2 ของ IPB เพื่อประกอบเป็นแผ่นบริวาร MCOO",
+    "examTip": "ข้อสอบมักถามว่าใครรับผิดชอบทำ IPB? ตอบ: <strong>สธ.2 เป็นผู้รับผิดชอบหลัก โดยมี ฝอ. ทุกฝ่ายร่วมมือกัน</strong> (ไม่ใช่ สธ.2 ทำลำพัง)",
+    "speech": "ไอ พี บี เป็นกระบวนการที่ทำต่อเนื่องตลอดเวลา โดยมีเสนาธิการสองเป็นผู้รับผิดชอบหลัก และฝ่ายอำนวยการทุกสายงานร่วมกันวิเคราะห์เพื่อสนับสนุนทุกกลุ่มงานของ เอ็ม ดี เอ็ม พี ครับ",
+    "code": "#41"
+  },
+  {
+    "id": 42,
+    "parent": 40,
+    "level": 2,
+    "side": "right",
+    "icon": "1️⃣",
+    "stepColor": "#ca8a04",
+    "shortTitle": "IPB ขั้น 1 : กำหนดสภาพแวดล้อมสนามรบ",
+    "subLabel": "AO • ห้วงมิติการรบ (Battlespace) • AI • ช่องว่างข่าวสาร",
+    "breadcrumb": [
+      "บทที่ 6 งานข่าว IPB",
+      "IPB ขั้น 1 กำหนดสภาพแวดล้อม"
+    ],
+    "summary": [
+      "<strong>1. กำหนดพื้นที่ปฏิบัติการ (AO) และห้วงมิติการรบ (Battlespace) :</strong> ขอบเขตทางภูมิศาสตร์และมิติรอบด้านที่หน่วยรับผิดชอบ",
+      "<strong>2. กำหนดพื้นที่สนใจ (Area of Interest : AI) :</strong> พื้นที่นอก AO ที่กำลังข้าศึกหรือเหตุการณ์ในพื้นที่นั้น<strong>สามารถส่งผลกระทบต่อภารกิจของเราได้</strong> (เช่น กองหนุนข้าศึกที่อยู่ห่างออกไป 30 กม.)",
+      "<strong>3. ระบุคุณลักษณะสำคัญ ห้วงเวลา ระดับความละเอียด ช่องว่างข่าวสาร และสมมุติฐาน :</strong> ส่งความต้องการข่าวกรองเบื้องต้นออกไปเก็บข้อมูลทันที"
+    ],
+    "example": "AO ของกองพันคือพื้นที่หน้าแนวลึก 8 กม. แต่ AI กว้างออกไปถึง 25 กม. เพื่อเฝ้าดูกองพันปืนใหญ่และกองหนุนของข้าศึกที่ยิงถึงพื้นที่เราได้",
+    "examTip": "<strong>ออกสอบประจำ!</strong> ความแตกต่างระหว่าง <strong>AO (พื้นที่ปฏิบัติการที่รับผิดชอบ)</strong> กับ <strong>AI (พื้นที่สนใจที่อาจส่งผลกระทบต่อเรา)</strong> และผลผลิตขั้นที่ 1 คือ <strong>ความต้องการข่าวกรองเบื้องต้น</strong>",
+    "speech": "ไอ พี บี ขั้นที่หนึ่ง กำหนดสภาพแวดล้อมสนามรบ แยกแยะพื้นที่ปฏิบัติการ เอ โอ ห้วงมิติการรบ และพื้นที่สนใจ เอ ไอ พร้อมระบุช่องว่างข่าวสารและขอรับการสนับสนุนข่าวกรองเบื้องต้นครับ",
+    "code": "#42"
+  },
+  {
+    "id": 43,
+    "parent": 40,
+    "level": 2,
+    "side": "right",
+    "icon": "2️⃣",
+    "stepColor": "#ca8a04",
+    "shortTitle": "IPB ขั้น 2 : ผลกระทบสภาพแวดล้อม (OCOKA → MCOO)",
+    "subLabel": "ภูมิประเทศ 5 ประการ • ลมฟ้าอากาศ • แผ่นบริวาร MCOO",
+    "breadcrumb": [
+      "บทที่ 6 งานข่าว IPB",
+      "IPB ขั้น 2 OCOKA → MCOO"
+    ],
+    "summary": [
+      "<strong>วิเคราะห์ภูมิประเทศตามหลัก OCOKA (5 ประการ) :</strong>",
+      "• <strong>O</strong>bservation & Fields of Fire (การตรวจการณ์และพื้นการยิง) • <strong>C</strong>over & Concealment (การกำบังและการซ่อนพราง)",
+      "• <strong>O</strong>bstacles (เครื่องกีดขวาง) • <strong>K</strong>ey Terrain (ภูมิประเทศสำคัญ) • <strong>A</strong>venues of Approach (แนวทางเคลื่อนที่)",
+      "<strong>ผลผลิตหลักของขั้นที่ 2 :</strong> <strong>แผ่นบริวารรวมเครื่องกีดขวาง (MCOO : Modified Combined Obstacle Overlay)</strong> แสดงพื้นที่ผ่านได้ยาก/ไม่ได้ แนวทางเคลื่อนที่ และภูมิประเทศสำคัญ"
+    ],
+    "example": "บน MCOO พื้นที่ป่าทึบและหนองน้ำถูกแรเงาเป็นพื้นที่ผ่านไม่ได้ (Severely Restricted) ทำให้เห็นช่องทางเข้าตีของยานเกราะเหลือเพียง 2 แนวทางเคลื่อนที่หลัก",
+    "examTip": "<strong>จำคู่ให้แม่น:</strong> วิเคราะห์ภูมิประเทศตาม <strong>OCOKA</strong> + ลมฟ้าอากาศ ใน IPB ขั้นที่ 2 จะได้ผลผลิตชื่อว่า <strong>MCOO (แผ่นบริวารรวมเครื่องกีดขวาง)</strong>",
+    "speech": "ไอ พี บี ขั้นที่สอง อธิบายผลกระทบสภาพแวดล้อม วิเคราะห์ภูมิประเทศตามหลัก โอ โค ค่า ห้าประการ ร่วมกับลมฟ้าอากาศ เพื่อสร้างแผ่นบริวารรวมเครื่องกีดขวาง เอ็ม ซี โอ โอ ครับ",
+    "code": "#43"
+  },
+  {
+    "id": 44,
+    "parent": 40,
+    "level": 2,
+    "side": "right",
+    "icon": "3️⃣",
+    "stepColor": "#ca8a04",
+    "shortTitle": "IPB ขั้น 3 : ประเมินค่าภัยคุกคาม (Doctrinal Template)",
+    "subLabel": "หลักนิยมข้าศึก • ขีดความสามารถ • แบบแผนตามหลักนิยม",
+    "breadcrumb": [
+      "บทที่ 6 งานข่าว IPB",
+      "IPB ขั้น 3 ประเมินภัยคุกคาม"
+    ],
+    "summary": [
+      "<strong>ศึกษาและวิเคราะห์ข้าศึกในสภาวะปกติ :</strong> ศึกษาหลักนิยม การจัดหน่วย ยุทโธปกรณ์ ยุทธวิธี ความเข้มแข็ง และขีดความสามารถของข้าศึก",
+      "<strong>ผลผลิตหลักของขั้นที่ 3 :</strong> <strong>แบบแผนตามหลักนิยม (Doctrinal Template)</strong> คือภาพแสดงรูปขบวน ระยะต่อ ระยะเคียง และการจัดวางกำลังของข้าศึกตามตำราของข้าศึกเอง <em>(ยังไม่ได้วางลงบนภูมิประเทศจริง)</em>",
+      "พร้อมระบุ <strong>เป้าหมายที่มีค่าสูง (High-Value Targets : HVT)</strong> ที่ข้าศึกขาดไม่ได้ในการปฏิบัติภารกิจ"
+    ],
+    "example": "ตามหลักนิยม กรมทหารราบยานยนต์ของข้าศึกตั้งรับเป็น 2 ระลอก หน้ากว้าง 6–8 กม. ลึก 5 กม. โดยมีกองพัน ป. สนับสนุนอยู่ด้านหลัง",
+    "examTip": "<strong>แยกให้ออก!</strong> <strong>Doctrinal Template (ขั้นที่ 3)</strong> = รูปขบวนข้าศึกตามหลักนิยมล้วนๆ / <strong>Situation Template (ขั้นที่ 4)</strong> = เอา Doctrinal Template มาวางทาบลงบนภูมิประเทศจริง (MCOO)",
+    "speech": "ไอ พี บี ขั้นที่สาม ประเมินค่าภัยคุกคาม ศึกษาหลักนิยมและการจัดหน่วยของข้าศึก เพื่อสร้างแบบแผนตามหลักนิยม ด็อกทรินอล เทมเพลต และกำหนดเป้าหมายที่มีค่าสูงครับ",
+    "code": "#44"
+  },
+  {
+    "id": 45,
+    "parent": 40,
+    "level": 2,
+    "side": "right",
+    "icon": "🎯",
+    "stepColor": "#ca8a04",
+    "shortTitle": "เป้าหมายที่มีค่าสูง (HVT 13 ประเภท) vs HPT",
+    "subLabel": "13 ประเภทตามหลักนิยม • คัดเป็น HPT ในวาดภาพการรบ",
+    "breadcrumb": [
+      "บทที่ 6 งานข่าว IPB",
+      "HVT 13 ประเภท vs HPT"
+    ],
+    "summary": [
+      "<strong>HVT (High-Value Target) :</strong> ทรัพยากร/เป้าหมายที่ ผบ.ข้าศึกต้องการอย่างยิ่งเพื่อให้ภารกิจสำเร็จ แบ่งเป็น <strong>13 ประเภท</strong> (เช่น คบ., ยิงสนับสนุน, ปภ., ช., นิวเคลียร์/เคมี, ลาดตระเวน/ข่าว, ส่งกำลังบำรุง, ซ่อมบำรุง, ขนส่ง, สื่อสาร ฯลฯ)",
+      "<strong>HPT (High-Payoff Target) :</strong> เป้าหมายที่คัดเลือกมาจาก HVT ระหว่างการวาดภาพการรบ ซึ่ง<strong>หากฝ่ายเราทำลายหรือลิดรอนได้ จะสร้างความได้เปรียบอย่างสูงต่อความสำเร็จของฝ่ายเรา</strong>"
+    ],
+    "example": "กองพัน ป. ข้าศึกเป็น HVT ประเภทการยิงสนับสนุน และเมื่อวาดภาพการรบพบว่า ป. ข้าศึกชุดนี้ยิงข่มจุดข้ามลำน้ำของเราได้ จึงยกระดับเป็น HPT ลำดับที่ 1",
+    "examTip": "<strong>ออกสอบบ่อย!</strong> จำนวนประเภทของ HVT คือ <strong>13 ประเภท</strong> และความต่างระหว่าง <strong>HVT</strong> (สำคัญต่อข้าศึก) กับ <strong>HPT</strong> (คุ้มค่าสูงสุดที่ฝ่ายเราต้องทำลาย)",
+    "speech": "เป้าหมายที่มีค่าสูง เอช วี ที มีสิบสามประเภทตามสายงานหลักนิยมของข้าศึก และเมื่อนำมาคัดเลือกในระหว่างการวาดภาพการรบว่าทำลายแล้วคุ้มค่าที่สุด จะกลายเป็นเป้าหมายคุ้มค่าสูง เอช พี ที ครับ",
+    "code": "#45"
+  },
+  {
+    "id": 46,
+    "parent": 40,
+    "level": 2,
+    "side": "right",
+    "icon": "4️⃣",
+    "stepColor": "#ca8a04",
+    "shortTitle": "IPB ขั้น 4 : เลือก หป. ภัยคุกคาม (NAI / TAI → DST)",
+    "subLabel": "Situation Template • Event Template/Matrix • NAI vs TAI",
+    "breadcrumb": [
+      "บทที่ 6 งานข่าว IPB",
+      "IPB ขั้น 4 NAI / TAI → DST"
+    ],
+    "summary": [
+      "<strong>นำ Doctrinal Template มาทาบลงบน MCOO :</strong> ปรับรูปขบวนข้าศึกให้เข้ากับภูมิประเทศจริง ได้ผลผลิตเป็น <strong>แบบแผนสถานการณ์ (Situation Template)</strong> ของแต่ละ หป. ข้าศึก (เป็นไปได้มากสุด & อันตรายสุด)",
+      "<strong>กำหนด NAI (Named Area of Interest) :</strong> พื้นที่สนใจกำหนด ใช้<strong>เฝ้าตรวจหาข่าว (งานของ สธ.2)</strong> เพื่อยืนยันว่าข้าศึกเลือกใช้ หป. ใด",
+      "<strong>กำหนด TAI (Target Area of Interest) :</strong> พื้นที่สนใจเป้าหมาย ใช้<strong>โจมตี/ลิดรอนกำลังข้าศึก (งานของ สธ.3)</strong> เมื่อข้าศึกเคลื่อนผ่าน",
+      "<strong>ผลผลิตขั้นสุดท้าย :</strong> <strong>Event Template & Event Matrix</strong> ซึ่งนำไปรวมกับ Synchronization Matrix เพื่อสร้าง <strong>แผ่นภาพตกลงใจ (DST)</strong>"
+    ],
+    "example": "เฝ้าตรวจทางแยก (NAI 1) ด้วยหมวด ลว. หากเห็นรถถังข้าศึกเลี้ยวซ้ายเข้าสู่หุบเขา (TAI 1) สธ.3 จะสั่งระดมยิงปืนใหญ่ทำลายใน TAI 1 ทันที",
+    "examTip": "<strong>ออกสอบทุกสนาม!</strong> แยกให้ออก: <strong>NAI = เฝ้าตรวจหาข่าว (สธ.2)</strong> / <strong>TAI = โจมตีทำลายเป้าหมาย (สธ.3)</strong> และจำผลผลิตขั้นที่ 4: Situation Template + Event Template/Matrix → DST",
+    "speech": "ไอ พี บี ขั้นที่สี่ นำแบบแผนตามหลักนิยมมาทาบลงบน เอ็ม ซี โอ โอ ได้แบบแผนสถานการณ์ กำหนดพื้นที่สนใจกำหนด เอ็น เอ ไอ เพื่อหาข่าว และพื้นที่สนใจเป้าหมาย ที เอ ไอ เพื่อโจมตีทำลาย สู่แผ่นภาพตกลงใจครับ",
+    "code": "#46"
   }
-};
+];
 
-function selectMindmapNode(id) {
-  const data = mindmapData[id] || mindmapData["0"];
-  document.querySelectorAll(".mm-node").forEach(n => n.classList.toggle("selected", n.getAttribute("data-node") === id));
-  document.querySelectorAll(".mm-pill").forEach(p => p.classList.toggle("active", p.dataset.ch === id));
+const nodeById = {};
+const childrenMap = {};
+NODES.forEach(n => {
+  nodeById[n.id] = n;
+  if (!childrenMap[n.id]) childrenMap[n.id] = [];
+  if (n.parent !== null) {
+    if (!childrenMap[n.parent]) childrenMap[n.parent] = [];
+    childrenMap[n.parent].push(n.id);
+  }
+});
 
-  document.getElementById("mmBadge").textContent = data.badge;
-  document.getElementById("mmBadge").style.background = data.color;
-  document.getElementById("mmTitle").textContent = data.title;
-  document.getElementById("mmList").innerHTML = data.points.map(pt => `<li>${pt}</li>`).join("");
-  document.getElementById("mmTip").innerHTML = `<strong>💡 จุดเน้นออกสอบ:</strong> ${data.tip}`;
-  document.getElementById("mmSubs").innerHTML = data.subs.map(s =>
-    `<button type="button" class="subnode-chip" onclick="selectMindmapNode('${s.id}')">${s.label}</button>`
-  ).join("");
+NODES.forEach(n => {
+  if (n.level === 0) {
+    n.side = "center";
+  } else if (!n.side) {
+    let curr = n;
+    while (curr && curr.parent && curr.level > 1) {
+      curr = nodeById[curr.parent];
+    }
+    n.side = (curr && curr.side) ? curr.side : "right";
+  }
+});
+
+let activeNodeId = 1;
+let activeSide = "center";
+let expandedByLevel = {};
+let visitedSet = new Set([1]);
+try {
+  const saved = safeGetJSON(STORAGE_KEY, []);
+  if (Array.isArray(saved)) saved.forEach(id => { if (nodeById[id]) visitedSet.add(id); });
+} catch (e) {}
+
+function saveVisited() {
+  try {
+    safeSetJSON(STORAGE_KEY, Array.from(visitedSet));
+  } catch (e) {}
 }
 
-document.querySelectorAll(".mm-node").forEach(node => {
-  node.addEventListener("click", () => selectMindmapNode(node.getAttribute("data-node")));
-  node.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      selectMindmapNode(node.getAttribute("data-node"));
+// ================= ULTRA-SMOOTH BILATERAL TREE RENDERER (840ms) =================
+let prevPositions = {};
+let animFrameId = null;
+let scrollAnimId = null;
+let currentZoom = 1.0;
+
+function easeOutExpoSmooth(t) {
+  return t >= 1 ? 1 : 1 - Math.pow(1 - t, 4.2);
+}
+
+function getBrightLineColor(hex) {
+  const map = {
+    "#2563eb": "#60a5fa",
+    "#3b82f6": "#93c5fd",
+    "#059669": "#34d399",
+    "#10b981": "#6ee7b7",
+    "#d97706": "#fbbf24",
+    "#dc2626": "#f87171",
+    "#7c3aed": "#c084fc",
+    "#ca8a04": "#fde047"
+  };
+  return map[hex] || "#fbbf24";
+}
+
+function smoothScrollViewport(vp, targetLeft, targetTop, duration = 840) {
+  if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+  const startLeft = vp.scrollLeft;
+  const startTop = vp.scrollTop;
+  const startTime = performance.now();
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    const e = easeOutExpoSmooth(p);
+    vp.scrollLeft = startLeft + (targetLeft - startLeft) * e;
+    vp.scrollTop = startTop + (targetTop - startTop) * e;
+    if (p < 1) scrollAnimId = requestAnimationFrame(tick);
+  }
+  scrollAnimId = requestAnimationFrame(tick);
+}
+
+function renderMindMap(autoCenter = false) {
+  const nodesLayer = document.getElementById("mapNodesLayer");
+  const svg = document.getElementById("mapSvg");
+  const stage = document.getElementById("mapStage");
+  const zoomWrap = document.getElementById("mapZoomWrapper");
+  if (!nodesLayer || !svg || !stage || !zoomWrap) return;
+
+  const visibleNodes = [nodeById[1]];
+  const rootKids = childrenMap[1] || [];
+  const leftL1Ids = rootKids.filter(id => nodeById[id].side === "left");
+  const rightL1Ids = rootKids.filter(id => nodeById[id].side === "right");
+
+  function collectBranch(nodeId) {
+    const node = nodeById[nodeId];
+    visibleNodes.push(node);
+    const kids = childrenMap[nodeId] || [];
+    if (kids.length > 0 && expandedByLevel[node.level] === nodeId) {
+      kids.forEach(kidId => collectBranch(kidId));
     }
+  }
+  leftL1Ids.forEach(id => collectBranch(id));
+  rightL1Ids.forEach(id => collectBranch(id));
+
+  const colWidth = 274;
+  const nodeW = 230;
+  const rootW = 256;
+  const branchGap = 44;
+  const rightOffset = rootW + branchGap;
+  const vGap = 15;
+  const sidePad = 48;
+
+  const memoHeight = {};
+  const getNodeBoxHeight = (n) => (n.level === 0 ? 124 : n.level === 1 ? 82 : 76);
+
+  function calcSubtreeHeight(nodeId) {
+    const node = nodeById[nodeId];
+    const kids = (expandedByLevel[node.level] === nodeId) ? (childrenMap[nodeId] || []) : [];
+    const ownH = getNodeBoxHeight(node);
+    if (kids.length === 0) return (memoHeight[nodeId] = ownH);
+    let sumKids = 0;
+    kids.forEach((kidId, idx) => {
+      sumKids += calcSubtreeHeight(kidId) + (idx > 0 ? vGap : 0);
+    });
+    return (memoHeight[nodeId] = Math.max(ownH, sumKids));
+  }
+
+  leftL1Ids.forEach(id => calcSubtreeHeight(id));
+  rightL1Ids.forEach(id => calcSubtreeHeight(id));
+
+  const leftTotalH = leftL1Ids.reduce((acc, id, i) => acc + memoHeight[id] + (i > 0 ? vGap : 0), 0);
+  const rightTotalH = rightL1Ids.reduce((acc, id, i) => acc + memoHeight[id] + (i > 0 ? vGap : 0), 0);
+  const rootOwnH = getNodeBoxHeight(nodeById[1]);
+  const totalTreeH = Math.max(580, Math.max(rootOwnH, leftTotalH, rightTotalH) + 84);
+
+  const visibleLeftNodes = visibleNodes.filter(n => n.side === "left");
+  const visibleRightNodes = visibleNodes.filter(n => n.side === "right");
+  const maxLeftDepth = visibleLeftNodes.length ? Math.max(...visibleLeftNodes.map(n => n.level)) : 1;
+  const maxRightDepth = visibleRightNodes.length ? Math.max(...visibleRightNodes.map(n => n.level)) : 1;
+
+  const rootX = sidePad + maxLeftDepth * colWidth;
+  const stageW = Math.max(
+    940,
+    rootX + rightOffset + Math.max(0, maxRightDepth - 1) * colWidth + nodeW + sidePad
+  );
+
+  const targetPositions = {};
+  targetPositions[1] = {
+    x: rootX,
+    y: (totalTreeH - rootOwnH) / 2,
+    w: rootW,
+    h: rootOwnH
+  };
+
+  function assignBranchPos(nodeId, topY) {
+    const node = nodeById[nodeId];
+    const subH = memoHeight[nodeId];
+    const ownH = getNodeBoxHeight(node);
+    const x = (node.side === "left")
+      ? (rootX - node.level * colWidth)
+      : (rootX + rightOffset + (node.level - 1) * colWidth);
+
+    targetPositions[nodeId] = {
+      x,
+      y: topY + (subH - ownH) / 2,
+      w: nodeW,
+      h: ownH
+    };
+
+    const kids = (expandedByLevel[node.level] === nodeId) ? (childrenMap[nodeId] || []) : [];
+    if (kids.length > 0) {
+      const totalKidsH = kids.reduce((acc, k, i) => acc + memoHeight[k] + (i > 0 ? vGap : 0), 0);
+      let cursorY = topY + (subH - totalKidsH) / 2;
+      kids.forEach(kidId => {
+        assignBranchPos(kidId, cursorY);
+        cursorY += memoHeight[kidId] + vGap;
+      });
+    }
+  }
+
+  let leftCursorY = (totalTreeH - leftTotalH) / 2;
+  leftL1Ids.forEach(id => {
+    assignBranchPos(id, leftCursorY);
+    leftCursorY += memoHeight[id] + vGap;
   });
+
+  let rightCursorY = (totalTreeH - rightTotalH) / 2;
+  rightL1Ids.forEach(id => {
+    assignBranchPos(id, rightCursorY);
+    rightCursorY += memoHeight[id] + vGap;
+  });
+
+  stage.style.width = stageW + "px";
+  stage.style.height = totalTreeH + "px";
+  zoomWrap.style.width = (stageW * currentZoom) + "px";
+  zoomWrap.style.height = (totalTreeH * currentZoom) + "px";
+  svg.setAttribute("width", stageW);
+  svg.setAttribute("height", totalTreeH);
+
+  const isFirstRender = Object.keys(prevPositions).length === 0;
+  let newSiblingIndex = 0;
+  const startStates = {};
+
+  nodesLayer.innerHTML = visibleNodes.map(node => {
+    const pos = targetPositions[node.id];
+    const kids = childrenMap[node.id] || [];
+    const isExpanded = expandedByLevel[node.level] === node.id;
+    const isActive = node.id === activeNodeId;
+    const isVisited = visitedSet.has(node.id);
+    const arrowHint = node.side === "left" ? "◀" : "▶";
+    const branchTag = (kids.length > 0 && node.level > 0)
+      ? `<span class="node-branch-pill">${isExpanded ? "▼ เปิดอยู่" : arrowHint + " +" + kids.length + " กิ่ง"}</span>`
+      : "";
+    const borderSideProp = node.side === "left" ? "border-right-color" : "border-left-color";
+    const borderStyle = (node.level >= 2 && !isActive) ? `${borderSideProp}: ${node.stepColor || BOOK_ACCENT};` : "";
+
+    const existed = !!prevPositions[node.id];
+    if (isFirstRender || existed) {
+      const sp = existed ? prevPositions[node.id] : pos;
+      startStates[node.id] = { x: sp.x, y: sp.y, opacity: 1, scale: 1, delay: 0 };
+    } else {
+      const parentPos = prevPositions[node.parent] || targetPositions[node.parent] || pos;
+      const offsetDelta = (node.side === "left") ? -24 : 24;
+      startStates[node.id] = {
+        x: parentPos.x + offsetDelta,
+        y: parentPos.y,
+        opacity: 0,
+        scale: 0.91,
+        delay: (newSiblingIndex++) * 65
+      };
+    }
+
+    const st = startStates[node.id];
+    return `
+      <div class="mm-node level-${node.level} side-${node.side} ${isActive ? "is-active" : ""} ${isExpanded ? "is-expanded" : ""}"
+           id="mm-node-${node.id}"
+           style="left:${st.x}px; top:${st.y}px; width:${pos.w}px; min-height:${pos.h}px; opacity:${st.opacity}; transform:scale(${st.scale}); ${borderStyle}"
+           onclick="selectNode(${node.id})">
+        <div class="node-top-row">
+          <span class="node-num">${node.code} ${node.icon}</span>
+          <div>${branchTag}${isVisited ? '<span class="node-read-dot" title="อ่านแล้ว"></span>' : ''}</div>
+        </div>
+        <div class="node-title">${node.shortTitle}</div>
+        <div class="node-sub">${node.subLabel}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("progressChip").textContent = `✅ ศึกษาแล้ว ${visitedSet.size} / ${NODES.length} จุด`;
+
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  const DURATION = 840;
+  const t0 = performance.now();
+  const currentPos = {};
+
+  function renderFrame(now) {
+    let allDone = true;
+    visibleNodes.forEach(node => {
+      const el = document.getElementById(`mm-node-${node.id}`);
+      const st = startStates[node.id];
+      const tp = targetPositions[node.id];
+      const elapsed = Math.max(0, now - t0 - st.delay);
+      const rawT = isFirstRender ? 1 : Math.min(1, elapsed / DURATION);
+      if (rawT < 1) allDone = false;
+
+      const e = easeOutExpoSmooth(rawT);
+      const cx = st.x + (tp.x - st.x) * e;
+      const cy = st.y + (tp.y - st.y) * e;
+      const op = st.opacity + (1 - st.opacity) * Math.min(1, e * 1.25);
+      const sc = st.scale + (1 - st.scale) * e;
+
+      currentPos[node.id] = { x: cx, y: cy, w: tp.w, h: tp.h };
+      if (el) {
+        el.style.left = cx + "px";
+        el.style.top = cy + "px";
+        el.style.opacity = op.toFixed(3);
+        el.style.transform = sc < 0.999 ? `scale(${sc.toFixed(3)})` : "";
+      }
+    });
+
+    let pathsHtml = "";
+    visibleNodes.forEach(node => {
+      if (node.parent && currentPos[node.parent] && currentPos[node.id]) {
+        const p = currentPos[node.parent];
+        const c = currentPos[node.id];
+        let x1, y1, x2, y2;
+        if (node.side === "left") {
+          x1 = p.x;
+          y1 = p.y + p.h / 2;
+          x2 = c.x + c.w;
+          y2 = c.y + c.h / 2;
+        } else {
+          x1 = p.x + p.w;
+          y1 = p.y + p.h / 2;
+          x2 = c.x;
+          y2 = c.y + c.h / 2;
+        }
+        const midX = (x1 + x2) / 2;
+        const isHighlighted = (node.id === activeNodeId || expandedByLevel[node.level] === node.id);
+        const strokeColor = isHighlighted ? getBrightLineColor(node.stepColor || BOOK_ACCENT) : BOOK_LINE_MUTED;
+        const strokeWidth = isHighlighted ? 3.2 : 2.0;
+        const opacity = isHighlighted ? 0.98 : 0.62;
+        pathsHtml += `<path d="M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-opacity="${opacity}" stroke-linecap="round" />`;
+      }
+    });
+    svg.innerHTML = pathsHtml;
+
+    if (!allDone) {
+      animFrameId = requestAnimationFrame(renderFrame);
+    } else {
+      prevPositions = { ...targetPositions };
+    }
+  }
+
+  animFrameId = requestAnimationFrame(renderFrame);
+
+  if (autoCenter && targetPositions[activeNodeId]) {
+    const vp = document.getElementById("mapViewport");
+    const pos = targetPositions[activeNodeId];
+    const centerX = (pos.x + pos.w / 2) * currentZoom;
+    const centerY = (pos.y + pos.h / 2) * currentZoom;
+    const targetScrollLeft = Math.max(0, centerX - vp.clientWidth * 0.5);
+    const targetScrollTop = Math.max(0, centerY - vp.clientHeight * 0.5);
+    smoothScrollViewport(vp, targetScrollLeft, targetScrollTop, 850);
+  }
+}
+
+// ================= NODE SELECTION & NAVIGATION =================
+function selectNode(id, shouldScroll = true, allowSpeak = true) {
+  const node = nodeById[id];
+  if (!node) return;
+
+  activeNodeId = id;
+  activeSide = node.side;
+  visitedSet.add(id);
+  saveVisited();
+
+  // Sync quick chapter pills
+  let l1Id = id;
+  let walk = node;
+  while (walk && walk.parent && walk.level > 1) {
+    walk = nodeById[walk.parent];
+    if (walk) l1Id = walk.id;
+  }
+  document.querySelectorAll(".mm-pill").forEach(p => {
+    p.classList.toggle("active", parseInt(p.dataset.nodeJump, 10) === (node.level === 0 ? 1 : l1Id));
+  });
+
+  const newExpanded = {};
+  if (node.level > 0) {
+    let curr = node;
+    while (curr && curr.parent && curr.level > 1) {
+      const parentNode = nodeById[curr.parent];
+      if (parentNode) newExpanded[parentNode.level] = parentNode.id;
+      curr = parentNode;
+    }
+    if ((childrenMap[node.id] || []).length > 0) {
+      newExpanded[node.level] = node.id;
+    }
+  }
+  expandedByLevel = newExpanded;
+
+  renderMindMap(shouldScroll);
+  updateDetailPanel(node);
+
+  if (allowSpeak && autoSpeakEnabled) {
+    speakCurrentNode();
+  } else if (isSpeaking) {
+    stopSpeech();
+  }
+}
+
+function updateDetailPanel(node) {
+  document.getElementById("detailSeq").textContent = `${node.code} / ${String(NODES.length).padStart(2, "0")}`;
+  const sideLabel = node.side === "left" ? "◀ กิ่งฝั่งซ้าย" : node.side === "right" ? "▶ กิ่งฝั่งขวา" : "🧭 ศูนย์กลางตำรา";
+  document.getElementById("detailSideTag").textContent = sideLabel;
+  document.getElementById("detailBreadcrumb").textContent = (node.breadcrumb || [node.shortTitle]).join(" › ");
+  document.getElementById("detailTitle").textContent = `${node.icon} ${node.shortTitle}`;
+
+  const summaryEl = document.getElementById("detailSummary");
+  summaryEl.innerHTML = (node.summary || []).map(item => `<li>${item}</li>`).join("");
+
+  document.getElementById("detailExample").innerHTML = node.example || "-";
+  document.getElementById("detailExam").innerHTML = node.examTip || "-";
+  document.getElementById("scriptPreview").textContent = node.speech || "";
+
+  const idx = NODES.findIndex(n => n.id === node.id);
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  btnPrev.disabled = idx <= 0;
+  btnNext.disabled = idx >= NODES.length - 1;
+  btnPrev.textContent = idx > 0 ? `⬅️ ก่อนหน้า (${NODES[idx - 1].code})` : "⬅️ ก่อนหน้า";
+  btnNext.textContent = idx < NODES.length - 1 ? `ถัดไป (${NODES[idx + 1].code}) ➡️` : "จบเล่มแล้ว ✅";
+}
+
+function goStep(delta) {
+  const idx = NODES.findIndex(n => n.id === activeNodeId);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < NODES.length) {
+    selectNode(NODES[nextIdx].id, true, true);
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  const idxModal = document.getElementById("indexModal");
+  if (idxModal && idxModal.classList.contains("open")) {
+    if (e.key === "Escape") closeIndexModal();
+    return;
+  }
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+  const inMindmap = document.getElementById("tab-mindmap").classList.contains("active");
+  if (!inMindmap) return;
+  if (e.key === "ArrowRight") goStep(1);
+  if (e.key === "ArrowLeft") goStep(-1);
 });
-document.querySelectorAll(".mm-pill").forEach(pill => {
-  pill.addEventListener("click", () => selectMindmapNode(pill.dataset.ch));
-});
-selectMindmapNode("0");
+
+// ================= ZOOM, PAN, PINCH & FULLSCREEN =================
+function applyZoom(newZoom) {
+  currentZoom = Math.min(1.85, Math.max(0.5, Number(newZoom.toFixed(2))));
+  const stage = document.getElementById("mapStage");
+  const zoomWrap = document.getElementById("mapZoomWrapper");
+  stage.style.transform = `scale(${currentZoom})`;
+  stage.style.transformOrigin = "0 0";
+  zoomWrap.style.width = (stage.offsetWidth * currentZoom) + "px";
+  zoomWrap.style.height = (stage.offsetHeight * currentZoom) + "px";
+  document.getElementById("zoomTag").textContent = Math.round(currentZoom * 100) + "%";
+}
+
+function changeZoom(delta) {
+  applyZoom(currentZoom + delta);
+}
+
+function centerOnRoot() {
+  const vp = document.getElementById("mapViewport");
+  const pos = prevPositions[1];
+  if (!vp || !pos) return;
+  const centerX = (pos.x + pos.w / 2) * currentZoom;
+  const centerY = (pos.y + pos.h / 2) * currentZoom;
+  smoothScrollViewport(
+    vp,
+    Math.max(0, centerX - vp.clientWidth * 0.5),
+    Math.max(0, centerY - vp.clientHeight * 0.5),
+    700
+  );
+}
+
+function toggleFullscreen() {
+  const panel = document.getElementById("mapPanel");
+  const btn = document.getElementById("btnFullscreen");
+  panel.classList.toggle("is-fullscreen");
+  const isFull = panel.classList.contains("is-fullscreen");
+  btn.textContent = isFull ? "✕ ย่อกลับ" : "⛶ เต็มจอ";
+  setTimeout(centerOnRoot, 120);
+}
+
+function toggleHowto() {
+  const steps = document.getElementById("howtoSteps");
+  const btn = document.getElementById("howtoToggleBtn");
+  steps.classList.toggle("hidden");
+  btn.textContent = steps.classList.contains("hidden") ? "แสดง" : "ซ่อน";
+}
+
+(function initViewportGestures() {
+  const vp = document.getElementById("mapViewport");
+  if (!vp) return;
+  let isDragging = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+
+  vp.addEventListener("mousedown", (e) => {
+    if (e.target.closest(".mm-node") || e.target.closest(".zoom-controls")) return;
+    isDragging = true;
+    startX = e.pageX - vp.offsetLeft;
+    startY = e.pageY - vp.offsetTop;
+    scrollL = vp.scrollLeft;
+    scrollT = vp.scrollTop;
+  });
+  window.addEventListener("mouseup", () => { isDragging = false; });
+  vp.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - vp.offsetLeft;
+    const y = e.pageY - vp.offsetTop;
+    vp.scrollLeft = scrollL - (x - startX);
+    vp.scrollTop = scrollT - (y - startY);
+  });
+
+  vp.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      applyZoom(currentZoom + delta);
+    }
+  }, { passive: false });
+
+  let initialPinchDist = null;
+  let initialPinchZoom = 1.0;
+  vp.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      initialPinchDist = Math.hypot(dx, dy);
+      initialPinchZoom = currentZoom;
+    }
+  }, { passive: true });
+
+  vp.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && initialPinchDist) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const scaleFactor = dist / initialPinchDist;
+      applyZoom(initialPinchZoom * scaleFactor);
+    }
+  }, { passive: true });
+
+  vp.addEventListener("touchend", () => { initialPinchDist = null; });
+})();
+
+// ================= MODAL INDEX =================
+function openIndexModal() {
+  document.getElementById("indexModal").classList.add("open");
+  document.getElementById("indexSearchInput").value = "";
+  filterIndexModal();
+}
+
+function closeIndexModal() {
+  document.getElementById("indexModal").classList.remove("open");
+}
+
+function filterIndexModal() {
+  const q = (document.getElementById("indexSearchInput").value || "").trim().toLowerCase();
+  const grid = document.getElementById("indexGrid");
+  const filtered = NODES.filter(n => {
+    if (!q) return true;
+    return (
+      n.code.toLowerCase().includes(q) ||
+      n.shortTitle.toLowerCase().includes(q) ||
+      (n.subLabel || "").toLowerCase().includes(q)
+    );
+  });
+
+  grid.innerHTML = filtered.map(n => {
+    const sideBadge = n.side === "left" ? "◀ ซ้าย" : n.side === "right" ? "▶ ขวา" : "🧭 กลาง";
+    return `
+      <div class="idx-item ${n.id === activeNodeId ? "current" : ""}" onclick="closeIndexModal(); selectNode(${n.id}, true, true);">
+        <span class="idx-code">${n.code}</span>
+        <span>${n.icon} ${n.shortTitle}</span>
+        <span class="idx-side">${sideBadge}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+// ================= OFFLINE-READY THAI TTS ENGINE (v3) =================
+const DEFAULT_CLOUD_RATE = 1.4;
+let autoSpeakEnabled = false;
+let isSpeaking = false;
+let availableThaiVoices = [];
+let selectedVoiceURI = "";
+let speechRate = DEFAULT_CLOUD_RATE;
+
+function normalizeMilitaryThaiSpeech(rawText) {
+  if (!rawText) return "";
+  let t = rawText;
+  const replacements = [
+    [/นส\.\s*100-9/g, "หนังสือราชการสนาม หนึ่งร้อย ขีด เก้า"],
+    [/รส\.\s*101-5/g, "ราชการสนาม หนึ่งร้อยเอ็ด ขีด ห้า"],
+    [/สธ\.1/g, "เสนาธิการหนึ่ง"],
+    [/สธ\.2/g, "เสนาธิการสอง"],
+    [/สธ\.3/g, "เสนาธิการสาม"],
+    [/สธ\.4/g, "เสนาธิการสี่"],
+    [/สธ\.5/g, "เสนาธิการห้า"],
+    [/เสธ\./g, "เสนาธิการ"],
+    [/ปช\./g, "ปลัดบัญชี"],
+    [/ฝอ\./g, "ฝ่ายอำนวยการ"],
+    [/ฝสธ\./g, "ฝ่ายเสนาธิการ"],
+    [/ผบ\./g, "ผู้บังคับบัญชา"],
+    [/หป\./g, "หนทางปฏิบัติ"],
+    [/คบ\./g, "การควบคุมบังคับบัญชา"],
+    [/ทก\.ยว\./g, "ที่บังคับการทางยุทธวิธี"],
+    [/ทก\./g, "ที่บังคับการ"],
+    [/ศปย\./g, "ศูนย์ปฏิบัติการยุทธวิธี"],
+    [/นตต\./g, "นายทหารติดต่อ"],
+    [/รปจ\./g, "ระเบียบปฏิบัติประจำ"],
+    [/สสก\./g, "ส่วนสนับสนุนการรบ"],
+    [/สสช\./g, "ส่วนสนับสนุนการช่วยรบ"],
+    [/MDMP/g, "เอ็ม ดี เอ็ม พี"],
+    [/IPB/g, "ไอ พี บี"],
+    [/ADM/g, "เอ ดี เอ็ม"],
+    [/RDSP/g, "อาร์ ดี เอส พี"],
+    [/DDMP/g, "ดี ดี เอ็ม พี"],
+    [/CDMP/g, "ซี ดี เอ็ม พี"],
+    [/QDMP/g, "คิว ดี เอ็ม พี"],
+    [/OCOKA/g, "โอ โค ค่า"],
+    [/MCOO/g, "เอ็ม ซี โอ โอ"],
+    [/CCIR/g, "ซี ซี ไอ อาร์"],
+    [/PIR/g, "พี ไอ อาร์"],
+    [/FFIR/g, "เอฟ เอฟ ไอ อาร์"],
+    [/EEFI/g, "อี อี เอฟ ไอ"],
+    [/OPORD/g, "คำสั่งยุทธการ"],
+    [/OPLAN/g, "แผนยุทธการ"],
+    [/WARNO/g, "คำสั่งเตือน"],
+    [/FRAGO/g, "คำสั่งเป็นส่วนๆ"],
+    [/PMESII-PT/g, "พี เมส ซี พี ที"],
+    [/DST/g, "แผ่นภาพตกลงใจ ดี เอส ที"],
+    [/NAI/g, "พื้นที่สนใจกำหนด เอ็น เอ ไอ"],
+    [/TAI/g, "พื้นที่สนใจเป้าหมาย ที เอ ไอ"],
+    [/HVT/g, "เป้าหมายที่มีค่าสูง"],
+    [/HPT/g, "เป้าหมายคุ้มค่าสูง"]
+  ];
+  replacements.forEach(([regex, spoken]) => {
+    t = t.replace(regex, spoken);
+  });
+  return t;
+}
+
+function populateVoices() {
+  const select = document.getElementById("voiceSelect");
+  const statusEl = document.getElementById("voiceStatus");
+  if (!select || !statusEl) return;
+  if (!("speechSynthesis" in window)) {
+    select.innerHTML = `<option value="">เบราว์เซอร์ไม่รองรับเสียงพูด</option>`;
+    statusEl.className = "voice-status warn";
+    statusEl.textContent = "⚠️ เบราว์เซอร์นี้ไม่รองรับ Web Speech API (อ่านสรุปและดูบทพูดได้ปกติ)";
+    return;
+  }
+
+  const allVoices = window.speechSynthesis.getVoices() || [];
+  availableThaiVoices = allVoices.filter(v => (v.lang || "").toLowerCase().includes("th"));
+
+  if (availableThaiVoices.length > 0) {
+    availableThaiVoices.sort((a, b) => {
+      const aGood = /premwadee|niwat|natural|online|google/i.test(a.name) ? 0 : 1;
+      const bGood = /premwadee|niwat|natural|online|google/i.test(b.name) ? 0 : 1;
+      return aGood - bGood;
+    });
+    select.innerHTML = availableThaiVoices.map((v, idx) =>
+      `<option value="${v.voiceURI}">${idx === 0 ? "⭐ " : ""}${v.name} (${v.localService ? "ออฟไลน์" : "ออนไลน์"})</option>`
+    ).join("");
+    if (!selectedVoiceURI || !availableThaiVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+      selectedVoiceURI = availableThaiVoices[0].voiceURI;
+    }
+    select.value = selectedVoiceURI;
+    statusEl.className = "voice-status ok";
+    statusEl.textContent = `✅ พบเสียงภาษาไทยในเครื่อง ${availableThaiVoices.length} เสียง (รันออฟไลน์ได้ทันที)`;
+  } else {
+    select.innerHTML = `<option value="">เสียงมาตรฐานของระบบ (Offline Default)</option>`;
+    statusEl.className = "voice-status ok";
+    statusEl.textContent = "ℹ️ โหมดออฟไลน์: ใช้เสียงสังเคราะห์มาตรฐานของระบบ (เปิดอ่านบทพูดประกอบได้)";
+  }
+}
+
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+function onVoiceChange() {
+  selectedVoiceURI = document.getElementById("voiceSelect").value;
+}
+
+function onRateChange() {
+  speechRate = parseFloat(document.getElementById("speechRateSelect").value) || DEFAULT_CLOUD_RATE;
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  isSpeaking = false;
+  const btn = document.getElementById("btnSpeakOnce");
+  if (btn) {
+    btn.classList.remove("speaking");
+    btn.textContent = "▶️ ฟังอาจารย์อธิบาย";
+  }
+}
+
+function speakCurrentNode() {
+  if (!("speechSynthesis" in window)) return;
+  if (isSpeaking) {
+    stopSpeech();
+    return;
+  }
+  const node = nodeById[activeNodeId];
+  if (!node) return;
+
+  window.speechSynthesis.cancel();
+  const textToSpeak = normalizeMilitaryThaiSpeech(node.speech || node.shortTitle);
+  const utter = new SpeechSynthesisUtterance(textToSpeak);
+  utter.lang = "th-TH";
+  utter.rate = speechRate;
+  utter.preservesPitch = true;
+
+  const chosenVoice = availableThaiVoices.find(v => v.voiceURI === selectedVoiceURI);
+  if (chosenVoice) utter.voice = chosenVoice;
+
+  const btn = document.getElementById("btnSpeakOnce");
+  utter.onstart = () => {
+    isSpeaking = true;
+    btn.classList.add("speaking");
+    btn.textContent = "⏹️ หยุดเสียงพูด";
+  };
+  utter.onend = () => {
+    isSpeaking = false;
+    btn.classList.remove("speaking");
+    btn.textContent = "▶️ ฟังอาจารย์อธิบาย";
+  };
+  utter.onerror = () => {
+    isSpeaking = false;
+    btn.classList.remove("speaking");
+    btn.textContent = "▶️ ฟังอาจารย์อธิบาย";
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+function toggleAutoSpeak() {
+  autoSpeakEnabled = !autoSpeakEnabled;
+  const btn = document.getElementById("btnAutoSpeak");
+  btn.classList.toggle("active", autoSpeakEnabled);
+  btn.textContent = autoSpeakEnabled ? "🔊 คลิกปุ๊บพูดปั๊บ: เปิด" : "🔇 คลิกปุ๊บพูดปั๊บ: ปิด";
+  if (autoSpeakEnabled) speakCurrentNode();
+  else stopSpeech();
+}
+
+function toggleScriptPreview() {
+  document.getElementById("scriptPreview").classList.toggle("show");
+}
+
+selectNode(1, false, false);
+setTimeout(centerOnRoot, 120);
 
 // ================= TABS =================
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1591,6 +3872,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "mindmap") { renderMindMap(false); setTimeout(centerOnRoot, 80); }
   });
 });
 
@@ -1804,8 +4086,6 @@ document.getElementById("cheatGrid").innerHTML = flashcardsData.map(c => `
 
 renderFlashcard();
 </script>
-<!-- Staff OS Cross-System Search & Live AI Analyst v2.0 -->
-<script src="search-index.js"></script>
 <script src="staff-search.js?v=2.3"></script>
 </body>
 </html>
