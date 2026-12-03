@@ -1,8 +1,9 @@
 /**
- * Staff OS — Cross-System Search & Live AI Analyst v2.0
+ * Staff OS — Cross-System Search & Live AI Analyst v2.1
  * รองรับทั้ง W1 (ตำรา 3 เล่ม: นส. 100-9, รส. 101-5, ร่าง รส. 7 ขั้นตอน)
  * และ W2 (OPS Hub: ops-hub, ops-adm, ops-s2, ops-s3)
- * ปุ่มมุมขวาบน: กรอบแว่นขยายกะทัดรัด (🔍) + ห้องแชต AI วิเคราะห์สดผ่าน Cloudflare Worker
+ * ปุ่มมุมขวาบนแบบที่ 4 (Split Dual-Action Pill): 🔍 ค้นหา | ✨ ใช้ AI ช่วยวิเคราะห์
+ * อัปเดตโมเดลเริ่มต้นเป็น gemini-3.5-flash-lite
  */
 (function () {
   "use strict";
@@ -402,11 +403,11 @@
       if (!data.answer) {
         throw new Error("ไม่ได้รับคำตอบจาก AI Worker");
       }
-      return { answer: data.answer, model: data.model || "gemini-2.5-flash" };
+      return { answer: data.answer, model: data.model || "gemini-3.5-flash-lite" };
     }
 
     // Mode 2: Optional personal Gemini API key direct from browser
-    const model = "gemini-2.5-flash";
+    const model = "gemini-3.5-flash-lite";
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(aiConfig.directApiKey)}`;
     const contextText = payloadContexts.length
       ? payloadContexts.map((c, i) =>
@@ -460,60 +461,141 @@
     const style = document.createElement("style");
     style.id = "sos-v2-styles";
     style.textContent = `
-      /* Compact Magnifying Glass Frame Trigger */
-      .sos-trigger {
-        width: 36px;
-        height: 36px;
-        padding: 0;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.36);
-        background: rgba(255, 255, 255, 0.14);
+      /* Style 4: Split Dual-Action Pill Trigger (ค้นหา | ใช้ AI ช่วยวิเคราะห์) */
+      @keyframes sosLivePulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+        50% { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(52, 211, 153, 0); }
+      }
+      .sos-trigger-group {
+        display: inline-flex;
+        align-items: stretch;
+        border-radius: 999px;
+        border: 1px solid rgba(253, 230, 138, 0.45);
+        background: rgba(15, 23, 42, 0.34);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        flex-shrink: 0;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        font-family: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      }
+      .sos-trigger-group:hover {
+        border-color: rgba(253, 230, 138, 0.82);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(251, 191, 36, 0.2);
+        transform: translateY(-1px);
+      }
+      .sos-trigger-part {
+        appearance: none;
+        -webkit-appearance: none;
+        border: none;
+        margin: 0;
+        background: transparent;
         color: #ffffff;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.2;
+        padding: 6px 11px 6px 12px;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
+        gap: 6px;
         cursor: pointer;
-        position: relative;
-        transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        white-space: nowrap;
+        transition: background 0.16s ease, color 0.16s ease;
+      }
+      .sos-trigger-part:active { transform: scale(0.97); }
+      .sos-trigger-part:focus-visible {
+        outline: 2px solid #fde68a;
+        outline-offset: -2px;
+      }
+      .sos-trigger-part svg {
+        width: 15px;
+        height: 15px;
         flex-shrink: 0;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
-      .sos-trigger:hover {
-        background: rgba(255, 255, 255, 0.25);
-        border-color: rgba(255, 255, 255, 0.72);
-        transform: translateY(-1px);
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+      .sos-part-search {
+        color: #f8fafc;
       }
-      .sos-trigger:active { transform: scale(0.95); }
-      .sos-trigger svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-      .sos-trigger .sos-ai-dot {
-        position: absolute;
-        top: 5px;
-        right: 5px;
-        width: 6px;
-        height: 6px;
+      .sos-part-search:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+      }
+      .sos-trigger-divider {
+        width: 1px;
+        background: rgba(255, 255, 255, 0.22);
+        align-self: stretch;
+        margin: 5px 0;
+        flex-shrink: 0;
+      }
+      .sos-part-ai {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(217, 119, 6, 0.22));
+        color: #fef3c7;
+        padding: 6px 13px 6px 11px;
+      }
+      .sos-part-ai:hover {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #0f172a;
+      }
+      .sos-part-ai svg {
+        fill: currentColor;
+        stroke: none;
+        width: 14px;
+        height: 14px;
+      }
+      .sos-ai-live-dot {
+        width: 7px;
+        height: 7px;
         border-radius: 999px;
         background: #34d399;
-        box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.55);
+        box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.45);
+        flex-shrink: 0;
+        animation: sosLivePulse 2.4s ease-in-out infinite;
+      }
+      .sos-part-ai:hover .sos-ai-live-dot {
+        background: #065f46;
+        box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+      }
+      .sos-ai-label-short { display: none; }
+      .sos-kbd-hint {
+        font-size: 0.66rem;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.82);
+        margin-left: 1px;
       }
 
       /* Floating fallback for W2 or pages without .header-actions */
-      .sos-trigger.sos-trigger-floating {
+      .sos-trigger-group.sos-trigger-floating {
         position: fixed;
         top: 14px;
         right: 16px;
         z-index: 9990;
-        width: 40px;
-        height: 40px;
-        background: rgba(15, 23, 42, 0.86);
-        border: 1.5px solid rgba(148, 163, 184, 0.45);
-        color: #f8fafc;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);
+        background: rgba(15, 23, 42, 0.92);
+        border: 1.5px solid rgba(251, 191, 36, 0.55);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.42);
       }
-      .sos-trigger.sos-trigger-floating:hover {
+      .sos-trigger-group.sos-trigger-floating:hover {
         background: #0f172a;
-        border-color: #38bdf8;
+        border-color: #fbbf24;
+      }
+
+      @media (max-width: 760px) {
+        .sos-kbd-hint { display: none; }
+      }
+      @media (max-width: 520px) {
+        .sos-trigger-part { font-size: 0.78rem; padding: 5px 9px; gap: 5px; }
+        .sos-ai-label-full { display: none; }
+        .sos-ai-label-short { display: inline; }
+        .sos-trigger-group.sos-trigger-floating { top: 10px; right: 10px; }
       }
 
       /* Jump highlight animation on W1 chapter steps */
@@ -1039,35 +1121,48 @@
       }
 
       @media print {
-        .sos-trigger, .sos-overlay { display: none !important; }
+        .sos-trigger-group, .sos-trigger, .sos-overlay { display: none !important; }
       }
     `;
     document.head.appendChild(style);
   }
 
-  // ==================== BUILD TRIGGER BUTTON (MAGNIFYING GLASS FRAME ONLY) ====================
+  // ==================== BUILD TRIGGER BUTTON (STYLE 4: SPLIT DUAL-ACTION PILL) ====================
   function mountTriggerButton() {
     if (document.getElementById("sos-trigger-btn")) return;
 
-    const btn = document.createElement("button");
-    btn.id = "sos-trigger-btn";
-    btn.type = "button";
-    btn.className = "sos-trigger";
-    btn.setAttribute("aria-label", "ค้นหาข้ามระบบ W1+W2 และถาม AI เสนาธิการ");
-    btn.title = "ค้นหา W1+W2 & ถาม AI วิเคราะห์สด (Ctrl+K)";
-    btn.innerHTML = `
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"></circle>
-        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-      </svg>
-      <span class="sos-ai-dot" title="AI วิเคราะห์สดพร้อมใช้งาน"></span>
+    const group = document.createElement("div");
+    group.id = "sos-trigger-btn";
+    group.className = "sos-trigger-group";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "ค้นหาข้ามระบบ W1+W2 และใช้ AI ช่วยวิเคราะห์");
+    group.innerHTML = `
+      <button type="button" class="sos-trigger-part sos-part-search" id="sosTriggerSearch" title="ค้นหาด่วนข้ามตำรา W1+W2 (Ctrl+K)" aria-label="ค้นหาด่วนข้ามตำรา W1 และ W2">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <span>ค้นหา</span>
+        <span class="sos-kbd-hint">Ctrl+K</span>
+      </button>
+      <span class="sos-trigger-divider" aria-hidden="true"></span>
+      <button type="button" class="sos-trigger-part sos-part-ai" id="sosTriggerAi" title="เปิดห้องแชต AI อาจารย์เสนาธิการช่วยวิเคราะห์สด" aria-label="ใช้ AI ช่วยวิเคราะห์">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.05 2.95L23 18l-2.95 1.05L19 22l-1.05-2.95L15 18l2.95-1.05L19 14z"/>
+        </svg>
+        <span class="sos-ai-label-full">ใช้ AI ช่วยวิเคราะห์</span>
+        <span class="sos-ai-label-short">AI วิเคราะห์</span>
+        <span class="sos-ai-live-dot" title="AI วิเคราะห์สดพร้อมใช้งาน"></span>
+      </button>
     `;
-    btn.addEventListener("click", () => openModal("search"));
+
+    group.querySelector("#sosTriggerSearch").addEventListener("click", () => openModal("search"));
+    group.querySelector("#sosTriggerAi").addEventListener("click", () => openModal("ai"));
 
     // 1. Custom mount point if page defines one
     const customMount = document.getElementById("staff-search-mount");
     if (customMount) {
-      customMount.appendChild(btn);
+      customMount.appendChild(group);
       return;
     }
 
@@ -1079,13 +1174,13 @@
       document.querySelector(".hub-actions");
 
     if (targetContainer) {
-      targetContainer.appendChild(btn);
+      targetContainer.appendChild(group);
       return;
     }
 
-    // 3. Clean top-right fixed magnifying glass frame for any W2 page without standard header-actions
-    btn.classList.add("sos-trigger-floating");
-    document.body.appendChild(btn);
+    // 3. Clean top-right fixed dual-action pill for any W2 page without standard header-actions
+    group.classList.add("sos-trigger-floating");
+    document.body.appendChild(group);
   }
 
   // ==================== BUILD MODAL UI ====================
@@ -1226,7 +1321,7 @@
       try {
         const res = await testAiConnection();
         pingResultEl.style.color = "#059669";
-        pingResultEl.textContent = `✅ เชื่อมต่อสำเร็จ (${res.model || "gemini-2.5-flash"})`;
+        pingResultEl.textContent = `✅ เชื่อมต่อสำเร็จ (${res.model || "gemini-3.5-flash-lite"})`;
       } catch (err) {
         pingResultEl.style.color = "#dc2626";
         pingResultEl.textContent = `❌ ${err.message}`;
