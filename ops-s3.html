@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#991b1b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <title>⚔️ ฝอ.3 ยุทธการ & MDMP • Staff OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #450a0a;
+      --primary: #991b1b;
+      --primary-mid: #b91c1c;
+      --primary-light: #dc2626;
+      --accent: #ef4444;
+      --tint-bg: #fef2f2;
+      --tint-border: #fecaca;
+      --tint-text: #7f1d1d;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+      --shadow-md: 0 4px 12px rgba(15,23,42,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Top Brand Bar */
+    .top-mode-bar {
+      background: var(--slate-900);
+      color: #e2e8f0;
+      padding: 9px 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #f8fafc;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* W2 Sub-Navigation */
+    .w2-subnav {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .w2-subnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .w2-subnav-inner::-webkit-scrollbar { display: none; }
+    .w2-nav-link {
+      text-decoration: none;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .w2-nav-link:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+    .w2-nav-link.active {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--tint-border);
+      font-weight: 700;
+    }
+
+    /* Hero Header */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 32px 20px 42px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hero-left {
+      flex: 1 1 560px;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+    }
+    /* Plain borderless summary meta row (no button boxes) */
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.92);
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .hero-meta-item strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero-meta-item span {
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+    .hero-meta-sep {
+      color: rgba(255,255,255,0.38);
+      user-select: none;
+    }
+
+    /* Right-side Framed Technique / Tip Card */
+    .hero-tip-card {
+      flex: 0 1 400px;
+      min-width: 290px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .hero-tip-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .hero-tip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-tip-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .hero-tip-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .hero-tip-list strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Container & 5-Tab Bar (Clear Framed Clickable Buttons) */
+    .main-wrap {
+      max-width: 1200px;
+      margin: -20px auto 48px;
+      padding: 0 20px;
+    }
+    .tab-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 175px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.07);
+    }
+    .tab-btn:hover {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15,23,42,0.10);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      transform: translateY(-1px);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--tint-bg);
+      color: var(--primary);
+      border: 1px solid var(--tint-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .step-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .step-box h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+    .step-box p, .step-box li {
+      font-size: 14.5px;
+      color: var(--slate-700);
+    }
+    .step-box ul { padding-left: 18px; margin-top: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    /* Interactive Accordion (Field Guide) */
+    .guide-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .guide-head {
+      width: 100%;
+      background: var(--slate-50);
+      border: none;
+      padding: 15px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .guide-head:hover { background: var(--tint-bg); }
+    .guide-head .code-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .guide-body {
+      display: none;
+      padding: 18px 20px;
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
+    }
+    .guide-item.open .guide-body { display: block; }
+    .guide-item.open .guide-head {
+      background: var(--tint-bg);
+      color: var(--primary-dark);
+    }
+
+    .callout-info {
+      background: var(--tint-bg);
+      border-left: 4px solid var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: var(--tint-text);
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: #78350f;
+    }
+
+    /* Forms & Buttons */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--slate-800);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--tint-bg);
+    }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+    .btn-outline:hover { background: var(--tint-bg); }
+    .btn-sm { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+    .output-box {
+      background: var(--slate-900);
+      color: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      font-family: 'Sarabun', monospace;
+      font-size: 15px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      margin-top: 14px;
+      border: 1px solid var(--slate-700);
+    }
+
+    /* Script / Briefing Card */
+    .script-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15px;
+      white-space: pre-line;
+      color: var(--slate-800);
+    }
+
+    /* Download Template Card */
+    .dl-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .dl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--tint-border);
+    }
+    .dl-code {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--tint-bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Calc Sub-box */
+    .calc-card {
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .kpi-pill {
+      background: var(--tint-bg);
+      border: 1px solid var(--tint-border);
+      color: var(--primary-dark);
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .kpi-pill .num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .kpi-pill .lbl { font-size: 13px; color: var(--slate-600); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--slate-500);
+      font-size: 13.5px;
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Bar -->
+  <div class="top-mode-bar">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span>STAFF OS • W2 ศูนย์ปฏิบัติการฝึกฝ่ายอำนวยการ</span>
+    </div>
+  </div>
+
+  <!-- W2 Sub-Navigation -->
+  <nav class="w2-subnav">
+    <div class="w2-subnav-inner">
+      <a href="ops-hub.html" class="w2-nav-link">🏛️ ศูนย์บัญชาการ</a>
+<a href="ops-adm.html" class="w2-nav-link">🧭 ADM ออกแบบ ทบ.</a>
+<a href="ops-s2.html" class="w2-nav-link">🔍 ฝอ.2 การข่าว & IPB</a>
+<a href="ops-s3.html" class="w2-nav-link active">⚔️ ฝอ.3 ยุทธการ & MDMP</a>
+
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">OPERATIONS & MDMP • ฝ่ายอำนวยการยุทธการ (สธ.3)</div>
+        <h1 class="hero-title">⚔️ ห้องปฏิบัติการ ฝอ.3 (ยุทธการ & MDMP)</h1>
+        <p class="hero-sub">ศูนย์ประสานหลักของฝ่ายอำนวยการตลอด MDMP 4 กลุ่มงาน 7 ขั้นตอน และ RDSP พร้อม 3 เครื่องมือคำนวณหน้างาน (กฎ 1/3–2/3, Decision Matrix, Combat Ratio) โพยแถลง 3 เวที และฟอร์ม S3-01–06</p>
+      
+        <div class="hero-meta-line">
+          <div class="hero-meta-item"><strong>7 ขั้นตอน</strong> <span>MDMP & RDSP หลัก</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>3 เครื่องมือ</strong> <span>คำนวณหน้างานสด</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>S3-01–06</strong> <span>ชุดฟอร์มสายยุทธการ</span></div>
+        </div>
+      </div>
+      <aside class="hero-tip-card" aria-label="เทคนิคประจำสายงาน">
+        <div class="hero-tip-title">💡 เทคนิค ฝอ.3 (กฎเหล็ก MDMP 7 ขั้น)</div>
+        <ul class="hero-tip-list">
+          <li>คุมเวลาด้วย <strong>กฎ 1/3 – 2/3</strong> และออก <strong>WARNORD 3 ฉบับ</strong> (หลังขั้น 1, 2, 6)</li>
+          <li>ตรวจทุก หป. ให้ผ่าน <strong>5 ปัจจัย</strong> (เหมาะสม-เป็นไปได้-ยอมรับได้-แตกต่าง-สมบูรณ์)</li>
+          <li>วาดภาพการรบครบวงรอบ <strong>ปฏิบัติ–โต้ตอบ–ต่อต้าน</strong> (Belt / Avenue / Box)</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="s3-t1" onclick="switchTab('s3-t1')">🧭 แผนผัง MDMP 7 ขั้นตอน</button>
+<button class="tab-btn" data-tab="s3-t2" onclick="switchTab('s3-t2')">📋 คู่มือกรอก S3-01–05</button>
+<button class="tab-btn" data-tab="s3-t3" onclick="switchTab('s3-t3')">🧮 3 เครื่องมือคำนวณหน้างาน</button>
+<button class="tab-btn" data-tab="s3-t4" onclick="switchTab('s3-t4')">🎤 โพยแถลง & ตารางวาดภาพการรบ</button>
+<button class="tab-btn" data-tab="s3-t5" onclick="switchTab('s3-t5')">📥 ดาวน์โหลดฟอร์ม ฝอ.3 (.doc)</button>
+
+    </div>
+
+    <div id="s3-t1" class="tab-panel active">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧭 บทบาทหลักของ ฝอ.3 ตลอด MDMP 4 กลุ่มงาน 7 ขั้นตอน & RDSP</div>
+            <span class="pill">นส. 100-9 & (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน</span>
+          </div>
+          <div class="grid-4">
+            <div class="step-box">
+              <span class="step-num">กลุ่มงานที่ 1 (ขั้น 1–2)</span>
+              <h4>รับมอบ & วิเคราะห์ภารกิจ</h4>
+              <ul>
+                <li>ประเมินเวลา <strong>กฎ 1/3 – 2/3</strong></li>
+                <li>ออก <strong>WARNORD 1</strong></li>
+                <li>แยกกิจเฉพาะ–แฝง–สำคัญยิ่ง</li>
+                <li>ร่างภารกิจแถลงใหม่ 5W & เจตนารมณ์ ผบ.</li>
+                <li>แถลงวิเคราะห์ภารกิจ & ออก <strong>WARNORD 2</strong></li>
+              </ul>
+            </div>
+            <div class="step-box">
+              <span class="step-num">กลุ่มงานที่ 2 (ขั้น 3)</span>
+              <h4>พัฒนาหนทางปฏิบัติ (COA Dev)</h4>
+              <ul>
+                <li>คำนวณ <strong>Combat Ratio</strong></li>
+                <li>สร้างแนวความคิดเริ่มต้น</li>
+                <li>จัดกำลัง (วางกำลังต่ำกว่า 2 ระดับ)</li>
+                <li>เขียนข้อความและภาพสังเขป หป.</li>
+                <li>บรรยายสรุปหนทางปฏิบัติ</li>
+              </ul>
+            </div>
+            <div class="step-box">
+              <span class="step-num">กลุ่มงานที่ 3 (ขั้น 4)</span>
+              <h4>วิเคราะห์ หป. (วาดภาพการรบ)</h4>
+              <ul>
+                <li>เลือกวิธี <strong>Belt / Avenue / Box</strong></li>
+                <li>คุมวงรอบ <strong>ปฏิบัติ–โต้ตอบ–ตอบโต้</strong></li>
+                <li>บันทึก Wargaming Worksheet & <strong>Synch Matrix</strong></li>
+                <li>กำหนดจุดตกลงใจ (DP)</li>
+              </ul>
+            </div>
+            <div class="step-box">
+              <span class="step-num">กลุ่มงานที่ 4 (ขั้น 5–7)</span>
+              <h4>เปรียบเทียบ–ตกลงใจ–ออกคำสั่ง</h4>
+              <ul>
+                <li>ทำ Decision Matrix (ตัวเลข / +,0,-)</li>
+                <li>แถลงตกลงใจ & ออก <strong>WARNORD 3</strong></li>
+                <li>จัดทำ <strong>OPORD 5 ข้อ</strong> + ผนวก ค + DST</li>
+                <li>ซักซ้อม (Rehearsal) & รัน <strong>RDSP/FRAGO</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📣 ตารางจังหวะการออกคำสั่งเตือน (WARNORD 1–3) & RDSP</div>
+            <span class="pill">Parallel Planning</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th width="20%">ประเภทคำสั่ง</th>
+                  <th width="24%">จังหวะเวลาที่ออก</th>
+                  <th>สาระสำคัญที่ ฝอ.3 ต้องใส่ให้หน่วยรองเตรียมการทันที</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>WARNORD 1</strong></td>
+                  <td>จบขั้นที่ 1 (รับมอบภารกิจ)</td>
+                  <td>ประเภทการปฏิบัติ, ที่ตั้งทั่วไป, <strong>ตารางเวลา 1/3 – 2/3</strong>, การเคลื่อนย้ายขั้นต้น และคำสั่งลาดตระเวน</td>
+                </tr>
+                <tr>
+                  <td><strong>WARNORD 2</strong></td>
+                  <td>จบขั้นที่ 2 (อนุมัติวิเคราะห์ภารกิจ)</td>
+                  <td><strong>ภารกิจแถลงใหม่ 5W</strong>, <strong>เจตนารมณ์ ผบ.</strong>, แผนผังการจัดกำลังใหม่, CCIR, พื้นที่ปฏิบัติการ (AO) และคำแนะนำเพิ่มเติม</td>
+                </tr>
+                <tr>
+                  <td><strong>WARNORD 3</strong></td>
+                  <td>จบขั้นที่ 6 (ผบ. ตกลงใจเลือก หป.)</td>
+                  <td>หป. ที่ ผบ. ตกลงใจเลือก, เวลา น. (H-Hour) แน่นอน, กิจสำคัญของหน่วยรอง, การเตรียมการซักซ้อม (Rehearsal)</td>
+                </tr>
+                <tr>
+                  <td><strong>FRAGO (ใน RDSP)</strong></td>
+                  <td>ระหว่างปฏิบัติการรบ</td>
+                  <td>สั่งปรับแผนฉับพลัน (Adjustment Decision) หรือสั่งใช้แผนเผชิญเหตุ (Branch) เมื่อสถานการณ์เปลี่ยนไปจากแผนหลัก</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+</div>
+<div id="s3-t2" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 คู่มือกรอกแบบฟอร์มสายยุทธการ (S3-01 – S3-05)</div>
+            <span class="pill">คลิกเปิดดูตัวอย่างและจุดที่อาจารย์มักติง</span>
+          </div>
+
+          <div class="guide-item open">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S3-01</span> การวิเคราะห์กิจ & ภารกิจแถลงใหม่ (5W)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>สูตร 5W:</strong> <strong>ใคร</strong> (หน่วย) + <strong>ทำอะไร</strong> (กริยาทางยุทธวิธี) + <strong>เมื่อใด</strong> (วัน-เวลา น.) + <strong>ที่ไหน</strong> (พิกัด/ที่หมาย) + <strong>เพื่ออะไร</strong> (ความมุ่งหมายเชื่อมโยงหน่วยเหนือ)</p>
+              <div class="callout-warn"><strong>⚠️ จุดที่อาจารย์มักติง:</strong> ใส่ "วิธีการ (How)" ปนลงไปในประโยคภารกิจ หรือลืมระบุ "เพื่ออะไร (Why)" ทำให้หน่วยรองไม่เข้าใจเจตนารมณ์</div>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S3-02</span> เจตนารมณ์ของผู้บังคับบัญชา (Commander's Intent)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>ต้องครบ 3 องค์ประกอบเสมอ:</strong> (1) <strong>ความมุ่งหมาย (Purpose)</strong> เหตุผลกว้างๆ ของภารกิจ, (2) <strong>กิจสำคัญ (Key Tasks)</strong> สิ่งที่ต้องทำสำเร็จเพื่อให้บรรลุความมุ่งหมาย, (3) <strong>ผลลัพธ์สุดท้าย (End State)</strong> สภาพของฝ่ายเรา ข้าศึก และภูมิประเทศเมื่อจบภารกิจ</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S3-03</span> ประมาณการยุทธ์ 5 ข้อ & เกณฑ์พัฒนา หป. (5 ข้อ)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หนทางปฏิบัติที่ดีต้องผ่านเกณฑ์ 5 ข้อ:</strong> 1. เหมาะสม (Suitable) 2. เป็นไปได้ (Feasible) 3. ยอมรับได้ (Acceptable) 4. แตกต่างกันชัดเจน (Distinguishable) 5. สมบูรณ์ครบถ้วน (Complete) — และต้องวางกำลังต่ำกว่าหน่วยตนเอง <strong>2 ระดับ</strong></p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S3-04</span> ตารางประสานสอดคล้อง (Synch Matrix) & ตาราง DST</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการ:</strong> ใช้ <strong>เวลา / ห้วงการรบ</strong> เป็นแกนแนวนอน และใช้ <strong>ระบบการรบ (การข่าว, ดำเนินกลยุทธ์, ยิงสนับสนุน, ช่วยรบ, บังคับบัญชา)</strong> เป็นแกนแนวตั้ง พร้อมผูก DP เข้ากับ NAI และ TAI ในตาราง DST</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S3-05</span> คำสั่งยุทธการ 5 ข้อ (OPORD)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>โครงสร้างมาตรฐาน:</strong> การแบ่งมอบกำลัง → 1. สถานการณ์ → 2. ภารกิจ (5W) → 3. การปฏิบัติ (แนวความคิดการยุทธ์, กิจหน่วยรอง, คำแนะนำในการประสาน) → 4. การช่วยรบ → 5. การบังคับบัญชาและการสื่อสาร</p>
+            </div>
+          </div>
+        </div>
+        
+</div>
+<div id="s3-t3" class="tab-panel">
+
+        <!-- Calculator 1: 1/3 - 2/3 Rule -->
+        <div class="calc-card">
+          <div class="card-header">
+            <div class="card-title">⏱️ เครื่องมือที่ 1 : คำนวณกฎ 1/3 – 2/3 & แจกตารางเวลา 7 ขั้นตอน</div>
+            <span class="pill">สำหรับใส่ใน WARNORD 1</span>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">วัน-เวลารับมอบภารกิจ</label>
+              <input type="datetime-local" id="t_start" class="form-control" value="2026-12-05T08:00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">วัน-เวลา น. (H-Hour ปฏิบัติการ)</label>
+              <input type="datetime-local" id="t_hhour" class="form-control" value="2026-12-06T05:00">
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end; gap:8px;">
+              <button class="btn btn-primary" onclick="calcOneThird()">⏱️ คำนวณเวลา</button>
+              <button class="btn btn-outline" onclick="copyTextById('t_output')">📋 คัดลอก</button>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="kpi-pill"><div class="num" id="kpi_total">21 ชม. 0 นาที</div><div class="lbl">เวลารวมทั้งหมด (Total Time)</div></div>
+            <div class="kpi-pill"><div class="num" id="kpi_hq">7 ชม. 0 นาที</div><div class="lbl">เวลา บก. วางแผน (1/3)</div></div>
+            <div class="kpi-pill"><div class="num" id="kpi_sub">14 ชม. 0 นาที</div><div class="lbl">เวลาหน่วยรองเตรียมการ (2/3)</div></div>
+          </div>
+          <div id="t_output" class="output-box">กดปุ่ม "⏱️ คำนวณเวลา" เพื่อสร้างตารางแบ่งเวลา MDMP 7 ขั้นตอนอัตโนมัติ...</div>
+        </div>
+
+        <!-- Calculator 2: Decision Matrix -->
+        <div class="calc-card">
+          <div class="card-header">
+            <div class="card-title">⚖️ เครื่องมือที่ 2 : ตารางเปรียบเทียบหนทางปฏิบัติ (Decision Matrix)</div>
+            <div style="display:flex; gap:8px;">
+              <button id="dm_mode_w" class="btn btn-primary btn-sm" onclick="setDmMode('weighted')">โหมดถ่วงน้ำหนักคะแนน</button>
+              <button id="dm_mode_s" class="btn btn-outline btn-sm" onclick="setDmMode('sign')">โหมดเครื่องหมาย (+, 0, -)</button>
+            </div>
+          </div>
+          <p style="font-size:14px; color:var(--slate-600); margin-bottom:10px;">กรอกคะแนน (โหมดถ่วงน้ำหนัก: เช่น 1–5 คะแนนสูง=ดี / โหมดเครื่องหมาย: ใส่ 1 แทน +, 0 แทน 0, -1 แทน -)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เกณฑ์ประเมิน (Evaluation Criteria)</th>
+                  <th class="dm-weight-col" width="12%">ค่าน้ำหนัก</th>
+                  <th width="16%">หป. ที่ 1</th>
+                  <th width="16%">หป. ที่ 2</th>
+                  <th width="16%">หป. ที่ 3</th>
+                </tr>
+              </thead>
+              <tbody id="dm_tbody">
+                <tr>
+                  <td><input type="text" class="form-control" value="1. ความรวดเร็วในการยึดที่หมาย"></td>
+                  <td class="dm-weight-col"><input type="number" class="form-control dm-w" value="3" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="4" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="2" oninput="calcDecisionMatrix()"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" value="2. การจู่โจมและการซ่อนพราง"></td>
+                  <td class="dm-weight-col"><input type="number" class="form-control dm-w" value="3" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="2" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="5" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" value="3. ความปลอดภัยและการลดการสูญเสีย"></td>
+                  <td class="dm-weight-col"><input type="number" class="form-control dm-w" value="2" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="4" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="4" oninput="calcDecisionMatrix()"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" value="4. ความง่ายในการควบคุมบังคับบัญชา"></td>
+                  <td class="dm-weight-col"><input type="number" class="form-control dm-w" value="1" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="4" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" value="5. ความต่อเนื่องในการส่งกำลังบำรุง"></td>
+                  <td class="dm-weight-col"><input type="number" class="form-control dm-w" value="1" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="4" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                  <td><input type="number" class="form-control dm-c" value="3" oninput="calcDecisionMatrix()"></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style="background:var(--tint-bg); font-weight:800;">
+                  <td>รวมคะแนนสุทธิ</td>
+                  <td class="dm-weight-col">—</td>
+                  <td id="dm_tot1">29</td>
+                  <td id="dm_tot2">41</td>
+                  <td id="dm_tot3">29</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div id="dm_summary" class="callout-info" style="margin-top:12px; font-weight:700;">
+            สรุปผลเปรียบเทียบ (แบบถ่วงน้ำหนักคะแนน) : อันดับ 1 คือ หป. ที่ 2 (41 คะแนน) > อันดับ 2 คือ หป. ที่ 1 (29 คะแนน) > อันดับ 3 คือ หป. ที่ 3 (29 คะแนน)
+          </div>
+        </div>
+
+        <!-- Calculator 3: Combat Ratio -->
+        <div class="calc-card">
+          <div class="card-header">
+            <div class="card-title">⚔️ เครื่องมือที่ 3 : เทียบอำนาจกำลังรบตามหลักนิยม (Combat Ratio)</div>
+            <span class="pill">นส. 100-9 ตารางอัตราส่วนกำลังรบ</span>
+          </div>
+          <div class="grid-4">
+            <div class="form-group">
+              <label class="form-label">ภารกิจยุทธวิธีของฝ่ายเรา</label>
+              <select id="cr_mission" class="form-control">
+                <option value="3">เข้าตีที่มั่นประณีต (ต้องการ 3 : 1)</option>
+                <option value="2.5">เข้าตีเร่งด่วน (ต้องการ 2.5 : 1)</option>
+                <option value="0.33">ตั้งรับที่มั่นประณีต (ต้องการ 1 : 3)</option>
+                <option value="0.4">ตั้งรับเร่งด่วน (ต้องการ 1 : 2.5)</option>
+                <option value="1">ตีโต้ตอบ / หลีกเลี่ยงแตกหัก (ต้องการ 1 : 1)</option>
+                <option value="0.16">รบหน่วงเวลา (ต้องการ 1 : 6)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">จำนวนหน่วยกำลังรบฝ่ายเรา (เช่น กองร้อย)</label>
+              <input type="number" id="cr_friendly" class="form-control" value="9">
+            </div>
+            <div class="form-group">
+              <label class="form-label">จำนวนหน่วยกำลังรบข้าศึก (เช่น กองร้อย)</label>
+              <input type="number" id="cr_enemy" class="form-control" value="3">
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end;">
+              <button class="btn btn-primary" style="width:100%;" onclick="calcCombatRatio()">⚔️ เทียบอัตราส่วน</button>
+            </div>
+          </div>
+          <div id="cr_output" class="output-box">กดปุ่ม "⚔️ เทียบอัตราส่วน" เพื่อประเมินความสมดุลกำลังรบตามหลักนิยม...</div>
+        </div>
+        
+</div>
+<div id="s3-t4" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎤 โพยสคริปต์แถลงสรุป ฝอ.3 ครบทั้ง 3 เวที</div>
+            <span class="pill">Briefing Playbook</span>
+          </div>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">1. เวทีบรรยายสรุปวิเคราะห์ภารกิจ (Mission Analysis Briefing)</h4>
+          <div class="script-box" id="s3_scr1">"ขออนุญาตท่านผู้บังคับบัญชา กระผม สธ.3 ขอรายงานผลการวิเคราะห์ภารกิจ ดังนี้ครับ
+1. ภารกิจหน่วยเหนือและเจตนารมณ์หน่วยเหนือ: ...
+2. กิจเฉพาะ กิจแฝง และกิจสำคัญยิ่ง: กิจเฉพาะที่ได้รับมอบมี... กิจแฝงที่วิเคราะห์ได้คือ... และกิจสำคัญยิ่งที่เป็นหัวใจของภารกิจคือ...
+3. ข้อเท็จจริงและสมมติฐาน: ...
+4. ข้อจำกัดทางยุทธวิธี: ต้องปฏิบัติ (Must do) คือ... และห้ามปฏิบัติ (Must not do) คือ...
+5. ภารกิจแถลงใหม่ (5W) ที่ขออนุมัติ: '[หน่วย] [ทำอะไร] [เมื่อใด] [ที่ไหน] [เพื่ออะไร]' ครับ"</div>
+          <button class="btn btn-outline btn-sm" style="margin:8px 0 18px;" onclick="copyTextById('s3_scr1')">📋 คัดลอกสคริปต์เวทีที่ 1</button>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">2. เวทีบรรยายสรุปพัฒนาหนทางปฏิบัติ (COA Briefing)</h4>
+          <div class="script-box" id="s3_scr2">"ขออนุญาตครับ สธ.3 ขอเสนอหนทางปฏิบัติของฝ่ายเราจำนวน... หนทาง ซึ่งผ่านเกณฑ์ทั้ง 5 ข้อเรียบร้อยแล้ว ดังนี้ครับ
+• หนทางปฏิบัติที่ 1: ความพยายามหลัก (Main Effort) ใช้กำลัง... เข้าตีผ่านแนวทางเคลื่อนที่ที่... เพื่อยึดที่หมาย... โดยมี ความพยายามสนับสนุน (Supporting Effort) ตรึงข้าศึกบริเวณ... และจัดกำลังหนุนจำนวน...
+• หนทางปฏิบัติที่ 2: ความพยายามหลักอ้อมปีกผ่านแนวทางเคลื่อนที่ที่... เพื่ออาศัยการจู่โจมเข้ายึดที่หมายจากด้านข้าง... ครับ"</div>
+          <button class="btn btn-outline btn-sm" style="margin:8px 0 18px;" onclick="copyTextById('s3_scr2')">📋 คัดลอกสคริปต์เวทีที่ 2</button>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">3. เวทีบรรยายสรุปตกลงใจ (Decision Briefing)</h4>
+          <div class="script-box" id="s3_scr3">"ขออนุญาตครับ จากผลการวาดภาพการรบและเปรียบเทียบในตาราง Decision Matrix ตามเกณฑ์ที่ท่าน ผบ. อนุมัติ ฝ่ายอำนวยการขอสรุปผล ดังนี้ครับ
+1. หนทางปฏิบัติที่ 2 ได้คะแนนรวมสูงสุดเป็นอันดับ 1 เนื่องจากมีความรวดเร็วในการยึดที่หมายและลดความเสี่ยงจากการถูกยิงสกัดกั้น
+2. จุดตกลงใจสำคัญ (DP) ที่กำหนดไว้คือ DP 1 บริเวณ... หากข้าศึกใช้กำลังหนุนตีโต้ตอบ ฝ่ายเราพร้อมใช้แผนเผชิญเหตุ (Branch) ทันที
+3. ฝ่ายอำนวยการขอเสนอแนะให้ท่านผู้บังคับบัญชาตกลงใจเลือก หนทางปฏิบัติที่ 2 เพื่อจัดทำคำสั่งยุทธการต่อไปครับ"</div>
+          <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="copyTextById('s3_scr3')">📋 คัดลอกสคริปต์เวทีที่ 3</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎲 ตารางอ้างอิงระหว่างวาดภาพการรบ (Wargaming Reference)</div>
+            <span class="pill">Action – Reaction – Counteraction</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th width="24%">วิธีวาดภาพการรบ</th>
+                  <th width="42%">ลักษณะการปฏิบัติบนแผนที่</th>
+                  <th width="34%">สถานการณ์ที่เหมาะสมที่สุด</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. ตามแนวกว้าง (Belt)</strong></td>
+                  <td>แบ่งพื้นที่เป็นแนว (เข็มขัด) แล้วเดินหมาก ปฏิบัติ–โต้ตอบ–ตอบโต้ ครบทุกเหตุการณ์ในแนวนั้นก่อนขยับแนวถัดไป</td>
+                  <td>การรบที่แบ่งเป็นขั้นชัดเจน หรือข้าศึกวางกำลังเป็นระลอกลึก</td>
+                </tr>
+                <tr>
+                  <td><strong>2. ตามแนวทางเคลื่อนที่ (Avenue-in-Depth)</strong></td>
+                  <td>เดินหมากเจาะลึกตลอดความลึกทีละแนวทางเคลื่อนที่จนจบภารกิจ แล้วจึงย้อนมาวิเคราะห์แนวทางเคลื่อนที่อื่น</td>
+                  <td>การเข้าตีหรือตั้งรับในพื้นที่ที่มีแนวทางเคลื่อนที่แยกขาดจากกันชัดเจน</td>
+                </tr>
+                <tr>
+                  <td><strong>3. เฉพาะพื้นที่สำคัญ (Box)</strong></td>
+                  <td>คัดเลือกเฉพาะพื้นที่วิกฤตหรือจุดแตกหัก (เช่น จุดข้ามลำน้ำ, ที่หมายสำคัญ) มาจำลองยุทธ์อย่างละเอียด</td>
+                  <td><strong>สถานการณ์เวลาจำกัดมาก</strong> หรือการวางแผนอย่างเร่งด่วน (QDMP)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+</div>
+<div id="s3-t5" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚡ ห้องร่างด่วน: ภารกิจแถลงใหม่ 5W & เจตนารมณ์ ผบ.</div>
+            <span class="pill">ส่งออกเป็นไฟล์ Word (.doc) ได้ทันที</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="form-group"><label class="form-label">ใคร (Who - หน่วยปฏิบัติ)</label><input type="text" id="s3_who" class="form-control" placeholder="เช่น พัน.ร.15"></div>
+              <div class="form-group"><label class="form-label">ทำอะไร (What - กริยาทางยุทธวิธี)</label><input type="text" id="s3_what" class="form-control" placeholder="เช่น เข้าตีเพื่อยึดเนิน 245"></div>
+              <div class="form-group"><label class="form-label">เมื่อใด (When - วัน-เวลา น.)</label><input type="text" id="s3_when" class="form-control" placeholder="เช่น ตั้งแต่ 050600 ธ.ค. 69"></div>
+              <div class="form-group"><label class="form-label">ที่ไหน (Where - พิกัด/ที่หมาย)</label><input type="text" id="s3_where" class="form-control" placeholder="เช่น บริเวณพิกัด QH 452819"></div>
+              <div class="form-group"><label class="form-label">เพื่ออะไร (Why - ความมุ่งหมาย)</label><input type="text" id="s3_why" class="form-control" placeholder="เช่น เพื่อเปิดเส้นทางเคลื่อนที่หลักให้แก่ กรม ร.15"></div>
+            </div>
+            <div>
+              <div class="form-group"><label class="form-label">เจตนารมณ์ ผบ. : ความมุ่งหมาย (Purpose)</label><textarea id="s3_purp" class="form-control" placeholder="ระบุความมุ่งหมาย..."></textarea></div>
+              <div class="form-group"><label class="form-label">เจตนารมณ์ ผบ. : กิจสำคัญ (Key Tasks)</label><textarea id="s3_keyt" class="form-control" placeholder="ระบุกิจสำคัญ..."></textarea></div>
+              <div class="form-group"><label class="form-label">เจตนารมณ์ ผบ. : ผลลัพธ์สุดท้าย (End State)</label><textarea id="s3_ends" class="form-control" placeholder="ระบุผลลัพธ์สุดท้าย..."></textarea></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="generateS3QuickOrder()">⚡ สร้างร่างภารกิจ 5W & เจตนารมณ์ ผบ.</button>
+            <button class="btn btn-outline" onclick="copyTextById('s3_quick_out')">📋 คัดลอกข้อความ</button>
+            <button class="btn btn-outline" onclick="downloadS3QuickDoc()">📥 ส่งออก Word (.doc)</button>
+          </div>
+          <div id="s3_quick_out" class="output-box">กรอกข้อมูลด้านบนแล้วกดปุ่มเพื่อสร้างร่างภารกิจแถลงใหม่ 5W และเจตนารมณ์ ผบ....</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📥 คลังดาวน์โหลดแบบฟอร์มมาตรฐาน ฝอ.3 (ฟอนต์ TH SarabunPSK)</div>
+            <span class="pill">ครบชุด S3-01 ถึง S3-06</span>
+          </div>
+          <div class="grid-3">
+            <div class="dl-card">
+              <div><span class="dl-code">S3-01</span><h4 style="margin-top:8px;">แบบวิเคราะห์กิจ & ภารกิจแถลงใหม่ 5W</h4><p style="font-size:14px; color:var(--slate-600);">ตารางแยกกิจเฉพาะ-กิจแฝง-กิจสำคัญยิ่ง และโครงสร้าง 5W</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS3Template('S3-01')">📥 ดาวน์โหลด S3-01.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S3-02</span><h4 style="margin-top:8px;">แบบเจตนารมณ์ของผู้บังคับบัญชา</h4><p style="font-size:14px; color:var(--slate-600);">ใบงานเขียนความมุ่งหมาย กิจสำคัญ และผลลัพธ์สุดท้าย 3 ด้าน</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS3Template('S3-02')">📥 ดาวน์โหลด S3-02.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S3-03</span><h4 style="margin-top:8px;">ประมาณการยุทธ์ 5 ข้อ</h4><p style="font-size:14px; color:var(--slate-600);">แบบฟอร์มประมาณการยุทธ์มาตรฐานตามหลักนิยม รส. 101-5</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS3Template('S3-03')">📥 ดาวน์โหลด S3-03.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S3-04</span><h4 style="margin-top:8px;">ตารางประสานสอดคล้อง & DST</h4><p style="font-size:14px; color:var(--slate-600);">ตารางซิงโครไนซ์การปฏิบัติทุกระบบการรบและจุดตกลงใจ DP</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS3Template('S3-04')">📥 ดาวน์โหลด S3-04.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S3-05</span><h4 style="margin-top:8px;">คำสั่งยุทธการ 5 ข้อ (OPORD)</h4><p style="font-size:14px; color:var(--slate-600);">โครงสร้างคำสั่งยุทธการมาตรฐาน 5 ข้อพร้อมหัวข้อย่อยครบถ้วน</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS3Template('S3-05')">📥 ดาวน์โหลด S3-05.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S3-06</span><h4 style="margin-top:8px;">คำสั่งเตือน (WARNORD) / FRAGO</h4><p style="font-size:14px; color:var(--slate-600);">แบบฟอร์มคำสั่งเตือน 5 ข้อสำหรับออก WARNORD 1–3 และ FRAGO</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS3Template('S3-06')">📥 ดาวน์โหลด S3-06.doc</button>
+            </div>
+          </div>
+        </div>
+        
+</div>
+
+  </main>
+
+  <div id="toast" class="toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
+
+  <footer>
+    <strong>Staff OS (W2 — ศูนย์ฝึกฝ่ายอำนวยการ)</strong> • อ้างอิงหลักนิยม นส. 100-9, รส. 101-5 และ (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร 4 กลุ่มงาน 7 ขั้นตอน
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+    }
+
+    function toggleGuide(btn) {
+      const item = btn.closest('.guide-item');
+      item.classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function copyTextById(elId) {
+      const el = document.getElementById(elId);
+      const txt = el.innerText || el.value;
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('✅ คัดลอกลงคลิปบอร์ดเรียบร้อยแล้ว');
+      });
+    }
+
+    function exportDocFile(filename, titleText, htmlBody) {
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${titleText}</title>
+        <style>
+          @page { size: A4; margin: 2cm; }
+          body { font-family: "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.4; color: #000; }
+          h1, h2, h3 { font-family: "TH SarabunPSK", "Sarabun", sans-serif; font-weight: bold; margin: 6pt 0; }
+          h1 { font-size: 20pt; text-align: center; }
+          h2 { font-size: 18pt; border-bottom: 1pt solid #000; padding-bottom: 2pt; }
+          table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 16pt; }
+          th, td { border: 1pt solid #000; padding: 5pt 7pt; vertical-align: top; }
+          th { background-color: #f0f0f0; font-weight: bold; text-align: center; }
+        </style></head>
+        <body>${htmlBody}</body></html>`;
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
+    }
+
+    
+    // 1) 1/3 - 2/3 Rule Calculator
+    function calcOneThird() {
+      const startVal = document.getElementById('t_start').value;
+      const hVal = document.getElementById('t_hhour').value;
+      if (!startVal || !hVal) {
+        showToast('⚠️ กรุณาระบุวัน-เวลารับภารกิจ และ เวลา น. (H-Hour)');
+        return;
+      }
+      const start = new Date(startVal);
+      const hhour = new Date(hVal);
+      const diffMs = hhour - start;
+      if (diffMs <= 0) {
+        showToast('⚠️ เวลา น. (H-Hour) ต้องอยู่หลังเวลารับภารกิจ');
+        return;
+      }
+      const totalMins = Math.floor(diffMs / 60000);
+      const hqMins = Math.floor(totalMins / 3);
+      const subMins = totalMins - hqMins;
+
+      const fmtDur = (m) => {
+        const hrs = Math.floor(m / 60);
+        const mins = m % 60;
+        return `${hrs} ชม. ${mins} นาที`;
+      };
+      const fmtTime = (dt) => {
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const hh = String(dt.getHours()).padStart(2, '0');
+        const mi = String(dt.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm} เวลา ${hh}${mi}`;
+      };
+
+      document.getElementById('kpi_total').textContent = fmtDur(totalMins);
+      document.getElementById('kpi_hq').textContent = fmtDur(hqMins);
+      document.getElementById('kpi_sub').textContent = fmtDur(subMins);
+
+      const steps = [
+        ['ขั้น 1: รับมอบภารกิจ & ออก WARNORD 1', 0.05],
+        ['ขั้น 2: วิเคราะห์ภารกิจ & แถลงวิเคราะห์ภารกิจ (WARNORD 2)', 0.20],
+        ['ขั้น 3: พัฒนาหนทางปฏิบัติ (COA Dev) & แถลง หป.', 0.20],
+        ['ขั้น 4: วิเคราะห์ หป. (วาดภาพการรบ / Wargaming)', 0.25],
+        ['ขั้น 5–6: เปรียบเทียบ & ตกลงใจเลือก หป. (WARNORD 3)', 0.10],
+        ['ขั้น 7: จัดทำและแจกจ่ายคำสั่งยุทธการ (OPORD)', 0.15],
+        ['เปลี่ยนผ่านสู่การปฏิบัติ / ซักซ้อม (Rehearsal)', 0.05],
+      ];
+
+      let cursor = new Date(start.getTime());
+      let out = `【ตารางแบ่งเวลาตามกฎ 1/3 – 2/3 สำหรับ WARNORD 1】\n`;
+      out += `• เวลารับภารกิจ: ${fmtTime(start)} | เวลา น. (H-Hour): ${fmtTime(hhour)}\n`;
+      out += `• เวลารวมทั้งหมด: ${fmtDur(totalMins)}\n`;
+      out += `• เวลา บก. วางแผน (1/3): ${fmtDur(hqMins)} (ออก OPORD ไม่เกิน ${fmtTime(new Date(start.getTime() + hqMins*60000))})\n`;
+      out += `• เวลาหน่วยรองเตรียมการ (2/3): ${fmtDur(subMins)}\n\n`;
+      out += `--- แผนเวลาปฏิบัติงานของฝ่ายอำนวยการ (1/3) ---\n`;
+
+      steps.forEach(([name, pct]) => {
+        const dur = Math.max(1, Math.round(hqMins * pct));
+        const endStep = new Date(cursor.getTime() + dur * 60000);
+        out += `• ${fmtTime(cursor)} - ${fmtTime(endStep)} (${dur} นาที) : ${name}\n`;
+        cursor = endStep;
+      });
+      document.getElementById('t_output').textContent = out;
+      showToast('⏱️ คำนวณตารางเวลา 1/3 – 2/3 เรียบร้อย');
+    }
+
+    // 2) Decision Matrix Calculator
+    let dmMode = 'weighted';
+    function setDmMode(mode) {
+      dmMode = mode;
+      document.getElementById('dm_mode_w').classList.toggle('btn-primary', mode === 'weighted');
+      document.getElementById('dm_mode_w').classList.toggle('btn-outline', mode !== 'weighted');
+      document.getElementById('dm_mode_s').classList.toggle('btn-primary', mode === 'sign');
+      document.getElementById('dm_mode_s').classList.toggle('btn-outline', mode !== 'sign');
+      document.querySelectorAll('.dm-weight-col').forEach(el => {
+        el.style.display = (mode === 'weighted') ? '' : 'none';
+      });
+      calcDecisionMatrix();
+    }
+
+    function calcDecisionMatrix() {
+      const rows = document.querySelectorAll('#dm_tbody tr');
+      let totals = [0, 0, 0];
+      rows.forEach(tr => {
+        const w = parseFloat(tr.querySelector('.dm-w').value) || 1;
+        const vals = [0, 1, 2].map(i => parseFloat(tr.querySelectorAll('.dm-c')[i].value) || 0);
+        if (dmMode === 'weighted') {
+          totals[0] += w * vals[0];
+          totals[1] += w * vals[1];
+          totals[2] += w * vals[2];
+        } else {
+          // Sign mode: >0 => +1, 0 => 0, <0 => -1
+          vals.forEach((v, idx) => {
+            totals[idx] += (v > 0 ? 1 : (v < 0 ? -1 : 0));
+          });
+        }
+      });
+
+      document.getElementById('dm_tot1').textContent = totals[0];
+      document.getElementById('dm_tot2').textContent = totals[1];
+      document.getElementById('dm_tot3').textContent = totals[2];
+
+      const ranked = [
+        { name: 'หป. ที่ 1', score: totals[0] },
+        { name: 'หป. ที่ 2', score: totals[1] },
+        { name: 'หป. ที่ 3', score: totals[2] }
+      ].sort((a, b) => b.score - a.score);
+
+      const modeLabel = dmMode === 'weighted' ? 'แบบถ่วงน้ำหนักคะแนน (ค่ามาก = ดีกว่า)' : 'แบบเครื่องหมาย (+, 0, -)';
+      document.getElementById('dm_summary').textContent =
+        `สรุปผลเปรียบเทียบ (${modeLabel}) : อันดับ 1 คือ ${ranked[0].name} (${ranked[0].score} คะแนน) > อันดับ 2 คือ ${ranked[1].name} (${ranked[1].score} คะแนน) > อันดับ 3 คือ ${ranked[2].name} (${ranked[2].score} คะแนน)`;
+    }
+
+    // 3) Combat Ratio Calculator
+    function calcCombatRatio() {
+      const reqRatio = parseFloat(document.getElementById('cr_mission').value);
+      const missionLabel = document.getElementById('cr_mission').selectedOptions[0].text;
+      const fr = parseFloat(document.getElementById('cr_friendly').value) || 0;
+      const en = parseFloat(document.getElementById('cr_enemy').value) || 0;
+      if (fr <= 0 || en <= 0) {
+        showToast('⚠️ กรุณาระบุค่ากำลังฝ่ายเราและฝ่ายข้าศึกมากกว่า 0');
+        return;
+      }
+      const actualRatio = fr / en;
+      const status = actualRatio >= reqRatio
+        ? '✅ ผ่านเกณฑ์หลักนิยม (มีอำนาจกำลังรบเพียงพอต่อภารกิจ)'
+        : '⚠️ ต่ำกว่าเกณฑ์หลักนิยม (ควรเพิ่มเติมกำลัง, ใช้การยิงสนับสนุน/จู่โจม หรือเปลี่ยนรูปแบบการรบ)';
+
+      document.getElementById('cr_output').textContent =
+        `【ผลการวิเคราะห์อำนาจกำลังรบเปรียบเทียบ (Combat Ratio)】\n` +
+        `• ภารกิจที่เลือก: ${missionLabel}\n` +
+        `• กำลังฝ่ายเรา : ข้าศึก = ${fr} : ${en}  →  อัตราส่วนจริง = ${actualRatio.toFixed(2)} : 1 (เกณฑ์ขั้นต่ำ ${reqRatio} : 1)\n` +
+        `• สถานะประเมิน: ${status}`;
+    }
+
+    // Tab 5 Quick Drafter & Templates
+    function generateS3QuickOrder() {
+      const who = document.getElementById('s3_who').value || 'พัน.ร.15';
+      const what = document.getElementById('s3_what').value || 'เข้าตีเพื่อยึดเนิน 245';
+      const when = document.getElementById('s3_when').value || 'ตั้งแต่ 050600 ธ.ค. 69';
+      const where = document.getElementById('s3_where').value || 'บริเวณพิกัด QH 452819';
+      const why = document.getElementById('s3_why').value || 'เพื่อเปิดเส้นทางเคลื่อนที่หลักให้แก่ กรม ร.15';
+      const purp = document.getElementById('s3_purp').value || 'สถาปนาการควบคุมเส้นทางหมายเลข 4 อย่างสมบูรณ์';
+      const keyt = document.getElementById('s3_keyt').value || 'ทำลายที่มั่นตั้งรับหน้าของข้าศึกและยึดครองเนิน 245 อย่างรวดเร็ว';
+      const ends = document.getElementById('s3_ends').value || 'ข้าศึกถูกผลักดันพ้นระยะยิงเล็งตรง ฝ่ายเราสถาปนาการตั้งรับรอบตัวบนเนิน 245 พร้อมรับการตีโต้ตอบ';
+
+      const out = `【ร่างภารกิจแถลงใหม่ (5W) & เจตนารมณ์ ผบ. — ${who}】
+1. ภารกิจแถลงใหม่ (Restated Mission):
+   "${who} ${what} ${where} ${when} ${why}"
+
+2. เจตนารมณ์ของผู้บังคับบัญชา (Commander's Intent):
+   • ความมุ่งหมาย (Purpose): ${purp}
+   • กิจสำคัญ (Key Tasks): ${keyt}
+   • ผลลัพธ์สุดท้าย (End State): ${ends}`;
+      document.getElementById('s3_quick_out').textContent = out;
+      showToast('⚡ สร้างร่างภารกิจ 5W และเจตนารมณ์ ผบ. เรียบร้อย');
+    }
+
+    function downloadS3QuickDoc() {
+      const txt = document.getElementById('s3_quick_out').innerText.replace(/\n/g, '<br>');
+      exportDocFile('S3-Mission-Intent.doc', 'ภารกิจแถลงใหม่และเจตนารมณ์ ผบ.', `<h1>ภารกิจแถลงใหม่ (5W) และเจตนารมณ์ของผู้บังคับบัญชา</h1><p>${txt}</p>`);
+    }
+
+    function dlS3Template(code) {
+      const templates = {
+        'S3-01': `<h1>แบบฟอร์ม S3-01 : แบบวิเคราะห์ภารกิจและภารกิจแถลงใหม่ (5W)</h1>
+          <table><tr><th>กิจเฉพาะ (Specified Tasks)</th><th>กิจแฝง (Implied Tasks)</th><th>กิจสำคัญยิ่ง (Essential Tasks)</th></tr>
+          <tr><td><br><br><br><br></td><td></td><td></td></tr></table>
+          <h2>ภารกิจแถลงใหม่ (5W : ใคร - ทำอะไร - เมื่อใด - ที่ไหน - เพื่ออะไร)</h2>
+          <p><br><br><br></p>`,
+        'S3-02': `<h1>แบบฟอร์ม S3-02 : เจตนารมณ์ของผู้บังคับบัญชา (Commander's Intent)</h1>
+          <table><tr><th width="28%">องค์ประกอบ</th><th>รายละเอียด</th></tr>
+          <tr><td>1. ความมุ่งหมาย (Purpose)</td><td><br><br></td></tr>
+          <tr><td>2. กิจสำคัญ (Key Tasks)</td><td><br><br><br></td></tr>
+          <tr><td>3. ผลลัพธ์สุดท้าย (End State)</td><td>ฝ่ายเรา:<br>ข้าศึก:<br>ภูมิประเทศ/พลเรือน:<br><br></td></tr></table>`,
+        'S3-03': `<h1>แบบฟอร์ม S3-03 : ประมาณการยุทธ์ (5 ข้อ ตาม รส. 101-5)</h1>
+          <p><strong>1. ภารกิจ :</strong> ....................................................................................................</p>
+          <p><strong>2. สถานการณ์และหนทางปฏิบัติ :</strong> ก. ลักษณะพื้นที่ ข. ข้าศึก ค. ฝ่ายเรา ง. กำลังเปรียบเทียบ จ. หป. ฝ่ายเรา</p>
+          <p><strong>3. การวิเคราะห์หนทางปฏิบัติฝ่ายเรา (วาดภาพการรบ) :</strong> ..................................................</p>
+          <p><strong>4. การเปรียบเทียบหนทางปฏิบัติ :</strong> ..........................................................................</p>
+          <p><strong>5. ข้อเสนอแนะ :</strong> ....................................................................................................</p>`,
+        'S3-04': `<h1>แบบฟอร์ม S3-04 : ตารางประสานสอดคล้อง (Synchronization Matrix) และ DST</h1>
+          <table><tr><th>ห้วงเวลา / ขั้นตอน</th><th>ห้วงที่ 1</th><th>ห้วงที่ 2</th><th>ห้วงที่ 3</th></tr>
+          <tr><td>การข่าว (ฝอ.2 / NAI)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>การดำเนินกลยุทธ์ (คบ.หลัก / คบ.รอง)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>การยิงสนับสนุน (ป. / ค.)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>การช่วยรบ (ฝอ.1 / ฝอ.4)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>จุดตกลงใจ (Decision Points : DP)</td><td><br><br></td><td></td><td></td></tr></table>`,
+        'S3-05': `<h1>แบบฟอร์ม S3-05 : คำสั่งยุทธการ 5 ข้อ (OPORD)</h1>
+          <p><strong>การแบ่งมอบกำลัง :</strong> .............................................................................................</p>
+          <p><strong>1. สถานการณ์ :</strong> ก. กำลังข้าศึก ข. กำลังฝ่ายเรา ค. หน่วยสมทบและหน่วยแยก</p>
+          <p><strong>2. ภารกิจ :</strong> (5W) ....................................................................................................</p>
+          <p><strong>3. การปฏิบัติ :</strong> ก. แนวความคิดการยุทธ์ ข. กิจของหน่วยดำเนินกลยุทธ์ ค. กิจของหน่วยสนับสนุนการรบ ง. คำแนะนำในการประสาน</p>
+          <p><strong>4. การช่วยรบ :</strong> ก. แนวความคิดในการช่วยรบ ข. ยุทโธปกรณ์และบริการ ค. การส่งกลับและรักษาพยาบาล ง. กำลังพล จ. กิจการพลเรือน</p>
+          <p><strong>5. การบังคับบัญชาและการสื่อสาร :</strong> ก. การบังคับบัญชา ข. การสื่อสาร</p>`,
+        'S3-06': `<h1>แบบฟอร์ม S3-06 : คำสั่งเตือน (WARNORD) / คำสั่งเป็นส่วนๆ (FRAGO)</h1>
+          <p><strong>1. สถานการณ์ :</strong> ....................................................................................................</p>
+          <p><strong>2. ภารกิจ :</strong> ........................................................................................................</p>
+          <p><strong>3. การปฏิบัติ :</strong> ก. แนวความคิดขั้นต้น ข. กิจของหน่วยรอง ค. คำแนะนำในการประสาน (ตารางเวลา 1/3–2/3)</p>
+          <p><strong>4. การช่วยรบ :</strong> ....................................................................................................</p>
+          <p><strong>5. การบังคับบัญชาและการสื่อสาร :</strong> ......................................................................</p>`
+      };
+      exportDocFile(code + '-Template.doc', code, templates[code]);
+    }
+    
+  </script>
+</body>
+</html>

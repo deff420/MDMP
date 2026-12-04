@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#065f46">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <title>🧭 ADM ออกแบบ ทบ. • Staff OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #132a22;
+      --primary: #065f46;
+      --primary-mid: #047857;
+      --primary-light: #059669;
+      --accent: #10b981;
+      --tint-bg: #ecfdf5;
+      --tint-border: #a7f3d0;
+      --tint-text: #064e3b;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+      --shadow-md: 0 4px 12px rgba(15,23,42,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Top Brand Bar */
+    .top-mode-bar {
+      background: var(--slate-900);
+      color: #e2e8f0;
+      padding: 9px 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #f8fafc;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* W2 Sub-Navigation */
+    .w2-subnav {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .w2-subnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .w2-subnav-inner::-webkit-scrollbar { display: none; }
+    .w2-nav-link {
+      text-decoration: none;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .w2-nav-link:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+    .w2-nav-link.active {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--tint-border);
+      font-weight: 700;
+    }
+
+    /* Hero Header */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 32px 20px 42px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hero-left {
+      flex: 1 1 560px;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+    }
+    /* Plain borderless summary meta row (no button boxes) */
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.92);
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .hero-meta-item strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero-meta-item span {
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+    .hero-meta-sep {
+      color: rgba(255,255,255,0.38);
+      user-select: none;
+    }
+
+    /* Right-side Framed Technique / Tip Card */
+    .hero-tip-card {
+      flex: 0 1 400px;
+      min-width: 290px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .hero-tip-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .hero-tip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-tip-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .hero-tip-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .hero-tip-list strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Container & 5-Tab Bar (Clear Framed Clickable Buttons) */
+    .main-wrap {
+      max-width: 1200px;
+      margin: -20px auto 48px;
+      padding: 0 20px;
+    }
+    .tab-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 175px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.07);
+    }
+    .tab-btn:hover {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15,23,42,0.10);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      transform: translateY(-1px);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--tint-bg);
+      color: var(--primary);
+      border: 1px solid var(--tint-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .step-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .step-box h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+    .step-box p, .step-box li {
+      font-size: 14.5px;
+      color: var(--slate-700);
+    }
+    .step-box ul { padding-left: 18px; margin-top: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    /* Interactive Accordion (Field Guide) */
+    .guide-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .guide-head {
+      width: 100%;
+      background: var(--slate-50);
+      border: none;
+      padding: 15px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .guide-head:hover { background: var(--tint-bg); }
+    .guide-head .code-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .guide-body {
+      display: none;
+      padding: 18px 20px;
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
+    }
+    .guide-item.open .guide-body { display: block; }
+    .guide-item.open .guide-head {
+      background: var(--tint-bg);
+      color: var(--primary-dark);
+    }
+
+    .callout-info {
+      background: var(--tint-bg);
+      border-left: 4px solid var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: var(--tint-text);
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: #78350f;
+    }
+
+    /* Forms & Buttons */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--slate-800);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--tint-bg);
+    }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+    .btn-outline:hover { background: var(--tint-bg); }
+    .btn-sm { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+    .output-box {
+      background: var(--slate-900);
+      color: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      font-family: 'Sarabun', monospace;
+      font-size: 15px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      margin-top: 14px;
+      border: 1px solid var(--slate-700);
+    }
+
+    /* Script / Briefing Card */
+    .script-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15px;
+      white-space: pre-line;
+      color: var(--slate-800);
+    }
+
+    /* Download Template Card */
+    .dl-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .dl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--tint-border);
+    }
+    .dl-code {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--tint-bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Calc Sub-box */
+    .calc-card {
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .kpi-pill {
+      background: var(--tint-bg);
+      border: 1px solid var(--tint-border);
+      color: var(--primary-dark);
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .kpi-pill .num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .kpi-pill .lbl { font-size: 13px; color: var(--slate-600); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--slate-500);
+      font-size: 13.5px;
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Bar -->
+  <div class="top-mode-bar">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span>STAFF OS • W2 ศูนย์ปฏิบัติการฝึกฝ่ายอำนวยการ</span>
+    </div>
+  </div>
+
+  <!-- W2 Sub-Navigation -->
+  <nav class="w2-subnav">
+    <div class="w2-subnav-inner">
+      <a href="ops-hub.html" class="w2-nav-link">🏛️ ศูนย์บัญชาการ</a>
+<a href="ops-adm.html" class="w2-nav-link active">🧭 ADM ออกแบบ ทบ.</a>
+<a href="ops-s2.html" class="w2-nav-link">🔍 ฝอ.2 การข่าว & IPB</a>
+<a href="ops-s3.html" class="w2-nav-link">⚔️ ฝอ.3 ยุทธการ & MDMP</a>
+
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">ARMY DESIGN METHODOLOGY • วิธีการออกแบบของกองทัพบก</div>
+        <h1 class="hero-title">🧭 ห้องปฏิบัติการ ADM (การออกแบบทางทหาร)</h1>
+        <p class="hero-sub">เครื่องมือทำความเข้าใจปัญหาซับซ้อนและโครงสร้างไร้รูปแบบ (Ill-structured Problems) เพื่อสร้าง "แนวทางปฏิบัติการ (Operational Approach)" ส่งต่อเข้าสู่กระบวนการ MDMP ของฝ่ายอำนวยการอย่างเป็นระบบ</p>
+      
+        <div class="hero-meta-line">
+          <div class="hero-meta-item"><strong>4 องค์ประกอบ</strong> <span>วงจร ADM หลัก</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>ADM-01–04</strong> <span>ชุดใบงานมาตรฐาน</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>กรณี หน.อร่าม</strong> <span>ตัวอย่างครบชุด</span></div>
+        </div>
+      </div>
+      <aside class="hero-tip-card" aria-label="เทคนิคประจำสายงาน">
+        <div class="hero-tip-title">💡 เทคนิค ADM (จับแก่นก่อนวางแผน)</div>
+        <ul class="hero-tip-list">
+          <li>เทียบ <strong>สภาพปัจจุบัน ↔ สภาพที่พึงประสงค์</strong> ด้วยกรอบ <strong>PMESII-PT</strong></li>
+          <li>ขุดสาเหตุรากเหง้าให้คมก่อนเขียน <strong>Problem Statement</strong></li>
+          <li>กลั่น <strong>แนวทางปฏิบัติการ (Operational Approach)</strong> ส่งเข้า MDMP และกล้า <strong>Reframe</strong> เมื่อเงื่อนไขเปลี่ยน</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="adm-t1" onclick="switchTab('adm-t1')">🧭 วงจร ADM 4 องค์ประกอบ</button>
+<button class="tab-btn" data-tab="adm-t2" onclick="switchTab('adm-t2')">📋 คู่มือกรอก ADM-01–04</button>
+<button class="tab-btn" data-tab="adm-t3" onclick="switchTab('adm-t3')">📂 กรณีศึกษา: หน.อร่าม ต.ลำใหม่</button>
+<button class="tab-btn" data-tab="adm-t4" onclick="switchTab('adm-t4')">🛠️ ห้องร่าง Problem Statement</button>
+<button class="tab-btn" data-tab="adm-t5" onclick="switchTab('adm-t5')">📥 ดาวน์โหลดฟอร์ม ADM (.doc)</button>
+
+    </div>
+
+    <div id="adm-t1" class="tab-panel active">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧭 วิธีการออกแบบของกองทัพบก (Army Design Methodology : ADM)</div>
+            <span class="pill">นส. 100-9 & (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน</span>
+          </div>
+          <p>ADM คือกระบวนการคิดเชิงวิพากษ์และเชิงสร้างสรรค์ของ ผบ. และฝ่ายอำนวยการ เพื่อทำความเข้าใจปัญหาที่มีความซับซ้อน คลุมเครือ และเปลี่ยนแปลงตลอดเวลา <strong>ก่อนหรือควบคู่ไปกับการวางแผนรายละเอียดใน MDMP</strong></p>
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="step-box">
+              <span class="step-num">องค์ประกอบที่ 1</span>
+              <h4>จัดกรอบสภาพแวดล้อม (Framing the OE)</h4>
+              <p>เปรียบเทียบ <strong>สภาพปัจจุบัน (Current OE)</strong> กับ <strong>สภาพที่พึงประสงค์ (Desired OE)</strong> ผ่านตัวแปรปฏิบัติการ PMESII-PT เพื่อมองเห็นระบบความสัมพันธ์ทั้งหมด</p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">องค์ประกอบที่ 2</span>
+              <h4>จัดกรอบปัญหา (Framing the Problem)</h4>
+              <p>ค้นหาสาเหตุรากเหง้า ความตึงเครียด และอุปสรรคที่ขวางกั้นการเปลี่ยนผ่าน แล้วกลั่นกรองออกมาเป็น <strong>คำแถลงปัญหา (Problem Statement)</strong></p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">องค์ประกอบที่ 3</span>
+              <h4>พัฒนาแนวทางปฏิบัติการ (Operational Approach)</h4>
+              <p>วิเคราะห์จุดศูนย์ดุล (COG), จุดอ่อนวิกฤต (CV), กำหนดเส้นปฏิบัติการ (LOO/LOE), จุดแตกหัก (DP) และแบ่งห้วงเวลา (Phasing)</p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">องค์ประกอบที่ 4</span>
+              <h4>ทบทวนกรอบใหม่ (Reframing)</h4>
+              <p>ตั้งสมมติฐานและตัวชี้วัดไว้ตรวจสอบระหว่างรบ หากสภาพแวดล้อมเปลี่ยนไปจากเดิมอย่างมีนัยสำคัญ ต้องกล้าทบทวนกรอบใหม่ทันที</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌉 สะพานเชื่อมผลผลิต ADM → เข้าสู่ MDMP</div>
+            <span class="pill">Integration Bridge</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th width="26%">ผลผลิตจาก ADM</th>
+                  <th width="24%">ส่งเข้าสู่ MDMP ขั้นใด</th>
+                  <th>ฝ่ายอำนวยการนำไปใช้ทำอะไรต่อ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ภาพสภาพแวดล้อม & ความตึงเครียด</strong></td>
+                  <td>ขั้นที่ 1–2 (รับภารกิจ & IPB)</td>
+                  <td><strong>ฝอ.2</strong> ใช้กำหนดขอบเขต AO/AI และทำ IPB เจาะลึกตัวแสดงและเครือข่ายในพื้นที่</td>
+                </tr>
+                <tr>
+                  <td><strong>คำแถลงปัญหา (Problem Statement)</strong></td>
+                  <td>ขั้นที่ 2 (วิเคราะห์ภารกิจ)</td>
+                  <td><strong>ฝอ.3 และทุก ฝอ.</strong> ใช้ตรวจสอบว่ากิจเฉพาะและกิจแฝงที่วิเคราะห์ได้ แก้ตรงจุดรากเหง้าของปัญหาหรือไม่</td>
+                </tr>
+                <tr>
+                  <td><strong>แนวทางปฏิบัติการ (LOO/LOE & COG)</strong></td>
+                  <td>ขั้นที่ 2–3 (เจตนารมณ์ ผบ. & พัฒนา หป.)</td>
+                  <td><strong>ผบ. และ ฝอ.3</strong> ใช้เป็นโครงร่างหลักในการสร้างหนทางปฏิบัติ (COAs) และกำหนดจุดแตกหัก (DP)</td>
+                </tr>
+                <tr>
+                  <td><strong>เกณฑ์ทบทวนกรอบใหม่ (Reframing Criteria)</strong></td>
+                  <td>ขั้นที่ 4–7 & ระหว่างรบ (RDSP)</td>
+                  <td><strong>ฝอ.2 และ ฝอ.3</strong> ผูกเป็น PIR/FFIR และจุดตกลงใจ (Decision Points) ในตาราง DST</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+</div>
+<div id="adm-t2" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 คู่มือกรอกแบบฟอร์มสายงานออกแบบ (Interactive Field Guide)</div>
+            <span class="pill">คลิกแต่ละรายการเพื่อดูวิธีเขียนและจุดที่มักโดนติง</span>
+          </div>
+
+          <div class="guide-item open">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">ADM-01</span> แบบวิเคราะห์สภาพแวดล้อม (Current OE vs Desired OE)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการกรอก:</strong> วิเคราะห์ผ่าน 8 มิติ (PMESII-PT) โดยเขียนให้เห็นความเชื่อมโยงเชิงระบบ ไม่ใช่แค่ลิสต์รายการข้อมูลดิบ</p>
+              <div class="callout-info"><strong>ตัวอย่างการเขียนที่ดี:</strong> "ด้านสังคม/สารสนเทศ (S/I): กลุ่มแกนนำใช้เครือญาติและข่าวลือบิดเบือนสร้างความหวาดระแวงต่อเจ้าหน้าที่ ทำให้ชาวบ้านไม่กล้าให้ข้อมูลข่าวสาร"</div>
+              <div class="callout-warn"><strong>⚠️ จุดที่อาจารย์มักติง:</strong> เขียนเฉพาะปัจจัยทางทหาร (M) จนลืมมิติการเมือง เศรษฐกิจ สังคม และสารสนเทศ ทำให้มองไม่เห็นรากเหง้าของปัญหา</div>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">ADM-02</span> แบบจัดกรอบปัญหา & คำแถลงปัญหา (Problem Statement)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>สูตรการเขียน Problem Statement:</strong> ต้องระบุให้ครบ 4 ส่วน คือ <em>(1) หน่วย/ผู้กระทำ + (2) อุปสรรค/ความตึงเครียดที่ต้องเอาชนะ + (3) การเปลี่ยนผ่านจาก Current OE ไปสู่ Desired OE + (4) เงื่อนไข/กรอบเวลา</em></p>
+              <div class="callout-info"><strong>โครงประโยคมาตรฐาน:</strong> "หน่วย [ชื่อหน่วย] จะต้องเอาชนะ [อุปสรรคหลัก] อย่างไร เพื่อเปลี่ยนผ่านสภาพแวดล้อมจาก [Current OE] ไปสู่ [Desired OE] ภายใน [ห้วงเวลา/เงื่อนไข]"</div>
+              <div class="callout-warn"><strong>⚠️ จุดที่อาจารย์มักติง:</strong> เขียนคำแถลงปัญหาให้กลายเป็น "คำสั่งยุทธการ" หรือใส่คำตอบ/วิธีแก้ลงไปในประโยคปัญหา (เช่น เขียนว่า "จะเข้าตีที่หมาย ก. อย่างไร" ซึ่งแคบเกินไป)</div>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">ADM-03</span> แผนผังแนวทางปฏิบัติการ (COG – CC – CR – CV & LOO/LOE)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการวิเคราะห์จุดศูนย์ดุล (COG):</strong>
+              <br>• <strong>COG (จุดศูนย์ดุล):</strong> แหล่งพลังอำนาจหลัก (ต้องเป็นนามธรรมหรือองค์กร/กำลังหลักที่มีพลังขับเคลื่อน)
+              <br>• <strong>CC (ขีดความสามารถวิกฤต):</strong> สิ่งที่ COG ทำได้ (กริยา)
+              <br>• <strong>CR (ความต้องการวิกฤต):</strong> ปัจจัยที่ COG ขาดไม่ได้เพื่อทำ CC
+              <br>• <strong>CV (จุดอ่อนวิกฤต):</strong> CR ส่วนที่เปราะบางและฝ่ายเราเข้าโจมตี/ลิดรอนได้</p>
+              <div class="callout-warn"><strong>⚠️ จุดที่อาจารย์มักติง:</strong> สลับระหว่าง COG กับ CV หรือกำหนด LOO/LOE ลอยๆ โดยไม่เชื่อมโยงไปสู่การทำลาย CV ของข้าศึกและการบรรลุ Desired OE</div>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">ADM-04</span> บันทึกส่งมอบผลผลิต ADM สู่ MDMP</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>สาระสำคัญ:</strong> แปลงภาษาเชิงออกแบบ (Conceptual) ให้เป็นภาษาทางยุทธวิธี (Detailed Planning) เพื่อให้ ฝอ.1–5 นำไปเริ่มขั้นที่ 1–2 ของ MDMP ได้ทันที</p>
+              <div class="callout-info"><strong>เช็กลิสต์ก่อนส่งมอบ:</strong> มีเจตนารมณ์ ผบ. ขั้นต้น (ความมุ่งหมาย-กิจสำคัญ-ผลลัพธ์สุดท้าย), สมมติฐานสำคัญที่ต้องพิสูจน์ทราบ และ CCIR ขั้นต้นครบถ้วน</div>
+            </div>
+          </div>
+        </div>
+        
+</div>
+<div id="adm-t3" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📂 ตัวอย่างครบชุด: กรณีกลุ่ม ผกร. หน.อร่าม พื้นที่ ต.ลำใหม่ อ.เมือง จว.ยะลา</div>
+            <button class="btn btn-outline btn-sm" onclick="copyTextById('case_aram_text')">📋 คัดลอกกรณีศึกษาทั้งหมด</button>
+          </div>
+          <div id="case_aram_text">
+            <div class="grid-2">
+              <div class="step-box">
+                <span class="step-num">1. สภาพแวดล้อมปัจจุบัน (Current OE)</span>
+                <h4>พื้นที่ ต.ลำใหม่ อ.เมือง จว.ยะลา</h4>
+                <ul>
+                  <li><strong>ภัยคุกคาม:</strong> กลุ่ม ผกร. ระดับปฏิบัติการ (กลุ่ม หน.อร่าม) อาศัยความชำนาญภูมิประเทศสวนยางพาราและป่าเขา เคลื่อนไหวซุ่มโจมตี ลอบวางระเบิด และกดดันแนวร่วมในหมู่บ้าน</li>
+                  <li><strong>มวลชน/สังคม:</strong> ประชาชนบางส่วนหวาดกลัวอิทธิพลกลุ่มก่อเหตุ ไม่กล้าแจ้งเบาะแส และเกิดความระแวงเมื่อเจ้าหน้าที่เข้าตรวจค้น</li>
+                  <li><strong>การประสานงาน:</strong> การบูรณาการข่าวกรองระหว่างหน่วยทหาร ตำรวจ และฝ่ายปกครองในพื้นที่ยังมีช่องว่าง</li>
+                </ul>
+              </div>
+              <div class="step-box">
+                <span class="step-num">2. สภาพแวดล้อมที่พึงประสงค์ (Desired OE)</span>
+                <h4>เป้าหมายสุดท้ายของพื้นที่</h4>
+                <ul>
+                  <li><strong>ความมั่นคง:</strong> เครือข่าย หน.อร่าม ถูกทำลายและจำกัดเสรีการเคลื่อนไหว ไม่สามารถก่อเหตุในพื้นที่ ต.ลำใหม่ ได้</li>
+                  <li><strong>มวลชน/การปกครอง:</strong> ประชาชนเชื่อมั่นและร่วมมือแจ้งเบาะแสกับภาครัฐ ชุดคุ้มครองตำบล (ชคต.) และผู้นำท้องถิ่นเข้มแข็ง</li>
+                  <li><strong>การส่งมอบ:</strong> พื้นที่เข้าสู่สภาวะปกติ สามารถส่งมอบความรับผิดชอบให้ฝ่ายปกครองและตำรวจดูแลได้อย่างยั่งยืน</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-info" style="margin-top:16px;">
+              <strong>3. คำแถลงปัญหา (Problem Statement):</strong><br>
+              "หน่วยเฉพาะกิจในพื้นที่ จะต้องเอาชนะความหวาดระแวงของมวลชน ข้อจำกัดด้านการพิสูจน์ทราบเครือข่ายแนวร่วม และความได้เปรียบด้านภูมิประเทศป่าสวนยางของกลุ่ม หน.อร่าม อย่างไร เพื่อเปลี่ยนผ่านพื้นที่ ต.ลำใหม่ จากสภาวะที่กลุ่ม ผกร. มีเสรีในการซุ่มโจมตีและกดดันประชาชน ไปสู่พื้นที่ปลอดภัยที่เครือข่ายก่อเหตุถูกทำลายและประชาชนร่วมมือกับภาครัฐอย่างยั่งยืน"
+            </div>
+
+            <div class="table-wrap" style="margin-top:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th width="22%">เส้นความพยายาม (LOE)</th>
+                    <th width="26%">ห้วงที่ 1 : ช่วงชิงข่าวสาร & ควบคุมพื้นที่</th>
+                    <th width="26%">ห้วงที่ 2 : กดดัน & ทำลายเครือข่าย</th>
+                    <th width="26%">ห้วงที่ 3 : รักษาเสถียรภาพ & ส่งมอบ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>LOE 1: การข่าวและเฝ้าตรวจ</strong><br>(มุ่งเป้า CV: เครือข่ายส่งกำลังและที่พักพิง)</td>
+                    <td>วางข่ายข่าวกรองประชาชน + บูรณาการฐานข้อมูล 3 ฝ่าย กำหนด NAI รอบ ต.ลำใหม่</td>
+                    <td>ชี้เป้าและติดตามความเคลื่อนไหว หน.อร่าม แบบต่อเนื่อง (Persistent Surveillance)</td>
+                    <td>ส่งมอบฐานข้อมูลข่าวกรองและระบบแจ้งเตือนภัยให้ ชคต. และตำรวจพื้นที่</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LOE 2: ปฏิบัติการทางยุทธวิธี</strong><br>(มุ่งเป้า CV: ขีดความสามารถก่อเหตุ)</td>
+                    <td>ตั้งจุดตรวจ/จุดสกัดไม่ประจำที่ ตัดเส้นทางเชื่อมโยงระหว่างสวนยางกับหมู่บ้าน</td>
+                    <td>เข้าปิดล้อมตรวจค้นเป้าหมายพิสูจน์ทราบ (Target Package) กดดันให้กลุ่ม หน.อร่าม ออกจากพื้นที่</td>
+                    <td>ลาดตระเวนร่วมรักษาความปลอดภัยเส้นทางหลักและพื้นที่เปราะบาง</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LOE 3: กิจการพลเรือน & มวลชน</strong><br>(เสริม COG ฝ่ายเรา: ความชอบธรรมและความร่วมมือ)</td>
+                    <td>ชุดปฏิบัติการกิจการพลเรือนเข้าพบผู้นำศาสนา/ผู้นำท้องถิ่น ลดความหวาดระแวง</td>
+                    <td>โครงการพัฒนาคุณภาพชีวิตและเยียวยาผลกระทบควบคู่การบังคับใช้กฎหมายที่เป็นธรรม</td>
+                    <td>เสริมสร้างความเข้มแข็งให้สภาสันติสุขตำบลและชุดคุ้มครองตำบล (ชคต.)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+</div>
+<div id="adm-t4" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛠️ ห้องสังเคราะห์ Problem Statement & แนวทางปฏิบัติการอัตโนมัติ</div>
+            <span class="pill">Live Workbench</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="form-group">
+                <label class="form-label">ชื่อหน่วยปฏิบัติ (Unit)</label>
+                <input type="text" id="adm_unit" class="form-control" placeholder="เช่น พัน.ร.ฉก. / กรม ร.เฉพาะกิจ">
+              </div>
+              <div class="form-group">
+                <label class="form-label">สภาพแวดล้อมปัจจุบัน (Current OE)</label>
+                <textarea id="adm_cur" class="form-control" placeholder="ระบุสถานการณ์ปัจจุบัน ปัญหา และพฤติกรรมภัยคุกคาม..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">สภาพแวดล้อมที่พึงประสงค์ (Desired OE)</label>
+                <textarea id="adm_des" class="form-control" placeholder="ระบุสภาพสุดท้ายที่ต้องการให้เกิดขึ้นเมื่อจบภารกิจ..."></textarea>
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label class="form-label">อุปสรรค / ความตึงเครียดหลักที่ขวางกั้น (Obstacles / Tensions)</label>
+                <textarea id="adm_obs" class="form-control" placeholder="ระบุอุปสรรคสำคัญที่ต้องเอาชนะ..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">เส้นปฏิบัติการ / เส้นความพยายามที่เสนอ (LOO / LOE)</label>
+                <textarea id="adm_loe" class="form-control" placeholder="เช่น LOE 1: การข่าว | LOE 2: ยุทธวิธี | LOE 3: กิจการพลเรือน"></textarea>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button class="btn btn-primary" onclick="generateAdmDraft()">⚡ สังเคราะห์ Problem Statement</button>
+                <button class="btn btn-outline" onclick="copyTextById('adm_output')">📋 คัดลอกผลลัพธ์</button>
+                <button class="btn btn-outline" onclick="downloadAdmDraftDoc()">📥 ส่งออก Word (.doc)</button>
+              </div>
+            </div>
+          </div>
+          <div id="adm_output" class="output-box">กดปุ่ม "⚡ สังเคราะห์ Problem Statement" ด้านบนเพื่อสร้างโครงร่างคำแถลงปัญหาและแนวทางปฏิบัติการ...</div>
+        </div>
+        
+</div>
+<div id="adm-t5" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📥 คลังดาวน์โหลดแบบฟอร์มมาตรฐาน ADM (ฟอนต์ TH SarabunPSK)</div>
+            <span class="pill">พร้อมพิมพ์ใช้งานทันที</span>
+          </div>
+          <div class="grid-2">
+            <div class="dl-card">
+              <div>
+                <span class="dl-code">ADM-01</span>
+                <h4 style="margin-top:8px;">แบบจัดกรอบสภาพแวดล้อม (Framing the OE)</h4>
+                <p style="font-size:14px; color:var(--slate-600);">ตารางเปรียบเทียบ Current OE vs Desired OE ครบทั้ง 8 มิติ PMESII-PT พร้อมช่องบันทึกความตึงเครียด</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="dlAdmTemplate('ADM-01')">📥 ดาวน์โหลด ADM-01.doc</button>
+            </div>
+            <div class="dl-card">
+              <div>
+                <span class="dl-code">ADM-02</span>
+                <h4 style="margin-top:8px;">แบบจัดกรอบปัญหา & คำแถลงปัญหา (Problem Statement)</h4>
+                <p style="font-size:14px; color:var(--slate-600);">ใบงานวิเคราะห์สาเหตุรากเหง้า ปัจจัยเกื้อกูล/อุปสรรค และโครงสร้างการเขียน Problem Statement</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="dlAdmTemplate('ADM-02')">📥 ดาวน์โหลด ADM-02.doc</button>
+            </div>
+            <div class="dl-card">
+              <div>
+                <span class="dl-code">ADM-03</span>
+                <h4 style="margin-top:8px;">แบบวิเคราะห์จุดศูนย์ดุล (COG) & แนวทางปฏิบัติการ</h4>
+                <p style="font-size:14px; color:var(--slate-600);">ตารางวิเคราะห์ COG–CC–CR–CV ฝ่ายข้าศึก/ฝ่ายเรา และผัง LOO/LOE แบ่งตาม 3 ห้วงเวลา</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="dlAdmTemplate('ADM-03')">📥 ดาวน์โหลด ADM-03.doc</button>
+            </div>
+            <div class="dl-card">
+              <div>
+                <span class="dl-code">ADM-04</span>
+                <h4 style="margin-top:8px;">บันทึกส่งมอบผลผลิต ADM สู่ MDMP</h4>
+                <p style="font-size:14px; color:var(--slate-600);">สรุปเจตนารมณ์ ผบ. ขั้นต้น แนวทางการวางแผน สมมติฐานสำคัญ และ CCIR ขั้นต้นส่งต่อ ฝอ.1–5</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="dlAdmTemplate('ADM-04')">📥 ดาวน์โหลด ADM-04.doc</button>
+            </div>
+          </div>
+        </div>
+        
+</div>
+
+  </main>
+
+  <div id="toast" class="toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
+
+  <footer>
+    <strong>Staff OS (W2 — ศูนย์ฝึกฝ่ายอำนวยการ)</strong> • อ้างอิงหลักนิยม นส. 100-9, รส. 101-5 และ (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร 4 กลุ่มงาน 7 ขั้นตอน
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+    }
+
+    function toggleGuide(btn) {
+      const item = btn.closest('.guide-item');
+      item.classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function copyTextById(elId) {
+      const el = document.getElementById(elId);
+      const txt = el.innerText || el.value;
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('✅ คัดลอกลงคลิปบอร์ดเรียบร้อยแล้ว');
+      });
+    }
+
+    function exportDocFile(filename, titleText, htmlBody) {
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${titleText}</title>
+        <style>
+          @page { size: A4; margin: 2cm; }
+          body { font-family: "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.4; color: #000; }
+          h1, h2, h3 { font-family: "TH SarabunPSK", "Sarabun", sans-serif; font-weight: bold; margin: 6pt 0; }
+          h1 { font-size: 20pt; text-align: center; }
+          h2 { font-size: 18pt; border-bottom: 1pt solid #000; padding-bottom: 2pt; }
+          table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 16pt; }
+          th, td { border: 1pt solid #000; padding: 5pt 7pt; vertical-align: top; }
+          th { background-color: #f0f0f0; font-weight: bold; text-align: center; }
+        </style></head>
+        <body>${htmlBody}</body></html>`;
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
+    }
+
+    
+    function generateAdmDraft() {
+      const unit = document.getElementById('adm_unit').value || 'ฉก.ทพ. / พัน.ร.';
+      const cur = document.getElementById('adm_cur').value || 'กลุ่มผู้ก่อเหตุรุนแรงใช้พื้นที่ป่าภูเขาและมวลชนแนวร่วมเป็นฐานพักพิง ก่อเหตุซุ่มโจมตีและวางระเบิดบนเส้นทางหลัก';
+      const des = document.getElementById('adm_des').value || 'เครือข่ายแกนนำถูกทำลาย พื้นที่ปฏิบัติการปลอดภัย ประชาชนให้ความร่วมมือกับภาครัฐ และสามารถส่งมอบพื้นที่ให้ฝ่ายปกครองดูแลได้';
+      const obs = document.getElementById('adm_obs').value || 'ความหวาดระแวงของประชาชนต่อเจ้าหน้าที่รัฐ ภูมิประเทศป่าทึบเอื้อต่อการซ่อนพราง และข้อจำกัดด้านการพิสูจน์ทราบตัวบุคคล';
+      const loe = document.getElementById('adm_loe').value || 'LOE 1: การข่าวและควบคุมพื้นที่ | LOE 2: ปฏิบัติการเชิงรุกกดดันเครือข่าย | LOE 3: กิจการพลเรือนและการพัฒนา';
+
+      const result = `【ร่างคำแถลงปัญหา (PROBLEM STATEMENT) & แนวทางปฏิบัติการ — ${unit}】
+1. สภาพแวดล้อมปัจจุบัน (Current OE):
+   ${cur}
+
+2. สภาพแวดล้อมที่พึงประสงค์ (Desired OE):
+   ${des}
+
+3. คำแถลงปัญหา (Problem Statement):
+   "หน่วย ${unit} จะต้องเอาชนะอุปสรรคด้าน ${obs} อย่างไร เพื่อเปลี่ยนผ่านสภาพแวดล้อมจากการที่ ${cur} ไปสู่สภาพที่ ${des} ภายในห้วงเวลาที่กำหนด"
+
+4. แนวทางปฏิบัติการที่เสนอ (Operational Approach):
+   - ${loe}
+   - ส่งมอบผลผลิตเข้าสู่ขั้นที่ 1–2 ของ MDMP เพื่อกำหนดเจตนารมณ์ ผบ. ขั้นต้น และกรอบการวางแผนต่อไป`;
+      document.getElementById('adm_output').textContent = result;
+      showToast('⚡ สังเคราะห์ Problem Statement เรียบร้อย');
+    }
+
+    function downloadAdmDraftDoc() {
+      const txt = document.getElementById('adm_output').innerText.replace(/\n/g, '<br>');
+      exportDocFile('ADM-Draft-ProblemStatement.doc', 'ร่าง ADM Problem Statement', `<h1>แบบร่างคำแถลงปัญหาและแนวทางปฏิบัติการ (ADM)</h1><p>${txt}</p>`);
+    }
+
+    function dlAdmTemplate(code) {
+      const templates = {
+        'ADM-01': `<h1>แบบฟอร์ม ADM-01 : การจัดกรอบสภาพแวดล้อมการปฏิบัติการ (Framing the OE)</h1>
+          <table><tr><th>มิติวิเคราะห์ (PMESII-PT)</th><th>สภาพแวดล้อมปัจจุบัน (Current OE)</th><th>สภาพแวดล้อมที่พึงประสงค์ (Desired OE)</th><th>ความตึงเครียด / ช่องว่าง (Tensions)</th></tr>
+          <tr><td>การเมือง / การปกครอง (P)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>การทหาร / ความมั่นคง (M)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>เศรษฐกิจ (E)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>สังคม / วัฒนธรรม (S)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>สารสนเทศ / ข่าวสาร (I)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>โครงสร้างพื้นฐาน / ภูมิประเทศ / เวลา (I-PT)</td><td><br><br></td><td></td><td></td></tr></table>`,
+        'ADM-02': `<h1>แบบฟอร์ม ADM-02 : การจัดกรอบปัญหาและคำแถลงปัญหา (Framing the Problem)</h1>
+          <table><tr><th width="30%">หัวข้อ</th><th>รายละเอียดการวิเคราะห์</th></tr>
+          <tr><td>1. สาเหตุรากเหง้าของปัญหา (Root Causes)</td><td><br><br><br></td></tr>
+          <tr><td>2. ปัจจัยเกื้อกูลและอุปสรรคสำคัญ</td><td><br><br><br></td></tr>
+          <tr><td>3. คำแถลงปัญหา (Problem Statement)</td><td>"หน่วยจะต้อง... อย่างไร เพื่อเปลี่ยนผ่านจาก... ไปสู่... ภายใต้เงื่อนไข..."<br><br><br></td></tr></table>`,
+        'ADM-03': `<h1>แบบฟอร์ม ADM-03 : แนวทางปฏิบัติการ (Operational Approach & COG)</h1>
+          <table><tr><th>องค์ประกอบ</th><th>ฝ่ายข้าศึก / ภัยคุกคาม</th><th>ฝ่ายเรา</th></tr>
+          <tr><td>จุดศูนย์ดุล (COG)</td><td><br><br></td><td></td></tr>
+          <tr><td>ขีดความสามารถวิกฤต (CC)</td><td><br><br></td><td></td></tr>
+          <tr><td>ความต้องการวิกฤต (CR)</td><td><br><br></td><td></td></tr>
+          <tr><td>จุดอ่อนวิกฤต (CV)</td><td><br><br></td><td></td></tr></table>
+          <h2>เส้นปฏิบัติการ / เส้นความพยายาม (LOO / LOE) และการจัดห้วง (Phasing)</h2>
+          <table><tr><th>ห้วงที่ 1 (เตรียมการ/ช่วงชิง)</th><th>ห้วงที่ 2 (แตกหัก/สถาปนา)</th><th>ห้วงที่ 3 (รักษาเสถียรภาพ/ส่งมอบ)</th></tr>
+          <tr><td><br><br><br><br></td><td></td><td></td></tr></table>`,
+        'ADM-04': `<h1>แบบฟอร์ม ADM-04 : บันทึกส่งมอบผลผลิต ADM สู่กระบวนการ MDMP</h1>
+          <table><tr><th width="32%">รายการส่งมอบสู่ MDMP</th><th>สาระสำคัญสำหรับฝ่ายอำนวยการ</th></tr>
+          <tr><td>1. เจตนารมณ์ ผบ. ขั้นต้น (Initial Intent)</td><td>ความมุ่งหมาย:<br>กิจสำคัญ:<br>ผลลัพธ์สุดท้าย:<br><br></td></tr>
+          <tr><td>2. แนวทางการวางแผน (Planning Guidance)</td><td><br><br><br></td></tr>
+          <tr><td>3. สมมติฐานสำคัญ (Key Assumptions)</td><td><br><br></td></tr>
+          <tr><td>4. ข่าวสารสำคัญยิ่งที่ ผบ. ต้องการขั้นต้น (Initial CCIR)</td><td>PIR:<br>FFIR:<br><br></td></tr></table>`
+      };
+      exportDocFile(code + '-Template.doc', code, templates[code]);
+    }
+    
+  </script>
+</body>
+</html>

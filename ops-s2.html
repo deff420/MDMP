@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3730a3">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+  <title>🔍 ฝอ.2 การข่าว & IPB • Staff OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #1e1b4b;
+      --primary: #3730a3;
+      --primary-mid: #4338ca;
+      --primary-light: #4f46e5;
+      --accent: #6366f1;
+      --tint-bg: #eef2ff;
+      --tint-border: #c7d2fe;
+      --tint-text: #1e1b4b;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+      --shadow-md: 0 4px 12px rgba(15,23,42,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Top Brand Bar */
+    .top-mode-bar {
+      background: var(--slate-900);
+      color: #e2e8f0;
+      padding: 9px 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #f8fafc;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* W2 Sub-Navigation */
+    .w2-subnav {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .w2-subnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .w2-subnav-inner::-webkit-scrollbar { display: none; }
+    .w2-nav-link {
+      text-decoration: none;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .w2-nav-link:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+    .w2-nav-link.active {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--tint-border);
+      font-weight: 700;
+    }
+
+    /* Hero Header */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 32px 20px 42px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hero-left {
+      flex: 1 1 560px;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+    }
+    /* Plain borderless summary meta row (no button boxes) */
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.92);
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .hero-meta-item strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero-meta-item span {
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+    .hero-meta-sep {
+      color: rgba(255,255,255,0.38);
+      user-select: none;
+    }
+
+    /* Right-side Framed Technique / Tip Card */
+    .hero-tip-card {
+      flex: 0 1 400px;
+      min-width: 290px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .hero-tip-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .hero-tip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-tip-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .hero-tip-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .hero-tip-list strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Container & 5-Tab Bar (Clear Framed Clickable Buttons) */
+    .main-wrap {
+      max-width: 1200px;
+      margin: -20px auto 48px;
+      padding: 0 20px;
+    }
+    .tab-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 175px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.07);
+    }
+    .tab-btn:hover {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15,23,42,0.10);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      transform: translateY(-1px);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--tint-bg);
+      color: var(--primary);
+      border: 1px solid var(--tint-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .step-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .step-box h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+    .step-box p, .step-box li {
+      font-size: 14.5px;
+      color: var(--slate-700);
+    }
+    .step-box ul { padding-left: 18px; margin-top: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    /* Interactive Accordion (Field Guide) */
+    .guide-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .guide-head {
+      width: 100%;
+      background: var(--slate-50);
+      border: none;
+      padding: 15px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .guide-head:hover { background: var(--tint-bg); }
+    .guide-head .code-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .guide-body {
+      display: none;
+      padding: 18px 20px;
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
+    }
+    .guide-item.open .guide-body { display: block; }
+    .guide-item.open .guide-head {
+      background: var(--tint-bg);
+      color: var(--primary-dark);
+    }
+
+    .callout-info {
+      background: var(--tint-bg);
+      border-left: 4px solid var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: var(--tint-text);
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: #78350f;
+    }
+
+    /* Forms & Buttons */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--slate-800);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--tint-bg);
+    }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+    .btn-outline:hover { background: var(--tint-bg); }
+    .btn-sm { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+    .output-box {
+      background: var(--slate-900);
+      color: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      font-family: 'Sarabun', monospace;
+      font-size: 15px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      margin-top: 14px;
+      border: 1px solid var(--slate-700);
+    }
+
+    /* Script / Briefing Card */
+    .script-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15px;
+      white-space: pre-line;
+      color: var(--slate-800);
+    }
+
+    /* Download Template Card */
+    .dl-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .dl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--tint-border);
+    }
+    .dl-code {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--tint-bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Calc Sub-box */
+    .calc-card {
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .kpi-pill {
+      background: var(--tint-bg);
+      border: 1px solid var(--tint-border);
+      color: var(--primary-dark);
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .kpi-pill .num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .kpi-pill .lbl { font-size: 13px; color: var(--slate-600); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--slate-500);
+      font-size: 13.5px;
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Bar -->
+  <div class="top-mode-bar">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span>STAFF OS • W2 ศูนย์ปฏิบัติการฝึกฝ่ายอำนวยการ</span>
+    </div>
+  </div>
+
+  <!-- W2 Sub-Navigation -->
+  <nav class="w2-subnav">
+    <div class="w2-subnav-inner">
+      <a href="ops-hub.html" class="w2-nav-link">🏛️ ศูนย์บัญชาการ</a>
+<a href="ops-adm.html" class="w2-nav-link">🧭 ADM ออกแบบ ทบ.</a>
+<a href="ops-s2.html" class="w2-nav-link active">🔍 ฝอ.2 การข่าว & IPB</a>
+<a href="ops-s3.html" class="w2-nav-link">⚔️ ฝอ.3 ยุทธการ & MDMP</a>
+
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">INTELLIGENCE & IPB • ฝ่ายอำนวยการยุทธการด้านการข่าว (สธ.2)</div>
+        <h1 class="hero-title">🔍 ห้องปฏิบัติการ ฝอ.2 (การข่าวกรอง & IPB)</h1>
+        <p class="hero-sub">ศูนย์ควบคุมการเตรียมการข่าวกรองในสนามรบ (IPB 4 ขั้นตอน) วิเคราะห์ภูมิประเทศ OCOKA/MCOO ประเมินภัยคุกคาม MLCOA/MDCOA ผูก Event Matrix และส่งต่อข่าวกรองเข้าสู่ MDMP ของ ฝอ.3</p>
+      
+        <div class="hero-meta-line">
+          <div class="hero-meta-item"><strong>IPB 4 ขั้นตอน</strong> <span>เส้นเลือดใหญ่ MDMP</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>S2-01–06</strong> <span>ชุดฟอร์มสายการข่าว</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>2 ตัวอย่าง</strong> <span>รบตามแบบ & จชต.</span></div>
+        </div>
+      </div>
+      <aside class="hero-tip-card" aria-label="เทคนิคประจำสายงาน">
+        <div class="hero-tip-title">💡 เทคนิค ฝอ.2 (กฎเหล็ก IPB 4 ขั้น)</div>
+        <ul class="hero-tip-list">
+          <li>ไล่ผลผลิตต่อเนื่อง: <strong>AO/AI → OCOKA/MCOO → Sittemp → Event Matrix</strong></li>
+          <li>แยกให้ชัด <strong>MLCOA</strong> (น่าจะปฏิบัติมากสุด) กับ <strong>MDCOA</strong> (อันตรายมากสุด)</li>
+          <li>ผูก <strong>NAI + ตัวบ่งชี้</strong> ให้แม่น เพื่อส่งต่อ ฝอ.3 สร้าง <strong>DST</strong> และคุมรบ</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="s2-t1" onclick="switchTab('s2-t1')">🧭 วงจร IPB 4 ขั้นตอน</button>
+<button class="tab-btn" data-tab="s2-t2" onclick="switchTab('s2-t2')">📋 คู่มือกรอก S2-01–05</button>
+<button class="tab-btn" data-tab="s2-t3" onclick="switchTab('s2-t3')">🎤 โพยแถลงสรุป ฝอ.2 (3 เวที)</button>
+<button class="tab-btn" data-tab="s2-t4" onclick="switchTab('s2-t4')">🛠️ ห้องร่างงาน ฝอ.2 หน้างาน</button>
+<button class="tab-btn" data-tab="s2-t5" onclick="switchTab('s2-t5')">📥 ดาวน์โหลดฟอร์ม ฝอ.2 (.doc)</button>
+
+    </div>
+
+    <div id="s2-t1" class="tab-panel active">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧭 วงจรการเตรียมการข่าวกรองในสนามรบ (IPB 4 ขั้นตอน)</div>
+            <span class="pill">นส. 100-9 บทที่ 6 • เส้นเลือดใหญ่ของ MDMP</span>
+          </div>
+          <div class="grid-4">
+            <div class="step-box">
+              <span class="step-num">ขั้นที่ 1 IPB</span>
+              <h4>กำหนดสภาพแวดล้อมสนามรบ</h4>
+              <ul>
+                <li>กำหนดขอบเขต <strong>พื้นที่ปฏิบัติการ (AO)</strong> และ <strong>พื้นที่สนใจ (AI)</strong></li>
+                <li>ระบุช่องว่างข่าวกรองที่มีอยู่</li>
+                <li>เริ่มต้นแผนการรวบรวมข่าวสาร</li>
+              </ul>
+            </div>
+            <div class="step-box">
+              <span class="step-num">ขั้นที่ 2 IPB</span>
+              <h4>บรรยายผลกระทบสภาพแวดล้อม</h4>
+              <ul>
+                <li>วิเคราะห์ภูมิประเทศ <strong>OCOKA</strong></li>
+                <li>วิเคราะห์ลมฟ้าอากาศและพลเรือน</li>
+                <li>ผลผลิตหลัก: <strong>แผ่นบริวารเครื่องกีดขวางผสม (MCOO)</strong></li>
+              </ul>
+            </div>
+            <div class="step-box">
+              <span class="step-num">ขั้นที่ 3 IPB</span>
+              <h4>ประเมินค่าภัยคุกคาม</h4>
+              <ul>
+                <li>จัดทำ <strong>แบบแผนหลักนิยมข้าศึก (Doctrinal Template)</strong></li>
+                <li>ประเมินขีดความสามารถและจุดอ่อน</li>
+                <li>ระบุ <strong>เป้าหมายคุ้มค่าสูง (HVT)</strong></li>
+              </ul>
+            </div>
+            <div class="step-box">
+              <span class="step-num">ขั้นที่ 4 IPB</span>
+              <h4>กำหนดหนทางปฏิบัติข้าศึก</h4>
+              <ul>
+                <li>เขียน <strong>MLCOA</strong> (น่าจะปฏิบัติมากสุด) และ <strong>MDCOA</strong> (อันตรายมากสุด)</li>
+                <li>ผลผลิตหลัก: <strong>Sittemp</strong> และ <strong>Event Matrix (NAI)</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px;">
+            <div class="callout-info">
+              <strong>🎯 เปรียบเทียบ HVT vs HPT (ห้ามสับสน!):</strong><br>
+              • <strong>HVT (High-Value Target):</strong> เป้าหมายคุ้มค่าสูง <em>ในสายตาข้าศึก</em> ที่ข้าศึกต้องใช้เพื่อทำภารกิจให้สำเร็จ (ฝอ.2 ระบุใน IPB ขั้น 3)<br>
+              • <strong>HPT (High-Payoff Target):</strong> เป้าหมายสำคัญยิ่ง <em>ในสายตาฝ่ายเรา</em> ที่หากทำลายได้จะช่วยให้ฝ่ายเราชนะ (คัดจาก HVT ระหว่างวาดภาพการรบ ลงบัญชี HPTL)
+            </div>
+            <div class="callout-info">
+              <strong>📡 โครงสร้าง CCIR (ข่าวสารสำคัญยิ่งที่ ผบ. ต้องการ):</strong><br>
+              • <strong>PIR (ฝอ.2 รับผิดชอบ):</strong> ข่าวสารเกี่ยวกับ <em>ข้าศึกและสภาพแวดล้อม</em> ที่ ผบ. ต้องรู้เพื่อตกลงใจ<br>
+              • <strong>FFIR (ฝอ.3 / ฝอ.1 / ฝอ.4):</strong> ข่าวสารเกี่ยวกับ <em>สถานภาพฝ่ายเรา</em><br>
+              • <strong>EEFI (ฝอ.2 / ฝอ.3):</strong> ข่าวสารฝ่ายเราที่ต้อง <em>ปกปิดไม่ให้ข้าศึกรู้</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔗 ตารางจุดส่งต่องาน ฝอ.2 ↔ ฝอ.3 ตลอด MDMP 7 ขั้นตอน</div>
+            <span class="pill">Synchronization Bridge</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th width="20%">ขั้นตอน MDMP</th>
+                  <th width="40%">ผลผลิตที่ ฝอ.2 ส่งมอบให้ ฝอ.3</th>
+                  <th width="40%">การนำไปใช้ของ ฝอ.3 และ ฝอ. อื่น</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ขั้น 1–2: วิเคราะห์ภารกิจ</strong></td>
+                  <td>MCOO, แนวทางเคลื่อนที่, MLCOA / MDCOA, ข้อเสนอ PIR และแผนรวบรวมข่าวสารขั้นต้น</td>
+                  <td>ฝอ.3 นำไปเขียนภารกิจแถลงใหม่ 5W, กำหนด CCIR, เกณฑ์ประเมิน หป. และออก <strong>WARNORD 2</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>ขั้น 3: พัฒนา หป.</strong></td>
+                  <td>ปรับปรุง Sittemp และร่าง Event Template (ระบุ NAI)</td>
+                  <td>ฝอ.3 ใช้คำนวณ <strong>Combat Ratio</strong> และวางกำลังฝ่ายเราเพื่อฉวยโอกาสจากจุดอ่อนข้าศึก</td>
+                </tr>
+                <tr>
+                  <td><strong>ขั้น 4: วิเคราะห์ หป. (วาดภาพการรบ)</strong></td>
+                  <td><strong>สวมบทข้าศึก (Red Cell)</strong> เดินหมากโต้ตอบ + ยืนยัน NAI / TAI และคัดเลือก HPTL</td>
+                  <td>ฝอ.3 บันทึก Synch Matrix และผูก NAI/TAI เข้ากับจุดตกลงใจ (DP) ในตาราง DST</td>
+                </tr>
+                <tr>
+                  <td><strong>ขั้น 5–7: ตกลงใจ & OPORD</strong></td>
+                  <td>จัดทำ <strong>ผนวก ข (ข่าวกรอง)</strong>, แผ่นบริวารเหตุการณ์ และแผนรวบรวมข่าวสารฉบับสมบูรณ์</td>
+                  <td>ผนวกเข้าเล่ม OPORD เดียวกัน และใช้ติดตามสถานการณ์จริงระหว่างรบ (<strong>RDSP</strong>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+</div>
+<div id="s2-t2" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 คู่มือกรอกแบบฟอร์มสายงานการข่าว (S2-01 – S2-05)</div>
+            <span class="pill">คลิกเปิดดูจุดสำคัญและข้อควรระวัง</span>
+          </div>
+
+          <div class="guide-item open">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S2-01</span> การวิเคราะห์ภูมิประเทศ (OCOKA) และลมฟ้าอากาศ → MCOO</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการ:</strong> อย่าบรรยายลักษณะภูมิประเทศลอยๆ ต้องสรุปให้จบด้วยคำว่า <em>"ส่งผลให้ฝ่ายเรา... และส่งผลให้ข้าศึก..."</em> ทุกข้อ</p>
+              <div class="callout-warn"><strong>⚠️ จุดที่อาจารย์มักติง:</strong> สลับความหมายระหว่าง <strong>ภูมิประเทศสำคัญ (Key Terrain)</strong> กับ <strong>จุดแตกหัก (Decisive Point)</strong> — จำไว้ว่า Key Terrain คือพื้นที่ที่ใครยึดครองได้จะเกิดความได้เปรียบทางยุทธวิธีอย่างชัดเจน (เช่น เนินข่ม สะพานหลัก)</div>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S2-02</span> แบบพัฒนาหนทางปฏิบัติข้าศึก (MLCOA / MDCOA & Sittemp)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการ:</strong> ต้องระบุให้ครบทั้ง <strong>ภาพสังเขปสถานการณ์ (Sittemp)</strong> และ <strong>คำบรรยาย หป. ข้าศึก</strong> (ภารกิจ, แนวความคิดการปฏิบัติ, พื้นที่เพ่งเล็งหลัก, จุดอ่อน)</p>
+              <div class="callout-info"><strong>เคล็ดลับ:</strong> MLCOA คือสิ่งที่ข้าศึกมักทำตามตำรา/นิสัยเดิม ส่วน MDCOA คือสิ่งที่ถ้าข้าศึกทำแล้วฝ่ายเราจะรับมือยากที่สุด (ไม่ใช่การเสกกำลังข้าศึกเพิ่มเกินจริง)</div>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S2-03</span> ตารางเหตุการณ์ (Event Matrix — ผูก NAI และตัวบ่งชี้)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการ:</strong> NAI (พื้นที่สนใจที่มีความสำคัญทางข่าวกรอง) ต้องผูกกับ <strong>ตัวบ่งชี้ (Indicators)</strong> ที่สังเกตเห็นได้จริง และระบุช่วงเวลา (No Earlier Than / No Later Than) เพื่อให้เครื่องมือรวบรวมไปเฝ้าตรวจได้ถูกที่ถูกเวลา</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S2-04</span> แผนการรวบรวมข่าวสาร (R&S Plan) และบัญชี HPTL</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>หลักการ:</strong> แตก PIR ออกเป็นตัวบ่งชี้และข้อซักถามเฉพาะ (SIR) แล้วมอบหมายให้หน่วยลาดตระเวน (มว.ลว.), โดรน/UAV, เรดาร์ หรือแหล่งข่าวบุคคล รับผิดชอบโดยไม่ซ้ำซ้อนและไม่เกินขีดความสามารถ</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <button class="guide-head" onclick="toggleGuide(this)">
+              <span><span class="code-tag">S2-05</span> ประมาณการข่าวกรอง 5 ข้อ (ตาม รส. 101-5)</span>
+              <span>▼</span>
+            </button>
+            <div class="guide-body">
+              <p><strong>โครงสร้าง 5 ข้อมาตรฐาน:</strong> 1. ภารกิจ → 2. ลักษณะพื้นที่ปฏิบัติการ → 3. สถานการณ์ข้าศึก → 4. ขีดความสามารถของข้าศึก → 5. สรุป (หป. ข้าศึกเรียงตามลำดับความน่าจะเป็น & จุดอ่อน)</p>
+            </div>
+          </div>
+        </div>
+        
+</div>
+<div id="s2-t3" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎤 โพยสคริปต์บรรยายสรุป ฝอ.2 ครบทั้ง 3 เวที</div>
+            <span class="pill">พร้อมปุ่มคัดลอกไปซ้อมพูด</span>
+          </div>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">1. เวทีบรรยายสรุปวิเคราะห์ภารกิจ (Mission Analysis Briefing)</h4>
+          <div class="script-box" id="s2_scr1">"ขออนุญาตท่านผู้บังคับบัญชา กระผม สธ.2 ขอรายงานผลการวิเคราะห์สภาพแวดล้อมและภัยคุกคาม ดังนี้ครับ
+1. พื้นที่ปฏิบัติการและลมฟ้าอากาศ: ทัศนวิสัย... ดวงจันทร์ข้างขึ้น/แรม... ภูมิประเทศสำคัญ (Key Terrain) ได้แก่... แนวทางเคลื่อนที่หลักของข้าศึกมี 2 แนว คือ...
+2. สถานการณ์และขีดความสามารถข้าศึก: ปัจจุบันข้าศึกวางกำลังหน่วย... บริเวณ... มีขีดความสามารถในการเข้าตี/ตั้งรับ/ยิงสนับสนุน...
+3. หนทางปฏิบัติของข้าศึก:
+   - หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA) คือ... โดยมีจุดอ่อนอยู่ที่...
+   - หนทางที่เป็นอันตรายต่อฝ่ายเรามากที่สุด (MDCOA) คือ...
+4. ข้อเสนอ PIR: ฝอ.2 ขอเสนอ PIR จำนวน 2 ข้อ ได้แก่ (1)... และ (2)... เพื่อใช้พิสูจน์ทราบ หป. ข้าศึกครับ"</div>
+          <button class="btn btn-outline btn-sm" style="margin:8px 0 18px;" onclick="copyTextById('s2_scr1')">📋 คัดลอกสคริปต์เวทีที่ 1</button>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">2. เวทีบรรยายสรุปหนทางปฏิบัติ (COA Briefing)</h4>
+          <div class="script-box" id="s2_scr2">"ขออนุญาตครับ สธ.2 ขอรายงานข้อมูลข่าวกรองเพิ่มเติมประกอบการพัฒนาหนทางปฏิบัติ ดังนี้ครับ
+1. การอัปเดตสถานการณ์ข้าศึก: จากผลการลาดตระเวนล่าสุด ข้าศึกมีแนวโน้มโน้มเอียงไปทาง MLCOA มากขึ้นบริเวณ NAI 1 และ NAI 2
+2. การวิเคราะห์เชิงเปรียบเทียบ: ในแต่ละ หป. ของฝ่ายเรา จุดที่ต้องระวังการซุ่มโจมตีหรือการยิงสกัดกั้นของข้าศึกคือบริเวณ... ส่วนช่องทางที่ฝ่ายเราสามารถเจาะผ่านจุดอ่อนข้าศึกได้เร็วที่สุดคือแนวทางเคลื่อนที่ที่... ครับ"</div>
+          <button class="btn btn-outline btn-sm" style="margin:8px 0 18px;" onclick="copyTextById('s2_scr2')">📋 คัดลอกสคริปต์เวทีที่ 2</button>
+
+          <h4 style="margin-bottom:8px; color:var(--primary-dark);">3. เวทีบรรยายสรุปตกลงใจ (Decision Briefing)</h4>
+          <div class="script-box" id="s2_scr3">"ขออนุญาตครับ จากผลการวาดภาพการรบในฐานะฝ่ายข้าศึก (Red Cell) สธ.2 ขอสรุปผลการประเมินแต่ละหนทางปฏิบัติ ดังนี้ครับ
+1. หป. ที่ 1 ข้าศึกสามารถโต้ตอบด้วยกำลังหนุนได้ภายใน... นาที ทำให้มีความเสี่ยงด้านการข่าวในระดับปานกลาง
+2. หป. ที่ 2 อาศัยความลับและการจู่โจมผ่านแนวทางเคลื่อนที่รอง ทำให้ข้าศึกตรวจจับได้ช้าและไม่สามารถใช้กำลังหนุนได้ทันเวลา
+3. ในทัศนะของ ฝอ.2 ขอเสนอแนะให้เลือก หป. ที่ 2 เนื่องจากลดความเสี่ยงจากการถูกตรวจจับและสามารถทำลายเป้าหมายสำคัญยิ่ง (HPT) ของข้าศึกได้ตั้งแต่ห้วงแรกครับ"</div>
+          <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="copyTextById('s2_scr3')">📋 คัดลอกสคริปต์เวทีที่ 3</button>
+        </div>
+        
+</div>
+<div id="s2-t4" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛠️ ห้องสังเคราะห์สรุปผล IPB หน้างาน (S2 Live Workbench)</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="loadS2Preset('conventional')">📥 โหลดตัวอย่าง: รบตามแบบ (กรม ร.)</button>
+              <button class="btn btn-outline btn-sm" onclick="loadS2Preset('insurgency')">📥 โหลดตัวอย่าง: จชต. (กรณี หน.อร่าม)</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="form-group">
+                <label class="form-label">1. ขอบเขตพื้นที่ปฏิบัติการและพื้นที่สนใจ (AO / AI)</label>
+                <textarea id="s2_ao" class="form-control" placeholder="ระบุขอบเขต AO และ AI..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">2. ผลวิเคราะห์ภูมิประเทศ (OCOKA) และลมฟ้าอากาศ</label>
+                <textarea id="s2_ocoka" class="form-control" placeholder="O / C / O / K / A และผลกระทบ..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">3. หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA)</label>
+                <textarea id="s2_mlcoa" class="form-control" placeholder="ระบุ MLCOA..."></textarea>
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label class="form-label">4. หนทางที่เป็นอันตรายต่อฝ่ายเรามากที่สุด (MDCOA)</label>
+                <textarea id="s2_mdcoa" class="form-control" placeholder="ระบุ MDCOA..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">5. พื้นที่สนใจสำคัญทางข่าวกรอง (NAI & ตัวบ่งชี้)</label>
+                <textarea id="s2_nai" class="form-control" placeholder="ระบุ NAI และตัวบ่งชี้..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">6. ข้อเสนอ PIR (Priority Intelligence Requirements)</label>
+                <textarea id="s2_pir" class="form-control" placeholder="ระบุ PIR 1, PIR 2..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="generateS2Brief()">⚡ สังเคราะห์สรุปผล IPB</button>
+            <button class="btn btn-outline" onclick="copyTextById('s2_output')">📋 คัดลอกสรุปผล</button>
+            <button class="btn btn-outline" onclick="downloadS2DraftDoc()">📥 ส่งออก Word (.doc)</button>
+          </div>
+          <div id="s2_output" class="output-box">กดโหลดตัวอย่างด้านบนหรือกรอกข้อมูลแล้วกด "⚡ สังเคราะห์สรุปผล IPB"...</div>
+        </div>
+        
+</div>
+<div id="s2-t5" class="tab-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📥 คลังดาวน์โหลดแบบฟอร์มมาตรฐาน ฝอ.2 (ฟอนต์ TH SarabunPSK)</div>
+            <span class="pill">ครบชุด S2-01 ถึง S2-06</span>
+          </div>
+          <div class="grid-3">
+            <div class="dl-card">
+              <div><span class="dl-code">S2-01</span><h4 style="margin-top:8px;">แบบวิเคราะห์ภูมิประเทศ OCOKA</h4><p style="font-size:14px; color:var(--slate-600);">ตารางวิเคราะห์ OCOKA และลมฟ้าอากาศพร้อมผลกระทบต่อสองฝ่าย</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS2Template('S2-01')">📥 ดาวน์โหลด S2-01.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S2-02</span><h4 style="margin-top:8px;">แบบพัฒนา MLCOA / MDCOA</h4><p style="font-size:14px; color:var(--slate-600);">ตารางเปรียบเทียบหนทางปฏิบัติของข้าศึกและจุดอ่อนที่ฉวยโอกาสได้</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS2Template('S2-02')">📥 ดาวน์โหลด S2-02.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S2-03</span><h4 style="margin-top:8px;">ตารางเหตุการณ์ (Event Matrix)</h4><p style="font-size:14px; color:var(--slate-600);">ตารางผูก NAI พิกัด ห้วงเวลา และตัวบ่งชี้เพื่อยืนยัน หป. ข้าศึก</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS2Template('S2-03')">📥 ดาวน์โหลด S2-03.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S2-04</span><h4 style="margin-top:8px;">แผนรวบรวมข่าวสาร & HPTL</h4><p style="font-size:14px; color:var(--slate-600);">ตารางมอบหมายภารกิจรวบรวมข่าวตาม PIR และบัญชีเป้าหมายสำคัญยิ่ง</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS2Template('S2-04')">📥 ดาวน์โหลด S2-04.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S2-05</span><h4 style="margin-top:8px;">ประมาณการข่าวกรอง 5 ข้อ</h4><p style="font-size:14px; color:var(--slate-600);">แบบฟอร์มประมาณการข่าวกรองมาตรฐานตาม รส. 101-5</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS2Template('S2-05')">📥 ดาวน์โหลด S2-05.doc</button>
+            </div>
+            <div class="dl-card">
+              <div><span class="dl-code">S2-06</span><h4 style="margin-top:8px;">แผ่นจดบันทึกข่าวสาร (Journal)</h4><p style="font-size:14px; color:var(--slate-600);">สมุดบันทึกการรับ-ส่งข่าวกรองและการประเมินค่าความน่าเชื่อถือ</p></div>
+              <button class="btn btn-primary btn-sm" onclick="dlS2Template('S2-06')">📥 ดาวน์โหลด S2-06.doc</button>
+            </div>
+          </div>
+        </div>
+        
+</div>
+
+  </main>
+
+  <div id="toast" class="toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
+
+  <footer>
+    <strong>Staff OS (W2 — ศูนย์ฝึกฝ่ายอำนวยการ)</strong> • อ้างอิงหลักนิยม นส. 100-9, รส. 101-5 และ (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร 4 กลุ่มงาน 7 ขั้นตอน
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+    }
+
+    function toggleGuide(btn) {
+      const item = btn.closest('.guide-item');
+      item.classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function copyTextById(elId) {
+      const el = document.getElementById(elId);
+      const txt = el.innerText || el.value;
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('✅ คัดลอกลงคลิปบอร์ดเรียบร้อยแล้ว');
+      });
+    }
+
+    function exportDocFile(filename, titleText, htmlBody) {
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${titleText}</title>
+        <style>
+          @page { size: A4; margin: 2cm; }
+          body { font-family: "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.4; color: #000; }
+          h1, h2, h3 { font-family: "TH SarabunPSK", "Sarabun", sans-serif; font-weight: bold; margin: 6pt 0; }
+          h1 { font-size: 20pt; text-align: center; }
+          h2 { font-size: 18pt; border-bottom: 1pt solid #000; padding-bottom: 2pt; }
+          table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 16pt; }
+          th, td { border: 1pt solid #000; padding: 5pt 7pt; vertical-align: top; }
+          th { background-color: #f0f0f0; font-weight: bold; text-align: center; }
+        </style></head>
+        <body>${htmlBody}</body></html>`;
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
+    }
+
+    
+    function loadS2Preset(mode) {
+      if (mode === 'conventional') {
+        document.getElementById('s2_ao').value = 'พื้นที่ปฏิบัติการ กรม ร.15 (แนวคลองท่าแซะ – เนิน 245) พื้นที่สนใจขยายลึก 15 กม. ถึงแนวลำน้ำสายหลัก';
+        document.getElementById('s2_ocoka').value = 'O: เนิน 245 ตรวจการณ์และยิงคลุมเส้นทางหมายเลข 4 ได้ไกล 3 กม. | C: ป่าโปร่งสลับสวนปาล์มกำบังการตรวจการณ์ทางอากาศได้ปานกลาง | O: ลำคลองกว้าง 25 ม. เป็นเครื่องกีดขวางยานเกราะ | K: เนิน 245 และสะพานข้ามคลอง | A: แนวทางเคลื่อนที่ที่ 1 (ถนนสาย 4 เหมาะกับยานยนต์) และแนวที่ 2 (สันเนินตะวันตกเหมาะกับทหารราบ)';
+        document.getElementById('s2_mlcoa').value = 'MLCOA: ข้าศึกกำลัง 1 พัน.ร.ยานเกราะ ตั้งรับเร่งด่วนยึดเนิน 245 เป็นที่มั่นหลัก วางกำลัง 2 ร้อย. หน้า 1 ร้อย. หนุน พร้อมวางเครื่องกีดขวางบริเวณสะพานข้ามคลองเพื่อหน่วงเวลาฝ่ายเรา';
+        document.getElementById('s2_mdcoa').value = 'MDCOA: ข้าศึกเสริมกำลังรถถัง 1 ร้อย. เข้าตีโต้ตอบทางปีกซ้ายผ่านแนวทางเคลื่อนที่ที่ 2 ขณะฝ่ายเรากำลังข้ามลำน้ำ พร้อมระดมยิง ป. สนับสนุนหนาแน่น';
+        document.getElementById('s2_nai').value = 'NAI 1 (สะพานข้ามคลอง): ตัวบ่งชี้ = การวางทุ่นระเบิด/ทำลายสะพาน (ห้วง น.-4 ถึง น.) | NAI 2 (พื้นที่รวมพลหลังเนิน 245): ตัวบ่งชี้ = การเคลื่อนย้ายรถถัง 1 ร้อย. เข้าพื้นที่เตรียมตีโต้ตอบ (ห้วง น. ถึง น.+2)';
+        document.getElementById('s2_pir').value = 'PIR 1: ข้าศึกวางกำลังหลักอยู่ที่เนิน 245 หรือแนวคลองก่อนเวลา น.-2 หรือไม่? | PIR 2: กำลังรถถังหนุนของข้าศึกเคลื่อนที่ผ่าน NAI 2 เข้าตีโต้ตอบทางปีกซ้ายหรือไม่?';
+        showToast('📥 โหลดตัวอย่าง: การรบตามแบบ (กรม ร.) เรียบร้อย');
+      } else {
+        document.getElementById('s2_ao').value = 'ต.ลำใหม่ อ.เมือง จว.ยะลา (พื้นที่สวนยางพาราและหมู่บ้านรอบเชิงเขา) AI ครอบคลุมเส้นทางเชื่อมต่อตำบลข้างเคียง';
+        document.getElementById('s2_ocoka').value = 'O: สวนยางพาราทึบจำกัดระยะตรวจการณ์เหลือ 30–50 ม. | C: พุ่มไม้และร่องน้ำเอื้อต่อการซ่อนพรางและหลบหนีของ ผกร. | O: เส้นทางดินลูกรังคดเคี้ยว ล่อแหลมต่อการลอบวางระเบิดแสวงเครื่อง (IED) | K: สามแยกทางเข้าหมู่บ้านและเนินชายป่าหลังมัสยิด | A: เส้นทางลัดเลาะตามแนวสวนยางเชื่อม 3 หมู่บ้าน';
+        document.getElementById('s2_mlcoa').value = 'MLCOA: กลุ่ม หน.อร่าม (8–12 คน) แบ่งชุดย่อย 3–4 คน ลอบวางระเบิดแสวงเครื่อง (IED) บนเส้นทางลาดตระเวนประจำ แล้วซุ่มยิงซ้ำก่อนถอนตัวเข้าป่าสวนยาง';
+        document.getElementById('s2_mdcoa').value = 'MDCOA: กลุ่ม หน.อร่าม สนธิกำลังกับแนวร่วมในพื้นที่ ปิดล้อมโจมตีฐานปฏิบัติการย่อยหรือชุดคุ้มครองตำบล (ชคต.) ในเวลากลางคืน พร้อมวางตะปูเรือใบและลอบวางระเบิดสกัดกั้นกำลังหนุน';
+        document.getElementById('s2_nai').value = 'NAI 1 (สามแยกทางเข้าหมู่บ้าน): ตัวบ่งชี้ = บุคคลต้องสงสัยขุดผิวถนน/วางวัตถุต้องสงสัยช่วงเช้ามืด | NAI 2 (ชายป่าสวนยางทิศตะวันตก): ตัวบ่งชี้ = การรวมกลุ่มและส่งเสบียงอาหารผิดปกติ';
+        document.getElementById('s2_pir').value = 'PIR 1: กลุ่ม หน.อร่าม เข้ามาพักพิงหรือเตรียมก่อเหตุ IED บริเวณ NAI 1 ก่อนเวลา 0600 หรือไม่? | PIR 2: มีการรวมกลุ่มกำลังติดอาวุธเกิน 10 คนบริเวณชายป่า NAI 2 เพื่อเตรียมโจมตีฐานหรือไม่?';
+        showToast('📥 โหลดตัวอย่าง: พื้นที่ จชต. (กรณี หน.อร่าม) เรียบร้อย');
+      }
+      generateS2Brief();
+    }
+
+    function generateS2Brief() {
+      const ao = document.getElementById('s2_ao').value || '(ยังไม่ระบุ AO/AI)';
+      const ocoka = document.getElementById('s2_ocoka').value || '(ยังไม่ระบุ OCOKA)';
+      const ml = document.getElementById('s2_mlcoa').value || '(ยังไม่ระบุ MLCOA)';
+      const md = document.getElementById('s2_mdcoa').value || '(ยังไม่ระบุ MDCOA)';
+      const nai = document.getElementById('s2_nai').value || '(ยังไม่ระบุ NAI)';
+      const pir = document.getElementById('s2_pir').value || '(ยังไม่ระบุ PIR)';
+
+      const txt = `【สรุปผลการเตรียมการข่าวกรองในสนามรบ (IPB SUMMARY) — ฝอ.2】
+1. ขอบเขตพื้นที่ปฏิบัติการและพื้นที่สนใจ (AO / AI):
+   ${ao}
+
+2. ผลกระทบจากภูมิประเทศและสภาพแวดล้อม (OCOKA → MCOO):
+   ${ocoka}
+
+3. หนทางปฏิบัติของข้าศึก (Threat COAs):
+   • หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA): ${ml}
+   • หนทางที่เป็นอันตรายต่อฝ่ายเรามากที่สุด (MDCOA): ${md}
+
+4. พื้นที่สนใจที่มีความสำคัญทางข่าวกรอง (NAI & ตัวบ่งชี้):
+   ${nai}
+
+5. ข้อเสนอข่าวสารสำคัญยิ่งที่ ผบ. ต้องการ (Proposed PIR):
+   ${pir}`;
+      document.getElementById('s2_output').textContent = txt;
+    }
+
+    function downloadS2DraftDoc() {
+      const txt = document.getElementById('s2_output').innerText.replace(/\n/g, '<br>');
+      exportDocFile('S2-IPB-Summary.doc', 'สรุปผล IPB ฝอ.2', `<h1>สรุปผลการเตรียมการข่าวกรองในสนามรบ (IPB)</h1><p>${txt}</p>`);
+    }
+
+    function dlS2Template(code) {
+      const templates = {
+        'S2-01': `<h1>แบบฟอร์ม S2-01 : แบบวิเคราะห์ภูมิประเทศ (OCOKA) และลมฟ้าอากาศ</h1>
+          <table><tr><th width="25%">ปัจจัยวิเคราะห์</th><th>รายละเอียดลักษณะพื้นที่</th><th>ผลกระทบต่อฝ่ายเราและข้าศึก</th></tr>
+          <tr><td>1. การตรวจการณ์และพื้นการยิง (O)</td><td><br><br></td><td></td></tr>
+          <tr><td>2. การกำบังและการซ่อนพราง (C)</td><td><br><br></td><td></td></tr>
+          <tr><td>3. เครื่องกีดขวาง (O)</td><td><br><br></td><td></td></tr>
+          <tr><td>4. ภูมิประเทศสำคัญ (K)</td><td><br><br></td><td></td></tr>
+          <tr><td>5. แนวทางเคลื่อนที่ (A)</td><td><br><br></td><td></td></tr>
+          <tr><td>6. ลมฟ้าอากาศ (ทัศนวิสัย/ลม/ฝน/อุณหภูมิ/ข้างขึ้นแรม)</td><td><br><br></td><td></td></tr></table>`,
+        'S2-02': `<h1>แบบฟอร์ม S2-02 : การพัฒนาหนทางปฏิบัติของข้าศึก (MLCOA / MDCOA)</h1>
+          <table><tr><th width="25%">รายการ</th><th>หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA)</th><th>หนทางที่เป็นอันตรายมากที่สุด (MDCOA)</th></tr>
+          <tr><td>แนวความคิดและกำลังที่ใช้</td><td><br><br><br></td><td></td></tr>
+          <tr><td>จุดแตกหัก / พื้นที่เพ่งเล็งหลัก</td><td><br><br></td><td></td></tr>
+          <tr><td>จุดอ่อนของข้าศึกที่ฝ่ายเราฉวยโอกาสได้</td><td><br><br></td><td></td></tr></table>`,
+        'S2-03': `<h1>แบบฟอร์ม S2-03 : ตารางเหตุการณ์ (Event Matrix)</h1>
+          <table><tr><th>NAI ที่</th><th>พิกัด / สถานที่</th><th>ห้วงเวลาคาดการณ์</th><th>ตัวบ่งชี้ (Indicators)</th><th>ยืนยัน หป. ข้าศึก</th></tr>
+          <tr><td>NAI 1</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>NAI 2</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>NAI 3</td><td><br><br></td><td></td><td></td><td></td></tr></table>`,
+        'S2-04': `<h1>แบบฟอร์ม S2-04 : แผนการรวบรวมข่าวสาร (R&S Plan) และบัญชีเป้าหมายสำคัญยิ่ง (HPTL)</h1>
+          <table><tr><th>PIR / ข้อซักถาม</th><th>ตัวบ่งชี้</th><th>NAI</th><th>หน่วย/เครื่องมือรวบรวม</th><th>เวลาส่งรายงาน</th></tr>
+          <tr><td>PIR 1</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>PIR 2</td><td><br><br></td><td></td><td></td><td></td></tr></table>
+          <h2>บัญชีเป้าหมายสำคัญยิ่ง (HPTL)</h2>
+          <table><tr><th>ลำดับ</th><th>ประเภทเป้าหมาย (HPT)</th><th>ห้วงเวลา</th><th>การปฏิบัติต่อเป้าหมาย (ค้นหา-ตรึง-ทำลาย)</th></tr>
+          <tr><td>1</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>2</td><td><br><br></td><td></td><td></td></tr></table>`,
+        'S2-05': `<h1>แบบฟอร์ม S2-05 : ประมาณการข่าวกรอง (5 ข้อ ตาม รส. 101-5)</h1>
+          <p><strong>1. ภารกิจ :</strong> ....................................................................................................</p>
+          <p><strong>2. ลักษณะพื้นที่ปฏิบัติการ :</strong> ก. ลมฟ้าอากาศ ข. ภูมิประเทศ (OCOKA) ค. ลักษณะอื่นๆ</p>
+          <p><strong>3. สถานการณ์ข้าศึก :</strong> ก. กำลังพล ข. การวางกำลัง ค. กำลังเพิ่มเติม ง. กิจกรรมที่เพิ่งปรากฏ จ. ลักษณะพิเศษ</p>
+          <p><strong>4. ขีดความสามารถของข้าศึก :</strong> ก. การปฏิบัติ ข. การวิเคราะห์ (MLCOA / MDCOA) ค. จุดอ่อน</p>
+          <p><strong>5. สรุป :</strong> ก. ผลกระทบพื้นที่ ข. หป. ข้าศึกเรียงตามลำดับความน่าจะเป็น ค. จุดอ่อนที่ฉวยโอกาสได้</p>`,
+        'S2-06': `<h1>แบบฟอร์ม S2-06 : แผ่นจดบันทึกข่าวสาร (Intelligence Journal)</h1>
+          <table><tr><th>ลำดับ</th><th>วัน-เวลา รับ/ส่ง</th><th>ผู้รับ/ผู้ส่ง</th><th>สรุปใจความข่าวสาร</th><th>การดำเนินการ / ประเมินค่า</th></tr>
+          <tr><td>1</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td><br><br></td><td></td><td></td><td></td></tr></table>`
+      };
+      exportDocFile(code + '-Template.doc', code, templates[code]);
+    }
+    
+  </script>
+</body>
+</html>

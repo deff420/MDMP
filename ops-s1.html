@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3f6212">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+  <title>👥 ฝอ.1 กำลังพล & ทดแทน • Staff OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #1a2e05;
+      --primary: #3f6212;
+      --primary-mid: #4d7c0f;
+      --primary-light: #65a30d;
+      --accent: #84cc16;
+      --tint-bg: #f7fee7;
+      --tint-border: #bef264;
+      --tint-text: #365314;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+      --shadow-md: 0 4px 12px rgba(15,23,42,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Top Brand Bar */
+    .top-mode-bar {
+      background: var(--slate-900);
+      color: #e2e8f0;
+      padding: 9px 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #f8fafc;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* W2 Sub-Navigation */
+    .w2-subnav {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .w2-subnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .w2-subnav-inner::-webkit-scrollbar { display: none; }
+    .w2-nav-link {
+      text-decoration: none;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .w2-nav-link:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+    .w2-nav-link.active {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--tint-border);
+      font-weight: 700;
+    }
+
+    /* Hero Header */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 32px 20px 42px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hero-left {
+      flex: 1 1 560px;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+    }
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.92);
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .hero-meta-item strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero-meta-item span {
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+    .hero-meta-sep {
+      color: rgba(255,255,255,0.38);
+      user-select: none;
+    }
+
+    /* Right-side Framed Technique / Tip Card */
+    .hero-tip-card {
+      flex: 0 1 400px;
+      min-width: 290px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .hero-tip-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .hero-tip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-tip-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .hero-tip-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .hero-tip-list strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Container & 5-Tab Bar */
+    .main-wrap {
+      max-width: 1200px;
+      margin: -20px auto 48px;
+      padding: 0 20px;
+    }
+    .tab-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 175px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.07);
+    }
+    .tab-btn:hover {
+      background: var(--tint-bg);
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15,23,42,0.10);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      transform: translateY(-1px);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--tint-bg);
+      color: var(--primary);
+      border: 1px solid var(--tint-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .step-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .step-box h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+    .step-box p, .step-box li {
+      font-size: 14.5px;
+      color: var(--slate-700);
+    }
+    .step-box ul { padding-left: 18px; margin-top: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--slate-50); }
+
+    /* Interactive Accordion */
+    .guide-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .guide-head {
+      width: 100%;
+      background: var(--slate-50);
+      border: none;
+      padding: 15px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .guide-head:hover { background: var(--tint-bg); }
+    .guide-head .code-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .guide-body {
+      display: none;
+      padding: 18px 20px;
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
+    }
+    .guide-item.open .guide-body { display: block; }
+    .guide-item.open .guide-head {
+      background: var(--tint-bg);
+      color: var(--primary-dark);
+    }
+
+    .callout-info {
+      background: var(--tint-bg);
+      border-left: 4px solid var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: var(--tint-text);
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: #78350f;
+    }
+    .callout-danger {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: #7f1d1d;
+    }
+
+    /* Forms & Buttons */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--slate-800);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--tint-bg);
+    }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+    .btn-outline:hover { background: var(--tint-bg); }
+    .btn-sm { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+    .output-box {
+      background: var(--slate-900);
+      color: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      font-family: 'Sarabun', monospace;
+      font-size: 15px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      margin-top: 14px;
+      border: 1px solid var(--slate-700);
+    }
+
+    /* Script / Briefing Card */
+    .script-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15px;
+      white-space: pre-line;
+      color: var(--slate-800);
+    }
+
+    /* Download Template Card */
+    .dl-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .dl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--tint-border);
+    }
+    .dl-code {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--tint-bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Calc Sub-box */
+    .calc-card {
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .kpi-pill {
+      background: var(--tint-bg);
+      border: 1px solid var(--tint-border);
+      color: var(--primary-dark);
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .kpi-pill .num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .kpi-pill .lbl { font-size: 13px; color: var(--slate-600); }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .st-ok { background: #dcfce7; color: #166534; }
+    .st-warn { background: #fef3c7; color: #92400e; }
+    .st-crit { background: #fee2e2; color: #991b1b; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--slate-500);
+      font-size: 13.5px;
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-mode-bar">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      Staff OS • W2 ศูนย์ปฏิบัติการฝึกฝ่ายอำนวยการ (Ops Hub)
+    </div>
+  </div>
+
+  <nav class="w2-subnav">
+    <div class="w2-subnav-inner">
+      <a href="ops-hub.html" class="w2-nav-link">🏛️ ศูนย์ฝึก (Hub)</a>
+      <a href="ops-adm.html" class="w2-nav-link">🧭 ADM</a>
+      <a href="ops-s1.html" class="w2-nav-link active">👥 ฝอ.1 กำลังพล</a>
+      <a href="ops-s2.html" class="w2-nav-link">🔍 ฝอ.2 การข่าว</a>
+      <a href="ops-s3.html" class="w2-nav-link">⚔️ ฝอ.3 ยุทธการ</a>
+      <a href="ops-s4.html" class="w2-nav-link">📦 ฝอ.4 ส่งกำลังบำรุง</a>
+      <a href="ops-s5.html" class="w2-nav-link">🤝 ฝอ.5 กิจการพลเรือน</a>
+    </div>
+  </nav>
+
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">👥 S1 • PERSONNEL & REPLACEMENT OPS</div>
+        <h1 class="hero-title">ห้องฝึก ฝอ.1 — กำลังพล & การทดแทนกำลัง</h1>
+        <p class="hero-sub">ศูนย์ปฏิบัติการสายงานกำลังพลครบวงจร ตาม รส. 101-5 และ (ร่าง) รส. MDMP 7 ขั้นตอน — คุมยอดกำลังพล คำนวณสูญเสีย วางแผน กทท. เปรียบเทียบ หป. (ตาราง ๓-๑๖) พร้อมโพยแถลงครบ 4 เวที</p>
+        <div class="hero-meta-line">
+          <div class="hero-meta-item"><strong>6 ประการ</strong><span>งานในหน้าที่ สธ.1</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>3 เครื่องคำนวณ</strong><span>% พร้อมรบ / หน่วยรอง / ตาราง ๓-๑๖</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>4 เวทีแถลง</strong><span>MA / COA / ตกลงใจ / OPORD</span></div>
+          <span class="hero-meta-sep">•</span>
+          <div class="hero-meta-item"><strong>5 แบบฟอร์ม .doc</strong><span>TH SarabunPSK พร้อมพิมพ์</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-tip-card">
+        <div class="hero-tip-title">🎯 ทริค ฝอ.1 ประจำโต๊ะฝึก</div>
+        <ul class="hero-tip-list">
+          <li><strong>จำเกณฑ์ 85% / 70%:</strong> หน่วยรบหลักต้องพร้อมรบ ≥ 85% ทุกขั้น — หากต่ำกว่า <strong>70%</strong> ให้เสนอเบิก กทท. ฉุกเฉินทันที</li>
+          <li><strong>ประสาน 3 เศร้า:</strong> สธ.3 กำหนดลำดับเร่งด่วน → สธ.1 ร้องขอและจัดสรร กทท. → สธ.4 จ่ายอาวุธยุทโธปกรณ์พร้อมรบ</li>
+          <li><strong>ตัวเลขสูญเสียต้องชัด:</strong> แยก 3 ชนิด (จากการรบ / มิใช่การรบ / ธุรการ) และคิดยอดหายป่วยกลับคืนหน่วยใน 5 วัน (60% รบ / 80% ป่วย)</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab1', this)">🧭 1. งานในหน้าที่ & MDMP</button>
+      <button class="tab-btn" onclick="switchTab('tab2', this)">📋 2. คู่มือกรอก S1-01–04</button>
+      <button class="tab-btn" onclick="switchTab('tab3', this)">🧮 3. เครื่องคำนวณกำลังพล</button>
+      <button class="tab-btn" onclick="switchTab('tab4', this)">🎙️ 4. โพยแถลง & วาดภาพการรบ</button>
+      <button class="tab-btn" onclick="switchTab('tab5', this)">📥 5. ร่างงานด่วน & โหลด .doc</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📌 ความรับผิดชอบหลัก 6 ประการของ สธ.1 (รส. 101-5)</h2>
+          <span class="pill">รากฐานการวิเคราะห์ภารกิจ ข้อ ๒๐</span>
+        </div>
+        <div class="grid-3">
+          <div class="step-box">
+            <span class="step-num">หน้าที่ 1</span>
+            <h4>การรักษายอดกำลังพล</h4>
+            <ul>
+              <li>จัดทำรายงานสถานภาพกำลังพลประจำวัน (PERREP) แยกหน่วยตามอัตรา/สมทบ</li>
+              <li>ประมาณการสูญเสีย (จากการรบ, มิใช่การรบ, ธุรการ) และ ชกท. ขาดแคลนวิกฤต</li>
+              <li>วางแผนขอรับและแจกจ่ายกำลังทดแทน (กทท.) ตามลำดับเร่งด่วนของ สธ.3</li>
+            </ul>
+          </div>
+          <div class="step-box">
+            <span class="step-num">หน้าที่ 2</span>
+            <h4>การจัดการกำลังพล</h4>
+            <ul>
+              <li>การบรรจุ การเลื่อนยศ การย้าย การผลัดเปลี่ยน และการประหยัดกำลังพล</li>
+              <li>ตั้งเจ้าหน้าที่ทำการแทนเมื่อสูญเสียนายทหารตำแหน่งสำคัญ</li>
+              <li>วางแผนใช้กำลังพลที่แพทย์กำหนดว่าไม่สามารถทำการรบได้</li>
+            </ul>
+          </div>
+          <div class="step-box">
+            <span class="step-num">หน้าที่ 3</span>
+            <h4>การพัฒนาและรักษาขวัญ</h4>
+            <ul>
+              <li>บริการกำลังพล: การลา 24 ชม., พักผ่อน, บำเหน็จรางวัล, ไปรษณีย์, การเงิน, อนุศาสนาจารย์</li>
+              <li>ตรวจติดตามสภาพขวัญ บรรยากาศหน่วย และความสามัคคี</li>
+              <li>กำกับดูแล<strong>บริการทะเบียนศพ</strong>และการส่งกลับศพอย่างสมเกียรติ</li>
+            </ul>
+          </div>
+          <div class="step-box">
+            <span class="step-num">หน้าที่ 4</span>
+            <h4>การรักษาวินัย กฎข้อบังคับ</h4>
+            <ul>
+              <li>ตรวจติดตามสถิติกระทำผิดวินัย การหนีราชการ และการค้ายุทธภัณฑ์ (โดยเฉพาะ สป.5)</li>
+              <li>ควบคุม<strong>ทหารพลัดหน่วย</strong> (หากรวบรวมได้ ≥ 10 คนในหน่วยเดียวกัน ต้องรายงานผ่าน สธ.1 ด่วน)</li>
+              <li>ประสาน สห. และนายทหารพระธรรมนูญด้านการลงทัณฑ์</li>
+            </ul>
+          </div>
+          <div class="step-box">
+            <span class="step-num">หน้าที่ 5</span>
+            <h4>กำลังพลเรือน & เชลยศึก</h4>
+            <ul>
+              <li>ประสาน สธ.4/สธ.5 เรื่องนโยบายและค่าจ้างแรงงานพลเรือนท้องถิ่น</li>
+              <li>กำกับดูแลการรวบรวม กรรมวิธี ลงบัญชี และส่งกลับ<strong>เชลยศึก (EPW)</strong> และผู้ถูกกักกัน (ยกเว้นการซักถามเป็นงาน สธ.2)</li>
+              <li>เร่งรัดส่งมอบเชลยศึกให้หน่วยเหนือเพื่อลดภาระ สห.</li>
+            </ul>
+          </div>
+          <div class="step-box">
+            <span class="step-num">หน้าที่ 6</span>
+            <h4>การจัดการภายใน บก. & รปภ.</h4>
+            <ul>
+              <li>จัดแบ่งพื้นที่ทำงานและที่หลบภัยภายใน ทก. (ประสาน สธ.3 เรื่องพื้นที่, สธ.4 เรื่องวัสดุ)</li>
+              <li>ควบคุมระบบงานธุรการให้เป็นมาตรฐานเดียวกันใน บก.</li>
+              <li>รปภ. บุคคลและการป้องกันอุบัติเหตุภายในหน่วย</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔄 บทบาท สธ.1 ใน MDMP 7 ขั้นตอน & การไหลเวียนข้อมูล</h2>
+          <span class="pill">ประสาน สธ.2 / สธ.3 / สธ.4 / สธ.5</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">ขั้นตอน MDMP</th>
+                <th style="width:28%;">ข้อมูลที่ สธ.1 ต้องรับเข้า</th>
+                <th style="width:32%;">การปฏิบัติหลักของ สธ.1</th>
+                <th style="width:22%;">ผลผลิตที่ส่งออก</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ขั้น 1 รับภารกิจ</strong></td>
+                <td>คำสั่งหน่วยเหนือ, รายงานยอดกำลังพลล่าสุด</td>
+                <td>เปิดแฟ้มประมาณการกำลังพล เตรียมตารางยอดบรรจุจริงทุกหน่วยรอง และสถานภาพ ร้อย กทท.</td>
+                <td>ข้อมูลยอด กพ. เบื้องต้นเข้า WARNO 1</td>
+              </tr>
+              <tr>
+                <td><strong>ขั้น 2 วิเคราะห์ภารกิจ</strong></td>
+                <td>นโยบาย กพ. หน่วยเหนือ, ช่วงเวลายูทธการ, สภาพพื้นที่</td>
+                <td>ตรวจข้อเท็จจริง 6 ประการ, ตั้งสมมุติฐาน กพ. (เช่น วันเวลาตั้ง ร้อย กทท.), หาความขาดแคลน/ชกท.วิกฤต</td>
+                <td><strong>บรรยายสรุป ข้อ ๒๐–๒๒</strong> + ข้อเสนอแนะ กพ.</td>
+              </tr>
+              <tr>
+                <td><strong>ขั้น 3 พัฒนา หป.</strong></td>
+                <td>โครงร่างแต่ละ หป. จาก สธ.3, เส้นทางส่งกำลังจาก สธ.4</td>
+                <td>วางแนวความคิดสนับสนุนกำลังพล, ที่ตั้ง ร้อย กทท./จุดรับเชลยศึก, ลำดับเร่งด่วนทดแทนแต่ละ หป.</td>
+                <td><strong>บรรยายสรุป หป. ข้อ ๖</strong></td>
+              </tr>
+              <tr>
+                <td><strong>ขั้น 4 วิเคราะห์ หป. (วาดภาพการรบ)</strong></td>
+                <td>ตารางประสานการปฏิบัติ, จุดปะทะหลัก</td>
+                <td>ประเมินยอดสูญเสียในแต่ละขั้นการรบ ตรวจดูว่าหน่วยใดยอดจะต่ำกว่า 85% / 70% และทดสอบแผนทดแทน</td>
+                <td>ยอดประมาณการสูญเสียราย หป. + แนวทางลดเกณฑ์เสี่ยง</td>
+              </tr>
+              <tr>
+                <td><strong>ขั้น 5 เปรียบเทียบ หป.</strong></td>
+                <td>ผลวาดภาพการรบทุก หป.</td>
+                <td>ให้คะแนนเปรียบเทียบ หป. ตาม <strong>ตาราง ๓-๑๖ (+, 0, -)</strong> ชั่งน้ำหนักข้อดี/ข้อเสียด้านกำลังพล</td>
+                <td>ตารางเปรียบเทียบ หป. สธ.1</td>
+              </tr>
+              <tr>
+                <td><strong>ขั้น 6 ตกลงใจเลือก หป.</strong></td>
+                <td>ประมาณการกำลังพลสมบูรณ์</td>
+                <td>แถลงสรุปว่าสนับสนุนได้หรือไม่ หป. ใดดีที่สุดในทัศนะ สธ.1 พร้อมมาตรการแก้ไขข้อขัดข้อง</td>
+                <td><strong>บรรยายสรุปตกลงใจ ข้อ ๗</strong></td>
+              </tr>
+              <tr>
+                <td><strong>ขั้น 7 จัดทำคำสั่ง</strong></td>
+                <td>ข้อตกลงใจ ผบ., คำสั่งยุทธการ (OPORD)</td>
+                <td>เขียนข้อ 4 (ส่วนกำลังพล), จัดทำ<strong>แผนการกำลังพล / ผนวก ข (กำลังพล)</strong> ประกอบคำสั่งช่วยรบ</td>
+                <td><strong>บรรยายสรุป OPORD ข้อ ๑๓</strong> + ผนวก ข</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout-info" style="margin-top:14px;">
+          <strong>📍 การจัดวางที่ตั้ง สธ.1 ในสนาม:</strong> แบ่งกำลังหลักอยู่ <strong>ทก.หลัง</strong> (คุมงานธุรการ, ร้อย กทท., เชลยศึก, บริการกำลังพล) และจัดส่วนประสานงานประจำ <strong>ทก.หลัก</strong> เพื่อติดตามสถานการณ์รบและปรับลำดับความเร่งด่วนทดแทนร่วมกับ สธ.3 ตลอดเวลา
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 คู่มือวิธีกรอกแบบฟอร์มมาตรฐาน ฝอ.1 (กดเปิดดูทีละชุด)</h2>
+          <span class="pill">อ้างอิง รส. 101-5 & ร่าง รส. 7 ขั้นตอน</span>
+        </div>
+
+        <div class="guide-item open">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">S1-01</span>ประมาณการกำลังพล (5 ข้อมาตรฐาน — พร้อมตัวอย่าง พล.ร.20)</span>
+            <span class="arrow">▲</span>
+          </button>
+          <div class="guide-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th style="width:22%;">หัวข้อ</th><th style="width:38%;">หลักการกรอก</th><th style="width:40%;">ตัวอย่างข้อความจริง (ตาม รส. 101-5)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. ภารกิจ</strong></td>
+                    <td>ยกภารกิจแถลงใหม่ของหน่วยมาลงให้ครบ 5W (ตรงกับ สธ.3)</td>
+                    <td>พล.ร.20 เข้าตีใน 190600 ธ.ค. เพื่อยึดที่หมาย ทม.1 และ ทม.2 และเตรียมรุกต่อใน 25 ธ.ค.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. สถานการณ์และข้อพิจารณา</strong></td>
+                    <td>ระบุสถานการณ์ข่าวกรอง/ยุทธการโดยย่อ + สถานการณ์ กพ. ปัจจุบัน + สมมุติฐาน กพ. (อัตราหายป่วย, ระยะเวลาเบิก กทท., นโยบาย 85%)</td>
+                    <td>• ร้อย กทท.พล. มี กทท. 120 นาย พร้อมจ่ายทันที / พัน กทท. ทภ.1 มี 1,200 นาย (ใช้เวลาเบิก 42 ชม.)<br>• นโยบาย ทภ.1: หน่วยรบหลักต้องมียอดไม่ต่ำกว่า 85%<br>• สมมุติฐาน: บาดเจ็บจากการรบ 60% และป่วย 80% กลับเข้ารบได้ใน 5 วัน</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. การวิเคราะห์</strong></td>
+                    <td>วิเคราะห์แยกตามงาน 6 ประการ โดยเฉพาะ (ก) ยอดปัจจุบัน (ข) ประมาณการสูญเสียรายหน่วย (ค) แผนทดแทนกำลัง (ง) การจัดการนายทหาร/เชลยศึก (จ) ขวัญและบริการ</td>
+                    <td>• ปัจจุบัน ร.21 (96.7%), ร.41 (96.7%), ร.51 (93.9%) ทั้งกองพล 92.7%<br>• ห้วง 19–22 ธ.ค. คาดสูญเสียจน ร.21/ร.41 เหลือ 76.4%, ร.51 เหลือ 73.8% → ต้องการ กทท. เพิ่ม 847 นาย ใน 23 ธ.ค. เพื่อรุกต่อใน 25 ธ.ค.<br>• เชลยศึกคาดว่าจับได้ 160 นาย ร้อย สห. รองรับได้แต่ควรเร่งส่งกลับ ทภ.1</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. การเปรียบเทียบ</strong></td>
+                    <td>เลือกเฉพาะปัจจัย กพ. ที่มีผลต่างกันระหว่าง หป. (เช่น สูญเสีย, ขวัญ, บริการ กพ.) มาเปรียบเทียบด้วยตาราง ๓-๑๖ (+, 0, -)</td>
+                    <td>หป.1 คาดสูญเสียน้อยกว่าเพราะเข้าตีด้านอ่อนแอของข้าศึก ขณะที่ หป.2 ต้องผ่านพื้นที่เปิดโล่ง สูญเสียสูงและเส้นทางส่งกลับยาวกว่า</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. ข้อสรุป</strong></td>
+                    <td>ตอบชัด 3 ประเด็น: (ก) สนับสนุนภารกิจได้หรือไม่ (ข) หป. ใดสนับสนุนได้ดีที่สุด (ค) ปัญหา/ข้อขัดข้องและข้อเสนอแก้ไข</td>
+                    <td>ก. สามารถสนับสนุนได้ทุก หป.<br>ข. <strong>หป.1</strong> สนับสนุนด้านกำลังพลได้ดีที่สุด<br>ค. ให้รีบจ่าย กทท. 120 นายทันทีใน 18–19 ธ.ค. และวางใบเบิก กทท. ล่วงหน้าจาก ทภ.1 ให้ทันก่อน 23 ธ.ค.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">S1-02</span>รายงานกำลังพลตามระยะเวลา (PERREP)</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="guide-body">
+            <p>ใช้รายงานสถานภาพกำลังพลในห้วงเวลาที่กำหนด (เช่น ปิดยอดเวลา 1500 ของทุกวัน) ประกอบด้วย 4 ส่วนบังคับ:</p>
+            <ul style="padding-left:20px; margin-top:8px;">
+              <li><strong>ข้อ 1 ยอดกำลังพล:</strong> แยกชัดระหว่าง <em>หน่วยตามอัตรา</em> กับ <em>หน่วยสมทบ</em> (น. / ส. / พลฯ)</li>
+              <li><strong>ข้อ 2 กำลังพลที่ได้รับระหว่างห้วงเวลา:</strong> กทท. ที่ได้รับ, ผู้ที่กลับจากโรงพยาบาล, อื่นๆ</li>
+              <li><strong>ข้อ 3 กำลังพลที่สูญเสียระหว่างห้วงเวลา (แยก 4 หมวด):</strong>
+                (1) สูญเสียจากการรบ: ตายในการรบ (KIA), ตายจากบาดเจ็บ (DOW), บาดเจ็บ (WIA), สูญหาย (MIA), ถูกจับ (POW)
+                (2) สูญเสียมิใช่จากการรบ: ป่วยด้วยโรค, อุบัติเหตุ, ตาย/สูญหายมิใช่การรบ
+                (3) สูญเสียทางธุรการ: ย้าย, ผลัดเปลี่ยน
+                (4) <strong>การสูญเสียเจ้าหน้าที่สำคัญ</strong> (ระบุ ชื่อ ยศ ตำแหน่ง ลักษณะการสูญเสีย)</li>
+              <li><strong>ข้อ 4 กำลังทดแทน:</strong> ใบเบิกที่ยังไม่ได้รับ (แยก น./ส./พลฯ) และข้อสังเกตคุณภาพ/ชกท. ของ กทท.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">S1-03</span>ตารางเปรียบเทียบ หป. ด้านกำลังพล (ตาราง ๓-๑๖ แบบ +, 0, -)</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="guide-body">
+            <p>ใช้ประเมินเปรียบเทียบข้อดี/ข้อเสียของแต่ละหนทางปฏิบัติในด้านกำลังพล โดยให้สัญลักษณ์ <strong>(+) ได้เปรียบ / สนับสนุนดี</strong>, <strong>(0) ปานกลาง / เสมอกัน</strong>, <strong>(-) เสียเปรียบ / มีข้อขัดข้องสูง</strong>:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ปัจจัยเปรียบเทียบ (ตาราง ๓-๑๖)</th><th>สิ่งที่ สธ.1 ต้องเพ่งเล็ง</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. ประมาณการสูญเสีย</strong></td><td>หป. ใดปะทะหนักหรือเข้าตีด้านแข็งแรงของข้าศึก → สูญเสียสูงได้ (-)</td></tr>
+                  <tr><td><strong>2. เส้นทางการส่งกลับ & ทดแทน</strong></td><td>ระยะทางจากแนวหน้าถึง ร้อย กทท. และเส้นทางเคลื่อนย้ายปลอดภัยหรือไม่</td></tr>
+                  <tr><td><strong>3. ที่ตั้งสายแพทย์ & ทะเบียนศพ</strong></td><td>ใกล้แนวหน้าเพียงพอรับผู้บาดเจ็บทันเวลาหรือไม่ (มีผลต่อขวัญทหารโดยตรง)</td></tr>
+                  <tr><td><strong>4. การควบคุมเชลยศึก (EPW)</strong></td><td>คาดว่าจะจับเชลยศึกได้มากเกินขีดความสามารถ สห. หรือส่งกลับลำบากหรือไม่</td></tr>
+                  <tr><td><strong>5. ที่ตั้งและการย้าย ทก.</strong></td><td>ความถี่ในการย้าย ทก. และความปลอดภัยของพื้นที่ ทก.หลัง</td></tr>
+                  <tr><td><strong>6. ความเป็นปึกแผ่น & ขวัญกำลังใจ</strong></td><td>ความต่อเนื่องของการส่งกำลัง สป.1, การพักผ่อน, และการรักษายอด ≥ 85%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">S1-04</span>แผนการกำลังพล & ผนวก ข (กำลังพล) ประกอบคำสั่งช่วยรบ</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="guide-body">
+            <div class="callout-info">
+              <strong>โครงสร้างหลัก 5 ข้อ:</strong> 1. สถานการณ์ → 2. ภารกิจ → 3. กล่าวทั่วไป → 4. งานในหน้าที่ (แยก ก. รักษายอด/เบิกฉุกเฉิน < 70%, ข. การจัดการกำลังพล/พลเรือน/เชลยศึก, ค. พัฒนาและรักษาขวัญ/ทะเบียนศพ, ง. วินัย/ทหารพลัดหน่วย ≥ 10 คน, จ. การจัดการภายใน บก.) → 5. การบังคับบัญชาและการสื่อสาร
+            </div>
+            <p><strong>จุดที่ต้องระวังในการตรวจทาน:</strong> ต้องระบุ "เวลาปิดรายงานยอดประจำวัน" (เช่น 1500), "พิกัด ร้อย กทท.", "เกณฑ์เบิกกำลังพลฉุกเฉิน (70%)", "พิกัดจุดรวบรวมเชลยศึก" และ "ลำดับความเร่งด่วนในการทดแทนกำลัง (ตรงกับ สธ.3)" ให้ครบทุกช่อง</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab3" class="tab-panel">
+      <!-- CALC 1 -->
+      <div class="calc-card">
+        <div class="card-header">
+          <h2 class="card-title">🧮 เครื่องมือที่ 1: คำนวณ % พร้อมรบ & ยอดเบิกกำลังทดแทน (กทท.)</h2>
+          <span class="pill">สูตรมาตรฐาน รส. 101-5</span>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">ชื่อหน่วย (เช่น พล.ร.20 / ร.21)</label>
+            <input type="text" id="s1_unit" class="form-control" value="พล.ร.20">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ยอดกำลังพลตามอัตรา (นาย)</label>
+            <input type="number" id="s1_auth" class="form-control" value="16330" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ยอดบรรจุจริงปัจจุบัน (นาย)</label>
+            <input type="number" id="s1_curr" class="form-control" value="15138" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ประมาณการสูญเสียจากการรบ (นาย)</label>
+            <input type="number" id="s1_cas_battle" class="form-control" value="1850" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">สูญเสียมิใช่การรบ + ธุรการ (นาย)</label>
+            <input type="number" id="s1_cas_non" class="form-control" value="254" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">เกณฑ์พร้อมรบตามนโยบาย (%)</label>
+            <input type="number" id="s1_policy" class="form-control" value="85" min="50" max="100">
+          </div>
+          <div class="form-group">
+            <label class="form-label">กทท. พร้อมจ่ายใน ร้อย กทท. หน่วย (นาย)</label>
+            <input type="number" id="s1_rep_local" class="form-control" value="120" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">กทท. พร้อมเบิกจากหน่วยเหนือ (นาย)</label>
+            <input type="number" id="s1_rep_high" class="form-control" value="1200" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">เวลาดำเนินการเบิกถึงหน่วย (ชม.)</label>
+            <input type="number" id="s1_lead" class="form-control" value="42" min="1">
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+          <button class="btn btn-primary" onclick="calcS1Readiness()">⚡ คำนวณความพร้อมรบ & แผน กทท.</button>
+          <button class="btn btn-outline" onclick="copyElText('s1_calc_out', 'ผลคำนวณกำลังพล')">📋 คัดลอกผลไปแปะประมาณการ</button>
+        </div>
+
+        <div class="grid-4" style="margin-top:16px;" id="s1_kpis">
+          <div class="kpi-pill"><div class="num" id="kpi_curr_pct">92.7%</div><div class="lbl">พร้อมรบปัจจุบัน</div></div>
+          <div class="kpi-pill"><div class="num" id="kpi_after_pct">79.8%</div><div class="lbl">พร้อมรบหลังสูญเสีย</div></div>
+          <div class="kpi-pill"><div class="num" id="kpi_need_rep">847</div><div class="lbl">ยอดต้องเบิกให้ถึงเกณฑ์</div></div>
+          <div class="kpi-pill"><div class="num" id="kpi_return5d">1,313</div><div class="lbl">คาดหายป่วยคืนหน่วยใน 5 วัน</div></div>
+        </div>
+        <div class="output-box" id="s1_calc_out">กดปุ่ม "คำนวณความพร้อมรบ & แผน กทท." เพื่อดูผลการวิเคราะห์แบบละเอียด...</div>
+      </div>
+
+      <!-- CALC 2 -->
+      <div class="calc-card">
+        <div class="card-header">
+          <h2 class="card-title">📊 เครื่องมือที่ 2: ตารางความพร้อมรบรายหน่วยรอง & ลำดับเร่งด่วนทดแทน</h2>
+          <span class="pill">เขียว ≥ 85% | เหลือง 70–84% | แดง &lt; 70%</span>
+        </div>
+        <div class="table-wrap">
+          <table id="s1_unit_table">
+            <thead>
+              <tr>
+                <th>หน่วยรอง</th>
+                <th>ยอดตามอัตรา</th>
+                <th>ยอดปัจจุบัน</th>
+                <th>คาดสูญเสีย</th>
+                <th>คงเหลือหลังรบ</th>
+                <th>% พร้อมรบ</th>
+                <th>สถานะ / คำแนะนำ</th>
+              </tr>
+            </thead>
+            <tbody id="s1_unit_tbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn btn-primary btn-sm" onclick="addS1UnitRow()">➕ เพิ่มหน่วยรอง</button>
+          <button class="btn btn-outline btn-sm" onclick="copyS1UnitSummary()">📋 คัดลอกสรุปลำดับเร่งด่วน</button>
+        </div>
+      </div>
+
+      <!-- CALC 3 -->
+      <div class="calc-card">
+        <div class="card-header">
+          <h2 class="card-title">⚖️ เครื่องมือที่ 3: ตารางเปรียบเทียบ หป. ด้านกำลังพล (ตาราง ๓-๑๖ แบบ +, 0, -)</h2>
+          <span class="pill">สรุป หป. ที่ดีที่สุดอัตโนมัติ</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:40%;">ปัจจัยพิจารณาด้านกำลังพล</th>
+                <th style="width:20%;">หป. 1</th>
+                <th style="width:20%;">หป. 2</th>
+                <th style="width:20%;">หป. 3</th>
+              </tr>
+            </thead>
+            <tbody id="s1_cmp_tbody"></tbody>
+          </table>
+        </div>
+        <div class="callout-info" id="s1_cmp_result" style="margin-top:14px; font-weight:700;"></div>
+        <button class="btn btn-outline btn-sm" onclick="copyS1Cmp()">📋 คัดลอกผลเปรียบเทียบ หป.</button>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab4" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎙️ โพยแถลงสรุป ฝอ.1 ครบทั้ง 4 เวที (ตาม รส. MDMP 7 ขั้นตอน)</h2>
+          <span class="pill">กดคัดลอกสคริปต์ไปอ่านหน้ากระดานได้ทันที</span>
+        </div>
+
+        <div class="guide-item open">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">เวที 1</span>บรรยายสรุปวิเคราะห์ภารกิจ — สธ.1 พูดข้อ ๒๐ – ๒๒</span>
+            <span class="arrow">▲</span>
+          </button>
+          <div class="guide-body">
+            <div class="script-box" id="s1_b1">กราบเรียนท่าน ผบ. กระผม ฝอ.1 ขอรายงานผลการวิเคราะห์ภารกิจด้านกำลังพล ดังนี้ครับ
+
+ข้อ ๒๐ ข้อเท็จจริงด้านกำลังพล (งานในหน้าที่ 6 ประการ):
+• สถานภาพกำลังพลปัจจุบัน: ภาพรวมหน่วยบรรจุจริง ___% (หน่วยรบหลัก ร.1 ___%, ร.2 ___%, ร.3 ___%) ขาดแคลน ชกท. วิกฤต ได้แก่ ___
+• การทดแทนกำลัง: ร้อย กทท. ของหน่วยมีกำลังทดแทนพร้อมจ่าย ___ นาย และหน่วยเหนือมีพร้อมเบิก ___ นาย ใช้เวลาเบิก ___ ชม.
+• ข้อจำกัด (ข้อบังคับ/ข้อห้าม): นโยบายหน่วยเหนือกำหนดหน่วยรบหลักต้องมียอดไม่ต่ำกว่า 85% / การเบิกฉุกเฉินทำเมื่อต่ำกว่า 70%
+
+ข้อ ๒๑ สมมุติฐานด้านกำลังพล:
+• หน่วยกำลังทดแทนได้รับการจัดตั้งและพร้อมจ่ายเต็มขีดความสามารถตั้งแต่ ___
+• ผู้บาดเจ็บจากการรบ 60% และป่วยมิใช่การรบ 80% ไม่ต้องส่งกลับนอกเขตและกลับเข้ารบได้ใน 5 วัน
+
+ข้อ ๒๒ ข้อสรุปด้านกำลังพล:
+• ความขาดแคลน: ขาดอัตรารวม ___ นาย โดยเฉพาะ ชกท. ___
+• อุปสรรค: ระยะเวลาเบิก กทท. ใช้เวลา ___ ชม. ต้องวางใบเบิกล่วงหน้าก่อนวัน ว.
+• การคาดคะเน: หากมีการรบต่อเนื่องเกิน ___ วัน อาจมีหน่วยรบหลักที่ยอดลดต่ำกว่า 85% จำเป็นต้องเตรียมแผนทดแทนล่วงหน้าครับ</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="copyElText('s1_b1','โพยแถลงวิเคราะห์ภารกิจ ฝอ.1')">📋 คัดลอกสคริปต์เวที 1</button>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">เวที 2</span>บรรยายสรุปหนทางปฏิบัติ — สธ.1 พูดข้อ ๖</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="guide-body">
+            <div class="script-box" id="s1_b2">กราบเรียนท่าน ผบ. ฝอ.1 ขอรายงานแนวความคิดในการสนับสนุนด้านกำลังพลสำหรับแต่ละหนทางปฏิบัติ (ข้อ ๖) ดังนี้ครับ
+
+ก. ข้อมูลด้านกำลังพลที่เปลี่ยนแปลงจากการบรรยายสรุปวิเคราะห์ภารกิจ:
+• [ระบุหากมี หรือกล่าวว่า "ไม่มีการเปลี่ยนแปลงครับ"]
+
+ข. แนวความคิดในการสนับสนุนแต่ละ หป.:
+1) ลำดับความเร่งด่วนในการสนับสนุน: ให้ความเร่งด่วนแก่หน่วยเข้าตีหลักเป็นอันดับแรก รองลงมาคือหน่วยเข้าตีสนับสนุน และกองหนุน (สอดคล้องกับ สธ.3)
+2) ที่ตั้งสถานทางการกำลังพล: จัดตั้ง ร้อย กทท. ที่พิกัด ___ / ที่รวบรวมเชลยศึกที่พิกัด ___ / ตำบลรวบรวมศพที่พิกัด ___
+3) แนวความคิดการทดแทนกำลัง: จ่าย กทท. ที่มีใน ร้อย กทท. ให้หน่วยที่ยอดต่ำกว่า 90% ก่อนวัน ว. และประสาน สธ.4 จ่ายอาวุธยุทโธปกรณ์ให้พร้อมรบ
+
+ค. เกณฑ์เสี่ยงด้านกำลังพล:
+• เสี่ยงต่อการสูญเสียนายทหารตำแหน่งสำคัญ และการคั่งค้างของเชลยศึกหากส่งกลับไม่ทันครับ</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="copyElText('s1_b2','โพยแถลง หป. ฝอ.1')">📋 คัดลอกสคริปต์เวที 2</button>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">เวที 3</span>บรรยายสรุปเพื่อตกลงใจเลือก หป. — สธ.1 พูดข้อ ๗</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="guide-body">
+            <div class="script-box" id="s1_b3">กราบเรียนท่าน ผบ. ฝอ.1 ขอรายงานผลประมาณการกำลังพลเพื่อประกอบการตกลงใจเลือกหนทางปฏิบัติ (ข้อ ๗) ดังนี้ครับ
+
+ก. สมมุติฐานด้านกำลังพล: ยังคงเดิม [หรือระบุส่วนที่ปรับปรุง]
+ข. ผลจากประมาณการกำลังพล:
+• ในด้านกำลังพล สามารถสนับสนุนภารกิจได้ทุกหนทางปฏิบัติครับ
+• จากตารางเปรียบเทียบ หป. (ตาราง ๓-๑๖) หนทางปฏิบัติที่สนับสนุนด้านกำลังพลได้ดีที่สุดคือ **หป. ___**
+  - ข้อดี: คาดการณ์สูญเสียน้อยกว่า เส้นทางส่งกลับและทดแทนกำลังสั้นและปลอดภัย ขวัญกำลังพลดี
+  - ข้อเสียของ หป. อื่น: คาดสูญเสียสูงกว่าอาจทำให้ยอดต่ำกว่า 85% ในขั้นยึดที่หมาย และเส้นทางส่งกลับยาว
+
+ค. ปัญหาข้อขัดข้องและเกณฑ์เสี่ยง:
+• หป. ___ มีเกณฑ์เสี่ยงยอดกำลังพลร่อยหรอในวันที่ ___ และความเสี่ยงด้านการควบคุมเชลยศึก
+
+ง. ข้อเสนอเพื่อแก้ไขและลดเกณฑ์เสี่ยง:
+• อนุมัติจ่าย กทท. ที่มีอยู่ ___ นายทันที และวางใบเบิก กทท. จากหน่วยเหนือล่วงหน้า ___ ชม. พร้อมกำหนดเจ้าหน้าที่สำรองทำหน้าที่แทนตำแหน่งสำคัญครับ</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="copyElText('s1_b3','โพยแถลงตกลงใจ ฝอ.1')">📋 คัดลอกสคริปต์เวที 3</button>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <button class="guide-head" onclick="toggleGuide(this)">
+            <span><span class="code-tag">เวที 4</span>บรรยายสรุปคำสั่งยุทธการ (OPORD) — สธ.1 พูดข้อ ๑๓</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="guide-body">
+            <div class="script-box" id="s1_b4">กราบเรียนท่าน ผบ. และ ผบ.หน่วยรอง กระผม ฝอ.1 ขอชี้แจงแนวความคิดในการกำลังพล ประกอบแผ่นบริวารการช่วยรบ (ข้อ ๑๓) ดังนี้ครับ
+
+ก. สมมุติฐาน: ยึดตามนโยบายรักษายอด ≥ 85% และระยะเวลาเบิก กทท. ___ ชม.
+ข. แนวความคิดในการสนับสนุนและความเร่งด่วน: เร่งด่วนที่ 1 ได้แก่ ___, ที่ 2 ได้แก่ ___, ที่ 3 ได้แก่ ___
+ค. ขั้นการปฏิบัติในการสนับสนุนด้านกำลังพล:
+• ก่อนปฏิบัติการ: ปรับยอดหน่วยรบหลักให้เต็มอัตรา วางใบเบิก กทท. ล่วงหน้า ตรวจความพร้อมทะเบียนศพและเชลยศึก
+• ระหว่างปฏิบัติการ: ปิดรายงานยอดประจำวัน (PERREP) เวลา 1500 ทุกวัน, เบิกฉุกเฉินทันทีเมื่อหน่วยระดับกองพันต่ำกว่า 70%, ส่งกลับเชลยศึกตามสาย สห.
+• หลังปฏิบัติการ: ฟื้นฟูสภาพกำลังพล ทดแทน ชกท. วิกฤต และดำเนินการบำเหน็จรางวัล/ทะเบียนศพให้เรียบร้อย
+ง. ที่ตั้งสำคัญทางด้านกำลังพล: ร้อย กทท. (พิกัด ___), ที่รวบรวมเชลยศึก (พิกัด ___), ตำบลรวบรวมศพ (พิกัด ___)
+จ. การสนับสนุนจากหน่วยเหนือ: ได้รับลำดับความเร่งด่วน กทท. เป็นอันดับ ___ จากหน่วยเหนือครับ</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="copyElText('s1_b4','โพยแถลง OPORD ฝอ.1')">📋 คัดลอกสคริปต์เวที 4</button>
+          </div>
+        </div>
+
+        <div class="callout-warn" style="margin-top:14px;">
+          <strong>🎲 เช็กลิสต์ ฝอ.1 ระหว่างวาดภาพการรบ (Wargaming):</strong> (1) จดยอดสูญเสียสะสมทุกขั้นและเตือน สธ.3 ทันทีเมื่อหน่วยใดแตะ 85% หรือ 70% (2) เช็กเวลาปล่อย กทท. จาก ร้อย กทท. ให้สัมพันธ์กับจังหวะรบ (3) เช็กจำนวนเชลยศึกที่คาดว่าจะจับได้ ณ จุดแตกหัก (4) จดข้อขัดข้องลงใบบันทึกวาดภาพการรบเพื่อนำมาใส่ในตาราง ๓-๑๖
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section id="tab5" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">✍️ ห้องร่างประมาณการกำลังพล (5 ข้อ) ด่วนหน้างาน → ส่งออก Word (.doc)</h2>
+          <span class="pill">ฟอนต์ TH SarabunPSK 16pt</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">หน่วย / ประมาณการกำลังพลที่</label>
+            <input type="text" id="d_s1_head" class="form-control" value="ประมาณการกำลังพลที่ 1 — พล.ร.20">
+          </div>
+          <div class="form-group">
+            <label class="form-label">วัน-เวลา-สถานที่</label>
+            <input type="text" id="d_s1_dtg" class="form-control" value="ทก.พล.ร.20 (พิกัด 456789) / 181400 ธ.ค.69">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">1. ภารกิจ (5W)</label>
+          <textarea id="d_s1_m" class="form-control">พล.ร.20 เข้าตีใน 190600 ธ.ค.69 เพื่อยึดที่หมาย ทม.1 และ ทม.2 และเตรียมรุกต่อไปยังที่หมายลึกใน 25 ธ.ค.69</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">2. สถานการณ์กำลังพล & สมมุติฐาน</label>
+          <textarea id="d_s1_sit" class="form-control">• ยอดบรรจุจริงภาพรวม 92.7% (ร.21 96.7%, ร.41 96.7%, ร.51 93.9%)
+• ร้อย กทท. มีกำลังทดแทนพร้อมจ่าย 120 นาย / พัน กทท. หน่วยเหนือพร้อมจ่าย 1,200 นาย (ระยะเวลาเบิก 42 ชม.)
+• นโยบายหน่วยเหนือ: หน่วยรบหลักต้องมียอดไม่ต่ำกว่า 85% ในทุกขั้นตอน</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">3. การวิเคราะห์ & 4. การเปรียบเทียบ หป.</label>
+          <textarea id="d_s1_ana" class="form-control">• คาดสูญเสียในห้วง 19–22 ธ.ค. รวม 2,104 นาย ส่งผลให้หน่วยรบหลักลดเหลือ 73.8%–76.4% ต้องขอเบิก กทท. เพิ่ม 847 นาย
+• เปรียบเทียบ หป.: หป.1 คาดสูญเสียน้อยกว่าและเส้นทางส่งกลับสั้นกว่า หป.2 และ หป.3</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">5. ข้อสรุป & ข้อเสนอแนะ</label>
+          <textarea id="d_s1_con" class="form-control">ก. สามารถให้การสนับสนุนด้านกำลังพลได้ทุกหนทางปฏิบัติ
+ข. หนทางปฏิบัติที่ 1 สนับสนุนด้านกำลังพลได้ดีที่สุด
+ค. เสนอจ่าย กทท. 120 นายที่มีอยู่ทันที และวางใบเบิก กทท. ล่วงหน้าจากหน่วยเหนือ 847 นาย เพื่อพร้อมรุกต่อใน 25 ธ.ค.69</textarea>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="downloadS1Draft()">📥 ดาวน์โหลดร่างนี้เป็น Word (.doc)</button>
+          <button class="btn btn-outline" onclick="copyS1Draft()">📋 คัดลอกข้อความทั้งหมด</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📥 คลังดาวน์โหลดแบบฟอร์มเปล่ามาตรฐาน ฝอ.1 (.doc)</h2>
+          <span class="pill">จัดหน้า A4 • TH SarabunPSK</span>
+        </div>
+        <div class="grid-3">
+          <div class="dl-card">
+            <div><span class="dl-code">S1-01</span><h4 style="margin-top:8px;">ประมาณการกำลังพล (5 ข้อ)</h4><p style="font-size:14px;color:var(--slate-600);margin-top:4px;">โครงสร้างมาตรฐานครบ 5 ข้อ พร้อมหัวข้อย่อยงาน 6 ประการ ตาม รส. 101-5</p></div>
+            <button class="btn btn-primary btn-sm" onclick="dlS1Tpl('S1-01')">⬇️ ดาวน์โหลด .doc</button>
+          </div>
+          <div class="dl-card">
+            <div><span class="dl-code">S1-02</span><h4 style="margin-top:8px;">รายงานกำลังพลตามระยะเวลา (PERREP)</h4><p style="font-size:14px;color:var(--slate-600);margin-top:4px;">ตารางยอดตามอัตรา/สมทบ, รับเพิ่มเติม, สูญเสีย 4 หมวด และใบเบิก กทท.</p></div>
+            <button class="btn btn-primary btn-sm" onclick="dlS1Tpl('S1-02')">⬇️ ดาวน์โหลด .doc</button>
+          </div>
+          <div class="dl-card">
+            <div><span class="dl-code">S1-03</span><h4 style="margin-top:8px;">ตารางเปรียบเทียบ หป. (ตาราง ๓-๑๖)</h4><p style="font-size:14px;color:var(--slate-600);margin-top:4px;">ตารางให้คะแนน +, 0, - ครบ 6 ปัจจัยหลัก พร้อมช่องสรุปข้อดี-ข้อเสีย</p></div>
+            <button class="btn btn-primary btn-sm" onclick="dlS1Tpl('S1-03')">⬇️ ดาวน์โหลด .doc</button>
+          </div>
+          <div class="dl-card">
+            <div><span class="dl-code">S1-04</span><h4 style="margin-top:8px;">ผนวก ข (กำลังพล) / แผนกำลังพล</h4><p style="font-size:14px;color:var(--slate-600);margin-top:4px;">แบบฟอร์มประกอบคำสั่งช่วยรบ ครอบคลุมการรักษายอด กทท. ขวัญ วินัย เชลยศึก</p></div>
+            <button class="btn btn-primary btn-sm" onclick="dlS1Tpl('S1-04')">⬇️ ดาวน์โหลด .doc</button>
+          </div>
+          <div class="dl-card">
+            <div><span class="dl-code">S1-05</span><h4 style="margin-top:8px;">โพยแถลงสรุป ฝอ.1 ครบ 4 เวที</h4><p style="font-size:14px;color:var(--slate-600);margin-top:4px;">สคริปต์พิมพ์ใส่กระดาษ A4 พกขึ้นพูดวิเคราะห์ภารกิจ / หป. / ตกลงใจ / OPORD</p></div>
+            <button class="btn btn-primary btn-sm" onclick="dlS1Tpl('S1-05')">⬇️ ดาวน์โหลด .doc</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Staff OS • W2 ศูนย์ปฏิบัติการฝึกฝ่ายอำนวยการ — ห้องฝึก ฝอ.1 กำลังพล (อ้างอิง รส. 101-5 & ร่าง รส. MDMP 7 ขั้นตอน)</footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.tab-bar').offsetTop - 70, behavior: 'smooth' });
+  }
+
+  function toggleGuide(btn) {
+    const item = btn.closest('.guide-item');
+    item.classList.toggle('open');
+    const arrow = btn.querySelector('.arrow');
+    if (arrow) arrow.textContent = item.classList.contains('open') ? '▲' : '▼';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function copyText(text, label) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('คัดลอก ' + (label || 'ข้อความ') + ' เรียบร้อยแล้ว');
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('คัดลอก ' + (label || 'ข้อความ') + ' เรียบร้อยแล้ว');
+    });
+  }
+
+  function copyElText(id, label) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    copyText(el.innerText || el.textContent, label);
+  }
+
+  function exportDoc(filename, title, htmlBody) {
+    const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>${title}</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2cm 2cm 2.5cm; }
+  body { font-family: 'TH SarabunPSK', 'Sarabun', sans-serif; font-size: 16pt; line-height: 1.35; color: #000; }
+  h1 { font-size: 18pt; text-align: center; margin: 0 0 8pt 0; font-weight: bold; }
+  h2 { font-size: 16pt; margin: 12pt 0 4pt 0; font-weight: bold; }
+  p { margin: 3pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 15pt; }
+  th, td { border: 1px solid #000; padding: 5pt 7pt; vertical-align: top; }
+  th { background: #eaeaea; font-weight: bold; text-align: center; }
+  .sec-mark { text-align: center; font-weight: bold; font-size: 16pt; margin: 4pt 0 10pt 0; }
+  .right { text-align: right; }
+</style></head><body>
+<div class="sec-mark">(ลับ — สำหรับการฝึกเท่านั้น)</div>
+${htmlBody}
+<div class="sec-mark" style="margin-top:20pt;">(ลับ — สำหรับการฝึกเท่านั้น)</div>
+</body></html>`;
+    const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('ดาวน์โหลด ' + filename + ' เรียบร้อยแล้ว');
+  }
+
+
+  // ---- S1 CALC 1 ----
+  function calcS1Readiness() {
+    const unit = document.getElementById('s1_unit').value.trim() || 'หน่วย';
+    const auth = Math.max(1, parseFloat(document.getElementById('s1_auth').value) || 0);
+    const curr = Math.max(0, parseFloat(document.getElementById('s1_curr').value) || 0);
+    const casB = Math.max(0, parseFloat(document.getElementById('s1_cas_battle').value) || 0);
+    const casN = Math.max(0, parseFloat(document.getElementById('s1_cas_non').value) || 0);
+    const policy = Math.max(1, Math.min(100, parseFloat(document.getElementById('s1_policy').value) || 85));
+    const repLocal = Math.max(0, parseFloat(document.getElementById('s1_rep_local').value) || 0);
+    const repHigh = Math.max(0, parseFloat(document.getElementById('s1_rep_high').value) || 0);
+    const lead = Math.max(1, parseFloat(document.getElementById('s1_lead').value) || 42);
+
+    const currPct = (curr / auth) * 100;
+    const totalCas = casB + casN;
+    const after = Math.max(0, curr - totalCas);
+    const afterPct = (after / auth) * 100;
+    const targetNum = Math.ceil(auth * (policy / 100));
+    const needRep = Math.max(0, targetNum - after);
+    const afterLocal = Math.min(auth, after + repLocal);
+    const needFromHigh = Math.max(0, targetNum - afterLocal);
+    const ret5d = Math.round(casB * 0.60 + casN * 0.80);
+
+    document.getElementById('kpi_curr_pct').textContent = currPct.toFixed(1) + '%';
+    document.getElementById('kpi_after_pct').textContent = afterPct.toFixed(1) + '%';
+    document.getElementById('kpi_need_rep').textContent = needRep.toLocaleString();
+    document.getElementById('kpi_return5d').textContent = ret5d.toLocaleString();
+
+    let statusText = '✅ พร้อมรบตามเกณฑ์นโยบาย (' + policy + '%)';
+    if (afterPct < 70) statusText = '🔴 วิกฤต (< 70%) — ต้องดำเนินการ "เบิกกำลังพลฉุกเฉิน" ทันที!';
+    else if (afterPct < policy) statusText = '🟠 ต่ำกว่าเกณฑ์นโยบาย (' + policy + '%) — ต้องวางใบเบิก กทท. ล่วงหน้า';
+
+    let highWarn = needFromHigh <= repHigh
+      ? `เพียงพอ (หน่วยเหนือมีพร้อมจ่าย ${repHigh.toLocaleString()} นาย)`
+      : `⚠️ เกินยอดพร้อมจ่ายของหน่วยเหนือ (ขาดอีก ${(needFromHigh - repHigh).toLocaleString()} นาย — ต้องรอกำลังหายป่วยคืนหน่วยหรือขอจาก ทบ.)`;
+
+    const out = `[ผลการวิเคราะห์สถานภาพกำลังพล — ${unit}]
+1. สถานภาพปัจจุบัน: บรรจุจริง ${curr.toLocaleString()} / ${auth.toLocaleString()} นาย (${currPct.toFixed(2)}%) | ขาดอัตรา ${(auth - curr).toLocaleString()} นาย
+2. ประมาณการสูญเสียรวม: ${totalCas.toLocaleString()} นาย (จากการรบ ${casB.toLocaleString()} / มิใช่การรบ+ธุรการ ${casN.toLocaleString()})
+3. กำลังพลคงเหลือหลังรบ: ${after.toLocaleString()} นาย (${afterPct.toFixed(2)}%) → ${statusText}
+4. ความต้องการกำลังทดแทนให้ถึงเกณฑ์ ${policy}% (${targetNum.toLocaleString()} นาย):
+   • ต้องการรวม: ${needRep.toLocaleString()} นาย
+   • จ่ายทันทีจาก ร้อย กทท. หน่วย: ${Math.min(needRep, repLocal).toLocaleString()} นาย
+   • ต้องวางใบเบิกจากหน่วยเหนือ: ${needFromHigh.toLocaleString()} นาย → ${highWarn}
+   • ระยะเวลาเบิก-เคลื่อนย้าย: ${lead} ชม. (ประมาณ ${(lead/24).toFixed(1)} วัน) — ต้องวางใบเบิกล่วงหน้าอย่างน้อย ${lead} ชม.
+5. คาดการณ์กำลังพลหายป่วยกลับคืนหน่วยใน 5 วัน (60% รบ / 80% ป่วย): ~${ret5d.toLocaleString()} นาย`;
+
+    document.getElementById('s1_calc_out').textContent = out;
+  }
+
+  // ---- S1 CALC 2: Unit Table ----
+  const defaultUnits = [
+    { name: 'ร.21', auth: 3133, curr: 3027, cas: 633 },
+    { name: 'ร.41', auth: 3133, curr: 3027, cas: 633 },
+    { name: 'ร.51', auth: 3133, curr: 2942, cas: 633 },
+    { name: 'ป.7', auth: 3362, curr: 3092, cas: 83 },
+    { name: 'ม.พัน.7', auth: 674, curr: 592, cas: 47 },
+    { name: 'ช.พัน.7', auth: 842, curr: 682, cas: 37 }
+  ];
+
+  function renderS1Units() {
+    const tb = document.getElementById('s1_unit_tbody');
+    tb.innerHTML = '';
+    defaultUnits.forEach((u, idx) => {
+      const rem = Math.max(0, u.curr - u.cas);
+      const pct = u.auth > 0 ? (rem / u.auth) * 100 : 0;
+      let badge = '<span class="status-badge st-ok">พร้อมรบ</span>';
+      if (pct < 70) badge = '<span class="status-badge st-crit">เบิกฉุกเฉิน (&lt;70%)</span>';
+      else if (pct < 85) badge = '<span class="status-badge st-warn">เร่งด่วนทดแทน</span>';
+
+      tb.innerHTML += `<tr>
+        <td><input class="form-control" style="padding:5px 8px;" value="${u.name}" onchange="defaultUnits[${idx}].name=this.value"></td>
+        <td><input type="number" class="form-control" style="padding:5px 8px;" value="${u.auth}" onchange="defaultUnits[${idx}].auth=+this.value;renderS1Units()"></td>
+        <td><input type="number" class="form-control" style="padding:5px 8px;" value="${u.curr}" onchange="defaultUnits[${idx}].curr=+this.value;renderS1Units()"></td>
+        <td><input type="number" class="form-control" style="padding:5px 8px;" value="${u.cas}" onchange="defaultUnits[${idx}].cas=+this.value;renderS1Units()"></td>
+        <td><strong>${rem.toLocaleString()}</strong></td>
+        <td><strong>${pct.toFixed(1)}%</strong></td>
+        <td>${badge}</td>
+      </tr>`;
+    });
+  }
+
+  function addS1UnitRow() {
+    defaultUnits.push({ name: 'หน่วยใหม่', auth: 800, curr: 760, cas: 120 });
+    renderS1Units();
+  }
+
+  function copyS1UnitSummary() {
+    const sorted = defaultUnits.map(u => {
+      const rem = Math.max(0, u.curr - u.cas);
+      const pct = u.auth > 0 ? (rem / u.auth) * 100 : 0;
+      return { ...u, rem, pct };
+    }).sort((a,b) => a.pct - b.pct);
+    const lines = ['[สรุปความพร้อมรบรายหน่วยรอง & ลำดับเร่งด่วนทดแทนกำลัง]'];
+    sorted.forEach((u, i) => {
+      const st = u.pct < 70 ? 'เบิกฉุกเฉิน (<70%)' : (u.pct < 85 ? 'เร่งด่วนทดแทน (<85%)' : 'พร้อมรบ');
+      lines.push(`${i+1}. ${u.name}: คงเหลือ ${u.rem.toLocaleString()}/${u.auth.toLocaleString()} (${u.pct.toFixed(1)}%) — ${st}`);
+    });
+    copyText(lines.join('\n'), 'สรุปลำดับเร่งด่วนทดแทน');
+  }
+
+  // ---- S1 CALC 3: COA Comparison Table 3-16 ----
+  const s1Factors = [
+    '1. ประมาณการสูญเสียกำลังพล',
+    '2. เส้นทางส่งกลับและทดแทนกำลัง',
+    '3. ที่ตั้งสายแพทย์และบริการทะเบียนศพ',
+    '4. การควบคุมและส่งกลับเชลยศึก (EPW)',
+    '5. ความปลอดภัยและการย้ายที่ตั้ง ทก.',
+    '6. ความเป็นปึกแผ่นและขวัญกำลังใจของหน่วย'
+  ];
+  const s1Scores = s1Factors.map((_, i) => i === 0 ? [1, 0, -1] : [1, 0, 0]);
+
+  function renderS1Cmp() {
+    const tb = document.getElementById('s1_cmp_tbody');
+    tb.innerHTML = '';
+    s1Factors.forEach((f, r) => {
+      let row = `<tr><td><strong>${f}</strong></td>`;
+      for (let c = 0; c < 3; c++) {
+        const v = s1Scores[r][c];
+        row += `<td><select class="form-control" style="padding:5px 8px;" onchange="s1Scores[${r}][${c}]=+this.value;updateS1Cmp()">
+          <option value="1" ${v===1?'selected':''}>+ ได้เปรียบ (+1)</option>
+          <option value="0" ${v===0?'selected':''}>0 ปานกลาง (0)</option>
+          <option value="-1" ${v===-1?'selected':''}>- เสียเปรียบ (-1)</option>
+        </select></td>`;
+      }
+      row += '</tr>';
+      tb.innerHTML += row;
+    });
+    updateS1Cmp();
+  }
+
+  function updateS1Cmp() {
+    const totals = [0, 0, 0];
+    s1Scores.forEach(r => { totals[0]+=r[0]; totals[1]+=r[1]; totals[2]+=r[2]; });
+    const maxV = Math.max(...totals);
+    const best = totals.map((v, i) => v === maxV ? 'หป. ' + (i+1) : null).filter(Boolean).join(', ');
+    document.getElementById('s1_cmp_result').textContent =
+      `สรุปคะแนนตาราง ๓-๑๖: หป.1 = ${totals[0]>=0?'+':''}${totals[0]} | หป.2 = ${totals[1]>=0?'+':''}${totals[1]} | หป.3 = ${totals[2]>=0?'+':''}${totals[2]}  ⇒  หป. ที่สนับสนุนด้านกำลังพลได้ดีที่สุด: ${best}`;
+  }
+
+  function copyS1Cmp() {
+    const mapS = v => v===1?'+':(v===-1?'-':'0');
+    const lines = ['[ตารางเปรียบเทียบ หป. ด้านกำลังพล (ตาราง ๓-๑๖)]'];
+    s1Factors.forEach((f, r) => {
+      lines.push(`${f}: หป.1 (${mapS(s1Scores[r][0])}) | หป.2 (${mapS(s1Scores[r][1])}) | หป.3 (${mapS(s1Scores[r][2])})`);
+    });
+    lines.push(document.getElementById('s1_cmp_result').textContent);
+    copyText(lines.join('\n'), 'ตารางเปรียบเทียบ หป. ฝอ.1');
+  }
+
+  // ---- S1 DRAFT & TEMPLATES ----
+  function getS1DraftText() {
+    return `${document.getElementById('d_s1_head').value}
+${document.getElementById('d_s1_dtg').value}
+
+1. ภารกิจ
+${document.getElementById('d_s1_m').value}
+
+2. สถานการณ์และข้อพิจารณา
+${document.getElementById('d_s1_sit').value}
+
+3. การวิเคราะห์ และ 4. การเปรียบเทียบหนทางปฏิบัติ
+${document.getElementById('d_s1_ana').value}
+
+5. ข้อสรุป
+${document.getElementById('d_s1_con').value}`;
+  }
+
+  function copyS1Draft() { copyText(getS1DraftText(), 'ร่างประมาณการกำลังพล'); }
+
+  function downloadS1Draft() {
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+    const body = `<h1>${esc(document.getElementById('d_s1_head').value)}</h1>
+      <p class="right">${esc(document.getElementById('d_s1_dtg').value)}</p>
+      <h2>1. ภารกิจ</h2><p>${esc(document.getElementById('d_s1_m').value)}</p>
+      <h2>2. สถานการณ์และข้อพิจารณา</h2><p>${esc(document.getElementById('d_s1_sit').value)}</p>
+      <h2>3. การวิเคราะห์ และ 4. การเปรียบเทียบ</h2><p>${esc(document.getElementById('d_s1_ana').value)}</p>
+      <h2>5. ข้อสรุป</h2><p>${esc(document.getElementById('d_s1_con').value)}</p>
+      <p class="right" style="margin-top:24pt;">ลงชื่อ ...........................................<br>( ........................................... )<br>หน.ฝอ.1 / สธ.1</p>`;
+    exportDoc('S1-01_ประมาณการกำลังพล_ร่าง.doc', 'ประมาณการกำลังพล', body);
+  }
+
+  function dlS1Tpl(code) {
+    const tpls = {
+      'S1-01': {
+        fn: 'S1-01_แบบฟอร์มประมาณการกำลังพล.doc',
+        title: 'ประมาณการกำลังพล',
+        body: `<h1>ประมาณการกำลังพลที่ ..... — (หน่วย)</h1>
+        <p class="right">ที่ตั้ง บก. .........................<br>วัน-เวลา ............................</p>
+        <h2>1. ภารกิจ</h2><p>(ระบุภารกิจแถลงใหม่ 5W ของหน่วย)</p>
+        <h2>2. สถานการณ์และข้อพิจารณา</h2>
+        <p>ก. สถานการณ์ข่าวกรองและยุทธการโดยย่อ ...</p>
+        <p>ข. สถานการณ์กำลังพล (ยอดบรรจุจริง, ร้อย กทท., ระยะเวลาเบิก, นโยบาย 85%)</p>
+        <p>ค. สมมุติฐานด้านกำลังพล ...</p>
+        <h2>3. การวิเคราะห์ (แยกตามงาน 6 ประการ)</h2>
+        <p>ก. การรักษายอดกำลังพล (ยอดปัจจุบัน / ประมาณการสูญเสีย / การทดแทนกำลัง)</p>
+        <p>ข. การจัดการกำลังพล (นายทหารสำคัญ / เชลยศึก / แรงงานพลเรือน)</p>
+        <p>ค. การพัฒนาและรักษาขวัญ / บริการทะเบียนศพ</p>
+        <p>ง. การรักษาวินัย กฎข้อบังคับ และทหารพลัดหน่วย</p>
+        <p>จ. การจัดการภายในกองบัญชาการ</p>
+        <h2>4. การเปรียบเทียบหนทางปฏิบัติ</h2><p>(แนบตาราง ๓-๑๖ เปรียบเทียบ หป.1, หป.2, หป.3)</p>
+        <h2>5. ข้อสรุป</h2>
+        <p>ก. สามารถสนับสนุนภารกิจได้หรือไม่ ...</p>
+        <p>ข. หนทางปฏิบัติที่สนับสนุนได้ดีที่สุด ...</p>
+        <p>ค. ปัญหาข้อขัดข้องและข้อเสนอแก้ไข ...</p>`
+      },
+      'S1-02': {
+        fn: 'S1-02_รายงานกำลังพลตามระยะเวลา_PERREP.doc',
+        title: 'รายงานกำลังพลตามระยะเวลา',
+        body: `<h1>รายงานกำลังพลตามระยะเวลาที่ ..... — (หน่วย)</h1>
+        <p>ห้วงเวลาตั้งแต่ .................... ถึง ....................</p>
+        <h2>1. ยอดกำลังพล</h2>
+        <table><tr><th>หน่วย (ตามอัตรา / สมทบ)</th><th>ยอดตามอัตรา</th><th>ยอดบรรจุจริง</th><th>% พร้อมรบ</th><th>หมายเหตุ</th></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
+        <h2>2. กำลังพลที่ได้รับระหว่างห้วงเวลา</h2>
+        <table><tr><th>ประเภท</th><th>น.</th><th>ส.</th><th>พลฯ</th><th>รวม</th></tr>
+        <tr><td>กำลังทดแทน (กทท.)</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>กลับจากโรงพยาบาล</td><td></td><td></td><td></td><td></td></tr></table>
+        <h2>3. กำลังพลที่สูญเสียระหว่างห้วงเวลา</h2>
+        <table><tr><th>หมวดการสูญเสีย</th><th>น.</th><th>ส.</th><th>พลฯ</th><th>รวม</th></tr>
+        <tr><td>(1) จากการรบ (KIA/DOW/WIA/MIA/POW)</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>(2) มิใช่จากการรบ (ป่วย/อุบัติเหตุ)</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>(3) ทางธุรการ (ย้าย/ผลัดเปลี่ยน)</td><td></td><td></td><td></td><td></td></tr></table>
+        <p><strong>การสูญเสียเจ้าหน้าที่สำคัญ:</strong> ระบุ ชื่อ ยศ ตำแหน่ง ลักษณะการสูญเสีย ...</p>
+        <h2>4. กำลังทดแทน</h2><p>ใบเบิกที่ยังไม่ได้รับ: น. .... นาย / ส. .... นาย / พลฯ .... นาย</p>`
+      },
+      'S1-03': {
+        fn: 'S1-03_ตารางเปรียบเทียบ_หป_กำลังพล_ตาราง3-16.doc',
+        title: 'ตารางเปรียบเทียบ หป. ด้านกำลังพล',
+        body: `<h1>ตารางเปรียบเทียบหนทางปฏิบัติด้านกำลังพล (ตาราง ๓-๑๖)</h1>
+        <table><tr><th>ปัจจัยเปรียบเทียบ</th><th>หป. 1</th><th>หป. 2</th><th>หป. 3</th><th>หมายเหตุ</th></tr>
+        <tr><td>1. ประมาณการสูญเสีย</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>2. เส้นทางส่งกลับและทดแทน</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>3. ที่ตั้งสายแพทย์และทะเบียนศพ</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>4. การควบคุมเชลยศึก (EPW)</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>5. ที่ตั้งและการย้าย ทก.</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>6. ความเป็นปึกแผ่นและขวัญ</td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>รวม (+ / 0 / -)</th><th></th><th></th><th></th><th></th></tr></table>
+        <p><strong>ข้อสรุป สธ.1:</strong> หป. ที่สนับสนุนได้ดีที่สุดคือ หป. .... เนื่องจาก ....</p>`
+      },
+      'S1-04': {
+        fn: 'S1-04_ผนวกข_การกำลังพล_คำสั่งช่วยรบ.doc',
+        title: 'ผนวก ข (การกำลังพล)',
+        body: `<h1>ผนวก ข (การกำลังพล) ประกอบคำสั่งการช่วยรบที่ .....</h1>
+        <h2>1. สถานการณ์</h2><p>ก. ข้าศึก / ข. ฝ่ายเรา / ค. สมมุติฐาน</p>
+        <h2>2. ภารกิจ</h2><p>ให้การสนับสนุนด้านการกำลังพลแก่ ......... ใน .........</p>
+        <h2>3. งานในหน้าที่</h2>
+        <p>ก. การรักษายอดกำลังพล: ปิดรายงานประจำวันเวลา 1500 / เบิกฉุกเฉินเมื่อกองพันต่ำกว่า 70% / ที่ตั้ง ร้อย กทท. พิกัด ..... / ลำดับเร่งด่วนทดแทน .....</p>
+        <p>ข. การจัดการกำลังพล: นายทหารตำแหน่งสำคัญ / แรงงานพลเรือน / ที่รวบรวมเชลยศึก พิกัด .....</p>
+        <p>ค. การพัฒนาและรักษาขวัญ: บริการกำลังพล / ตำบลรวบรวมศพ พิกัด .....</p>
+        <p>ง. วินัย กฎข้อบังคับ: ทหารพลัดหน่วย ≥ 10 คนรายงานด่วน / ห้ามค้ายุทธภัณฑ์ สป.5</p>`
+      },
+      'S1-05': {
+        fn: 'S1-05_โพยแถลงสรุป_ฝอ1_ครบ4เวที.doc',
+        title: 'โพยแถลงสรุป ฝอ.1 ครบ 4 เวที',
+        body: `<h1>โพยแถลงสรุป ฝอ.1 ครบ 4 เวที (MDMP 7 ขั้นตอน)</h1>
+        <h2>เวที 1: บรรยายสรุปวิเคราะห์ภารกิจ (ข้อ ๒๐–๒๒)</h2><p>${document.getElementById('s1_b1').textContent.replace(/\n/g,'<br>')}</p>
+        <h2>เวที 2: บรรยายสรุปหนทางปฏิบัติ (ข้อ ๖)</h2><p>${document.getElementById('s1_b2').textContent.replace(/\n/g,'<br>')}</p>
+        <h2>เวที 3: บรรยายสรุปเพื่อตกลงใจ (ข้อ ๗)</h2><p>${document.getElementById('s1_b3').textContent.replace(/\n/g,'<br>')}</p>
+        <h2>เวที 4: บรรยายสรุปคำสั่งยุทธการ (ข้อ ๑๓)</h2><p>${document.getElementById('s1_b4').textContent.replace(/\n/g,'<br>')}</p>`
+      }
+    };
+    const t = tpls[code];
+    if (t) exportDoc(t.fn, t.title, t.body);
+  }
+
+  // Initialize S1 interactive tools
+  renderS1Units();
+  renderS1Cmp();
+  calcS1Readiness();
+  </script>
+</body>
+</html>
