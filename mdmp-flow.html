@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<meta name="theme-color" content="#132a22">
+<title>🧭 Staff OS — สายพาน MDMP Step 1–7 (เคส พล.ร.21) | DEFF THANAWAT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a22'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Master Staff OS v2 Palette (Synced with index.html) */
+    --bg: #dce4e0;
+    --surface: #ffffff;
+    --surface-soft: #f6f9f7;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd7d1;
+    --army-deep: #0f231c;
+    --army-dark: #132a22;
+    --army-mid: #1d4434;
+    --army-light: #e8f3ee;
+    --gold: #f59e0b;
+    --gold-bright: #fbbf24;
+    --gold-soft: #fef3c7;
+
+    /* Stage / Workgroup Accents */
+    --c-adm: #6d28d9;   --c-adm-bg: #f5f3ff;  --c-adm-bd: #ddd6fe;
+    --c-g1: #2563eb;    --c-g1-bg: #eff6ff;   --c-g1-bd: #bfdbfe;
+    --c-g2: #059669;    --c-g2-bg: #ecfdf5;   --c-g2-bd: #a7f3d0;
+    --c-g3: #d97706;    --c-g3-bg: #fffbeb;   --c-g3-bd: #fde68a;
+    --c-g4: #dc2626;    --c-g4-bg: #fef2f2;   --c-g4-bd: #fecaca;
+    --c-rdsp: #0f766e;  --c-rdsp-bg: #f0fdfa; --c-rdsp-bd: #99f6e4;
+
+    /* Role Colors */
+    --r-cmd: #b45309;
+    --r-s1: #0284c7;
+    --r-s2: #059669;
+    --r-s3: #dc2626;
+    --r-s4: #7c3aed;
+    --r-s5: #0d9488;
+    --r-sp: #475569;
+
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Sarabun", "Prompt", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .font-head {
+    font-family: "Prompt", "Sarabun", sans-serif;
+  }
+
+  /* ================= MASTER TOP BAR + INTEGRATED 2 SLIM STICKY DOCK BARS ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, var(--army-dark) 0%, var(--army-mid) 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+    transition: box-shadow 0.2s ease;
+  }
+  .topbar-inner {
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 9px 16px 8px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+    transition: padding 0.2s ease;
+  }
+  .topbar.is-scrolled .topbar-inner {
+    padding: 6px 16px 6px;
+  }
+  .brand-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .topbar.is-scrolled .brand-left {
+    gap: 5px;
+  }
+  .brand-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+    flex-wrap: wrap;
+  }
+  .page-badge {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: var(--army-dark);
+    font-family: "Prompt", sans-serif;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 4px 13px;
+    border-radius: 9px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: all 0.2s ease;
+  }
+  .topbar.is-scrolled .page-badge {
+    font-size: 0.84rem;
+    padding: 3px 10px;
+  }
+  .topbar-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.25;
+    transition: font-size 0.2s ease;
+  }
+  .topbar.is-scrolled .topbar-title {
+    font-size: 1.0rem;
+  }
+
+  /* Main Navigation Pills */
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    text-decoration: none;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { background: rgba(255, 255, 255, 0.24); }
+  .nav-pill.active {
+    background: #fff;
+    color: var(--army-dark);
+    border-color: #fff;
+    font-weight: 700;
+  }
+  .nav-pill.ops-link {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+  }
+  .nav-pill.ops-link:hover {
+    background: rgba(245, 158, 11, 0.38);
+    color: #fff;
+  }
+
+  /* Dropdown for 3 Manuals + IPB */
+  .nav-dropdown { position: relative; }
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 260px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    z-index: 1200;
+  }
+  .nav-dropdown.open .dropdown-menu { display: flex; }
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: background 0.14s;
+  }
+  .dropdown-item:hover { background: var(--army-light); color: var(--army-dark); }
+  .dropdown-sub { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+  .topbar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .topbar-right-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .topbar-search-mount { display: inline-flex; align-items: center; }
+  .topbar-search-mount:empty { display: none; }
+  .creator-credit {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    color: #fde68a;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .progress-chip {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.30) 0%, rgba(15, 35, 28, 0.90) 100%);
+    border: 1.5px solid var(--gold-bright);
+    padding: 6px 15px;
+    border-radius: 999px;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.95rem;
+    color: #fef3c7;
+    font-weight: 800;
+    white-space: nowrap;
+    letter-spacing: 0.25px;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.26);
+  }
+  .btn-index {
+    background: #fff;
+    color: var(--army-dark);
+    border: none;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    transition: transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-index:hover { transform: translateY(-1px); }
+
+  /* ================= 2 SLIM STICKY DOCK BARS (3-TIER DISTINCT DARK PALETTE) ================= */
+  .sticky-dock {
+    background: #152238;
+    border-top: 2px solid rgba(251, 191, 36, 0.65);
+  }
+  .dock-band {
+    width: 100%;
+  }
+  /* Tier 2: Step Pipeline Strip — Tactical Deep Navy */
+  .dock-band.dock-steps {
+    background: linear-gradient(90deg, #121f35 0%, #192b47 100%);
+    border-bottom: 1px solid rgba(147, 197, 253, 0.18);
+  }
+  /* Tier 3: Role Filter Strip — Deep Charcoal Slate */
+  .dock-band.dock-roles {
+    background: linear-gradient(90deg, #20262e 0%, #2a313b 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .dock-row {
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dock-label {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #93c5fd;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+  .dock-roles .dock-label {
+    color: #fde68a;
+  }
+
+  /* Bar 1: Step Pipeline Strip */
+  .step-scroll-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 1px 0;
+  }
+  .step-scroll-wrap::-webkit-scrollbar { display: none; }
+
+  .step-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(147, 197, 253, 0.26);
+    color: #f1f5f9;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+  .step-pill:hover {
+    background: rgba(147, 197, 253, 0.22);
+    color: #fff;
+    border-color: rgba(191, 219, 254, 0.55);
+  }
+  .step-pill.active {
+    background: #ffffff;
+    color: var(--army-dark);
+    border-color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+  .step-pill.active-dual {
+    background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+    color: var(--army-dark);
+    border-color: var(--gold-bright);
+    font-weight: 800;
+  }
+  .step-pill.adm-pill.active, .step-pill.adm-pill.active-dual {
+    border-color: #c4b5fd;
+  }
+  .step-pill.rdsp-pill.active {
+    border-color: #5eead4;
+  }
+  .step-arrow {
+    color: rgba(255, 255, 255, 0.32);
+    font-size: 0.7rem;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  /* Inline WARNORD Pills on Step Bar */
+  .warnord-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.6);
+    color: #fde68a;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.69rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .warnord-pill:hover {
+    background: var(--gold);
+    color: var(--army-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Role Activity Badge inside Step Pill */
+  .role-dot-count {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--army-dark);
+    font-size: 0.65rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .step-pill.has-role-tasks .role-dot-count {
+    display: inline-flex;
+  }
+  .step-pill.no-role-tasks {
+    opacity: 0.48;
+  }
+
+  /* Toggle Show All Button */
+  .btn-show-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .btn-show-all:hover {
+    background: rgba(251, 191, 36, 0.3);
+    color: #fff;
+  }
+  .btn-show-all.active {
+    background: var(--gold);
+    color: var(--army-dark);
+    border-color: var(--gold-bright);
+  }
+
+  /* Bar 2: Role Filter Strip */
+  .role-pills-desktop {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+  }
+  .role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: #e2e8f0;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .role-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  .role-pill.active {
+    background: var(--gold);
+    color: var(--army-dark);
+    border-color: var(--gold-bright);
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+  .role-status-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .role-filter-hint {
+    font-size: 0.73rem;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  .role-filter-hint strong { color: #fde68a; }
+  .role-mode-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.73rem;
+    color: #e2e8f0;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    background: rgba(255,255,255,0.08);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .role-mode-check input { accent-color: var(--gold); cursor: pointer; margin: 0; }
+
+  /* Mobile Compact Role Dropdown (hidden on desktop) */
+  .role-mobile-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+  .role-select-mobile {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+  .role-select-mobile option {
+    background: var(--army-dark);
+    color: #fff;
+  }
+  .btn-show-all-mobile { display: none; }
+
+  /* ================= MAIN CONTAINER ================= */
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+
+  /* Student Journey Strip */
+  .journey-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+  .journey-steps {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+  }
+  .j-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f8faf9;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .j-step:hover { background: var(--army-light); color: var(--army-dark); border-color: var(--army-mid); }
+  .j-step.current {
+    background: var(--army-dark);
+    color: #fff;
+    border-color: var(--army-dark);
+  }
+  .j-arrow { color: #94a3b8; font-weight: 700; }
+  .journey-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ================= STAGE VIEW STATUS BAR ================= */
+  .stage-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    background: rgba(19, 42, 34, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.84rem;
+  }
+  .stage-mode-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    color: var(--army-dark);
+  }
+  .mode-chip {
+    background: var(--army-dark);
+    color: #fff;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .stage-mode-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn-mini-reset {
+    background: #fff;
+    color: var(--army-dark);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-mini-reset:hover { background: var(--army-light); border-color: var(--army-mid); }
+
+  /* ================= STAGE CARD (ADM / STEP 1–7 / RDSP) ================= */
+  .stage-section {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+    overflow: hidden;
+    animation: fadeSlideIn 0.22s ease;
+  }
+  .stage-section.visible {
+    display: block;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stage-header {
+    padding: 15px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .stage-section[data-group="adm"] .stage-header  { background: var(--c-adm-bg); border-top: 5px solid var(--c-adm); }
+  .stage-section[data-group="g1"] .stage-header   { background: var(--c-g1-bg);  border-top: 5px solid var(--c-g1); }
+  .stage-section[data-group="g2"] .stage-header   { background: var(--c-g2-bg);  border-top: 5px solid var(--c-g2); }
+  .stage-section[data-group="g3"] .stage-header   { background: var(--c-g3-bg);  border-top: 5px solid var(--c-g3); }
+  .stage-section[data-group="g4"] .stage-header   { background: var(--c-g4-bg);  border-top: 5px solid var(--c-g4); }
+  .stage-section[data-group="rdsp"] .stage-header { background: var(--c-rdsp-bg); border-top: 5px solid var(--c-rdsp); }
+
+  .stage-head-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1 1 480px;
+  }
+  .stage-badges {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .st-badge {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .stage-section[data-group="adm"] .st-badge  { background: var(--c-adm); }
+  .stage-section[data-group="g1"] .st-badge   { background: var(--c-g1); }
+  .stage-section[data-group="g2"] .st-badge   { background: var(--c-g2); }
+  .stage-section[data-group="g3"] .st-badge   { background: var(--c-g3); }
+  .stage-section[data-group="g4"] .st-badge   { background: var(--c-g4); }
+  .stage-section[data-group="rdsp"] .st-badge { background: var(--c-rdsp); }
+
+  .st-meta-pill {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    color: var(--text);
+  }
+  .stage-title {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .stage-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .stage-head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-w2-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    background: var(--army-dark);
+    color: #fde68a;
+    text-decoration: none;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(19, 42, 34, 0.18);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-w2-jump:hover {
+    background: var(--army-mid);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* Commander vs Staff Quick Strip */
+  .cdr-staff-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 11px 18px;
+    background: #f8faf9;
+    border-bottom: 1px solid var(--border);
+  }
+  .cs-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+  }
+  .cs-box.cdr { border-left: 4px solid #d97706; }
+  .cs-box.staff { border-left: 4px solid #1d4434; }
+  .cs-title {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.77rem;
+    font-weight: 800;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cs-box.cdr .cs-title { color: #b45309; }
+  .cs-box.staff .cs-title { color: var(--army-mid); }
+
+  /* Role Filter Active Notice Inside Stage */
+  .stage-role-notice {
+    display: none;
+    margin: 12px 18px 0;
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #78350f;
+    font-size: 0.84rem;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stage-role-notice.show { display: flex; }
+
+  /* 3-Column Pipeline Grid (Input -> Process -> Output) */
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px 18px;
+  }
+  .pipe-col {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pipe-col-head {
+    padding: 9px 13px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .pipe-col.in-col .pipe-col-head  { background: #eff6ff; color: #1d4ed8; }
+  .pipe-col.pro-col .pipe-col-head { background: #ecfdf5; color: #047857; }
+  .pipe-col.out-col .pipe-col-head { background: #fef3c7; color: #b45309; }
+
+  .pipe-list {
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pipe-item {
+    background: #fff;
+    border: 1px solid #dde6e1;
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 0.88rem;
+    transition: all 0.18s ease;
+  }
+  .pipe-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .pipe-item-title {
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-weight: 700;
+    font-size: 0.89rem;
+    color: var(--text);
+  }
+  .pipe-item-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .role-tags {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .r-tag {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #e2e8f0;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .r-tag.cmd { background: #fef3c7; color: #92400e; }
+  .r-tag.s1  { background: #e0f2fe; color: #075985; }
+  .r-tag.s2  { background: #d1fae5; color: #065f46; }
+  .r-tag.s3  { background: #fee2e2; color: #991b1b; }
+  .r-tag.s4  { background: #ede9fe; color: #5b21b6; }
+  .r-tag.s5  { background: #ccfbf1; color: #115e59; }
+  .r-tag.sp  { background: #f1f5f9; color: #334155; }
+
+  /* Role Filter Highlight / Dim States */
+  .pipe-item.role-match {
+    border-color: var(--gold);
+    background: #fffdf5;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25), 0 4px 12px rgba(245, 158, 11, 0.12);
+  }
+  .pipe-item.role-dim {
+    opacity: 0.34;
+    filter: grayscale(40%);
+  }
+  body.hide-non-matching .pipe-item.role-dim {
+    display: none;
+  }
+
+  /* ================= CASE STUDY BOX: พล.ร.21 (แผนพิทักษ์บูรพา) ================= */
+  .case-box {
+    margin: 0 18px 16px;
+    background: linear-gradient(135deg, #fffdf7 0%, #fef9e7 100%);
+    border: 1px solid #f59e0b;
+    border-left: 5px solid #d97706;
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .case-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .case-title {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .case-flow-chip {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #fde68a;
+    color: #78350f;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .case-points {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: #3f2205;
+  }
+  .case-points li { margin-bottom: 4px; }
+  .case-points strong { color: #78350f; }
+
+  /* ================= SLIDE IMAGE GALLERY (SMART PLACEHOLDER + LIGHTBOX) ================= */
+  .gallery-wrap {
+    margin: 0 18px 16px;
+  }
+  .gallery-head {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--army-dark);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gallery-hint {
+    font-family: "Sarabun", sans-serif;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 11px;
+  }
+  .slide-card {
+    background: #f8faf9;
+    border: 1px dashed #9fb5aa;
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.16s ease;
+  }
+  .slide-card.loaded {
+    border-style: solid;
+    border-color: var(--border);
+    background: #fff;
+    cursor: zoom-in;
+  }
+  .slide-card.loaded:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--army-mid);
+  }
+  .slide-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #eef4f1 0%, #e1ece7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .slide-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .slide-zoom-badge {
+    display: none;
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    background: rgba(19, 42, 34, 0.85);
+    color: #fff;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .slide-card.loaded .slide-zoom-badge { display: inline-flex; }
+
+  .slide-placeholder {
+    padding: 12px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+  }
+  .slide-ph-icon { font-size: 1.5rem; line-height: 1; }
+  .slide-ph-file {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--army-dark);
+    background: #fff;
+    border: 1px solid #bfd2c8;
+    padding: 2px 7px;
+    border-radius: 6px;
+    word-break: break-all;
+  }
+  .slide-ph-src {
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .slide-caption {
+    padding: 8px 11px;
+    border-top: 1px solid #e2ebe6;
+    background: #fff;
+  }
+  .slide-cap-title {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .slide-cap-meta {
+    font-size: 0.73rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ================= STAGE FOOTER: PREV / NEXT + WARNORD SHORTCUT ================= */
+  .stage-footer {
+    padding: 12px 18px;
+    background: #f4f8f6;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-step-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--army-dark);
+    font-family: "Prompt", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-step-nav:hover {
+    background: var(--army-light);
+    border-color: var(--army-mid);
+  }
+  .btn-step-nav.next-btn {
+    background: var(--army-dark);
+    color: #fff;
+    border-color: var(--army-dark);
+  }
+  .btn-step-nav.next-btn:hover {
+    background: var(--army-mid);
+  }
+  .btn-step-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .stage-footer-mid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-warnord-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-warnord-inline:hover { background: #fde68a; transform: translateY(-1px); }
+  body.view-all-mode .stage-footer { display: none; }
+
+  /* ================= MODALS (WARNORD POPOVER + LIGHTBOX) ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 660px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+    border-top: 5px solid var(--gold);
+  }
+  .modal-head {
+    padding: 14px 18px;
+    background: var(--army-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fde68a;
+  }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: "Prompt", sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+  .modal-body {
+    padding: 16px 18px 20px;
+    font-size: 0.92rem;
+  }
+  .modal-body h4 {
+    margin: 12px 0 6px;
+    font-size: 0.92rem;
+    color: var(--army-dark);
+  }
+  .modal-body ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .modal-body li { margin-bottom: 4px; }
+  .modal-case-box {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin-top: 10px;
+    color: #451a03;
+  }
+
+  /* Lightbox */
+  .lightbox-inner {
+    position: relative;
+    max-width: 94vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .lightbox-inner img {
+    max-width: 92vw;
+    max-height: 78vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    background: #fff;
+  }
+  .lightbox-cap {
+    background: rgba(19, 42, 34, 0.92);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  /* Footer */
+  .page-footer {
+    text-align: center;
+    padding: 18px 16px 28px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* ================= RESPONSIVE (MOBILE OPTION ก: SWIPE STEP ROW + ROLE DROPDOWN) ================= */
+  @media (max-width: 1120px) {
+    .pipeline-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 980px) {
+    .topbar-inner { flex-wrap: wrap; padding: 8px 12px; }
+    .topbar-right { width: 100%; align-items: flex-end; }
+  }
+  @media (max-width: 820px) {
+    .topbar-title { font-size: 0.98rem; }
+    .page-badge { font-size: 0.82rem; padding: 3px 9px; }
+    .topbar-right-row .progress-chip { font-size: 0.8rem; padding: 4px 10px; }
+    .dock-row { padding: 5px 10px; }
+    .dock-label { display: none; }
+    .btn-show-all-desktop { display: none; }
+    .role-pills-desktop, .role-status-right { display: none; }
+    .role-mobile-bar { display: flex; }
+    .btn-show-all-mobile { display: inline-flex; }
+    .cdr-staff-strip { grid-template-columns: 1fr; }
+    .container { padding: 12px 10px 56px; }
+    .stage-header, .pipeline-grid, .stage-footer { padding-left: 12px; padding-right: 12px; }
+    .case-box, .gallery-wrap { margin-left: 12px; margin-right: 12px; }
+  }
+  @media print {
+    .topbar, .journey-inner, .stage-mode-bar, .stage-footer, .btn-w2-jump { display: none !important; }
+    .stage-section { display: block !important; box-shadow: none; break-inside: avoid; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= MASTER GREEN HEADER + INTEGRATED 2 SLIM STICKY BARS ================= -->
+<header class="topbar" id="mainTopbar">
+  <div class="topbar-inner">
+    <div class="brand-left">
+      <a href="index.html" class="brand-title-wrap">
+        <span class="page-badge">STAFF OS</span>
+        <h1 class="topbar-title">🧭 สายพาน MDMP : Pre-MDMP → Step 1–7 → RDSP</h1>
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-pill">🏠 มายแมพ</a>
+        <a href="mdmp-flow.html" class="nav-pill active">🧭 สายพาน Step 1–7</a>
+        <a href="ops-hub.html" class="nav-pill ops-link">⚔️ ห้องฝึก ฝอ.</a>
+
+        <div class="nav-dropdown" id="manualsDropdown">
+          <button type="button" class="nav-pill" onclick="toggleManualsDropdown(event)">📚 คลังตำรา ▾</button>
+          <div class="dropdown-menu">
+            <a href="ns100-9.html" class="dropdown-item">
+              <span>🟢 นส. 100-9</span>
+              <span class="dropdown-sub">ประมาณสถานการณ์</span>
+            </a>
+            <a href="rs101-5.html" class="dropdown-item">
+              <span>🔵 รส. 101-5</span>
+              <span class="dropdown-sub">การจัด &amp; งาน ฝอ.</span>
+            </a>
+            <a href="mdmp-7steps.html" class="dropdown-item">
+              <span>🟣 ร่าง รส. 7 ขั้นตอน</span>
+              <span class="dropdown-sub">4 กลุ่มงาน MDMP</span>
+            </a>
+            <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener" class="dropdown-item">
+              <span>🗺️ บทที่ 6 : IPB</span>
+              <span class="dropdown-sub">Mind Map 27 จุด ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="glossary.html" class="nav-pill">📖 สมุดคำศัพท์</a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="topbar-right-row">
+        <span class="creator-credit">DEFF THANAWAT</span>
+        <div id="staff-search-mount" class="topbar-search-mount"></div>
+      </div>
+      <div class="topbar-right-row">
+        <span class="progress-chip" id="headerStageChip">📌 กำลังแสดง: ADM + Step 1</span>
+        <button type="button" class="btn-index" onclick="openWarnordModal('overview')">📢 สรุป WARNORD 1–3</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIM STICKY DOCK: 2 COMPACT BARS GLUED TO GREEN HEADER -->
+  <div class="sticky-dock" aria-label="แถบควบคุมสายพานและกรองตำแหน่ง">
+    <!-- BAR 1: STEP PIPELINE + WARNORD 1-2-3 + SHOW ALL (DEEP NAVY BAND) -->
+    <div class="dock-band dock-steps">
+    <div class="dock-row">
+      <span class="dock-label">🧭 ขั้นตอน:</span>
+      <div class="step-scroll-wrap" id="stepBarWrap">
+        <button type="button" class="step-pill adm-pill" data-step="adm" onclick="selectStep('adm')">
+          Pre-MDMP (ADM)<span class="role-dot-count"></span>
+        </button>
+        <span class="step-arrow">➜</span>
+        <button type="button" class="step-pill" data-step="step-1" onclick="selectStep('step-1')">
+          Step 1 รับภารกิจ<span class="role-dot-count"></span>
+        </button>
+        <button type="button" class="warnord-pill" onclick="openWarnordModal('w1')" title="ดูสรุปคำสั่งเตือนฉบับที่ 1">📢 W1</button>
+        <button type="button" class="step-pill" data-step="step-2" onclick="selectStep('step-2')">
+          Step 2 วิเคราะห์<span class="role-dot-count"></span>
+        </button>
+        <button type="button" class="warnord-pill" onclick="openWarnordModal('w2')" title="ดูสรุปคำสั่งเตือนฉบับที่ 2">📢 W2</button>
+        <button type="button" class="step-pill" data-step="step-3" onclick="selectStep('step-3')">
+          Step 3 พัฒนา หป.<span class="role-dot-count"></span>
+        </button>
+        <span class="step-arrow">➜</span>
+        <button type="button" class="step-pill" data-step="step-4" onclick="selectStep('step-4')">
+          Step 4 วาดภาพรบ<span class="role-dot-count"></span>
+        </button>
+        <span class="step-arrow">➜</span>
+        <button type="button" class="step-pill" data-step="step-5" onclick="selectStep('step-5')">
+          Step 5 เปรียบเทียบ<span class="role-dot-count"></span>
+        </button>
+        <span class="step-arrow">➜</span>
+        <button type="button" class="step-pill" data-step="step-6" onclick="selectStep('step-6')">
+          Step 6 ตกลงใจ<span class="role-dot-count"></span>
+        </button>
+        <button type="button" class="warnord-pill" onclick="openWarnordModal('w3')" title="ดูสรุปคำสั่งเตือนฉบับที่ 3">📢 W3</button>
+        <button type="button" class="step-pill" data-step="step-7" onclick="selectStep('step-7')">
+          Step 7 ออกคำสั่ง<span class="role-dot-count"></span>
+        </button>
+        <span class="step-arrow">➜</span>
+        <button type="button" class="step-pill rdsp-pill" data-step="rdsp" onclick="selectStep('rdsp')">
+          RDSP ปฏิบัติ<span class="role-dot-count"></span>
+        </button>
+      </div>
+      <button type="button" class="btn-show-all btn-show-all-desktop" id="btnShowAllDesktop" onclick="toggleShowAll()">
+        📋 ดูทุกขั้น
+      </button>
+    </div>
+
+    </div>
+
+    <!-- BAR 2: ROLE FILTER (DEEP CHARCOAL SLATE BAND) -->
+    <div class="dock-band dock-roles">
+    <div class="dock-row">
+      <span class="dock-label">🎯 ตำแหน่ง:</span>
+      <div class="role-pills-desktop" id="rolePillsDesktop">
+        <button type="button" class="role-pill active" data-role="all" onclick="setRoleFilter('all')">ทุก ฝอ.</button>
+        <button type="button" class="role-pill" data-role="cmd" onclick="setRoleFilter('cmd')">ผบ./เสธ.</button>
+        <button type="button" class="role-pill" data-role="s1" onclick="setRoleFilter('s1')">ฝอ.1 (กำลังพล)</button>
+        <button type="button" class="role-pill" data-role="s2" onclick="setRoleFilter('s2')">ฝอ.2 (การข่าว)</button>
+        <button type="button" class="role-pill" data-role="s3" onclick="setRoleFilter('s3')">ฝอ.3 (ยุทธการ)</button>
+        <button type="button" class="role-pill" data-role="s4" onclick="setRoleFilter('s4')">ฝอ.4 (ส่งกำลัง)</button>
+        <button type="button" class="role-pill" data-role="s5" onclick="setRoleFilter('s5')">ฝอ.5 (กิจการพลเรือน)</button>
+        <button type="button" class="role-pill" data-role="sp" onclick="setRoleFilter('sp')">ฝอ.พิเศษ (ป./ช./ส./ปภอ.)</button>
+      </div>
+      <div class="role-status-right">
+        <span class="role-filter-hint" id="roleHintDesktop">แสดงงานครบ <strong>ทุกตำแหน่ง</strong></span>
+        <label class="role-mode-check" id="hideOthersWrap" style="display:none;" title="ซ่อนรายการที่ไม่ใช่ตำแหน่งที่เลือก">
+          <input type="checkbox" id="hideNonMatchingChk" onchange="toggleHideNonMatching(this.checked)">
+          <span>ซ่อนงานอื่น</span>
+        </label>
+      </div>
+
+      <!-- MOBILE COMPACT BAR (Option ก) -->
+      <div class="role-mobile-bar">
+        <select class="role-select-mobile" id="roleSelectMobile" aria-label="กรองตามตำแหน่งฝ่ายอำนวยการ" onchange="setRoleFilter(this.value)">
+          <option value="all">🎯 กรอง: ทุก ฝอ. (แสดงทั้งหมด)</option>
+          <option value="cmd">🎯 กรอง: ผบ. / เสธ.</option>
+          <option value="s1">🎯 กรอง: ฝอ.1 (กำลังพล)</option>
+          <option value="s2">🎯 กรอง: ฝอ.2 (การข่าว / IPB)</option>
+          <option value="s3">🎯 กรอง: ฝอ.3 (ยุทธการ)</option>
+          <option value="s4">🎯 กรอง: ฝอ.4 (ส่งกำลังบำรุง)</option>
+          <option value="s5">🎯 กรอง: ฝอ.5 (กิจการพลเรือน)</option>
+          <option value="sp">🎯 กรอง: ฝอ.พิเศษ (ป./ช./ส./ปภอ.)</option>
+        </select>
+        <button type="button" class="btn-show-all btn-show-all-mobile" id="btnShowAllMobile" onclick="toggleShowAll()">
+          📋 ดูทุกขั้น
+        </button>
+      </div>
+    </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="container">
+
+  <!-- STUDENT JOURNEY STRIP -->
+  <div class="journey-inner">
+    <div class="journey-steps">
+      <a href="index.html" class="j-step">1️⃣ มายแมพภาพรวม (ศึกษาหลักนิยม)</a>
+      <span class="j-arrow">➜</span>
+      <a href="mdmp-flow.html" class="j-step current">2️⃣ สายพาน Step 1–7 (Input → Output)</a>
+      <span class="j-arrow">➜</span>
+      <a href="ops-hub.html" class="j-step">3️⃣ ห้องฝึกปฏิบัติจริง (W2 War Room)</a>
+    </div>
+    <div class="journey-meta">🎯 กรณีศึกษาต่อเนื่อง: พล.ร.21 (แผนพิทักษ์บูรพา)</div>
+  </div>
+
+  <!-- ================= STAGE MODE STATUS BAR ================= -->
+  <div class="stage-mode-bar" id="stageModeBar">
+    <div class="stage-mode-left">
+      <span class="mode-chip" id="modeChipLabel">โหมดเริ่มต้น</span>
+      <span id="stageModeDesc">แสดง Pre-MDMP (ADM) + Step 1 : รับมอบภารกิจ — กดเลือกขั้นอื่นบนแถบติดหัวด้านบนได้ทันที</span>
+    </div>
+    <div class="stage-mode-actions">
+      <button type="button" class="btn-mini-reset" onclick="resetToInitialView()">🔄 กลับค่าเริ่มต้น (ADM + ขั้น 1)</button>
+      <button type="button" class="btn-mini-reset" onclick="toggleShowAll()" id="btnModeToggleAll">📋 ดูครบทุกขั้นพร้อมกัน</button>
+    </div>
+  </div>
+
+  <!-- ================= STAGE CARDS CONTAINER (RENDERED CLEANLY BY JS) ================= -->
+  <div id="stagesMount"></div>
+
+</main>
+
+<footer class="page-footer">
+  <strong>Staff OS v2 — สายพาน MDMP 7 ขั้นตอน (เคส พล.ร.21 แผนพิทักษ์บูรพา)</strong> • พัฒนาโดย DEFF THANAWAT • อ้างอิง (ร่าง) รส. 7 ขั้นตอน, นส. 100-9 และ รส. 101-5
+</footer>
+
+<!-- ================= WARNORD MODAL ================= -->
+<div class="modal-backdrop" id="warnordModal" onclick="closeBackdrop(event, 'warnordModal')">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="warnordModalTitle">
+    <div class="modal-head">
+      <h3 class="modal-title" id="warnordModalTitle">📢 คำสั่งเตือน (WARNORD)</h3>
+      <button type="button" class="modal-close" onclick="closeModal('warnordModal')">✕ ปิด</button>
+    </div>
+    <div class="modal-body" id="warnordModalBody"></div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX MODAL ================= -->
+<div class="modal-backdrop" id="lightboxModal" onclick="closeBackdrop(event, 'lightboxModal')">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="ภาพขยายสไลด์">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button type="button" class="modal-close" onclick="closeModal('lightboxModal')">✕ ปิดภาพขยาย (ESC)</button>
+  </div>
+</div>
+
+<script>
+// ================= DATA: ROLE DEFINITIONS =================
+const ROLE_LABELS = {
+  all: "ทุก ฝอ.",
+  cmd: "ผบ./เสธ.",
+  s1: "ฝอ.1",
+  s2: "ฝอ.2",
+  s3: "ฝอ.3",
+  s4: "ฝอ.4",
+  s5: "ฝอ.5",
+  sp: "ฝอ.พิเศษ"
+};
+
+// ================= DATA: WARNORD 1-2-3 MODALS =================
+const WARNORD_DATA = {
+  overview: {
+    title: "📢 สรุปจุดออกคำสั่งเตือน (WARNORD 1 – 2 – 3) ตลอดสายพาน MDMP",
+    html: `
+      <p><strong>หลักนิยม:</strong> คำสั่งเตือน (Warning Order) ใช้หลัก <em>วางแผนคู่ขนาน (Parallel Planning)</em> เพื่อให้หน่วยรองเริ่มเตรียมการตามกฎ <strong>2/3 ของเวลา</strong> ได้ทันทีโดยไม่ต้องรอคำสั่งยุทธการฉบับสมบูรณ์</p>
+      <ul>
+        <li><strong>📢 WARNORD #1 (ท้าย Step 1 — รับมอบภารกิจ):</strong> แจ้งประเภทการปฏิบัติ, พื้นที่โดยทั่วไป, <strong>ตารางแบ่งเวลาขั้นต้น (Initial Timeline)</strong> และคำสั่งเคลื่อนย้าย/ลาดตระเวนเบื้องต้น</li>
+        <li><strong>📢 WARNORD #2 (ท้าย Step 2 — วิเคราะห์ภารกิจ):</strong> แจ้ง <strong>ภารกิจแถลงใหม่ (5W)</strong>, เจตนารมณ์ ผบ., การจัดเฉพาะกิจขั้นต้น, ปรับปรุงตารางเวลา, CCIR/PIR และแนวทางเตรียมการรบ</li>
+        <li><strong>📢 WARNORD #3 (ท้าย Step 6 — ตกลงใจเลือก หป.):</strong> แจ้ง <strong>หป. ที่ ผบ.อนุมัติแล้ว</strong>, แนวความคิดการปฏิบัติโดยย่อ, กิจหลักของหน่วยรอง, การปรับจัดเฉพาะกิจ และกำหนดเวลาบรรยายสรุป/รับ OPORD</li>
+      </ul>
+      <div class="modal-case-box">
+        <strong>🎖️ เคส พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
+        • <strong>W1 (25 ธ.ค. 67):</strong> แจ้งกรอบเวลา 44 วัน (บก.วางแผน 14 วัน / หน่วยรอง 30 วัน) ให้ ร.211, ร.212, ร.213 เตรียมพร้อม<br>
+        • <strong>W2 (จบขั้นวิเคราะห์ภารกิจ):</strong> ส่งภารกิจตั้งรับ–รบหน่วง 6 ชม. สู่ นข.น้ำเงิน–ทม.ช้าง + PIR ตรวจจับ ทส.31/ทส.33<br>
+        • <strong>W3 (หลัง ผบ.อนุมัติ หป.1):</strong> ยืนยันใช้ <strong>หป.1 (2 กรม ร. หน้า + 1 กรม ร. หนุน)</strong> ให้หน่วยรองเตรียมเข้าพื้นที่ก่อนรับ OPORD ฉบับเต็ม
+      </div>
+    `
+  },
+  w1: {
+    title: "📢 WARNORD #1 — คำสั่งเตือนฉบับที่ 1 (ออกท้าย Step 1)",
+    html: `
+      <h4>จังหวะเวลา &amp; วัตถุประสงค์</h4>
+      <p>ออก<strong>ทันที</strong>หลังรับมอบภารกิจและแบ่งเวลาเบื้องต้นเสร็จสิ้น เพื่อให้หน่วยรองรับทราบสถานการณ์และเริ่มวางแผนคู่ขนาน</p>
+      <h4>หัวข้อหลักที่ต้องระบุ (ขั้นต่ำ)</h4>
+      <ul>
+        <li>ประเภทการปฏิบัติการ (รุก / รับ / รบหน่วงเวลา / เสถียรภาพ)</li>
+        <li>ที่ตั้งโดยทั่วไปของการปฏิบัติการ (พื้นที่ปฏิบัติการเบื้องต้น)</li>
+        <li><strong>ตารางแบ่งเวลาขั้นต้น (Initial Timeline)</strong> ตามกฎ 1/3 – 2/3</li>
+        <li>คำสั่งการเคลื่อนย้าย การลาดตระเวน หรือการประสานงานที่ต้องเริ่มทันที</li>
+      </ul>
+      <div class="modal-case-box">
+        <strong>🎖️ ตัวอย่าง พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
+        รับแผน ทภ.1 เมื่อ <strong>251200 ธ.ค. 67</strong> พร้อมต้านทาน <strong>071200 ก.พ. 68</strong> (รวม 44 วัน) → แจ้งหน่วยรอง (ร.211, ร.212, ร.213, ม.4 รอ., ป.21) มีเวลาเตรียมการ <strong>30 วัน</strong> พร้อมกำหนดส่งข่าวสารและวันรับคำสั่งเตือนฉบับที่ 2
+      </div>
+    `
+  },
+  w2: {
+    title: "📢 WARNORD #2 — คำสั่งเตือนฉบับที่ 2 (ออกท้าย Step 2)",
+    html: `
+      <h4>จังหวะเวลา &amp; วัตถุประสงค์</h4>
+      <p>ออก<strong>ทันทีหลังจบการบรรยายสรุปการวิเคราะห์ภารกิจ</strong> และ ผบ.อนุมัติภารกิจแถลงใหม่ + เจตนารมณ์ ผบ. แล้ว</p>
+      <h4>หัวข้อหลักที่ต้องระบุ</h4>
+      <ul>
+        <li><strong>ภารกิจแถลงใหม่ (Restated Mission)</strong> ครบ 5W และ <strong>เจตนารมณ์ ผบ. (Commander's Intent)</strong></li>
+        <li>การจัดเฉพาะกิจเบื้องต้น (Task Organization) และพื้นที่ปฏิบัติการ (AO)</li>
+        <li><strong>CCIR (PIR / FFIR)</strong> และคำสั่งรวบรวมข่าวสาร/ลาดตระเวนเพิ่มเติม (ISR Tasks)</li>
+        <li>ข้อจำกัดสำคัญ (Constraints / Restrictions) และการปรับปรุงตารางเวลา</li>
+      </ul>
+      <div class="modal-case-box">
+        <strong>🎖️ ตัวอย่าง พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
+        แจ้งภารกิจตั้งรับเอาชนะ ทส.31 บริเวณ ขนพร. → รบหน่วงเวลาไม่น้อยกว่า <strong>6 ชม.</strong> เข้าสู่แนวขั้นน้ำเงิน เพื่อดึงกำลังข้าศึกเข้าพื้นที่สังหาร <strong>ทม.ช้าง</strong> พร้อมแนบภาพสถานการณ์ IPB (SITEMP ทส.31/ทส.33) และ PIR ให้หน่วยรองเริ่มลาดตระเวน
+      </div>
+    `
+  },
+  w3: {
+    title: "📢 WARNORD #3 — คำสั่งเตือนฉบับที่ 3 (ออกท้าย Step 6)",
+    html: `
+      <h4>จังหวะเวลา &amp; วัตถุประสงค์</h4>
+      <p>ออก<strong>ทันทีหลัง ผบ.ตกลงใจเลือกหนทางปฏิบัติ (COA Approval)</strong> เพื่อไม่ให้หน่วยรองต้องรอระหว่างที่ บก. กำลังจัดพิมพ์คำสั่งยุทธการ (OPORD) ใน Step 7</p>
+      <h4>หัวข้อหลักที่ต้องระบุ</h4>
+      <ul>
+        <li><strong>หนทางปฏิบัติที่ ผบ.อนุมัติ</strong> และแนวความคิดการปฏิบัติการโดยย่อ</li>
+        <li>ภารกิจหลักของหน่วยรองแต่ละหน่วย + การปรับจัดเฉพาะกิจสุดท้าย</li>
+        <li>แนวเขตหน่วย, มาตรการควบคุมหลัก และแผนการเคลื่อนย้ายเข้าที่รวมพล/พื้นที่ตั้งรับ</li>
+        <li>วัน-เวลา-สถานที่ ออกคำสั่งยุทธการ (OPORD) และกำหนดการซักซ้อม (Rehearsal)</li>
+      </ul>
+      <div class="modal-case-box">
+        <strong>🎖️ ตัวอย่าง พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
+        แจ้งยืนยันมติอนุมัติ <strong>หป.1 (2 กรม ร. แนวหน้า + 1 กรม ร. กองหนุน)</strong> แทน หป.2 เพื่อให้ ร.211, ร.212, ร.213, ป.21, ช.พัน.21 เตรียมกำลังและการดัดแปลงภูมิประเทศล่วงหน้าก่อนรับคำสั่งยุทธการที่ 1 – พล.ร.21
+      </div>
+    `
+  }
+};
+
+// ================= DATA: 9 STAGES (ADM + STEP 1-7 + RDSP) =================
+const STAGES = [
+  {
+    id: "adm",
+    shortLabel: "Pre-MDMP (ADM)",
+    group: "adm",
+    groupLabel: "Pre-MDMP • การวางแผนแนวความคิด",
+    title: "ADM — ระเบียบวิธีการออกแบบของ ทบ. (Army Design Methodology)",
+    subtitle: "ทำความเข้าใจสภาพแวดล้อมที่ซับซ้อนและนิยามปัญหาให้ชัด ก่อนส่งกรอบแนวทางเข้าสู่สายพานวางแผนละเอียด MDMP",
+    substeps: "3 ขั้นตอนหลัก",
+    timeAlloc: "ก่อนเริ่ม MDMP",
+    w2Hash: "adm",
+    cdrRole: "นำการระดมสมองกับฝ่ายอำนวยการหลัก ทำความเข้าใจสภาพแวดล้อม (OE) และกำหนดกรอบแนวความคิดการปฏิบัติการ (Operational Approach)",
+    staffRole: "เสธ. และ ฝอ.หลัก (สธ.2, สธ.3, สธ.5) ร่วมวิเคราะห์จุดศูนย์ดุล (CG), ปัจจัย PMESII-PT และเชื่อมโยงโจทย์จากหน่วยเหนือเข้าสู่ Step 1",
+    inputs: [
+      { title: "นโยบาย / แผนยุทธศาสตร์หน่วยเหนือ", desc: "เจตนารมณ์และวัตถุประสงค์ทางยุทธศาสตร์/ยุทธการจาก ทบ. หรือ ทภ.", roles: ["cmd", "s3"] },
+      { title: "ข้อมูลสภาพแวดล้อมปฏิบัติการ (PMESII-PT)", desc: "ปัจจัยการเมือง การทหาร เศรษฐกิจ สังคม ข่าวสาร โครงสร้างพื้นฐาน ภูมิประเทศ และเวลา", roles: ["s2", "s5"] },
+      { title: "รายงานขีดความสามารถและข้อจำกัดหน่วย", desc: "สถานภาพกำลังพล อาวุธยุทโธปกรณ์ และการส่งกำลังบำรุงเบื้องต้น", roles: ["s1", "s4", "sp"] }
+    ],
+    processes: [
+      { title: "1. วางกรอบสภาพแวดล้อม (Frame OE)", desc: "วิเคราะห์สภาพปัจจุบัน (Current State) เทียบกับสภาพพึงประสงค์ (Desired End State) และตัวแสดงทุกฝ่าย", roles: ["cmd", "s2", "s5"] },
+      { title: "2. วางกรอบปัญหา (Frame the Problem)", desc: "ระบุอุปสรรค แรงต้าน และร่าง 'ข้อความปัญหาเบื้องต้น' เพื่อแก้ให้ตรงจุด ไม่แก้ที่ปลายเหตุ", roles: ["cmd", "s3", "s2"] },
+      { title: "3. พัฒนาแนวทางปฏิบัติการ (Operational Approach)", desc: "กำหนดแนวการปฏิบัติ (LOO/LOE), จุดตกลงใจหลัก และความเสี่ยงระดับภาพรวม", roles: ["cmd", "s3", "s4", "sp"] }
+    ],
+    outputs: [
+      { title: "ข้อความปัญหา (Initial Problem Statement)", desc: "ส่งต่อให้ สธ.3 ใช้ตั้งต้นและขัดเกลาใน Step 2 (วิเคราะห์ภารกิจ)", roles: ["cmd", "s3"] },
+      { title: "เจตนารมณ์ ผบ. ขั้นต้น (Initial Intent)", desc: "กำหนดความมุ่งหมายและสภาพสุดท้ายที่ต้องการ ส่งเข้า Step 1–2", roles: ["cmd"] },
+      { title: "แนวทางการวางแผนขั้นต้น (Initial Planning Guidance)", desc: "กรอบความคิดภาพใหญ่สำหรับ ฝสธ. ทุกสายงานใช้เปิดสายพาน MDMP", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    caseStudy: {
+      flow: "ปูพื้นสู่ Step 1",
+      points: [
+        "<strong>บริบทพื้นที่สระแก้ว:</strong> ชายแดนด้านตะวันออก (อ.อรัญประเทศ – อ.วัฒนานคร) มีแนวถนนและพื้นที่เปิดโล่งเอื้อต่อกำลังยานเกราะของ <strong>ประเทศแดง (กทส.3)</strong>",
+        "<strong>การนิยามปัญหา (Problem Framing):</strong> พล.ร.21 ต้องต้านทานระลอกแรก (ทส.31) ไม่ให้เจาะทะลุเร็วเกินไป แต่ต้องไม่ตรึงกำลังจนถูกทำลาย ก่อนดึงเข้าพื้นที่สังหาร <strong>ทม.ช้าง</strong> เพื่อเปิดทางให้กำลังตอบโต้ของ ทภ.1",
+        "<strong>แนวทางปฏิบัติการ (Operational Approach):</strong> ใช้แนวคิด <em>ตั้งรับเป็นขั้น → รบหน่วงเวลาอย่างควบคุม → ชักนำเข้าพื้นที่สังหาร (ทม.ช้าง)</em> ส่งกรอบนี้เข้าสู่การรับมอบภารกิจใน Step 1"
+      ]
+    },
+    slides: []
+  },
+  {
+    id: "step-1",
+    shortLabel: "Step 1 รับภารกิจ",
+    group: "g1",
+    groupLabel: "กลุ่มงานที่ 1 • ขั้นตอนที่ 1 (จุดเพิ่มใหม่ใน 7 ขั้น)",
+    title: "Step 1 : การรับมอบภารกิจ (Receipt of Mission)",
+    subtitle: "แจ้งเตือนฝ่ายอำนวยการ รวบรวมเครื่องมือ แบ่งเวลาตามกฎ 1/3–2/3 และออกคำสั่งเตือนฉบับที่ 1 ทันที",
+    substeps: "6 ขั้นย่อย",
+    timeAlloc: "5% ของเวลาวางแผน",
+    warnordAfter: "w1",
+    w2Hash: "step-1",
+    cdrRole: "รับภารกิจจากหน่วยเหนือ ตัดสินใจเลือกรูปแบบ MDMP (DDMP/CDMP/QDMP) และออกแนวทางการวางแผนขั้นต้น (Initial Guidance)",
+    staffRole: "เสธ. แจ้งเตือน บก. และจัดทำตารางแบ่งเวลา 1/3–2/3 • ทุก ฝอ. เตรียมแผนที่/ประมาณการวิ่ง (Running Estimates) • สธ.3 ออก WARNORD #1",
+    inputs: [
+      { title: "คำสั่ง / แผนยุทธการ หรือ WARNORD จากหน่วยเหนือ", desc: "เอกสารภารกิจ แผนที่ มาตรการควบคุม และกำหนดเวลาพร้อมปฏิบัติจากหน่วยเหนือ", roles: ["cmd", "s3"] },
+      { title: "แนวทางจาก ADM (ถ้ามี)", desc: "ข้อความปัญหาเบื้องต้นและกรอบแนวความคิดจากขั้นตอนก่อนหน้า", roles: ["cmd", "s3", "s2"] },
+      { title: "สถานภาพหน่วยล่าสุด (Running Estimates)", desc: "ยอดกำลังพล ข่าวกรองปัจจุบัน สป. คงคลัง และสถานภาพหน่วยขึ้นสมทบทุกสายงาน", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "1.1 แจ้งเตือนฝ่ายอำนวยการและหน่วยเกี่ยวข้อง", desc: "เสธ. แจ้งเตือน ฝสธ. และ นตต. ให้เตรียมพร้อมเข้าสู่กระบวนการวางแผนตาม รปจ.", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "1.2 รวบรวมเครื่องมือวางแผน (Gather Tools)", desc: "เตรียมแผนที่ แผ่นบริวาร แบบฟอร์ม MDMP ข้อมูล IPB เดิม และปรับปรุงประมาณการแต่ละสายงาน", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "1.3 ปรับปรุงประมาณการวิ่ง (Running Estimates)", desc: "ทุกสายงานอัปเดตสถานภาพจริงทันทีเพื่อป้อนเข้าสู่การวิเคราะห์ภารกิจ", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "1.4 ประเมินสถานการณ์ขั้นต้น & แบ่งเวลา (1/3 – 2/3)", desc: "คำนวณเวลาทั้งหมด แบ่ง บก. ≤ 1/3 (5%-20%-25%-30%-20%) และให้หน่วยรอง ≥ 2/3", roles: ["cmd", "s3"] },
+      { title: "1.5 ผบ. ออกแนวทางการวางแผนขั้นต้น", desc: "ระบุเวลาจำกัด, การวางแผนคู่ขนาน, การลดเวลา (ถ้าจำเป็น) และคำสั่งลาดตระเวนด่วน", roles: ["cmd"] },
+      { title: "1.6 ออกคำสั่งเตือนฉบับที่ 1 (WARNORD #1)", desc: "สธ.3 จัดทำและแจกจ่าย WARNORD #1 ให้หน่วยรองเริ่มเตรียมการทันที", roles: ["s3", "cmd"] }
+    ],
+    outputs: [
+      { title: "ตารางแบ่งเวลาวางแผน (Staff Planning Timeline)", desc: "ส่งให้ทุก ฝอ. ยึดเป็นนาฬิกากลางตลอด Step 2–7", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "แนวทางขั้นต้นของ ผบ. (Commander's Initial Guidance)", desc: "กรอบการทำงานสำหรับ สธ.2–สธ.3 และทุกสายงานใน Step 2", roles: ["cmd", "s3"] },
+      { title: "📢 คำสั่งเตือนฉบับที่ 1 (WARNORD #1)", desc: "ส่งออกสู่หน่วยรองทุกระดับเพื่อเริ่มวางแผนคู่ขนาน", roles: ["s3"] }
+    ],
+    caseStudy: {
+      flow: "รับแผน ทภ.1 ➜ แบ่งเวลา 44 วัน + WARNORD #1",
+      points: [
+        "<strong>รับภารกิจ:</strong> พล.ร.21 รับแผนยุทธการที่ 1 ทภ.1 (แผนพิทักษ์บูรพา) เมื่อ <strong>251200 ธ.ค. 67</strong> และต้องพร้อมตั้งรับต้านทานภายใน <strong>071200 ก.พ. 68</strong>",
+        "<strong>เวลาที่มีทั้งหมด 44 วัน:</strong> ใช้กฎ 1/3 – 2/3 แบ่งให้ <strong>บก.พล.ร.21 วางแผน 14 วัน</strong> (ขั้น 1–2 = 25%, ขั้น 3 = 25%, ขั้น 4–6 = 30%, ขั้น 7 = 20%) และให้ <strong>หน่วยรองเตรียมการ 30 วัน</strong>",
+        "<strong>ผลผลิตส่งต่อ:</strong> เสธ.พล.ร.21 ประกาศตารางเวลาปฏิบัติงาน บก. และ สธ.3 ออก <strong>WARNORD #1</strong> แจ้ง ร.211, ร.212, ร.213, ม.4 รอ., ป.21 และหน่วยสนับสนุนทันที"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s1-time-allocation.png",
+        title: "แบบฟอร์มใบแบ่งเวลา (5%–20%–25%–30%–20%)",
+        source: "แบบฟอร์ม ADM และ MDMP .pdf (หน้า 1–8)",
+        desc: "โครงร่างมาตรฐานการแบ่งสัดส่วนเวลาวางแผน 1/3 ของกองบัญชาการ"
+      },
+      {
+        file: "images/w1/w1-s1-time-plan.png",
+        title: "ตารางแบ่งเวลา 1/3–2/3 เคส พล.ร.21 (44 วัน)",
+        source: "บรรยายสรุป สธ.3 วิเคราะห์ภารกิจ.pptx (ใน MDMP1-2)",
+        desc: "แผนแบ่งเวลา 14 วัน (บก.) / 30 วัน (หน่วยรอง) พร้อมหมุดหมายออก WARNORD 1–3"
+      }
+    ]
+  },
+  {
+    id: "step-2",
+    shortLabel: "Step 2 วิเคราะห์ภารกิจ",
+    group: "g1",
+    groupLabel: "กลุ่มงานที่ 1 • ขั้นตอนที่ 2 (หัวใจของการเข้าใจโจทย์)",
+    title: "Step 2 : การวิเคราะห์ภารกิจ (Mission Analysis)",
+    subtitle: "วิเคราะห์หน่วยเหนือ ทำ IPB แยกกิจเฉพาะ–กิจแฝง–กิจสำคัญยิ่ง กำหนด CCIR ปัจจัยประเมินค่า และออก WARNORD #2",
+    substeps: "17 ขั้นย่อย",
+    timeAlloc: "20% ของเวลาวางแผน",
+    warnordAfter: "w2",
+    w2Hash: "step-2",
+    cdrRole: "รับฟังการบรรยายสรุปวิเคราะห์ภารกิจ • อนุมัติภารกิจแถลงใหม่, CCIR, ปัจจัยประเมินค่า หป. • แถลงเจตนารมณ์ ผบ. และแนวทางการวางแผน",
+    staffRole: "สธ.2 ดำเนินกรรมวิธี IPB ครบ 4 ขั้น • สธ.3 สกัดกิจ/ข้อความปัญหา/ภารกิจแถลงใหม่ 5W • ทุก ฝอ. วิเคราะห์กำลัง ข้อจำกัด สมมุติฐาน ความเสี่ยง และบรรยายสรุป",
+    inputs: [
+      { title: "แผน/คำสั่งหน่วยเหนือ + แนวทาง ผบ. ขั้นต้น", desc: "วิเคราะห์ขึ้น 2 ระดับ (ทภ./ทบ.) และหน่วยข้างเคียงเพื่อเชื่อมโยงเจตนารมณ์", roles: ["cmd", "s3", "s2"] },
+      { title: "ฐานข้อมูลภูมิประเทศ ลมฟ้าอากาศ และข้าศึก", desc: "แผนที่ภูมิประเทศ ข่าวกรองหน่วยข้าศึก และฐานข้อมูลพลเรือนในพื้นที่", roles: ["s2", "s5", "sp"] },
+      { title: "ประมาณการวิ่ง (Running Estimates) ทุกสายงาน", desc: "กำลังที่มีจริง ยอดสูญเสีย/ทดแทน สป. คงคลัง ขีดความสามารถ ป./ช./ส./ปภอ.", roles: ["s1", "s4", "sp"] }
+    ],
+    processes: [
+      { title: "2.1 วิเคราะห์คำสั่งหน่วยเหนือ & ดำเนินกรรมวิธี IPB", desc: "สธ.2 ทำ AO/AI, OCOKA, MCOO, DOCTEMP, SITEMP (หป.ข้าศึกเป็นไปได้มากสุด & อันตรายสุด)", roles: ["s2", "s3"] },
+      { title: "2.2 แยกกิจเฉพาะ – กิจแฝง – กิจสำคัญยิ่ง", desc: "ระบุ Specified / Implied / Essential Tasks + ตรวจข้อจำกัด (Constraints & Restrictions) และสมมุติฐาน", roles: ["s3", "s1", "s4", "s5", "sp"] },
+      { title: "2.3 กำหนดกำลังที่มี ข้อเท็จจริง และประเมินความเสี่ยงขั้นต้น", desc: "ตรวจ War Stopper 5 ด้าน + ประเมินความเสี่ยงยุทธวิธี/อุบัติเหตุ และระบุช่องว่างข่าวกรอง", roles: ["s1", "s3", "s4", "sp"] },
+      { title: "2.4 ร่าง CCIR (PIR + FFIR), EEFI และแผนรวบรวมข่าวสารขั้นต้น", desc: "สธ.2 เสนอ PIR / สธ.3 เสนอ FFIR / กำหนด EEFI + ส่งคำขอ ISR", roles: ["s2", "s3", "cmd"] },
+      { title: "2.5 ร่างข้อความปัญหา ภารกิจแถลงใหม่ (5W) และปัจจัยประเมินค่า หป.", desc: "สธ.3 ร่างภารกิจ 5W + ปัจจัยประเมินค่า (Evaluation Criteria) เพื่อใช้ตัดสินใน Step 5", roles: ["s3", "cmd"] },
+      { title: "2.6 บรรยายสรุปวิเคราะห์ภารกิจ → ผบ.อนุมัติ → ออก WARNORD #2", desc: "เสธ.นำทุก ฝอ. บรรยายสรุป ผบ. → รับเจตนารมณ์ ผบ. & แนวทางวางแผน → สธ.3 ออก WARNORD #2", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    outputs: [
+      { title: "ผลผลิต IPB ขั้นต้น (MCOO, DOCTEMP, SITEMP, Event Temp)", desc: "ส่งให้ สธ.3 และทุก ฝอ. ใช้สร้าง หป. ใน Step 3 และวาดภาพรบใน Step 4", roles: ["s2"] },
+      { title: "ภารกิจแถลงใหม่ (5W) + เจตนารมณ์ ผบ. + แนวทางวางแผน", desc: "กรอบบังคับสำหรับการพัฒนา หป. ใน Step 3", roles: ["cmd", "s3"] },
+      { title: "ปัจจัยประเมินค่า หป. (Evaluation Criteria) + CCIR + WARNORD #2", desc: "ล็อกเกณฑ์วัดคะแนนล่วงหน้าก่อนเห็น หป. (ป้องกันอคติ) + ส่ง WARNORD #2 ให้หน่วยรอง", roles: ["cmd", "s2", "s3"] }
+    ],
+    caseStudy: {
+      flow: "IPB ทส.31/ทส.33 ➜ ข้อความปัญหา & ภารกิจ 5W + WARNORD #2",
+      points: [
+        "<strong>IPB โดย สธ.2:</strong> วิเคราะห์ OCOKA พื้นที่อรัญประเทศ–วัฒนานคร จัดทำ DOCTEMP และ SITEMP ระบุข้าศึกจัด <strong>ทส.31 เป็นระลอกแรก</strong> และ <strong>ทส.33 เป็นระลอกสอง</strong> เข้าตีตามแนวถนนสายหลัก",
+        "<strong>ข้อความปัญหา &amp; ภารกิจ 5W (สธ.3):</strong> พล.ร.21 ตั้งรับเอาชนะ ทส.31 บริเวณ ขนพร. → รบหน่วงเวลาอย่างน้อย <strong>6 ชม.</strong> เข้าสู่แนวขั้นน้ำเงิน → ชักนำข้าศึกเข้าพื้นที่สังหาร <strong>ทม.ช้าง</strong>",
+        "<strong>ปัจจัยประเมินค่า หป. (5 เกณฑ์):</strong> กำหนดเกณฑ์และน้ำหนักล่วงหน้า (เช่น การรักษาอำนาจกำลังรบ, การควบคุมบังคับบัญชา, ความอ่อนตัวกองหนุน, การส่งกำลังบำรุง, การประสานสอดคล้อง) พร้อมออก <strong>WARNORD #2</strong>"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s2-ipb-ocoka.png",
+        title: "IPB: พื้นที่ปฏิบัติการ (AO/AI) & วิเคราะห์ภูมิประเทศ OCOKA",
+        source: "สธ.2 ขั้น 1-2 พวก 9.pdf (หน้า 7, 14–15)",
+        desc: "การกำหนดขอบเขต AO/AI และลักษณะภูมิประเทศสำคัญทางทหาร"
+      },
+      {
+        file: "images/w1/w1-s2-ipb-doctemp.png",
+        title: "IPB: แผ่นภาพหลักนิยมข้าศึก (DOCTEMP)",
+        source: "สธ.2 ขั้น 1-2 พวก 9.pdf (หน้า 45)",
+        desc: "รูปแบบการจัดกำลังและระยะการเข้าตีตามหลักนิยมของ กทส.3 ประเทศแดง"
+      },
+      {
+        file: "images/w1/w1-s2-ipb-sitemp.png",
+        title: "IPB: แผ่นภาพสถานการณ์ (SITEMP) & Event Template",
+        source: "สธ.2 ขั้น 1-2 พวก 9.pdf (หน้า 58, 70–71)",
+        desc: "หป.1 ข้าศึก (ทส.31 ระลอกแรก / ทส.33 ระลอกสอง) พร้อม NAI/TAI"
+      },
+      {
+        file: "images/w1/w1-s2-problem-eval.png",
+        title: "(ร่าง) ข้อความปัญหา & ตารางปัจจัยประเมินค่า หป.",
+        source: "ปัจจัยประเมินค่า และ ข้อความปัญหา.pptx (สไลด์ 1–3)",
+        desc: "ข้อความปัญหา ภารกิจ 5W และเกณฑ์ประเมินค่า 5 ช่องของ พล.ร.21"
+      }
+    ]
+  },
+  {
+    id: "step-3",
+    shortLabel: "Step 3 พัฒนา หป.",
+    group: "g2",
+    groupLabel: "กลุ่มงานที่ 2 • ขั้นตอนที่ 3 (ออกแบบทางเลือกการรบ)",
+    title: "Step 3 : การพัฒนาหนทางปฏิบัติ (COA Development)",
+    subtitle: "เทียบอำนาจกำลังรบ สร้างทางเลือกที่แตกต่างกันชัดเจน วางกำลังต่ำ 2 ระดับ ตรวจสอบ 5 ปัจจัย และร่าง Sketch Map",
+    substeps: "8 ขั้นย่อย",
+    timeAlloc: "25% ของเวลาวางแผน",
+    w2Hash: "step-3",
+    cdrRole: "รับฟังการบรรยายสรุป หป. ที่พัฒนาขึ้น • ตรวจสอบความตรงกับเจตนารมณ์ ผบ. • อนุมัติ หป. ที่จะนำไปวาดภาพการรบ และให้แนวทาง War Game",
+    staffRole: "สธ.3 เป็นเจ้าภาพร่วมกับ สธ.2 และทุกสายงาน พัฒนา หป. ให้ครบ 5 เกณฑ์ (เหมาะสม–เป็นไปได้–ยอมรับได้–แตกต่าง–สมบูรณ์) พร้อมจัดทำข้อความ+ภาพสังเขป",
+    inputs: [
+      { title: "ภารกิจแถลงใหม่ + เจตนารมณ์ ผบ. + แนวทางวางแผน", desc: "กรอบเป้าหมายและข้อจำกัดที่ได้รับอนุมัติจาก Step 2", roles: ["cmd", "s3"] },
+      { title: "SITEMP ข้าศึก & แผ่นบริวาร MCOO", desc: "ทิศทางเคลื่อนที่ แนวเข้าตี และกำลังข้าศึกจาก สธ.2", roles: ["s2"] },
+      { title: "กำลังที่มี & ขีดความสามารถสนับสนุนทุกสายงาน", desc: "สถานภาพกำลังรบ ป. ช. ส. ปภอ. และขีดจำกัด สป. ของ สธ.1/สธ.4/สธ.5", roles: ["s1", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "3.1 วิเคราะห์อำนาจกำลังรบเปรียบเทียบ (Relative Combat Power)", desc: "เทียบทั้งเชิงปริมาณ (อัตราส่วนหลักนิยม) และเชิงคุณภาพ (จุดแข็ง–จุดอ่อน ฝ่ายเรา vs ข้าศึก)", roles: ["s3", "s2", "sp"] },
+      { title: "3.2 กำหนดทางเลือก (Generate Options)", desc: "คิดการปฏิบัติการแตกหัก (Decisive) – สนับสนุน (Shaping) – ดำรงความต่อเนื่อง (Sustaining)", roles: ["s3", "s4", "s5", "sp"] },
+      { title: "3.3 วางกำลังขั้นต้นต่ำลง 2 ระดับ (Array Forces)", desc: "กำหนดจำนวนและขนาดหน่วย (ยังไม่ระบุนามหน่วยเฉพาะ) ให้สอดคล้องอัตราส่วนกำลังรบ", roles: ["s3", "sp"] },
+      { title: "3.4 พัฒนาแนวความคิดขั้นต้น & มอบหมาย บก.ควบคุม (2–5 หน่วย)", desc: "จัดแบ่งพื้นที่ แนวเขตหน่วย และกำหนดการจัดเฉพาะกิจ (Task Organization)", roles: ["s3", "cmd", "s1", "s4"] },
+      { title: "3.5 จัดทำข้อความ หป. (Statement) + ภาพสังเขป (Sketch Map)", desc: "ตรวจสอบครบ 5 ปัจจัย (เหมาะสม–เป็นไปได้–ยอมรับได้–แตกต่าง–สมบูรณ์) และบรรยายสรุป ผบ.", roles: ["s3", "cmd", "s1", "s2", "s4", "s5", "sp"] }
+    ],
+    outputs: [
+      { title: "ตารางอำนาจกำลังรบเปรียบเทียบ", desc: "ยืนยันความได้เปรียบ/เสียเปรียบก่อนเลือกยุทธวิธีตั้งรับ–รบหน่วง–ตีโต้", roles: ["s3", "s2"] },
+      { title: "ข้อความ หป. + ภาพสังเขป (COA Statements & Sketches)", desc: "ทางเลือกที่แตกต่างกันชัดเจน (ผ่านอนุมัติ ผบ.) ส่งเข้าสู่โต๊ะวาดภาพการรบ Step 4", roles: ["s3", "cmd"] },
+      { title: "แนวทางการวาดภาพการรบ (Wargaming Guidance)", desc: "ผบ. ระบุเหตุการณ์วิกฤตและ หป.ข้าศึกที่ต้องทดสอบใน Step 4", roles: ["cmd"] }
+    ],
+    caseStudy: {
+      flow: "เทียบกำลัง 5:3 ➜ พัฒนา หป.1 vs หป.2 (ต่างกัน 3 จุดชัด)",
+      points: [
+        "<strong>อำนาจกำลังรบเปรียบเทียบ:</strong> วิเคราะห์เชิงคุณภาพและปริมาณ ฝ่าย พล.ร.21 ได้เปรียบ <strong>5 : 3</strong> เมื่อใช้ภูมิประเทศตั้งรับและการยิงสนับสนุน",
+        "<strong>หป.1 (2 หน้า – 1 หนุน):</strong> วาง <strong>2 กรม ร. แนวหน้า + 1 กรม ร. เป็นกองหนุน</strong> เน้นความอ่อนตัวของกองหนุนในการปิดช่องโหว่และตีโต้ตอบ",
+        "<strong>หป.2 (3 หน้า – กรม ถ. หนุน):</strong> วาง <strong>3 กรม ร. เต็มแนวหน้า + ใช้กรม ถ. เป็นกองหนุน</strong> เน้นอำนาจการยิงต้านทานเต็มแนวตั้งรับตั้งแต่ขั้นแรก — ทั้ง 2 หป. แบ่งการปฏิบัติ 4 ขั้น (ขนพร. → รบหน่วง 6 ชม. → นข.น้ำเงิน → ทม.ช้าง)"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s3-combat-power.png",
+        title: "ตารางอำนาจกำลังรบเปรียบเทียบ (เรา 5 : 3 ขศ.)",
+        source: "พวก9_การพัฒนาหนทางปฏิบัติ.pptx (สไลด์ 21–25)",
+        desc: "การเปรียบเทียบกำลังรบเชิงปริมาณและเชิงคุณภาพของ พล.ร.21"
+      },
+      {
+        file: "images/w1/w1-s3-taskorg-diff.png",
+        title: "การจัดเฉพาะกิจ & 3 จุดต่าง หป.1 vs หป.2",
+        source: "พวก9_การพัฒนาหนทางปฏิบัติ.pptx (สไลด์ 30, 43, 51)",
+        desc: "สรุปความแตกต่างเชิงโครงสร้างกำลังและการใช้กองหนุนของทั้ง 2 ทางเลือก"
+      },
+      {
+        file: "images/w1/w1-s3-sketchmap-coa1.png",
+        title: "แผนภาพสังเขป (Sketch Map) หป.1 พล.ร.21",
+        source: "MDMP ขั้น 3 หป.1-2 Sketch Map.pptx (สไลด์ 1–4)",
+        desc: "วาง 2 กรม ร. แนวหน้า + 1 กรม ร. กองหนุน ครบทั้ง 4 ขั้นการปฏิบัติ"
+      },
+      {
+        file: "images/w1/w1-s3-sketchmap-coa2.png",
+        title: "แผนภาพสังเขป (Sketch Map) หป.2 พล.ร.21",
+        source: "MDMP ขั้น 3 หป.1-2 Sketch Map.pptx (สไลด์ 5–7)",
+        desc: "วาง 3 กรม ร. แนวหน้า + กรม ถ. กองหนุน ครบทั้ง 4 ขั้นการปฏิบัติ"
+      }
+    ]
+  },
+  {
+    id: "step-4",
+    shortLabel: "Step 4 วาดภาพรบ",
+    group: "g3",
+    groupLabel: "กลุ่มงานที่ 3 • ขั้นตอนที่ 4 (ทดสอบในสนามรบจำลอง)",
+    title: "Step 4 : การวิเคราะห์หนทางปฏิบัติ / วาดภาพการรบ (COA Analysis — War Game)",
+    subtitle: "จำลองยุทธ์รอบ ปฏิบัติ–ตอบโต้–ต่อต้าน เพื่อหาจุดแข็ง จุดอ่อน จุดตกลงใจ (DP) และสร้างตารางประสานสอดคล้อง (Sync Matrix)",
+    substeps: "8 ขั้นย่อย",
+    timeAlloc: "20% ของเวลาวางแผน",
+    w2Hash: "step-4",
+    cdrRole: "กำกับดูแลภาพรวมการวาดภาพการรบ (โดยเฉพาะเหตุการณ์วิกฤต) • ยืนยันจุดตกลงใจ (DP) และเกณฑ์ยอมรับความเสี่ยง",
+    staffRole: "เสธ. เป็นผู้ควบคุมเกม • สธ.2 สวมบท ผบ.ข้าศึก (ห้ามสมยอม) • สธ.3 เดินหมากฝ่ายเรา • สธ.1/4/5 และ ฝอ.พิเศษ ประเมินสูญเสีย/สป./ป./ช./ส. และบันทึก Sync Matrix",
+    inputs: [
+      { title: "ข้อความ & Sketch Map หป. ฝ่ายเราทุกทางเลือก", desc: "หป. ที่ผ่านการอนุมัติจาก Step 3 (กฎเหล็ก: ห้ามเปรียบเทียบ หป. ระหว่างวาดภาพรบ)", roles: ["s3", "cmd"] },
+      { title: "Event Template / หป.ข้าศึก (เป็นไปได้มากสุด & อันตรายสุด)", desc: "สธ.2 เตรียมหมากข้าศึกและจุดเปิดฉากเหตุการณ์วิกฤต", roles: ["s2"] },
+      { title: "สมมุติฐาน เหตุการณ์วิกฤต และปัจจัยประเมินค่า", desc: "เตรียมตารางบันทึก War-game Worksheet / Synchronization Matrix ตาม BOS/WFF", roles: ["cmd", "s1", "s3", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "4.1 รวบรวมเครื่องมือ & เลือกวิธีวาดภาพการรบ", desc: "เลือก Belt (แนวกว้าง) / Avenue-in-Depth (แนวเคลื่อนที่) / Box (เฉพาะพื้นที่วิกฤตเมื่อเวลาจำกัด)", roles: ["cmd", "s3", "s2"] },
+      { title: "4.2 ดำเนินวงรอบ: ปฏิบัติ (Action) → ตอบโต้ (Reaction) → ต่อต้าน (Counteraction)", desc: "เดินหมากทีละเหตุการณ์วิกฤต วิเคราะห์กิจต่ำ 1 ระดับ เครื่องมือต่ำ 2 ระดับ", roles: ["s3", "s2", "sp"] },
+      { title: "4.3 ประเมินผลการรบ ความสูญเสีย และการส่งกำลังบำรุงทุกสายงาน", desc: "สธ.1 คำนวณสูญเสีย/ทดแทน • สธ.4 คำนวณ สป.3/สป.5 • ป./ช./ปภอ. ประสานยิงและขัดขวาง • สธ.5 คุมผลกระทบพลเรือน", roles: ["s1", "s4", "s5", "sp"] },
+      { title: "4.4 บันทึกตารางประสานสอดคล้อง (Sync Matrix) & จุดตกลงใจ (DP)", desc: "ระบุ NAI/TAI, Branch/Sequel, ปรับปรุง CCIR และรวบรวมข้อดี–ข้อเสียของแต่ละ หป.", roles: ["cmd", "s2", "s3", "s1", "s4", "s5", "sp"] }
+    ],
+    outputs: [
+      { title: "ตารางประสานสอดคล้อง (Synchronization Matrix)", desc: "รากฐานโดยตรงสำหรับแปลงเป็นแผ่นภาพตกลงใจ (DST) และ OPORD ใน Step 7", roles: ["s3", "sp"] },
+      { title: "ผลสรุปข้อดี–ข้อเสีย และยอดสูญเสียของแต่ละ หป.", desc: "ข้อมูลเชิงประจักษ์ส่งให้ทุก ฝอ. ใช้ให้คะแนนใน Step 5", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "จุดตกลงใจ (DP), ปรับปรุง Task Org & กิจเพิ่มเติมหน่วยรอง", desc: "จุดกระตุ้นการตกลงใจ (DP#1–DP#4) และแผนเผชิญเหตุ (Branch/Sequel)", roles: ["cmd", "s2", "s3"] }
+    ],
+    caseStudy: {
+      flow: "War Game ครบ 3 ห้วง (20 ชม.) ➜ วัดยอดสูญเสีย หป.1 vs หป.2",
+      points: [
+        "<strong>ห้วงเวลาจำลองยุทธ์:</strong> ทดสอบครบ 3 ห้วงวิกฤต ได้แก่ ขั้นตั้งรับที่ ขนพร. (<strong>8 ชม.</strong>) + ขั้นรบหน่วงเวลาสู่ นข.น้ำเงิน (<strong>10 ชม.</strong>) + ขั้นสถาปนา/ควบคุมพื้นที่สู่ ทม.ช้าง (<strong>2 ชม.</strong>)",
+        "<strong>ผลเปรียบเทียบยอดสูญเสีย:</strong> <strong>หป.1</strong> ฝ่ายเราสูญเสีย <strong>15%</strong> / ข้าศึกสูญเสีย <strong>30%</strong> (รักษากองหนุน กรม ร. ไว้พลิกสถานการณ์ได้) ขณะที่ <strong>หป.2</strong> ฝ่ายเราสูญเสีย <strong>25%</strong> / ข้าศึกสูญเสีย <strong>40%</strong>",
+        "<strong>ผลผลิตส่งต่อ:</strong> ได้ตารางประสานสอดคล้อง (Sync Matrix) ตามสายงาน BOS และข้อมูลความสูญเสีย/สป. ครบทุกสายงานสำหรับเข้าโต๊ะเปรียบเทียบ Step 5"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s4-wargame-board.png",
+        title: "ภาพกระดานวาดภาพการรบหน้างานจริง (MDMP4)",
+        source: "MDMP4 (20250109_031828000_iOS.jpg)",
+        desc: "การจัดโต๊ะวาดภาพการรบและหมากหน่วยจำลองยุทธ์ของพวก 9"
+      },
+      {
+        file: "images/w1/w1-s4-sync-matrix.png",
+        title: "ผังตารางประสานสอดคล้อง (Sync Matrix)",
+        source: "วิชา MDMP สธ.5 ขั้นที่ 4.pdf (หน้า 16, 19)",
+        desc: "รูปแบบการบันทึก ปฏิบัติ–ตอบโต้–ต่อต้าน แยกตามห้วงเวลาและสายงาน BOS"
+      },
+      {
+        file: "images/w1/w1-s4-wargame-result.png",
+        title: "สรุปผล War Game พล.ร.21 (เวลา & ยอดสูญเสีย)",
+        source: "พวก9_ตกลงใจหนทางปฏิบัติ.pptx (สไลด์ 18)",
+        desc: "เทียบผลลัพธ์ หป.1 (เรา 15% / ขศ. 30%) กับ หป.2 (เรา 25% / ขศ. 40%)"
+      }
+    ]
+  },
+  {
+    id: "step-5",
+    shortLabel: "Step 5 เปรียบเทียบ",
+    group: "g3",
+    groupLabel: "กลุ่มงานที่ 3 • ขั้นตอนที่ 5 (จุดเพิ่มใหม่ชัดเจนใน 7 ขั้น)",
+    title: "Step 5 : การเปรียบเทียบหนทางปฏิบัติ (COA Comparison)",
+    subtitle: "นำผลจาก War Game มาวิเคราะห์ข้อดี–ข้อเสีย ให้คะแนนตาม Decision Matrix อย่างเป็นกลาง และรวบรวมมติทุกสายงาน",
+    substeps: "3 ขั้นย่อย",
+    timeAlloc: "5% ของเวลาวางแผน",
+    w2Hash: "step-5",
+    cdrRole: "รอรับข้อเสนอแนะที่เป็นกลางจาก เสธ. และ ฝสธ. (ยังไม่แทรกแซงการให้คะแนนของแต่ละสายงาน)",
+    staffRole: "ทุก ฝอ. (สธ.1–5 และ ฝอ.พิเศษ) ประเมินข้อดี–ข้อเสียในมุมสายงานตน → เสธ. รวบรวม Decision Matrix ทุกสายงานสรุปเป็นข้อเสนอแนะร่วมของ บก.",
+    inputs: [
+      { title: "ปัจจัยประเมินค่า & น้ำหนักคะแนน (จาก Step 2)", desc: "เกณฑ์ที่ ผบ. อนุมัติไว้ล่วงหน้าก่อนพัฒนา หป.", roles: ["cmd", "s3"] },
+      { title: "ผลการวาดภาพการรบ & Sync Matrix (จาก Step 4)", desc: "ข้อดี–ข้อเสีย, ยอดสูญเสีย, ความเสี่ยง และภาระ สป. ของทุก หป.", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "5.1 วิเคราะห์ข้อดี–ข้อเสียของแต่ละ หป. รายสายงาน", desc: "สธ.1–5 และ ฝอ.พิเศษ (ป., ปภอ., ช., ส.) วิเคราะห์จุดแข็ง–จุดอ่อนเฉพาะด้านของตน", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "5.2 จัดทำตารางเปรียบเทียบ (Decision Matrix)", desc: "ให้คะแนนดิบและคูณค่าน้ำหนัก (Weighted Score) ตามปัจจัยประเมินค่าอย่างเป็นวิทยาศาสตร์", roles: ["s3", "cmd", "s1", "s2", "s4", "s5", "sp"] },
+      { title: "5.3 ประชุมสรุปข้อเสนอแนะของฝ่ายอำนวยการ", desc: "เสธ. ประมวลผลคะแนนทุกสายงานและกำหนด หป. ที่ดีที่สุดเพื่อเตรียมบรรยายสรุป ผบ.", roles: ["cmd", "s3"] }
+    ],
+    outputs: [
+      { title: "ตารางเปรียบเทียบ หป. (Decision Matrix) & ตารางข้อดี–ข้อเสีย", desc: "หลักฐานสนับสนุนข้อเสนอแนะที่โปร่งใส ตรวจสอบได้", roles: ["s3", "cmd"] },
+      { title: "สรุปมติข้อเสนอแนะทุกสายงาน (Staff Recommendation)", desc: "พร้อมนำเข้าสู่การบรรยายสรุปเพื่อขอข้อตกลงใจใน Step 6", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    caseStudy: {
+      flow: "Decision Matrix สธ.3 (8/15 vs 7/12) ➜ มติรวม 8 ต่อ 1",
+      points: [
+        "<strong>ตาราง Decision Matrix ของ สธ.3:</strong> <strong>หป.1 ได้ 8 คะแนนดิบ / 15 คะแนนถ่วงน้ำหนัก</strong> ชนะ <strong>หป.2 (7 คะแนนดิบ / 12 คะแนนถ่วงน้ำหนัก)</strong>",
+        "<strong>มติรวมทุกสายงานใน บก.พล.ร.21 ชนะขาด 8 ต่อ 1:</strong> สายงานที่เลือก <strong>หป.1</strong> ได้แก่ <strong>สธ.1, สธ.2, สธ.3, สธ.5, ป., ปภอ., ช., ส.</strong> (8 สายงาน)",
+        "<strong>มุมมองต่างที่บันทึกไว้:</strong> <strong>สธ.4 เลือก หป.2</strong> เนื่องจากมองมุมความสะดวกของเส้นทางส่งกำลังบำรุงและระยะการขนส่งบางช่วง — เสธ. นำเสนอทั้งมติข้างมากและข้อสังเกตของ สธ.4 ต่อ ผบ. ใน Step 6"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s5-decision-matrix.png",
+        title: "ตารางข้อดี–ข้อเสีย & Decision Matrix สธ.3",
+        source: "พวก9_ตกลงใจหนทางปฏิบัติ.pptx (สไลด์ 21–22 / เสธ. สไลด์ 10–11)",
+        desc: "ผลคะแนน หป.1 = 8/15 ชนะ หป.2 = 7/12 ตามเกณฑ์ประเมินค่า"
+      }
+    ]
+  },
+  {
+    id: "step-6",
+    shortLabel: "Step 6 ตกลงใจ",
+    group: "g4",
+    groupLabel: "กลุ่มงานที่ 4 • ขั้นตอนที่ 6 (ชี้ขาดทางเลือก)",
+    title: "Step 6 : การตกลงใจเลือกหนทางปฏิบัติ (COA Approval)",
+    subtitle: "ฝ่ายอำนวยการบรรยายสรุปข้อเสนอแนะ ผบ.ตกลงใจอนุมัติ หป. (หรือสั่งปรับ) และออก WARNORD #3 ทันที",
+    substeps: "3 ขั้นย่อย",
+    timeAlloc: "5% ของเวลาวางแผน",
+    warnordAfter: "w3",
+    w2Hash: "step-6",
+    cdrRole: "รับฟังการบรรยายสรุปข้อตกลงใจ • ตัดสินใจอนุมัติ หป. ที่ดีที่สุด (หรือปรับผสม หป.) • ออกแนวทางการวางแผนขั้นสุดท้ายและอนุมัติเกณฑ์เสี่ยง",
+    staffRole: "เสธ. นำบรรยายสรุปมติ ฝสธ. • ทุก ฝอ. ตอบข้อซักถามในสายงานตน • สธ.3 ออกคำสั่งเตือนฉบับที่ 3 (WARNORD #3) ทันทีหลัง ผบ.อนุมัติ",
+    inputs: [
+      { title: "Decision Matrix และมติข้อเสนอแนะทุกสายงาน", desc: "เอกสารบรรยายสรุปการตกลงใจ (COA Decision Briefing) จาก Step 5", roles: ["cmd", "s3"] },
+      { title: "ประมาณการวิ่งอัปเดตล่าสุด & ข้อสังเกตความเสี่ยง", desc: "จุดต้องระวังของสายงานที่มีความเห็นต่าง (เช่น ข้อสังเกต สธ.4)", roles: ["s1", "s2", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "6.1 บรรยายสรุปการตกลงใจ (COA Decision Briefing)", desc: "เสธ. และ ฝอ.หลัก เสนอภารกิจ เจตนารมณ์ สถานภาพข้าศึก ผล War Game เปรียบเทียบ หป. และข้อเสนอแนะ", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "6.2 ผบ. ตกลงใจอนุมัติ หป. & ให้แนวทางขั้นสุดท้าย", desc: "ผบ. เลือก หป., ปรับปรุงเจตนารมณ์/CCIR สุดท้าย และสั่งการแก้ไขจุดเสี่ยงที่พบจาก War Game", roles: ["cmd"] },
+      { title: "6.3 ออกคำสั่งเตือนฉบับที่ 3 (WARNORD #3)", desc: "สธ.3 แจ้ง หป. ที่ได้รับอนุมัติและกิจหลักให้หน่วยรองเตรียมเข้าปฏิบัติการได้ทันที", roles: ["s3", "cmd"] }
+    ],
+    outputs: [
+      { title: "หนทางปฏิบัติที่ ผบ.อนุมัติ (Approved COA)", desc: "ใช้เป็นแกนกลางในการเขียนคำสั่งยุทธการ (OPORD) ใน Step 7", roles: ["cmd", "s3"] },
+      { title: "เจตนารมณ์ ผบ. & CCIR ฉบับปรับปรุงสุดท้าย", desc: "ปรับความเสี่ยงและแผนลดความเสี่ยง (Risk Mitigation) ตามข้อสั่งการ ผบ.", roles: ["cmd", "s2", "s3"] },
+      { title: "📢 คำสั่งเตือนฉบับที่ 3 (WARNORD #3)", desc: "ส่งออกสู่หน่วยรองทุกหน่วยก่อนเริ่มพิมพ์ OPORD ฉบับสมบูรณ์", roles: ["s3"] }
+    ],
+    caseStudy: {
+      flow: "เสธ.เสนอมติ 8:1 ➜ ผบ.พล.ร.21 อนุมัติ หป.1 + WARNORD #3",
+      points: [
+        "<strong>การบรรยายสรุป:</strong> เสธ.พล.ร.21 นำเสนอผลการเปรียบเทียบและมติ <strong>8 ต่อ 1</strong> สนับสนุน <strong>หป.1</strong> พร้อมชี้แจงมาตรการเสริมด้านส่งกำลังบำรุงเพื่อลดข้อกังวลของ สธ.4",
+        "<strong>ข้อตกลงใจ ผบ.พล.ร.21:</strong> <strong>อนุมัติ หป.1 (2 กรม ร. หน้า + 1 กรม ร. หนุน)</strong> โดยเน้นย้ำการควบคุมจังหวะรบหน่วง 6 ชม. และการใช้ ทม.ช้าง อย่างประสานสอดคล้อง",
+        "<strong>ส่งต่อทันที:</strong> สธ.3 ออก <strong>WARNORD #3</strong> แจ้งหน่วยรองทุกระดับเพื่อเริ่มเคลื่อนย้ายและเตรียมการดัดแปลงพื้นที่ตั้งรับล่วงหน้า"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s6-coa-decision.png",
+        title: "ตารางสรุปมติ ฝสธ./ฝกษ. (8 ต่อ 1) → ผบ.อนุมัติ หป.1",
+        source: "พวก9_ตกลงใจหนทางปฏิบัติ.pptx (สไลด์ 65 / เสธ. สไลด์ 35)",
+        desc: "สรุปมติทุกสายงานและข้อตกลงใจอนุมัติ หป.1 ของ ผบ.พล.ร.21"
+      }
+    ]
+  },
+  {
+    id: "step-7",
+    shortLabel: "Step 7 ออกคำสั่ง",
+    group: "g4",
+    groupLabel: "กลุ่มงานที่ 4 • ขั้นตอนที่ 7 (ปิดสายพานสู่การปฏิบัติ)",
+    title: "Step 7 : การจัดทำแผน/คำสั่ง เผยแพร่ และเปลี่ยนผ่าน (Orders Production, Dissemination & Transition)",
+    subtitle: "แปลง หป. ที่อนุมัติเป็น OPORD 5 ข้อพร้อมผนวกทุกสายงาน จัดทำ DST บรรยายสรุปคำสั่ง ตรวจสอบความเข้าใจ และเปลี่ยนผ่านสู่การปฏิบัติ",
+    substeps: "3 ขั้นย่อย (เพิ่มการเปลี่ยนผ่านแผน)",
+    timeAlloc: "20% ของเวลาวางแผน",
+    w2Hash: "step-7",
+    cdrRole: "ตรวจทานและลงนามอนุมัติคำสั่งยุทธการ (OPORD) • เป็นประธานบรรยายสรุปคำสั่ง • กำกับดูแลการซักซ้อม (Rehearsal) และ Confirmation Brief",
+    staffRole: "สธ.3 ร่างตัวคำสั่ง OPORD 5 ข้อ + DST • ทุก ฝอ. จัดทำผนวก (Annexes) ของสายงานตน • เสธ. ตรวจความสอดคล้อง (Crosswalk) ไม่ให้ขัดแย้งกันก่อนแจกจ่าย",
+    inputs: [
+      { title: "หป. ที่ได้รับอนุมัติ + แนวทางขั้นสุดท้ายของ ผบ.", desc: "ข้อตกลงใจและมาตรการลดความเสี่ยงจาก Step 6", roles: ["cmd", "s3"] },
+      { title: "ตารางประสานสอดคล้อง (Sync Matrix) & Event Template", desc: "รายละเอียดจังหวะเวลา การยิง สป. และ DP จาก Step 4", roles: ["s3", "s2", "sp"] },
+      { title: "ประมาณการและแผนสนับสนุนทุกสายงาน", desc: "ข้อมูลสำหรับจัดทำผนวก ข่าวกรอง, ยุทธการ, ยิงสนับสนุน, ช่าง, ส่งกำลัง, กิจการพลเรือน, สื่อสาร", roles: ["s1", "s2", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "7.1 จัดทำคำสั่งยุทธการ (OPORD 5 ข้อ) & ผนวกทุกสายงาน", desc: "สธ.3 เขียนตัวคำสั่ง 5 ข้อ + แปลง Sync Matrix เป็น DST • สธ.1–5/ฝอ.พิเศษ เขียนผนวกของสายงานตน", roles: ["s3", "s1", "s2", "s4", "s5", "sp"] },
+      { title: "7.2 ตรวจความสอดคล้อง (Plan Crosswalk) & เสนอ ผบ.ลงนาม", desc: "เสธ. ตรวจเช็กความตรงกันของนามหน่วย พิกัด เวลา มาตรการควบคุม และช่องสัญญาณทุกผนวก", roles: ["cmd", "s3"] },
+      { title: "7.3 แจกจ่าย บรรยายสรุปคำสั่ง เปลี่ยนผ่านแผน และซักซ้อม", desc: "ออกคำสั่งให้ ผบ.หน่วยรอง + ทำ Confirmation Brief (ทบทวนความเข้าใจ) + ส่งมอบแผนให้ส่วนปฏิบัติ (Plans-to-Ops Transition) + ซักซ้อม 6 แบบ", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    outputs: [
+      { title: "คำสั่งยุทธการฉบับสมบูรณ์ (OPORD 5 ข้อ + ผนวกทุกสายงาน)", desc: "ส่งมอบให้หน่วยรองทุกหน่วยนำไปวางแผนระดับกรม/กองพันต่อทันที", roles: ["cmd", "s3", "s1", "s2", "s4", "s5", "sp"] },
+      { title: "แผ่นภาพ/ตารางสนับสนุนการตกลงใจ (DST / DSM)", desc: "เชื่อม DP#1–DP#4 กับ PIR/NAI/TAI ส่งเข้าสู่ศูนย์ยุทธการเพื่อใช้คุมรบในขั้น RDSP", roles: ["s2", "s3", "cmd"] },
+      { title: "หน่วยรองเข้าใจภารกิจตรงกัน (Confirmation Brief & Rehearsal)", desc: "พร้อมเข้าสู่ห้วงเวลาเตรียมการ 2/3 และปฏิบัติการจริง", roles: ["cmd", "s3"] }
+    ],
+    caseStudy: {
+      flow: "คำสั่งยุทธการที่ 1 – พล.ร.21 ➜ DST (DP#1–4) + กิจหน่วยรองครบ",
+      points: [
+        "<strong>คำสั่งยุทธการที่ 1 – พล.ร.21:</strong> แปลง <strong>หป.1</strong> เป็นคำสั่งสมบูรณ์ ครบการจัดเฉพาะกิจและแนวความคิด 4 ขั้น (ตั้งรับ ขนพร. → รบหน่วง 6 ชม. → แนวขั้นน้ำเงิน → ทม.ช้าง)",
+        "<strong>มอบกิจหน่วยรองครบถ้วน:</strong> <strong>ร.211, ร.212, ร.213</strong> (กรมดำเนินกลยุทธ์), <strong>ม.4 รอ.</strong> (กำลังยานเกราะ/ระวังป้องกัน), <strong>ป.21</strong> (ยิงสนับสนุน), <strong>ปตอ.215</strong> (ปภอ.), <strong>ช.พัน.21</strong> (เครื่องกีดขวาง/ดัดแปลงภูมิประเทศ), <strong>ส.พัน.21</strong> (การสื่อสาร) และผนวกทุกสายงาน",
+        "<strong>ตารางสนับสนุนการตกลงใจ (DST):</strong> ระบุ <strong>DP#1 – DP#4</strong> เชื่อมตรงกับ PIR และ NAI เพื่อส่งมอบให้ส่วนควบคุมการรบใช้ตัดสินใจระหว่างยุทธการ (RDSP)"
+      ]
+    },
+    slides: [
+      {
+        file: "images/w1/w1-s7-opord-taskorg.png",
+        title: "ผังการจัดเฉพาะกิจ พล.ร.21 ฉบับคำสั่งยุทธการ",
+        source: "พวก9_บรรยายสรุปคำสั่ง.pdf (หน้า 20 / สธ.3 สไลด์ 1)",
+        desc: "การจัดเฉพาะกิจหน่วยขึ้นตรงและหน่วยสมทบของ พล.ร.21 ตาม หป.1"
+      },
+      {
+        file: "images/w1/w1-s7-dst-matrix.png",
+        title: "ตารางสนับสนุนการตกลงใจ (DST: DP#1–DP#4)",
+        source: "พวก9_บรรยายสรุปคำสั่ง.pdf (หน้า 29–30 / สธ.3 สไลด์ 11–12)",
+        desc: "การเชื่อมโยงจุดตกลงใจ DP#1–DP#4 กับ PIR, NAI, TAI และกิจตอบโต้"
+      }
+    ]
+  },
+  {
+    id: "rdsp",
+    shortLabel: "RDSP ปฏิบัติ",
+    group: "rdsp",
+    groupLabel: "Post-MDMP • ระหว่างการปฏิบัติการ",
+    title: "RDSP — กระบวนการตกลงใจและประสานสอดคล้องอย่างรวดเร็ว (5 ขั้นตอน)",
+    subtitle: "ใช้เมื่อเริ่มปฏิบัติการตาม OPORD แล้วเกิดเหตุการณ์เปลี่ยนแปลงกะทันหันหรือเข้าเงื่อนไขจุดตกลงใจ (DP) ในสนามรบ",
+    substeps: "5 ขั้นตอนหลัก",
+    timeAlloc: "ขณะสู้รบ (Execution)",
+    w2Hash: "rdsp",
+    cdrRole: "เปรียบเทียบสถานการณ์จริงกับแผนอย่างรวดเร็ว • ตกลงใจใช้แผนเผชิญเหตุ (Branch) หรือปรับ หป. ใหม่ทันเวลา • สั่งการด้วยคำสั่งเป็นส่วนๆ (FRAGO)",
+    staffRole: "ศูนย์ยุทธการ (TOC) ติดตาม CCIR/NAI/DP ตลอด 24 ชม. • สธ.2 อัปเดตภาพข้าศึกทันที • สธ.3 ตรวจสอบและออก FRAGO • ทุก ฝอ. ปรับการสนับสนุนแบบเรียลไทม์",
+    inputs: [
+      { title: "คำสั่งยุทธการ (OPORD) + ตาราง DST (DP#1–DP#4)", desc: "แผนหลักและแผนเผชิญเหตุ (Branch/Sequel) ที่เตรียมไว้จาก Step 7", roles: ["cmd", "s3", "s2"] },
+      { title: "รายงานสถานการณ์จริง (SITREP / PIR / FFIR) จากแนวหน้า", desc: "สิ่งบอกเหตุว่าข้าศึกเปลี่ยนแนวเข้าตี หรือหน่วยรองเข้าเงื่อนไขความแปรปรวน (Variance)", roles: ["s2", "s3", "s1", "s4", "s5", "sp"] }
+    ],
+    processes: [
+      { title: "1. เปรียบเทียบสถานการณ์ปัจจุบันกับคำสั่ง (Compare to Order)", desc: "ตรวจจับความแปรปรวน (Variance) ว่าสถานการณ์เป็นไปตามแผนหรือเกิดโอกาส/ภัยคุกคามใหม่", roles: ["cmd", "s2", "s3"] },
+      { title: "2. กำหนดลักษณะการตกลงใจที่จำเป็น (Determine Decision Type)", desc: "แยกแยะว่าเป็นการตกลงใจเพื่อปรับแก้ (Adjustment) หรือการตกลงใจที่คาดการณ์ไว้แล้วใน DST (Execution)", roles: ["cmd", "s3"] },
+      { title: "3. พัฒนาหนทางปฏิบัติ (Develop a COA)", desc: "เลือกใช้ Branch ที่มีอยู่ หรือสร้าง หป. เร่งด่วนเพียง 1 ทางเลือกที่ใช้ได้จริง (Satisficing)", roles: ["cmd", "s3", "sp"] },
+      { title: "4. ปรับปรุงและตรวจสอบความถูกต้อง (Refine & Validate COA)", desc: "วาดภาพการรบในใจอย่างรวดเร็ว (Mental War Game) เช็กความสอดคล้องทุกสายงาน (ป./ช./สป./ส.)", roles: ["cmd", "s1", "s2", "s3", "s4", "s5", "sp"] },
+      { title: "5. ปฏิบัติ (Implement)", desc: "ออกคำสั่งเป็นส่วนๆ (FRAGO) สั่งการทันที และปรับปรุง DST/Running Estimates ต่อเนื่อง", roles: ["cmd", "s3"] }
+    ],
+    outputs: [
+      { title: "คำสั่งเป็นส่วนๆ (FRAGO — Fragmentary Order)", desc: "สั่งปรับภารกิจ เคลื่อนกองหนุน หรือยิงสนับสนุนทันทีโดยไม่ต้องเขียน OPORD ใหม่ทั้งฉบับ", roles: ["cmd", "s3"] },
+      { title: "การอัปเดต DST, แผนรวบรวมข่าวสาร และประมาณการวิ่ง", desc: "หมุนวงรอบการควบคุมบังคับบัญชาต่อเนื่องจนบรรลุภารกิจสุดท้าย", roles: ["s1", "s2", "s3", "s4", "s5", "sp"] }
+    ],
+    caseStudy: {
+      flow: "คุมรบจริงตาม DST พล.ร.21 ➜ สั่งการด้วย FRAGO",
+      points: [
+        "<strong>การเชื่อม DST สู่สนามรบ:</strong> เมื่อชุดลาดตระเวนตรวจพบ ทส.31 หรือ ทส.33 ผ่านจุด NAI ที่กำหนดไว้ใน <strong>DST (DP#1–DP#4)</strong> ศูนย์ยุทธการ พล.ร.21 แจ้ง ผบ. ทันที",
+        "<strong>ตัวอย่างการตกลงใจเร่งด่วน:</strong> หากข้าศึกเจาะแนวหน้าเร็วกว่า 6 ชม. ผบ.พล.ร.21 ใช้ RDSP ตัดสินใจสั่งใช้ <strong>กองหนุน (กรม ร. ใน หป.1)</strong> ปิดช่องโหว่หรือสั่ง <strong>ป.21</strong> ยิงสกัดกั้นตามแผนเผชิญเหตุ",
+        "<strong>ผลผลิตหน้างาน:</strong> สธ.3 ออก <strong>FRAGO</strong> ผ่านข่ายสื่อสาร ส.พัน.21 เพื่อควบคุมการถอนตัวเข้าแนวขั้นน้ำเงินและชักนำเข้าพื้นที่สังหาร <strong>ทม.ช้าง</strong> ได้ตรงจังหวะ"
+      ]
+    },
+    slides: []
+  }
+];
+
+// ================= STATE =================
+const STAGE_ORDER = STAGES.map(s => s.id);
+let viewMode = "initial"; // 'initial' (ADM + Step 1), 'single' (1 step), 'all' (all 9 stages)
+let activeStepId = "step-1";
+let activeRole = "all";
+let hideNonMatching = false;
+
+// ================= RENDER HELPERS =================
+function buildSlideGalleryHTML(slides) {
+  if (!slides || !slides.length) return "";
+  return slides.map((s, idx) => {
+    const safeTitle = s.title.replace(/"/g, "&quot;");
+    const safeSrc = s.source.replace(/"/g, "&quot;");
+    return `
+      <div class="slide-card" data-file="${s.file}" data-title="${safeTitle}" data-source="${safeSrc}">
+        <div class="slide-media">
+          <img src="${s.file}" alt="${safeTitle}" loading="lazy"
+               onload="onSlideImgLoad(this)"
+               onerror="onSlideImgError(this)">
+          <div class="slide-placeholder" style="display:none;">
+            <div class="slide-ph-icon">🖼️</div>
+            <div class="slide-ph-file">${s.file}</div>
+            <div class="slide-ph-src"><strong>ต้นทาง:</strong> ${s.source}</div>
+          </div>
+          <span class="slide-zoom-badge">🔍 แตะซูมเต็มจอ</span>
+        </div>
+        <div class="slide-caption">
+          <div class="slide-cap-title">${s.title}</div>
+          <div class="slide-cap-meta">${s.desc} • <em>${s.source}</em></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function onSlideImgLoad(imgEl) {
+  const card = imgEl.closest(".slide-card");
+  if (!card) return;
+  card.classList.add("loaded");
+  const ph = card.querySelector(".slide-placeholder");
+  if (ph) ph.style.display = "none";
+  imgEl.style.display = "block";
+  card.onclick = () => openLightbox(card.dataset.file, `${card.dataset.title} — ${card.dataset.source}`);
+}
+
+function onSlideImgError(imgEl) {
+  const card = imgEl.closest(".slide-card");
+  if (!card) return;
+  card.classList.remove("loaded");
+  imgEl.style.display = "none";
+  const ph = card.querySelector(".slide-placeholder");
+  if (ph) ph.style.display = "flex";
+  card.onclick = null;
+}
+
+function buildRoleTagsHTML(roles) {
+  return roles.map(r => `<span class="r-tag ${r}">${ROLE_LABELS[r] || r}</span>`).join("");
+}
+
+function buildPipeItemsHTML(items) {
+  return items.map(item => `
+    <li class="pipe-item" data-roles="${item.roles.join(",")}">
+      <div class="pipe-item-top">
+        <span class="pipe-item-title">${item.title}</span>
+        <span class="role-tags">${buildRoleTagsHTML(item.roles)}</span>
+      </div>
+      <div class="pipe-item-desc">${item.desc}</div>
+    </li>
+  `).join("");
+}
+
+function renderAllStages() {
+  // Render Stages
+  const mount = document.getElementById("stagesMount");
+  mount.innerHTML = STAGES.map((st, idx) => {
+    const prevStage = idx > 0 ? STAGES[idx - 1] : null;
+    const nextStage = idx < STAGES.length - 1 ? STAGES[idx + 1] : null;
+
+    const slidesHTML = st.slides && st.slides.length ? `
+      <div class="gallery-wrap">
+        <div class="gallery-head">
+          <span>🖼️ ภาพผลผลิต &amp; สไลด์จริงประกอบขั้นนี้ (${st.slides.length} ภาพ)</span>
+          <span class="gallery-hint">วางไฟล์ภาพใน <code>images/w1/</code> แล้วแตะซูมเต็มจอได้ทันที</span>
+        </div>
+        <div class="gallery-grid">${buildSlideGalleryHTML(st.slides)}</div>
+      </div>
+    ` : "";
+
+    const warnordBtn = st.warnordAfter ? `
+      <button type="button" class="btn-warnord-inline" onclick="openWarnordModal('${st.warnordAfter}')">
+        📢 ดูคำสั่งเตือน WARNORD #${st.warnordAfter.replace('w','')} หลังขั้นนี้
+      </button>
+    ` : "";
+
+    return `
+      <article class="stage-section" id="${st.id}" data-stage="${st.id}" data-group="${st.group}">
+        <div class="stage-header">
+          <div class="stage-head-left">
+            <div class="stage-badges">
+              <span class="st-badge">${st.groupLabel}</span>
+              <span class="st-meta-pill">📌 ${st.substeps}</span>
+              <span class="st-meta-pill">⏱️ ${st.timeAlloc}</span>
+            </div>
+            <h2 class="stage-title">${st.title}</h2>
+            <p class="stage-subtitle">${st.subtitle}</p>
+          </div>
+          <div class="stage-head-right">
+            <a href="ops-hub.html#${st.w2Hash}" class="btn-w2-jump">⚔️ ไปฝึกขั้นนี้ในห้อง W2 ↗</a>
+          </div>
+        </div>
+
+        <div class="cdr-staff-strip">
+          <div class="cs-box cdr">
+            <div class="cs-title">⭐ บทบาทผู้บังคับบัญชา (ผบ.)</div>
+            <div>${st.cdrRole}</div>
+          </div>
+          <div class="cs-box staff">
+            <div class="cs-title">🪖 บทบาทฝ่ายอำนวยการ (เสธ. &amp; ฝสธ.)</div>
+            <div>${st.staffRole}</div>
+          </div>
+        </div>
+
+        <div class="stage-role-notice" id="roleNotice-${st.id}"></div>
+
+        <div class="pipeline-grid">
+          <div class="pipe-col in-col">
+            <div class="pipe-col-head">
+              <span>📥 Input (รับอะไรจากใคร)</span>
+              <span>${st.inputs.length} รายการ</span>
+            </div>
+            <ul class="pipe-list">${buildPipeItemsHTML(st.inputs)}</ul>
+          </div>
+
+          <div class="pipe-col pro-col">
+            <div class="pipe-col-head">
+              <span>⚙️ Process &amp; เจ้าภาพ (ทำอะไร)</span>
+              <span>${st.processes.length} รายการ</span>
+            </div>
+            <ul class="pipe-list">${buildPipeItemsHTML(st.processes)}</ul>
+          </div>
+
+          <div class="pipe-col out-col">
+            <div class="pipe-col-head">
+              <span>📤 Output (ส่งต่อให้ห้องไหน)</span>
+              <span>${st.outputs.length} รายการ</span>
+            </div>
+            <ul class="pipe-list">${buildPipeItemsHTML(st.outputs)}</ul>
+          </div>
+        </div>
+
+        <div class="case-box">
+          <div class="case-head">
+            <div class="case-title">🎖️ กรณีศึกษาต่อเนื่อง — พล.ร.21 (แผนพิทักษ์บูรพา)</div>
+            <span class="case-flow-chip">${st.caseStudy.flow}</span>
+          </div>
+          <ul class="case-points">
+            ${st.caseStudy.points.map(p => `<li>${p}</li>`).join("")}
+          </ul>
+        </div>
+
+        ${slidesHTML}
+
+        <div class="stage-footer">
+          <button type="button" class="btn-step-nav" ${prevStage ? `onclick="selectStep('${prevStage.id}')"` : "disabled"}>
+            ⬅️ ${prevStage ? `ขั้นก่อนหน้า: ${prevStage.shortLabel}` : "จุดเริ่มต้นสายพาน"}
+          </button>
+          <div class="stage-footer-mid">
+            ${warnordBtn}
+          </div>
+          <button type="button" class="btn-step-nav next-btn" ${nextStage ? `onclick="selectStep('${nextStage.id}')"` : "disabled"}>
+            ${nextStage ? `ขั้นถัดไป: ${nextStage.shortLabel} ➡️` : "จบสายพานปฏิบัติการ ✅"}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+// ================= VIEW CONTROLLER (INITIAL: ADM + STEP 1 / SINGLE / ALL) =================
+function updateStageVisibility(shouldScroll = false) {
+  const sections = document.querySelectorAll(".stage-section");
+  const stepPills = document.querySelectorAll(".step-pill[data-step]");
+  const btnAllDesktop = document.getElementById("btnShowAllDesktop");
+  const btnAllMobile = document.getElementById("btnShowAllMobile");
+  const btnModeAll = document.getElementById("btnModeToggleAll");
+  const headerChip = document.getElementById("headerStageChip");
+  const modeChip = document.getElementById("modeChipLabel");
+  const modeDesc = document.getElementById("stageModeDesc");
+
+  document.body.classList.toggle("view-all-mode", viewMode === "all");
+
+  sections.forEach(sec => {
+    const sid = sec.dataset.stage;
+    let show = false;
+    if (viewMode === "all") show = true;
+    else if (viewMode === "initial") show = (sid === "adm" || sid === "step-1");
+    else show = (sid === activeStepId);
+    sec.classList.toggle("visible", show);
+  });
+
+  stepPills.forEach(pill => {
+    const sid = pill.dataset.step;
+    pill.classList.remove("active", "active-dual");
+    if (viewMode === "initial" && (sid === "adm" || sid === "step-1")) {
+      pill.classList.add("active-dual");
+    } else if (viewMode === "single" && sid === activeStepId) {
+      pill.classList.add("active");
+    } else if (viewMode === "all") {
+      pill.classList.add("active-dual");
+    }
+  });
+
+  const isAll = (viewMode === "all");
+  [btnAllDesktop, btnAllMobile].forEach(b => {
+    if (!b) return;
+    b.classList.toggle("active", isAll);
+    b.textContent = isAll ? "📌 กลับดูทีละขั้น" : "📋 ดูทุกขั้น";
+  });
+  if (btnModeAll) {
+    btnModeAll.textContent = isAll ? "📌 กลับโหมดดูทีละขั้น" : "📋 ดูครบทุกขั้นพร้อมกัน";
+  }
+
+  if (viewMode === "initial") {
+    headerChip.textContent = "📌 กำลังแสดง: ADM + Step 1";
+    modeChip.textContent = "โหมดเริ่มต้น (2 กรอบ)";
+    modeDesc.textContent = "แสดง Pre-MDMP (ADM) และ Step 1 : รับมอบภารกิจ — กดเลือกขั้นอื่นบนแถบติดหัวด้านบนได้ทันที";
+  } else if (viewMode === "all") {
+    headerChip.textContent = "📋 กำลังแสดง: ครบทุกขั้น (9 ช่วง)";
+    modeChip.textContent = "โหมดดูทั้งหมด (Ctrl+F / พิมพ์)";
+    modeDesc.textContent = "แสดงครบทั้งสายพานตั้งแต่ Pre-MDMP (ADM) → Step 1–7 → RDSP";
+  } else {
+    const stObj = STAGES.find(s => s.id === activeStepId);
+    const lbl = stObj ? stObj.shortLabel : activeStepId;
+    headerChip.textContent = `📌 กำลังแสดง: ${lbl}`;
+    modeChip.textContent = "โหมดโฟกัสทีละขั้น";
+    modeDesc.textContent = `กำลังศึกษาเฉพาะ ${stObj ? stObj.title : lbl}`;
+  }
+
+  // Ensure active step pill is visible in horizontal scroll on mobile
+  const activePill = document.querySelector(`.step-pill[data-step="${viewMode === 'single' ? activeStepId : 'step-1'}"]`);
+  if (activePill && activePill.scrollIntoView) {
+    activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }
+
+  if (shouldScroll) {
+    const anchor = document.getElementById("stageModeBar");
+    if (anchor) {
+      const topbarH = document.getElementById("mainTopbar").offsetHeight || 120;
+      const y = anchor.getBoundingClientRect().top + window.scrollY - topbarH - 10;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  }
+}
+
+function selectStep(stepId) {
+  activeStepId = stepId;
+  viewMode = "single";
+  updateStageVisibility(true);
+  if (history.replaceState) {
+    history.replaceState(null, "", "#" + stepId);
+  }
+}
+
+function resetToInitialView() {
+  viewMode = "initial";
+  activeStepId = "step-1";
+  updateStageVisibility(true);
+  if (history.replaceState) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
+
+function toggleShowAll() {
+  if (viewMode === "all") {
+    viewMode = "single";
+    updateStageVisibility(true);
+  } else {
+    viewMode = "all";
+    updateStageVisibility(false);
+  }
+}
+
+// ================= PERSISTENT ROLE FILTER + STEP ACTIVITY COUNTERS =================
+function setRoleFilter(role) {
+  activeRole = role || "all";
+
+  // Sync desktop pills & mobile dropdown
+  document.querySelectorAll(".role-pill[data-role]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.role === activeRole);
+  });
+  const mobSel = document.getElementById("roleSelectMobile");
+  if (mobSel && mobSel.value !== activeRole) mobSel.value = activeRole;
+
+  const hintEl = document.getElementById("roleHintDesktop");
+  const hideWrap = document.getElementById("hideOthersWrap");
+  if (activeRole === "all") {
+    hintEl.innerHTML = `แสดงงานครบ <strong>ทุกตำแหน่ง</strong>`;
+    if (hideWrap) hideWrap.style.display = "none";
+    document.body.classList.remove("hide-non-matching");
+    const chk = document.getElementById("hideNonMatchingChk");
+    if (chk) chk.checked = false;
+    hideNonMatching = false;
+  } else {
+    hintEl.innerHTML = `กำลังไฮไลต์งานของ <strong>${ROLE_LABELS[activeRole]}</strong> ตลอดทุกขั้น`;
+    if (hideWrap) hideWrap.style.display = "inline-flex";
+  }
+
+  // Highlight / dim pipe items & update per-stage counts + step pill badges
+  STAGES.forEach(st => {
+    const sec = document.getElementById(st.id);
+    if (!sec) return;
+    const items = sec.querySelectorAll(".pipe-item");
+    let matchCount = 0;
+
+    items.forEach(li => {
+      const roles = (li.dataset.roles || "").split(",");
+      li.classList.remove("role-match", "role-dim");
+      if (activeRole !== "all") {
+        if (roles.includes(activeRole)) {
+          li.classList.add("role-match");
+          matchCount++;
+        } else {
+          li.classList.add("role-dim");
+        }
+      }
+    });
+
+    // Update role notice inside stage
+    const notice = document.getElementById(`roleNotice-${st.id}`);
+    if (notice) {
+      if (activeRole === "all") {
+        notice.classList.remove("show");
+        notice.innerHTML = "";
+      } else {
+        notice.classList.add("show");
+        notice.innerHTML = `
+          <span>🎯 มุมมอง <strong>${ROLE_LABELS[activeRole]}</strong> ในขั้นนี้: พบงาน/ผลผลิตที่เกี่ยวข้องโดยตรง <strong>${matchCount} รายการ</strong> (ไฮไลต์กรอบสีทอง)</span>
+          <button type="button" class="btn-mini-reset" onclick="setRoleFilter('all')">แสดงทุก ฝอ.</button>
+        `;
+      }
+    }
+
+    // Update Step Pill Activity Count Badge (เรื่องเสนอ ข้อ 2)
+    const pill = document.querySelector(`.step-pill[data-step="${st.id}"]`);
+    if (pill) {
+      const dot = pill.querySelector(".role-dot-count");
+      pill.classList.remove("has-role-tasks", "no-role-tasks");
+      if (activeRole !== "all") {
+        if (matchCount > 0) {
+          pill.classList.add("has-role-tasks");
+          if (dot) dot.textContent = matchCount;
+        } else {
+          pill.classList.add("no-role-tasks");
+          if (dot) dot.textContent = "";
+        }
+      } else {
+        if (dot) dot.textContent = "";
+      }
+    }
+  });
+}
+
+function toggleHideNonMatching(checked) {
+  hideNonMatching = !!checked;
+  document.body.classList.toggle("hide-non-matching", hideNonMatching && activeRole !== "all");
+}
+
+// ================= DROPDOWN, MODALS, SCROLL =================
+function toggleManualsDropdown(e) {
+  e.stopPropagation();
+  document.getElementById("manualsDropdown").classList.toggle("open");
+}
+
+document.addEventListener("click", (e) => {
+  const dd = document.getElementById("manualsDropdown");
+  if (dd && !dd.contains(e.target)) dd.classList.remove("open");
+});
+
+function openWarnordModal(key) {
+  const data = WARNORD_DATA[key] || WARNORD_DATA.overview;
+  document.getElementById("warnordModalTitle").textContent = data.title;
+  document.getElementById("warnordModalBody").innerHTML = data.html;
+  document.getElementById("warnordModal").classList.add("open");
+}
+
+function openLightbox(src, caption) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxCap").textContent = caption;
+  document.getElementById("lightboxModal").classList.add("open");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function closeBackdrop(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeModal("warnordModal");
+    closeModal("lightboxModal");
+  }
+});
+
+// Subtle compact header on scroll
+window.addEventListener("scroll", () => {
+  const topbar = document.getElementById("mainTopbar");
+  if (!topbar) return;
+  topbar.classList.toggle("is-scrolled", window.scrollY > 80);
+}, { passive: true });
+
+// ================= INIT =================
+function initPage() {
+  renderAllStages();
+
+  // Support deep links from index.html (e.g., mdmp-flow.html#step-3)
+  const hash = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+  if (hash && STAGE_ORDER.includes(hash)) {
+    activeStepId = hash;
+    viewMode = "single";
+    updateStageVisibility(false);
+  } else {
+    // Initial default: show BOTH Pre-MDMP (ADM) AND Step 1 under Doctrinal Overview
+    viewMode = "initial";
+    activeStepId = "step-1";
+    updateStageVisibility(false);
+  }
+
+  setRoleFilter("all");
+}
+
+initPage();
+</script>
+
+<!-- Optional shared Staff OS scripts (load safely when hosted together on GitHub Pages) -->
+<script src="staff-search.js" defer></script>
+<script src="glossary-drawer.js" defer></script>
+</body>
+</html>

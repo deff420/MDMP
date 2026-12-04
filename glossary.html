@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมุดคำศัพท์ กิจยุทธวิธี ความมุ่งหมาย 15 คำ &amp; เครื่องหมายทางทหาร — Staff OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #dce4e0;
+      --surface: #ffffff;
+      --surface-soft: #f4f7f5;
+      --border: #d5e0da;
+      --army-dark: #132a22;
+      --army-mid: #1d4434;
+      --army-light: #e7f2ec;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #52635c;
+      --g1: #2563eb;
+      --g2: #059669;
+      --g3: #d97706;
+      --g4: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(19, 42, 34, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* ================= MASTER TOPBAR (Locked Standard) ================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 1200;
+      background: linear-gradient(90deg, var(--army-dark) 0%, var(--army-mid) 100%);
+      border-bottom: 3px solid var(--gold);
+      color: #fff;
+      padding: 10px 20px;
+      box-shadow: 0 6px 20px rgba(15, 35, 28, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-left { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .brand-row-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-pill {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #132a22;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.06rem; font-weight: 800; letter-spacing: 0.4px;
+      padding: 5px 15px; border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+    .brand-medal { font-size: 1.72rem; line-height: 1; }
+    .brand-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.18rem; font-weight: 700; color: #f8fafc;
+    }
+    .nav-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      text-decoration: none; color: #e2e8f0;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 5px 12px; border-radius: 999px;
+      font-family: 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all .16s ease;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,0.19); color: #fff; border-color: rgba(255,255,255,0.35); }
+    .nav-pill.active {
+      background: #f59e0b; color: #132a22; border-color: #fbbf24;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 230px;
+      background: #fff; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 6px; box-shadow: 0 12px 28px rgba(15,35,28,0.22);
+      display: none; flex-direction: column; gap: 3px; z-index: 1500;
+    }
+    .dropdown-wrap.open .dropdown-menu { display: flex; }
+    .dropdown-menu a {
+      text-decoration: none; color: var(--text);
+      padding: 8px 11px; border-radius: 8px;
+      font-family: 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dropdown-menu a:hover { background: var(--army-light); color: var(--army-dark); }
+
+    .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .topbar-right-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .credit-tag {
+      font-family: 'Prompt', sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.9px; color: #fde68a;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.2);
+      color: #f1f5f9; padding: 4px 11px; border-radius: 999px;
+      font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 600;
+    }
+    .edit-mode-btn {
+      background: rgba(255,255,255,0.12); color: #fde68a;
+      border: 1px solid rgba(245,158,11,0.5); border-radius: 999px;
+      padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all .16s ease;
+    }
+    .edit-mode-btn.on { background: #f59e0b; color: #132a22; }
+
+    /* ================= MAIN CONTAINER & SEARCH ================= */
+    .container { max-width: 1400px; margin: 0 auto; padding: 18px 18px 56px; }
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .hero-title { font-family: 'Prompt', sans-serif; font-size: 1.24rem; font-weight: 700; color: var(--army-dark); }
+    .hero-sub { font-size: 0.94rem; color: var(--muted); margin-top: 2px; }
+    .kpi-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+    .kpi-pill {
+      background: var(--army-light); color: var(--army-dark);
+      border: 1px solid #c3dcd0; border-radius: 10px;
+      padding: 6px 12px; font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+    }
+    .kpi-pill.gold { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+
+    .search-bar-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .search-input-box { position: relative; flex: 1; min-width: 240px; }
+    .search-input {
+      width: 100%; padding: 11px 40px 11px 40px;
+      border: 2px solid #cbd5e1; border-radius: 12px;
+      font-family: 'Sarabun', sans-serif; font-size: 1rem; color: var(--text);
+      background: #f8fafc; outline: none; transition: all .15s ease;
+    }
+    .search-input:focus { background: #fff; border-color: var(--army-mid); box-shadow: 0 0 0 3px rgba(29, 68, 52, 0.14); }
+    .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 1rem; pointer-events: none; }
+    .search-clear {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: #e2e8f0; color: #334155; width: 24px; height: 24px;
+      border-radius: 50%; cursor: pointer; font-size: 0.8rem; display: none;
+    }
+    .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Edit / Override Banner */
+    .override-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 12px; padding: 10px 14px;
+      font-size: 0.88rem; color: #78350f;
+    }
+    body.edit-mode .override-bar { display: flex; }
+    .override-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #fff; color: #1e293b; cursor: pointer;
+    }
+    .btn-sm:hover { background: #f1f5f9; }
+    .btn-sm.primary { background: var(--army-mid); color: #fff; border-color: var(--army-mid); }
+    .btn-sm.danger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+
+    /* ================= TABS ================= */
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 12px; border-radius: 13px;
+      background: var(--surface); border: 2px solid var(--border);
+      color: var(--army-dark); font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,35,28,0.05); transition: all .16s ease;
+    }
+    .tab-btn:hover { background: var(--army-light); border-color: var(--army-mid); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--army-dark) 0%, var(--army-mid) 100%);
+      color: #fff; border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(19, 42, 34, 0.22);
+    }
+    .tab-count {
+      background: rgba(19, 42, 34, 0.1); color: var(--army-dark);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .tab-btn.active .tab-count { background: rgba(245, 158, 11, 0.28); color: #fde68a; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px;
+      background: var(--surface); padding: 11px 14px; border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+    .sf-chip {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+      padding: 6px 12px; border-radius: 999px;
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all .14s ease;
+    }
+    .sf-chip:hover { border-color: var(--army-mid); background: var(--army-light); }
+    .sf-chip.active { background: var(--army-mid); color: #fff; border-color: var(--army-mid); }
+    .sf-chip.gold-chip { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+    .sf-chip.gold-chip.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+    /* ================= CARDS GRID ================= */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px 16px;
+      box-shadow: 0 2px 10px rgba(15, 35, 28, 0.05);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15, 35, 28, 0.11); }
+    .card-badges { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: 'Prompt', sans-serif; font-size: 0.76rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 7px;
+      background: var(--army-light); color: var(--army-dark);
+    }
+    .badge-step { background: #eff6ff; color: #1d4ed8; }
+    .badge-gold { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .card-th { font-family: 'Prompt', sans-serif; font-size: 1.03rem; font-weight: 700; color: #0f172a; line-height: 1.32; }
+    .card-en { font-size: 0.85rem; color: #64748b; font-weight: 600; margin-top: -4px; }
+    .card-def { font-size: 0.94rem; color: #334155; line-height: 1.54; }
+    .exam-box {
+      margin-top: auto; padding: 8px 11px; border-radius: 9px;
+      background: #fffbeb; border-left: 3.5px solid #f59e0b;
+      font-size: 0.86rem; color: #78350f; line-height: 1.46;
+    }
+
+    /* Visual SVG Stage inside Task & Symbol cards */
+    .visual-stage {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 11px;
+      height: 116px; display: flex; align-items: center; justify-content: center;
+      padding: 6px; cursor: zoom-in; position: relative; overflow: hidden;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .visual-stage:hover { border-color: var(--army-mid); background: #fff; }
+    .visual-stage svg { width: 100%; height: 100%; max-height: 104px; }
+    .visual-stage img { max-width: 100%; max-height: 104px; object-fit: contain; }
+    .zoom-hint {
+      position: absolute; right: 7px; bottom: 5px;
+      font-size: 0.7rem; color: #64748b; background: rgba(255,255,255,0.88);
+      padding: 1px 6px; border-radius: 6px; border: 1px solid #e2e8f0;
+      font-family: 'Prompt', sans-serif;
+    }
+    .id-edit-row {
+      display: none; align-items: center; justify-content: space-between; gap: 6px;
+      background: #f1f5f9; border-radius: 8px; padding: 5px 8px;
+      font-family: monospace; font-size: 0.75rem; color: #334155;
+    }
+    body.edit-mode .id-edit-row { display: flex; }
+
+    /* Comparison Callout & Purposes Section */
+    .compare-banner {
+      background: linear-gradient(135deg, #132a22 0%, #1d4434 100%);
+      color: #fff; border-radius: 14px; padding: 14px 18px;
+      border-left: 5px solid var(--gold); margin-bottom: 16px;
+    }
+    .compare-title { font-family: 'Prompt', sans-serif; font-size: 0.95rem; font-weight: 700; color: #fde68a; margin-bottom: 8px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .compare-item {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 9px; padding: 8px 11px; font-size: 0.84rem; line-height: 1.44;
+    }
+    .compare-item b { color: #fbbf24; font-family: 'Prompt', sans-serif; }
+
+    .section-divider {
+      margin: 26px 0 14px; padding: 12px 16px; border-radius: 13px;
+      background: linear-gradient(90deg, #fffbeb 0%, #ffffff 100%);
+      border: 1.5px solid #fcd34d; border-left: 5px solid #d97706;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .section-divider h2 { font-family: 'Prompt', sans-serif; font-size: 1.08rem; color: #78350f; }
+    .section-divider p { font-size: 0.88rem; color: #92400e; }
+
+    .sym-group-head {
+      margin: 22px 0 12px; padding: 9px 14px;
+      background: var(--surface); border-left: 5px solid var(--army-mid);
+      border-radius: 10px; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sym-group-head h3 { font-family: 'Prompt', sans-serif; font-size: 1rem; color: var(--army-dark); }
+    .sym-group-head span { font-family: 'Prompt', sans-serif; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .symbols-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 13px;
+    }
+
+    /* ================= FLASHCARDS ================= */
+    .fc-wrap { max-width: 760px; margin: 0 auto; }
+    .fc-progress-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .fc-bar-outer { flex: 1; min-width: 180px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .fc-bar-inner { height: 100%; background: linear-gradient(90deg, #059669, #10b981); width: 0%; transition: width .25s ease; }
+    .fc-stage { perspective: 1200px; margin-bottom: 14px; }
+    .fc-card {
+      position: relative; min-height: 330px; cursor: pointer;
+      transform-style: preserve-3d; transition: transform .48s cubic-bezier(.22,1,.36,1);
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+      padding: 22px 24px; box-shadow: 0 10px 28px rgba(15,35,28,0.1);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px;
+    }
+    .fc-back { transform: rotateY(180deg); background: #f8fbf9; border-color: var(--army-mid); }
+    .fc-svg { width: 220px; height: 126px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 6px; display:flex; align-items:center; justify-content:center; }
+    .fc-svg svg { width: 100%; height: 100%; }
+    .fc-front-title { font-family: 'Prompt', sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--army-dark); }
+    .fc-front-sub { font-size: 0.95rem; color: var(--muted); }
+    .fc-hint { font-size: 0.82rem; color: #94a3b8; margin-top: 6px; font-family: 'Prompt', sans-serif; }
+    .fc-back-title { font-family: 'Prompt', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--army-dark); }
+    .fc-back-def { font-size: 1rem; color: #334155; max-width: 600px; }
+    .fc-controls {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .fc-btn {
+      padding: 10px 18px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--army-dark); font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all .15s ease;
+    }
+    .fc-btn:hover { background: var(--army-light); border-color: var(--army-mid); }
+    .fc-btn.know { background: #059669; color: #fff; border-color: #059669; }
+    .fc-btn.know.is-known { background: #132a22; border-color: #f59e0b; color: #fde68a; }
+
+    /* ================= LIGHTBOX ZOOM ================= */
+    .lb-backdrop {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(15, 35, 28, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .lb-backdrop.open { display: flex; }
+    .lb-box {
+      background: #fff; border-radius: 18px; max-width: 560px; width: 100%;
+      padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border-top: 5px solid var(--gold);
+    }
+    .lb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .lb-svg {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      height: 210px; display: flex; align-items: center; justify-content: center; padding: 12px; margin-bottom: 12px;
+    }
+    .lb-svg svg { width: 100%; height: 100%; }
+    .lb-svg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .empty-state {
+      background: var(--surface); border: 1px dashed #cbd5e1; border-radius: 14px;
+      padding: 36px 20px; text-align: center; color: var(--muted);
+      font-family: 'Prompt', sans-serif;
+    }
+
+    @media (max-width: 820px) {
+      .tab-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-right { align-items: flex-start; }
+      .cards-grid, .symbols-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= MASTER HEADER ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <div class="brand-row-top">
+          <a href="index.html" class="brand-pill">STAFF OS</a>
+          <span class="brand-medal">🎖️</span>
+          <span class="brand-title">สมุดคำศัพท์ กิจยุทธวิธี &amp; เครื่องหมายทางทหาร</span>
+        </div>
+        <nav class="nav-row" aria-label="เมนูหลัก Staff OS">
+          <a href="index.html" class="nav-pill">🏠 มายแมพ</a>
+          <a href="mdmp-flow.html" class="nav-pill">🧭 สายพาน Step 1–7</a>
+          <a href="ops-hub.html" class="nav-pill">⚔️ ห้องฝึก ฝอ.</a>
+          <div class="dropdown-wrap" id="manualsDropdown">
+            <button type="button" class="nav-pill" id="manualsBtn">📚 คลังตำรา ▾</button>
+            <div class="dropdown-menu">
+              <a href="ns100-9.html">📘 นส. 100-9 (หลักการรบ)</a>
+              <a href="rs101-5.html">📗 รส. 101-5 (การจัดและ ฝอ.)</a>
+              <a href="mdmp-7steps.html">📙 ร่าง รส. MDMP 7 ขั้นตอน</a>
+              <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener">🗺️ มายแมพ IPB 27 จุด ↗</a>
+            </div>
+          </div>
+          <a href="glossary.html" class="nav-pill active">📖 สมุดคำศัพท์</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-right-row">
+          <span class="credit-tag">DEFF THANAWAT</span>
+          <div id="staff-search-mount" class="topbar-search-mount"></div>
+        </div>
+        <div class="topbar-right-row">
+          <span class="status-chip" id="topFcStat">🎴 จำได้แล้ว 0 / 223</span>
+          <button type="button" class="edit-mode-btn" id="toggleEditModeBtn">🛠️ โหมดตรวจแก้ภาพ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO & SEARCH -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">📖 คลังศัพท์หลักนิยม • กิจทางยุทธวิธี (ผนวก ง) • ความมุ่งหมาย 15 คำ • เครื่องหมายทางทหาร (FM 101-5-1 / รร.ม.)</h1>
+          <p class="hero-sub">ฉบับอัปเดตสมบูรณ์ ตรวจสอบรูปทรงสัญลักษณ์ตามหลักนิยม ทบ. &amp; FM 101-5-1 ทุกใบ คลิกที่ภาพเพื่อขยายใหญ่ได้ทันที</p>
+        </div>
+        <div class="kpi-strip">
+          <span class="kpi-pill">📚 คำย่อ/หลักนิยม 88</span>
+          <span class="kpi-pill">🎯 กิจยุทธวิธี 38</span>
+          <span class="kpi-pill gold">✨ ความมุ่งหมาย 15 คำ</span>
+          <span class="kpi-pill">🗺️ เครื่องหมาย 82</span>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <div class="search-input-box">
+          <span class="search-ico">🔍</span>
+          <input type="search" id="globalSearch" class="search-input" placeholder="พิมพ์ค้นหาทุกหมวด เช่น MDMP, Seize, ยึดครอง, กวาดล้าง, ความมุ่งหมาย, ปตอ., ช่าง, NFA, รูป ฉ-๓...">
+          <button type="button" id="clearSearchBtn" class="search-clear" title="ล้างคำค้น">✕</button>
+        </div>
+      </div>
+
+      <!-- Optional Custom Image Override Toolbar (visible in Edit Mode) -->
+      <div class="override-bar">
+        <div>
+          <strong>🛠️ โหมดตรวจแก้และแทนที่ภาพเองเปิดอยู่:</strong>
+          แสดงรหัส <code>id</code> ใต้การ์ดทุกใบ — กดปุ่ม <b>🖼️ เปลี่ยนภาพ</b> บนการ์ดใดก็ได้เพื่ออัปโหลดภาพ <code>.png / .svg</code> จากตำรา รร.ม. มาแทนที่ทันที (บันทึกในเครื่องอัตโนมัติ)
+        </div>
+        <div class="override-actions">
+          <button type="button" class="btn-sm primary" id="exportOverridesBtn">💾 ส่งออกชุดภาพที่แก้ (.json)</button>
+          <button type="button" class="btn-sm" id="importOverridesBtn">📂 นำเข้าชุดภาพ (.json)</button>
+          <button type="button" class="btn-sm danger" id="resetOverridesBtn">♻️ คืนค่า SVG มาตรฐานทั้งหมด</button>
+          <input type="file" id="hiddenImgPicker" accept="image/png,image/svg+xml,image/jpeg,image/webp" style="display:none;">
+          <input type="file" id="hiddenJsonPicker" accept="application/json" style="display:none;">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 MAIN TABS -->
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="terms">📚 1. คำย่อ &amp; หลักนิยม <span class="tab-count" id="cntTerms">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tasks">🎯 2. กิจยุทธวิธี &amp; ความมุ่งหมาย <span class="tab-count" id="cntTasks">0</span></button>
+      <button type="button" class="tab-btn" data-tab="symbols">🗺️ 3. เครื่องหมายทางทหาร <span class="tab-count" id="cntSymbols">0</span></button>
+      <button type="button" class="tab-btn" data-tab="flashcards">🎴 4. แฟลชการ์ดทบทวน <span class="tab-count" id="cntFc">0</span></button>
+    </div>
+
+    <!-- ================= TAB 1: TERMS ================= -->
+    <section class="tab-panel active" id="panel-terms">
+      <div class="filter-bar" id="termFilters">
+        <button type="button" class="sf-chip active" data-val="all">ทั้งหมด (88)</button>
+        <button type="button" class="sf-chip" data-val="ADM / หลักนิยม">ADM / หลักนิยม</button>
+        <button type="button" class="sf-chip" data-val="ขั้น 1–2 (ภารกิจ)">ขั้น 1–2 ภารกิจ</button>
+        <button type="button" class="sf-chip" data-val="IPB / ข่าวกรอง">IPB / ข่าวกรอง</button>
+        <button type="button" class="sf-chip" data-val="ขั้น 3–6 (COA)">ขั้น 3–6 COA / Wargame</button>
+        <button type="button" class="sf-chip" data-val="การจัดหน่วย/บังคับบัญชา">จัดหน่วย / บังคับบัญชา</button>
+        <button type="button" class="sf-chip" data-val="มาตรการควบคุม/การยิง">มาตรการควบคุม / การยิง</button>
+        <button type="button" class="sf-chip" data-val="ขั้น 7 (คำสั่ง)">ขั้น 7 คำสั่ง</button>
+      </div>
+      <div class="cards-grid" id="termsGrid"></div>
+    </section>
+
+    <!-- ================= TAB 2: TACTICAL TASKS + 15 PURPOSES ================= -->
+    <section class="tab-panel" id="panel-tasks">
+      <div class="compare-banner">
+        <div class="compare-title">⚡ คู่เทียบกิจทางยุทธวิธีที่ออกข้อสอบบ่อยที่สุด (ผนวก ง &amp; FM 101-5-1)</div>
+        <div class="compare-grid">
+          <div class="compare-item"><b>ยึดครอง (Seize) vs ครอบครอง (Occupy):</b> Seize ใช้กำลังแย่งจากข้าศึก • Occupy เข้าพื้นที่<b>ไม่มีข้าศึก</b> (ปลายหางเป็น X)</div>
+          <div class="compare-item"><b>ทำลาย vs หมดฤทธิ์ vs ข่ม:</b> Destroy ถาวร (&gt;30%, X) • Neutralize ชั่วคราว (~10%, N) • Suppress ชั่วขณะระหว่างยิง (S)</div>
+          <div class="compare-item"><b>ABF vs SBF:</b> ABF โจมตีด้วยไฟ (ลูกศร <b>1 เส้น</b>) • SBF สนับสนุนหน่วยอื่นเคลื่อนที่ (ลูกศร <b>2 เส้นขนาน</b>)</div>
+          <div class="compare-item"><b>Withdraw vs Retire:</b> Withdraw ถอนตัวขณะ<b>ปะทะ</b> (W/WP) • Retire ถอยโดย<b>ไม่ปะทะ</b> (R)</div>
+          <div class="compare-item"><b>Screen → Guard → Cover:</b> เรียงจากเบาไปหนัก (S แจ้งเตือน → G ป้องกันยิงตรง → C รบแตกหักอิสระ)</div>
+          <div class="compare-item"><b>4 ผลเครื่องกีดขวาง:</b> Disrupt (รบกวน) • Fix (ตรึง) • Turn (หันเห) • Block (ปิดกั้น)</div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="taskFilters">
+        <button type="button" class="sf-chip active" data-val="all">ทั้งหมด (กิจ 38 + ความมุ่งหมาย 15)</button>
+        <button type="button" class="sf-chip" data-val="การรุก">⚔️ การรุก</button>
+        <button type="button" class="sf-chip" data-val="ตั้งรับ">🛡️ ตั้งรับ / ร่นถอย</button>
+        <button type="button" class="sf-chip" data-val="การยิง">💥 การยิง / สนับสนุน</button>
+        <button type="button" class="sf-chip" data-val="กีดขวาง">🚧 กีดขวาง / ระวังป้องกัน</button>
+        <button type="button" class="sf-chip" data-val="เกื้อกูล">🔄 ปฏิบัติการเกื้อกูล</button>
+        <button type="button" class="sf-chip gold-chip" data-val="purposes">✨ เฉพาะความมุ่งหมาย 15 คำ (Purpose)</button>
+      </div>
+
+      <div id="tasksSectionWrap">
+        <div class="cards-grid" id="tasksGrid"></div>
+      </div>
+
+      <div id="purposesSectionWrap">
+        <div class="section-divider">
+          <div>
+            <h2>✨ คำศัพท์ความมุ่งหมาย (Purpose — 15 คำ ตาม ผนวก ง)</h2>
+            <p>ใช้ต่อท้ายคำว่า <strong>"...เพื่อ..." (In order to...)</strong> ในประโยคภารกิจ 5W (Restated Mission) และข้อ 3 คำสั่งยุทธการ</p>
+          </div>
+          <span class="badge badge-gold">ครบทั้ง 15 คำตามตำรา</span>
+        </div>
+        <div class="cards-grid" id="purposesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: MILITARY SYMBOLS ================= -->
+    <section class="tab-panel" id="panel-symbols">
+      <div class="filter-bar" id="symbolFilters">
+        <button type="button" class="sf-chip active" data-val="all">ทั้งหมด (82)</button>
+        <button type="button" class="sf-chip" data-val="frame">🟦 กรอบแสดงฝ่าย (6)</button>
+        <button type="button" class="sf-chip" data-val="echelon">⭐⭐ ขนาดหน่วย &amp; ฉก. (14)</button>
+        <button type="button" class="sf-chip" data-val="branch">🪖 เหล่า / ประเภทหน่วย (23)</button>
+        <button type="button" class="sf-chip" data-val="hq">🚩 โครงสร้างกรอบ / บก. / สป. (12)</button>
+        <button type="button" class="sf-chip" data-val="status">🚦 ความพร้อมรบ รูป ฉ-๓ (4)</button>
+        <button type="button" class="sf-chip" data-val="control">🗺️ มาตรการควบคุม / การยิง / กีดขวาง (23)</button>
+      </div>
+      <div id="symbolsContainer"></div>
+    </section>
+
+    <!-- ================= TAB 4: FLASHCARDS ================= -->
+    <section class="tab-panel" id="panel-flashcards">
+      <div class="fc-wrap">
+        <div class="filter-bar" id="fcFilters">
+          <button type="button" class="sf-chip active" data-val="all">ทั้งหมด (223)</button>
+          <button type="button" class="sf-chip" data-val="unknown">🔥 เฉพาะที่ยังไม่แม่น</button>
+          <button type="button" class="sf-chip" data-val="terms">📚 คำย่อ/หลักนิยม (88)</button>
+          <button type="button" class="sf-chip" data-val="tasks">🎯 กิจยุทธวิธี (38)</button>
+          <button type="button" class="sf-chip gold-chip" data-val="purposes">✨ ความมุ่งหมาย (15)</button>
+          <button type="button" class="sf-chip" data-val="symbols">🗺️ เครื่องหมาย (82)</button>
+        </div>
+
+        <div class="fc-progress-card">
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:0.9rem;color:var(--army-dark);" id="fcStatLabel">จำได้แล้ว 0 / 223 (0%)</div>
+          <div class="fc-bar-outer"><div class="fc-bar-inner" id="fcBarInner"></div></div>
+          <div style="font-family:'Prompt',sans-serif;font-size:0.82rem;color:var(--muted);" id="fcPosLabel">ใบที่ 1 / 223</div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard" tabindex="0" aria-label="แฟลชการ์ด คลิกเพื่อพลิก">
+            <div class="fc-face fc-front" id="fcFront"></div>
+            <div class="fc-face fc-back" id="fcBack"></div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button type="button" class="fc-btn" id="fcPrev">⬅️ ก่อนหน้า</button>
+          <button type="button" class="fc-btn" id="fcFlip">🔄 พลิกการ์ด (Space)</button>
+          <button type="button" class="fc-btn know" id="fcKnow">✅ จำแม่นแล้ว (K)</button>
+          <button type="button" class="fc-btn" id="fcNext">ถัดไป ➡️</button>
+          <button type="button" class="fc-btn" id="fcShuffle">🔀 สลับการ์ด</button>
+          <button type="button" class="fc-btn" id="fcReset" style="color:#b91c1c;">♻️ รีเซ็ต</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX FOR ZOOMING SYMBOLS / TASKS -->
+  <div class="lb-backdrop" id="lightbox">
+    <div class="lb-box" role="dialog" aria-modal="true">
+      <div class="lb-head">
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;" id="lbBadges"></div>
+          <h3 style="font-family:'Prompt',sans-serif;font-size:1.15rem;color:#0f172a;" id="lbTitle"></h3>
+          <div style="font-size:0.88rem;color:#64748b;" id="lbEn"></div>
+        </div>
+        <button type="button" class="btn-sm" id="lbClose">✕ ปิด</button>
+      </div>
+      <div class="lb-svg" id="lbSvg"></div>
+      <div style="font-size:0.96rem;color:#334155;line-height:1.55;" id="lbDesc"></div>
+      <div class="exam-box" id="lbExam" style="margin-top:10px;display:none;"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#64748b;">
+        <span id="lbIdText" style="font-family:monospace;"></span>
+        <button type="button" class="btn-sm" id="lbReplaceBtn">🖼️ เปลี่ยนภาพสัญลักษณ์นี้</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Glossary Data & Helpers (Single Source of Truth) -->
+  <script src="glossary-drawer.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const DATA = window.STAFF_GLOSSARY_DATA || { terms: [], tasks: [], purposes: [], symbols: [] };
+      const HELPERS = window.STAFF_GLOSSARY_HELPERS || {
+        renderVisual: function (item) { return item.svg || ""; },
+        getCustomImages: function () { return {}; }
+      };
+
+      const TERMS = DATA.terms;
+      const TASKS = DATA.tasks;
+      const PURPOSES = DATA.purposes;
+      const SYMBOLS = DATA.symbols;
+
+      const CUSTOM_IMG_KEY = "staff_os_custom_symbols_v1";
+      const FC_STORAGE_KEY = "staff_os_glossary_fc_v2";
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      }
+
+      function saveCustomImages(obj) {
+        try { localStorage.setItem(CUSTOM_IMG_KEY, JSON.stringify(obj)); }
+        catch (e) { alert("ไม่สามารถบันทึกภาพได้ (พื้นที่จัดเก็บเบราว์เซอร์เต็ม)"); }
+      }
+
+      // Build Flashcard Deck across ALL 4 datasets
+      const FC_DECK = [
+        ...TERMS.map(t => ({
+          id: t.id, kind: "terms", badge: "คำย่อ / หลักนิยม • " + t.step,
+          frontTitle: t.abbr, frontSub: t.en, svgItem: null,
+          backTitle: t.th, backDef: t.def, backExam: t.exam
+        })),
+        ...TASKS.map(t => ({
+          id: t.id, kind: "tasks", badge: "กิจทางยุทธวิธี ผนวก ง " + t.no + " • " + t.cat,
+          frontTitle: t.th, frontSub: t.en, svgItem: t,
+          backTitle: t.th + " (" + t.en + ")", backDef: t.def, backExam: t.exam
+        })),
+        ...PURPOSES.map(p => ({
+          id: p.id, kind: "purposes", badge: "ความมุ่งหมายที่ " + p.no + " / 15 (Purpose)",
+          frontTitle: p.th, frontSub: p.en, svgItem: null,
+          backTitle: "เพื่อ" + p.th + " (" + p.en + ")", backDef: p.def, backExam: "ตัวอย่าง: " + p.example
+        })),
+        ...SYMBOLS.map(s => ({
+          id: s.id, kind: "symbols", badge: "เครื่องหมาย • " + s.groupLabel,
+          frontTitle: s.code, frontSub: "ทายชื่อและความหมายจากภาพสัญลักษณ์", svgItem: s,
+          backTitle: s.th + " (" + s.en + ")", backDef: s.desc, backExam: ""
+        }))
+      ];
+
+      let activeTab = "terms";
+      let termCatFilter = "all";
+      let taskCatFilter = "all";
+      let symGroupFilter = "all";
+      let searchQuery = "";
+
+      let fcKnown = {};
+      try { fcKnown = JSON.parse(localStorage.getItem(FC_STORAGE_KEY) || "{}") || {}; } catch (e) {}
+      let fcFilter = "all";
+      let fcOrder = FC_DECK.map(c => c.id);
+      let fcIdx = 0;
+
+      // Counters
+      document.getElementById("cntTerms").textContent = TERMS.length;
+      document.getElementById("cntTasks").textContent = TASKS.length + "+" + PURPOSES.length;
+      document.getElementById("cntSymbols").textContent = SYMBOLS.length;
+      document.getElementById("cntFc").textContent = FC_DECK.length;
+
+      // Visual item lookup for Lightbox & Custom Override
+      const visualMap = Object.create(null);
+      TASKS.forEach(t => visualMap[t.id] = { kind: "task", item: t });
+      SYMBOLS.forEach(s => visualMap[s.id] = { kind: "symbol", item: s });
+
+      // ================= RENDER TAB 1: TERMS =================
+      function renderTerms() {
+        const q = searchQuery;
+        const list = TERMS.filter(t => {
+          const catOk = termCatFilter === "all" || t.cat === termCatFilter;
+          const qOk = !q || (t.abbr + " " + t.th + " " + t.en + " " + t.def + " " + t.step + " " + t.cat + " " + (t.exam || "")).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        const grid = document.getElementById("termsGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">ไม่พบคำย่อหรือคำศัพท์หลักนิยมที่ตรงกับคำค้น</div>';
+          return;
+        }
+        grid.innerHTML = list.map(t => `
+          <article class="card">
+            <div class="card-badges">
+              <span class="badge">${esc(t.abbr)}</span>
+              <span class="badge badge-step">${esc(t.step)}</span>
+            </div>
+            <div class="card-th">${esc(t.th)}</div>
+            <div class="card-en">${esc(t.en)}</div>
+            <div class="card-def">${esc(t.def)}</div>
+            ${t.exam ? '<div class="exam-box">💡 <strong>เก็งข้อสอบ:</strong> ' + esc(t.exam) + '</div>' : ''}
+          </article>
+        `).join("");
+      }
+
+      // ================= RENDER TAB 2: TASKS & 15 PURPOSES =================
+      function renderTasksAndPurposes() {
+        const q = searchQuery;
+        const showOnlyPurposes = taskCatFilter === "purposes";
+        const tasksWrap = document.getElementById("tasksSectionWrap");
+        const purpWrap = document.getElementById("purposesSectionWrap");
+
+        if (showOnlyPurposes) {
+          tasksWrap.style.display = "none";
+          purpWrap.style.display = "block";
+        } else {
+          tasksWrap.style.display = "block";
+          purpWrap.style.display = (taskCatFilter === "all") ? "block" : "none";
+        }
+
+        // Render Tasks
+        if (!showOnlyPurposes) {
+          const list = TASKS.filter(t => {
+            const catOk = taskCatFilter === "all"
+              || t.cat.includes(taskCatFilter)
+              || (taskCatFilter === "ตั้งรับ" && t.cat.includes("ร่นถอย"))
+              || (taskCatFilter === "กีดขวาง" && (t.cat.includes("ระวังป้องกัน") || t.cat.includes("ความคล่องแคล่ว")));
+            const qOk = !q || (t.no + " " + t.th + " " + t.en + " " + t.cat + " " + t.def + " " + t.exam).toLowerCase().includes(q);
+            return catOk && qOk;
+          });
+          const grid = document.getElementById("tasksGrid");
+          if (!list.length) {
+            grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">ไม่พบกิจทางยุทธวิธีที่ตรงกับเงื่อนไข</div>';
+          } else {
+            grid.innerHTML = list.map(t => `
+              <article class="card">
+                <div class="card-badges">
+                  <span class="badge">ผนวก ง ${esc(t.no)}</span>
+                  <span class="badge badge-gold">${esc(t.cat)}</span>
+                </div>
+                <div class="visual-stage" data-zoom="${t.id}" title="คลิกเพื่อขยายภาพใหญ่">
+                  ${HELPERS.renderVisual(t, "grid")}
+                  <span class="zoom-hint">🔍 ขยาย</span>
+                </div>
+                <div class="id-edit-row">
+                  <span>id: ${t.id}</span>
+                  <button type="button" class="btn-sm" data-replace="${t.id}">🖼️ เปลี่ยนภาพ</button>
+                </div>
+                <div class="card-th">${esc(t.th)}</div>
+                <div class="card-en">${esc(t.en)}</div>
+                <div class="card-def">${esc(t.def)}</div>
+                <div class="exam-box">💡 <strong>จุดเน้น / เก็งข้อสอบ:</strong> ${esc(t.exam)}</div>
+              </article>
+            `).join("");
+          }
+        }
+
+        // Render 15 Purposes
+        if (purpWrap.style.display !== "none") {
+          const plist = PURPOSES.filter(p => !q || (p.no + " " + p.th + " " + p.en + " " + p.def + " " + p.example + " ความมุ่งหมาย purpose").toLowerCase().includes(q));
+          const pgrid = document.getElementById("purposesGrid");
+          if (!plist.length) {
+            pgrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">ไม่พบคำศัพท์ความมุ่งหมายที่ตรงกับคำค้น</div>';
+          } else {
+            pgrid.innerHTML = plist.map(p => `
+              <article class="card" style="border-top:3px solid #f59e0b;">
+                <div class="card-badges">
+                  <span class="badge badge-gold">ความมุ่งหมายที่ ${esc(p.no)} / ๑๕</span>
+                  <span class="badge">${esc(p.en)}</span>
+                </div>
+                <div class="card-th">เพื่อ${esc(p.th)}</div>
+                <div class="card-def">${esc(p.def)}</div>
+                <div class="exam-box">📝 <strong>ตัวอย่างประโยคภารกิจ:</strong> ${esc(p.example)}</div>
+              </article>
+            `).join("");
+          }
+        }
+      }
+
+      // ================= RENDER TAB 3: MILITARY SYMBOLS =================
+      const SYM_GROUPS = [
+        { key: "frame", label: "🟦 1. กรอบแสดงฝ่ายและสถานะที่ตั้ง (Affiliation & Status)" },
+        { key: "echelon", label: "⭐⭐ 2. เครื่องหมายขนาดหน่วย หน่วยเฉพาะกิจ และเพิ่มเติมกำลัง (Echelon & TF)" },
+        { key: "branch", label: "🪖 3. เครื่องหมายเหล่าและประเภทหน่วย (Branch & Unit Types — FM 101-5-1 / รร.ม.)" },
+        { key: "hq", label: "🚩 4. โครงสร้างกรอบหน่วย ที่ตั้ง บก. / ทก. และตำบลส่งกำลัง สป.1–5" },
+        { key: "status", label: "🚦 5. สถานภาพความพร้อมรบ 4 ระดับ (ตาม ผนวก ฉ รูป ฉ-๓)" },
+        { key: "control", label: "🗺️ 6. มาตรการควบคุมทางยุทธวิธี การยิงสนับสนุน เครื่องกีดขวาง และ NAI/TAI" }
+      ];
+
+      function renderSymbols() {
+        const q = searchQuery;
+        const container = document.getElementById("symbolsContainer");
+        let html = "";
+        let totalMatched = 0;
+
+        SYM_GROUPS.forEach(g => {
+          if (symGroupFilter !== "all" && symGroupFilter !== g.key) return;
+          const list = SYMBOLS.filter(s => s.group === g.key && (!q || (s.code + " " + s.th + " " + s.en + " " + s.groupLabel + " " + s.desc).toLowerCase().includes(q)));
+          if (!list.length) return;
+          totalMatched += list.length;
+          html += `
+            <div class="sym-group-head">
+              <h3>${g.label}</h3>
+              <span>${list.length} รายการ</span>
+            </div>
+            <div class="symbols-grid">
+              ${list.map(s => `
+                <article class="card">
+                  <div class="card-badges">
+                    <span class="badge">${esc(s.code)}</span>
+                    <span class="badge badge-step">${esc(s.groupLabel)}</span>
+                  </div>
+                  <div class="visual-stage" data-zoom="${s.id}" title="คลิกเพื่อขยายภาพใหญ่">
+                    ${HELPERS.renderVisual(s, "sym")}
+                    <span class="zoom-hint">🔍 ขยาย</span>
+                  </div>
+                  <div class="id-edit-row">
+                    <span>id: ${s.id}</span>
+                    <button type="button" class="btn-sm" data-replace="${s.id}">🖼️ เปลี่ยนภาพ</button>
+                  </div>
+                  <div class="card-th">${esc(s.th)}</div>
+                  <div class="card-en">${esc(s.en)}</div>
+                  <div class="card-def">${esc(s.desc)}</div>
+                </article>
+              `).join("")}
+            </div>
+          `;
+        });
+
+        container.innerHTML = totalMatched ? html : '<div class="empty-state">ไม่พบเครื่องหมายทางทหารที่ตรงกับคำค้น</div>';
+      }
+
+      // ================= RENDER TAB 4: FLASHCARDS =================
+      function getFilteredFc() {
+        const ordered = fcOrder.map(id => FC_DECK.find(c => c.id === id)).filter(Boolean);
+        if (fcFilter === "all") return ordered;
+        if (fcFilter === "unknown") return ordered.filter(c => !fcKnown[c.id]);
+        return ordered.filter(c => c.kind === fcFilter);
+      }
+
+      function updateFcStats() {
+        const total = FC_DECK.length;
+        const knownCnt = Object.keys(fcKnown).filter(k => fcKnown[k]).length;
+        const pct = total ? Math.round((knownCnt / total) * 100) : 0;
+        document.getElementById("fcStatLabel").textContent = "จำได้แล้ว " + knownCnt + " / " + total + " (" + pct + "%)";
+        document.getElementById("fcBarInner").style.width = pct + "%";
+        document.getElementById("topFcStat").textContent = "🎴 จำได้แล้ว " + knownCnt + " / " + total;
+      }
+
+      function renderFlashcard() {
+        updateFcStats();
+        const list = getFilteredFc();
+        const cardEl = document.getElementById("fcCard");
+        const frontEl = document.getElementById("fcFront");
+        const backEl = document.getElementById("fcBack");
+        const knowBtn = document.getElementById("fcKnow");
+        cardEl.classList.remove("flipped");
+
+        if (!list.length) {
+          document.getElementById("fcPosLabel").textContent = "0 / 0";
+          frontEl.innerHTML = '<div class="fc-front-title">🎉 ยอดเยี่ยมมาก!</div><div class="fc-front-sub">คุณทบทวนจำได้ครบทุกใบในหมวดนี้แล้ว</div>';
+          backEl.innerHTML = frontEl.innerHTML;
+          knowBtn.disabled = true;
+          return;
+        }
+        knowBtn.disabled = false;
+        if (fcIdx >= list.length) fcIdx = 0;
+        if (fcIdx < 0) fcIdx = list.length - 1;
+        const c = list[fcIdx];
+        const isKnown = !!fcKnown[c.id];
+
+        document.getElementById("fcPosLabel").textContent = "ใบที่ " + (fcIdx + 1) + " / " + list.length;
+        frontEl.innerHTML = `
+          <span class="badge badge-gold">${esc(c.badge)}</span>
+          ${c.svgItem ? '<div class="fc-svg">' + HELPERS.renderVisual(c.svgItem, "fc") + '</div>' : ''}
+          <div class="fc-front-title">${esc(c.frontTitle)}</div>
+          <div class="fc-front-sub">${esc(c.frontSub)}</div>
+          <div class="fc-hint">👆 คลิกการ์ด หรือกด Space เพื่อดูคำเฉลย</div>
+        `;
+        backEl.innerHTML = `
+          <span class="badge">${esc(c.badge)}</span>
+          <div class="fc-back-title">${esc(c.backTitle)}</div>
+          <div class="fc-back-def">${esc(c.backDef)}</div>
+          ${c.backExam ? '<div class="exam-box" style="max-width:600px;text-align:left;">💡 ' + esc(c.backExam) + '</div>' : ''}
+        `;
+        knowBtn.classList.toggle("is-known", isKnown);
+        knowBtn.textContent = isKnown ? "⭐ จำแม่นแล้ว (คลิกเพื่อยกเลิก)" : "✅ จำแม่นแล้ว (K)";
+      }
+
+      // ================= LIGHTBOX & CUSTOM IMAGE OVERRIDE =================
+      const lb = document.getElementById("lightbox");
+      let currentLbId = null;
+      let pendingReplaceId = null;
+
+      function openLightbox(id) {
+        const entry = visualMap[id];
+        if (!entry) return;
+        currentLbId = id;
+        const item = entry.item;
+        const isTask = entry.kind === "task";
+        document.getElementById("lbBadges").innerHTML = isTask
+          ? '<span class="badge">ผนวก ง ' + esc(item.no) + '</span><span class="badge badge-gold">' + esc(item.cat) + '</span>'
+          : '<span class="badge">' + esc(item.code) + '</span><span class="badge badge-step">' + esc(item.groupLabel) + '</span>';
+        document.getElementById("lbTitle").textContent = item.th;
+        document.getElementById("lbEn").textContent = item.en;
+        document.getElementById("lbSvg").innerHTML = HELPERS.renderVisual(item, "lb");
+        document.getElementById("lbDesc").textContent = isTask ? item.def : item.desc;
+        const ex = document.getElementById("lbExam");
+        if (isTask && item.exam) {
+          ex.style.display = "block";
+          ex.innerHTML = "💡 <strong>จุดเน้น / เก็งข้อสอบ:</strong> " + esc(item.exam);
+        } else {
+          ex.style.display = "none";
+        }
+        document.getElementById("lbIdText").textContent = "รหัสภาพ: " + id;
+        lb.classList.add("open");
+      }
+      function closeLightbox() { lb.classList.remove("open"); }
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+
+      const imgPicker = document.getElementById("hiddenImgPicker");
+      function triggerImageReplace(id) {
+        pendingReplaceId = id;
+        imgPicker.value = "";
+        imgPicker.click();
+      }
+      document.getElementById("lbReplaceBtn").addEventListener("click", () => { if (currentLbId) triggerImageReplace(currentLbId); });
+
+      imgPicker.addEventListener("change", function () {
+        const file = imgPicker.files && imgPicker.files[0];
+        if (!file || !pendingReplaceId) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const custom = HELPERS.getCustomImages();
+          custom[pendingReplaceId] = ev.target.result;
+          saveCustomImages(custom);
+          renderAll();
+          if (lb.classList.contains("open") && currentLbId === pendingReplaceId) openLightbox(currentLbId);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("exportOverridesBtn").addEventListener("click", () => {
+        const custom = HELPERS.getCustomImages();
+        const blob = new Blob([JSON.stringify(custom, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "staff-os-custom-symbols.json";
+        a.click();
+      });
+
+      const jsonPicker = document.getElementById("hiddenJsonPicker");
+      document.getElementById("importOverridesBtn").addEventListener("click", () => { jsonPicker.value = ""; jsonPicker.click(); });
+      jsonPicker.addEventListener("change", () => {
+        const file = jsonPicker.files && jsonPicker.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            saveCustomImages(parsed);
+            renderAll();
+            alert("นำเข้าชุดภาพสำเร็จแล้ว!");
+          } catch (e) { alert("ไฟล์ JSON ไม่ถูกต้อง"); }
+        };
+        r.readAsText(file);
+      });
+
+      document.getElementById("resetOverridesBtn").addEventListener("click", () => {
+        if (!confirm("คืนค่าภาพสัญลักษณ์ทั้งหมดกลับเป็น SVG มาตรฐานใช่หรือไม่?")) return;
+        localStorage.removeItem(CUSTOM_IMG_KEY);
+        renderAll();
+      });
+
+      // Delegate clicks for zoom & replace buttons
+      document.addEventListener("click", e => {
+        const rep = e.target.closest("[data-replace]");
+        if (rep) { e.stopPropagation(); triggerImageReplace(rep.dataset.replace); return; }
+        const zm = e.target.closest("[data-zoom]");
+        if (zm) { openLightbox(zm.dataset.zoom); return; }
+      });
+
+      // ================= NAVIGATION, FILTERS, SEARCH & EVENTS =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+        if (tab === "flashcards") renderFlashcard();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("termFilters").addEventListener("click", e => {
+        const b = e.target.closest(".sf-chip"); if (!b) return;
+        termCatFilter = b.dataset.val;
+        document.querySelectorAll("#termFilters .sf-chip").forEach(x => x.classList.toggle("active", x === b));
+        renderTerms();
+      });
+
+      document.getElementById("taskFilters").addEventListener("click", e => {
+        const b = e.target.closest(".sf-chip"); if (!b) return;
+        taskCatFilter = b.dataset.val;
+        document.querySelectorAll("#taskFilters .sf-chip").forEach(x => x.classList.toggle("active", x === b));
+        renderTasksAndPurposes();
+      });
+
+      document.getElementById("symbolFilters").addEventListener("click", e => {
+        const b = e.target.closest(".sf-chip"); if (!b) return;
+        symGroupFilter = b.dataset.val;
+        document.querySelectorAll("#symbolFilters .sf-chip").forEach(x => x.classList.toggle("active", x === b));
+        renderSymbols();
+      });
+
+      document.getElementById("fcFilters").addEventListener("click", e => {
+        const b = e.target.closest(".sf-chip"); if (!b) return;
+        fcFilter = b.dataset.val;
+        fcIdx = 0;
+        document.querySelectorAll("#fcFilters .sf-chip").forEach(x => x.classList.toggle("active", x === b));
+        renderFlashcard();
+      });
+
+      const searchInput = document.getElementById("globalSearch");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle("show", !!searchQuery);
+        renderAll();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearSearchBtn.classList.remove("show");
+        renderAll();
+        searchInput.focus();
+      });
+
+      // Flashcard controls
+      const fcCard = document.getElementById("fcCard");
+      fcCard.addEventListener("click", () => fcCard.classList.toggle("flipped"));
+      document.getElementById("fcFlip").addEventListener("click", () => fcCard.classList.toggle("flipped"));
+      document.getElementById("fcPrev").addEventListener("click", () => { fcIdx--; renderFlashcard(); });
+      document.getElementById("fcNext").addEventListener("click", () => { fcIdx++; renderFlashcard(); });
+      document.getElementById("fcKnow").addEventListener("click", () => {
+        const list = getFilteredFc();
+        if (!list.length) return;
+        const c = list[fcIdx];
+        fcKnown[c.id] = !fcKnown[c.id];
+        try { localStorage.setItem(FC_STORAGE_KEY, JSON.stringify(fcKnown)); } catch (e) {}
+        renderFlashcard();
+      });
+      document.getElementById("fcShuffle").addEventListener("click", () => {
+        for (let i = fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+        }
+        fcIdx = 0;
+        renderFlashcard();
+      });
+      document.getElementById("fcReset").addEventListener("click", () => {
+        if (!confirm("รีเซ็ตความคืบหน้าแฟลชการ์ดทั้งหมดใช่หรือไม่?")) return;
+        fcKnown = {};
+        localStorage.removeItem(FC_STORAGE_KEY);
+        fcIdx = 0;
+        renderFlashcard();
+      });
+
+      // Keyboard shortcuts for flashcards & escape
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && lb.classList.contains("open")) { closeLightbox(); return; }
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (activeTab !== "flashcards") return;
+        if (e.code === "Space") { e.preventDefault(); fcCard.classList.toggle("flipped"); }
+        else if (e.key === "ArrowRight") { fcIdx++; renderFlashcard(); }
+        else if (e.key === "ArrowLeft") { fcIdx--; renderFlashcard(); }
+        else if (e.key.toLowerCase() === "k") { document.getElementById("fcKnow").click(); }
+      });
+
+      // Edit mode toggle
+      const editBtn = document.getElementById("toggleEditModeBtn");
+      editBtn.addEventListener("click", () => {
+        const on = document.body.classList.toggle("edit-mode");
+        editBtn.classList.toggle("on", on);
+        editBtn.textContent = on ? "✅ กำลังเปิดโหมดตรวจแก้" : "🛠️ โหมดตรวจแก้ภาพ";
+      });
+
+      // Manuals Dropdown
+      const dd = document.getElementById("manualsDropdown");
+      document.getElementById("manualsBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        dd.classList.toggle("open");
+      });
+      document.addEventListener("click", () => dd.classList.remove("open"));
+
+      function renderAll() {
+        renderTerms();
+        renderTasksAndPurposes();
+        renderSymbols();
+        renderFlashcard();
+      }
+
+      // Deep-link via URL query (?tab=tasks&q=Seize)
+      const params = new URLSearchParams(window.location.search);
+      const pTab = params.get("tab");
+      const pQ = params.get("q");
+      if (pQ) {
+        searchInput.value = pQ;
+        searchQuery = pQ.trim().toLowerCase();
+        clearSearchBtn.classList.add("show");
+      }
+      if (pTab && ["terms", "tasks", "symbols", "flashcards"].includes(pTab)) {
+        switchTab(pTab);
+      } else if (pTab === "purposes") {
+        switchTab("tasks");
+        taskCatFilter = "purposes";
+        document.querySelectorAll("#taskFilters .sf-chip").forEach(x => x.classList.toggle("active", x.dataset.val === "purposes"));
+      }
+
+      renderAll();
+    })();
+  </script>
+
+  <!-- Shared Repo Integrations (Search & AI bar mount) -->
+  <script src="search-index.js" defer></script>
+  <script src="staff-search.js" defer></script>
+</body>
+</html>

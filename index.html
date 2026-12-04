@@ -2,720 +2,4277 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1c1917">
-<title>🟡 คลังสรุปตำราเสนาธิการ &amp; MDMP ครบชุด 3 ตำรา • DEFF THANAWAT</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23d97706%27 stroke=%27%231c1917%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27%23fef3c7%27/%3E%3C/svg%3E">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<meta name="theme-color" content="#132a22">
+<title>🎖️ Staff OS — มายแมพ MDMP 4 กลุ่มงาน 7 ขั้นตอน | DEFF THANAWAT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a22'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8E%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f4ef;
+    /* Exact IPB Master Light-Warm Surface & Tactical Green Palette */
+    --bg: #dce4e0;
     --surface: #ffffff;
     --text: #0f172a;
     --muted: #475569;
-    --border: #cbd5e1;
-    --dark: #1c1917;
+    --border: #d5e0da;
+    --army-dark: #132a22;
+    --army-mid: #1d4434;
+    --army-light: #e8f3ee;
+    --surface-soft: #f6f9f7;
     --gold: #f59e0b;
+    --gold-bright: #fbbf24;
+    --gold-soft: #fef3c7;
 
-    --g-dark: #132a22; --g-mid: #1e4635; --g-light: #ecfdf5; --g-bd: #a7f3d0;
-    --b-dark: #0b1736; --b-mid: #1e3a8a; --b-light: #eff6ff; --b-bd: #bfdbfe;
-    --p-dark: #1f103d; --p-mid: #5b21b6; --p-light: #f5f3ff; --p-bd: #ddd6fe;
+    /* 4 Workgroup Colors (Exact IPB 4-Step Palette) */
+    --s1: #2563eb; --s1-bg: #eff6ff; --s1-bd: #bfdbfe;
+    --s2: #059669; --s2-bg: #ecfdf5; --s2-bd: #a7f3d0;
+    --s3: #d97706; --s3-bg: #fffbeb; --s3-bd: #fde68a;
+    --s4: #dc2626; --s4-bg: #fef2f2; --s4-bd: #fecaca;
 
-    --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
-    --radius: 16px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Thai", "Sarabun", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", "Leelawadee UI", "Segoe UI", Roboto, Tahoma, sans-serif;
+    font-family: "Sarabun", "Prompt", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.6;
     font-size: 16px;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .font-head {
+    font-family: "Prompt", "Sarabun", sans-serif;
   }
 
-  /* Hero Header */
-  header {
-    background: linear-gradient(135deg, #1c1917 0%, #292524 52%, #44403c 100%);
+  /* ================= COMPACT TOP BAR (IPB ARMY DARK + GOLD TRIM) ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, var(--army-dark) 0%, var(--army-mid) 100%);
     color: #fff;
-    padding: 22px 20px 26px;
-    border-bottom: 4px solid var(--gold);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
   }
-  .header-inner {
-    max-width: 1180px;
+  .topbar-inner {
+    max-width: 1540px;
     margin: 0 auto;
+    padding: 10px 16px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 14px;
+    flex-wrap: nowrap;
   }
-  .hero-brand h1 {
-    margin: 0;
-    font-size: clamp(1.25rem, 2.6vw, 1.72rem);
+  .brand-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .brand-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+    flex-wrap: wrap;
+  }
+  .page-badge {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: var(--army-dark);
+    font-family: "Prompt", sans-serif;
     font-weight: 800;
-    line-height: 1.3;
+    font-size: 1.06rem;
+    padding: 5px 15px;
+    border-radius: 10px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .brand-emoji {
+    font-size: 1.72rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+  .topbar-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
     letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.25;
   }
-  .hero-brand p {
-    margin: 5px 0 0;
-    font-size: 0.94rem;
-    color: #e7e5e4;
+
+  /* Main Navigation Pills */
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
-  .header-right {
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    text-decoration: none;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { background: rgba(255, 255, 255, 0.24); }
+  .nav-pill.active {
+    background: #fff;
+    color: var(--army-dark);
+    border-color: #fff;
+    font-weight: 700;
+  }
+  .nav-pill.ops-link {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+  }
+  .nav-pill.ops-link:hover {
+    background: rgba(245, 158, 11, 0.38);
+    color: #fff;
+  }
+
+  /* Dropdown for 3 Manuals + IPB */
+  .nav-dropdown {
+    position: relative;
+  }
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 260px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    z-index: 1200;
+  }
+  .nav-dropdown.open .dropdown-menu { display: flex; }
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: background 0.14s;
+  }
+  .dropdown-item:hover { background: var(--army-light); color: var(--army-dark); }
+  .dropdown-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .topbar-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    justify-content: flex-start;
+    gap: 7px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .topbar-right-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+  .topbar-search-mount {
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar-search-mount:empty {
+    display: none;
+  }
+  @media (max-width: 980px) {
+    .topbar-inner { flex-wrap: wrap; }
+    .topbar-right { width: 100%; align-items: flex-end; }
   }
   .creator-credit {
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 1.2px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.9px;
     color: #fde68a;
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(253, 230, 138, 0.45);
-    padding: 3px 12px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 3px 9px;
     border-radius: 999px;
-    user-select: none;
+    white-space: nowrap;
   }
-  .header-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+  .progress-chip {
+    background: rgba(0, 0, 0, 0.26);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: #d1fae5;
+    font-weight: 600;
+    white-space: nowrap;
   }
-  .pill-badge {
+  .btn-index {
+    background: #fff;
+    color: var(--army-dark);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 6px 13px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.13);
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #fefce8;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    min-height: 34px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    transition: transform 0.15s;
+    white-space: nowrap;
   }
-  .pill-badge:hover {
-    background: rgba(245, 158, 11, 0.28);
-    border-color: #fbbf24;
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-  .pill-badge:active { transform: translateY(0); }
+  .btn-index:hover { transform: translateY(-1px); }
 
-  /* Main */
-  main {
-    max-width: 1180px;
-    margin: 26px auto 52px;
-    padding: 0 18px;
+  /* ================= COMPACT JOURNEY BAR ================= */
+  .journey-strip {
+    max-width: 1540px;
+    margin: 12px auto 0;
+    padding: 0 14px;
   }
-
-  /* Overall Dashboard Strip */
-  .overview-bar {
+  .journey-inner {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 18px 22px;
-    margin-bottom: 24px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    align-items: center;
-  }
-  .ov-metric {
+    border-radius: 12px;
+    padding: 8px 14px;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .ov-label {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-  }
-  .ov-value {
-    font-size: 1.28rem;
-    font-weight: 800;
-    color: var(--dark);
-  }
-  .progress-track {
-    height: 10px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    transition: width 0.35s ease;
-  }
-  .fill-green { background: linear-gradient(90deg, #059669, #10b981); }
-  .fill-blue { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
-  .fill-purple { background: linear-gradient(90deg, #5b21b6, #8b5cf6); }
-  .fill-gold { background: linear-gradient(90deg, #d97706, #f59e0b); }
-
-  /* Section Title */
-  .sec-title {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin: 8px 0 14px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
   }
-  .sec-title h2 {
-    margin: 0;
-    font-size: 1.18rem;
-    color: var(--dark);
-  }
-  .sec-title p {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  /* 3 Book Cards */
-  .books-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 20px;
-    margin-bottom: 30px;
-  }
-  .book-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    overflow: hidden;
+  .journey-steps {
     display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .book-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
-  }
-  .book-head {
-    padding: 18px 20px;
-    color: #fff;
-    border-bottom: 3px solid var(--gold);
-  }
-  .book-head.theme-green { background: linear-gradient(135deg, #0d211a 0%, #1e4635 100%); }
-  .book-head.theme-blue  { background: linear-gradient(135deg, #07122b 0%, #1e3a8a 100%); }
-  .book-head.theme-purple{ background: linear-gradient(135deg, #160a2e 0%, #5b21b6 100%); }
-
-  .book-tag {
-    display: inline-block;
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.3);
-    color: #fef3c7;
-    margin-bottom: 7px;
-  }
-  .book-head h3 {
-    margin: 0;
-    font-size: 1.12rem;
-    line-height: 1.35;
-  }
-  .book-head p {
-    margin: 4px 0 0;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
     font-size: 0.84rem;
-    opacity: 0.88;
   }
-  .book-body {
-    padding: 18px 20px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .book-highlights {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 0.91rem;
-    color: #334155;
-  }
-  .book-highlights li { margin-bottom: 5px; }
-
-  .book-progress-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .bp-row { display: flex; flex-direction: column; gap: 4px; }
-  .bp-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #334155;
-  }
-
-  .book-cta {
-    margin-top: auto;
-    display: flex;
+  .j-step {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f8faf9;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
     text-decoration: none;
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.96rem;
-    padding: 11px 16px;
-    border-radius: 12px;
-    transition: filter 0.18s ease, transform 0.15s ease;
+    transition: all 0.15s;
   }
-  .book-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
-  .cta-green { background: linear-gradient(90deg, #132a22, #1e4635); }
-  .cta-blue  { background: linear-gradient(90deg, #0b1736, #1e3a8a); }
-  .cta-purple{ background: linear-gradient(90deg, #1f103d, #5b21b6); }
+  .j-step:hover { background: var(--army-light); color: var(--army-dark); border-color: var(--army-mid); }
+  .j-step.current {
+    background: var(--army-dark);
+    color: #fde68a;
+    border-color: var(--army-dark);
+  }
+  .j-arrow { color: #94a3b8; font-weight: 700; }
+  .journey-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
 
-  /* Comparison Table */
-  .card-panel {
+  /* ================= MAIN WORKSPACE (LEFT MAP / RIGHT DETAIL) ================= */
+  .workspace {
+    max-width: 1540px;
+    margin: 12px auto 22px;
+    padding: 0 14px;
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* ================= LEFT: BILATERAL TREE MIND MAP PANEL ================= */
+  .map-panel {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-md);
+    position: relative;
     overflow: hidden;
-    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
   }
-  .card-panel-head {
-    background: linear-gradient(90deg, #0f172a, #1e293b);
-    color: #fff;
-    padding: 13px 18px;
-    font-weight: 700;
-    font-size: 1rem;
+  .map-panel.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    border-radius: 0;
+    border: none;
+    height: 100vh;
+    width: 100vw;
+  }
+  .map-panel.is-fullscreen .map-canvas-shell {
+    flex: 1;
+    min-height: 0;
+  }
+  .map-panel.is-fullscreen .map-viewport {
+    height: 100% !important;
+  }
+
+  .map-toolbar {
+    padding: 10px 14px;
+    background: #f8faf9;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .map-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+  }
+  .dot-root { width: 12px; height: 12px; border-radius: 4px; background: var(--army-dark); border: 1.5px solid var(--gold); display: inline-block; }
+  .dot-step { width: 12px; height: 12px; border-radius: 4px; background: #fff; border: 2px solid #64748b; display: inline-block; }
+  .dot-active { width: 12px; height: 12px; border-radius: 4px; background: #fef3c7; border: 2px solid var(--gold); display: inline-block; }
+
+  /* Compact 1-2-3 How-To Guide */
+  .howto-card {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.79rem;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+  }
+  .howto-title { font-weight: 800; color: #92400e; display: inline-flex; align-items: center; gap: 4px; }
+  .howto-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .howto-step {
+    background: #fff;
+    border: 1px solid #fde68a;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .howto-toggle {
+    background: transparent;
+    border: none;
+    color: #92400e;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.78rem;
+    padding: 2px 4px;
+  }
+
+  .map-canvas-shell {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Side Labels (Floating subtle direction badges on dark green board) */
+  .side-direction-bar {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    z-index: 20;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    pointer-events: none;
   }
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table {
+  .side-badge {
+    background: rgba(15, 35, 28, 0.82);
+    border: 1px solid rgba(110, 231, 183, 0.32);
+    color: #a7f3d0;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* Viewport for Pan/Zoom Mind Map — Exact IPB Tactical Dark Green Board */
+  .map-viewport {
+    position: relative;
     width: 100%;
-    border-collapse: collapse;
-    font-size: 0.92rem;
-    min-width: 660px;
+    height: 690px;
+    background-color: #0f231c;
+    background-image: radial-gradient(rgba(110, 231, 183, 0.16) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    box-shadow: inset 0 4px 22px rgba(0, 0, 0, 0.35);
+    overflow: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-x pan-y;
   }
-  th {
-    background: #f8fafc;
-    color: #334155;
-    font-weight: 700;
-    text-align: left;
-    padding: 11px 14px;
-    border-bottom: 2px solid var(--border);
+  .map-viewport:active { cursor: grabbing; }
+  @media (max-width: 768px) {
+    .map-viewport { height: 500px; }
   }
-  td {
-    padding: 11px 14px;
-    border-bottom: 1px solid #eef2f6;
-    vertical-align: top;
-  }
-  tr:nth-child(even) td { background: #f8fafc; }
 
-  /* Study Roadmap */
-  .roadmap-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    padding: 18px;
+  .map-sizer {
+    position: relative;
   }
-  .road-step {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid var(--gold);
-    border-radius: 12px;
-    padding: 13px 15px;
-    font-size: 0.91rem;
+  .map-stage {
+    position: relative;
+    transform-origin: 0 0;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .road-step strong { display: block; color: var(--dark); margin-bottom: 4px; font-size: 0.96rem; }
+  .map-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
 
-  /* Utility bar */
-  .util-bar {
+  /* Floating Zoom & View Controls */
+  .zoom-controls {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 30;
     display: flex;
-    justify-content: flex-end;
+    gap: 5px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .zoom-btn {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: var(--text);
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .zoom-btn:hover { background: var(--army-light); border-color: var(--army-mid); }
+  .zoom-btn.is-on { background: var(--army-dark); color: #fde68a; border-color: var(--army-dark); }
+  .zoom-level-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 5px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ================= MIND MAP NODE CARDS (EXACT IPB HIGH-CONTRAST ON #0f231c) ================= */
+  .mm-node {
+    position: absolute;
+    border-radius: 12px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    will-change: left, top, opacity, transform;
+  }
+  .mm-node:hover {
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    filter: brightness(1.02);
+  }
+
+  /* LEVEL 0: ROOT NODE (Emerald Crest + Thick Gold Border + Glow) */
+  .mm-node.level-0 {
+    background: linear-gradient(145deg, #1b4332 0%, #2d6a4f 100%);
+    color: #ffffff;
+    border: 3px solid #fbbf24;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 10px 28px rgba(0, 0, 0, 0.48);
+    text-align: center;
+  }
+  .mm-node.level-0 .node-top-row { justify-content: center; }
+  .mm-node.level-0 .node-num {
+    background: #fbbf24;
+    color: #132a22;
+  }
+  .mm-node.level-0 .node-title {
+    color: #ffffff;
+    font-size: 1.04rem;
+    font-weight: 800;
+  }
+  .mm-node.level-0 .node-sub {
+    color: #a7f3d0;
+    font-size: 0.76rem;
+  }
+
+  /* LEVEL 1: 4 MAIN WORKGROUPS (Crisp White Boxes + Accent Edge facing Center) */
+  .mm-node.level-1 {
+    background: #ffffff;
+    color: #0f172a;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  }
+  .mm-node.level-1.side-right { border-left-width: 6px; }
+  .mm-node.level-1.side-left { border-right-width: 6px; }
+  .mm-node.level-1 .node-num {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* LEVEL 2, 3, 4: BRIGHT TIERED SUB-BRANCHES (Exact IPB Tints + Symmetric Side Stripe) */
+  .mm-node.level-2, .mm-node.level-3, .mm-node.level-4 {
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  }
+  .mm-node.side-right.level-2,
+  .mm-node.side-right.level-3,
+  .mm-node.side-right.level-4 { border-left-width: 6px; }
+
+  .mm-node.side-left.level-2,
+  .mm-node.side-left.level-3,
+  .mm-node.side-left.level-4 { border-right-width: 6px; }
+
+  .mm-node.level-2 { background: #eef6ff; border-color: #bfdbfe; }
+  .mm-node.level-3 { background: #fffdf2; border-color: #fde68a; }
+  .mm-node.level-4 { background: #f5f3ff; border-color: #ddd6fe; }
+
+  /* ACTIVE / SELECTED NODE HIGHLIGHT (Exact IPB Gold Focus) */
+  .mm-node.is-active:not(.level-0) {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+  .mm-node.level-0.is-active {
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.55), 0 12px 32px rgba(0, 0, 0, 0.52);
+  }
+
+  /* EXPANDED PATH NODE (Parent of open branch) */
+  .mm-node.is-expanded:not(.level-0):not(.is-active) {
+    background: #ecfdf5;
+    border-color: #34d399;
+  }
+
+  .node-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .node-num {
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+  .node-branch-pill {
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+  }
+  .mm-node.is-expanded .node-branch-pill {
+    background: var(--army-dark);
+    color: #fff;
+  }
+  .node-title {
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--text);
+  }
+  .node-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .node-read-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    margin-left: 4px;
+  }
+
+  /* ================= RIGHT: EXPLANATION & EXAM PANEL ================= */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 18px;
+    position: sticky;
+    top: 108px;
+  }
+  @media (max-width: 1120px) {
+    .detail-panel { position: static; }
+  }
+
+  .detail-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
     margin-bottom: 14px;
   }
-  .btn-reset {
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    color: #475569;
-    padding: 7px 14px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.15s;
-  }
-  .btn-reset:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-
-  footer {
-    text-align: center;
-    padding: 22px 16px 26px;
-    color: var(--muted);
-    font-size: 0.88rem;
-    background: #fff;
-    border-top: 3px solid var(--gold);
-  }
-  .footer-links {
-    margin-top: 12px;
+  .detail-meta-row {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
   }
-  .footer-link-pill {
-    display: inline-flex;
+  .detail-seq-badge {
+    background: var(--army-dark);
+    color: #fcd34d;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 3px 11px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+  .detail-breadcrumb {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .detail-title {
+    margin: 4px 0 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--army-dark);
+    line-height: 1.38;
+  }
+
+  /* Nav Buttons (Prev / Next) */
+  .step-nav-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .step-nav-btn {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #f8faf9;
+    color: var(--text);
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .step-nav-btn:hover:not(:disabled) {
+    background: var(--army-light);
+    border-color: var(--army-mid);
+  }
+  .step-nav-btn.primary {
+    background: var(--army-dark);
+    color: #fff;
+    border-color: var(--army-dark);
+  }
+  .step-nav-btn.primary:hover:not(:disabled) { background: var(--army-mid); }
+  .step-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Content Boxes (Exact IPB Box Styling) */
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .info-box h4 {
+    margin: 0 0 7px;
+    font-size: 0.93rem;
+    color: #0369a1;
+    display: flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: #f5f5f4;
-    border: 1px solid #d6d3d1;
-    color: #1c1917;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    transition: all 0.15s ease;
-    min-height: 36px;
   }
-  .footer-link-pill:hover {
-    background: #fef3c7;
-    border-color: #f59e0b;
-    color: #78350f;
-    transform: translateY(-1px);
+  .info-box ul {
+    margin: 0;
+    padding-left: 19px;
+    font-size: 0.92rem;
+  }
+  .info-box li { margin-bottom: 6px; }
+  .info-box li:last-child { margin-bottom: 0; }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .example-box h4 { margin: 0 0 8px; font-size: 0.91rem; color: #15803d; }
+
+  /* Structured Highlight Cards inside Workflow Box (Input / Process / Output / Caution) */
+  .wf-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wf-row {
+    background: #ffffff;
+    border: 1px solid #d1e7dd;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .wf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+  .wf-body {
+    font-size: 0.89rem;
+    color: #1e293b;
+    line-height: 1.52;
+  }
+  .wf-row.wf-input {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    border-left-color: #0284c7;
+  }
+  .wf-row.wf-input .wf-badge { background: #e0f2fe; color: #0369a1; }
+
+  .wf-row.wf-process {
+    background: #ffffff;
+    border-color: #bbf7d0;
+    border-left-color: #059669;
+  }
+  .wf-row.wf-process .wf-badge { background: #dcfce7; color: #166534; }
+
+  .wf-row.wf-output {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+  }
+  .wf-row.wf-output .wf-badge { background: #fef3c7; color: #92400e; }
+
+  .wf-row.wf-warn {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .wf-row.wf-warn .wf-badge { background: #fee2e2; color: #991b1b; }
+
+  .wf-row.wf-benefit {
+    background: #f0fdfa;
+    border-color: #99f6e4;
+    border-left-color: #0d9488;
+  }
+  .wf-row.wf-benefit .wf-badge { background: #ccfbf1; color: #115e59; }
+
+  .wf-connector {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #15803d;
+    line-height: 1;
+    margin: -3px 0;
+    user-select: none;
+  }
+  .wf-inline-arrow {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    font-size: 0.8rem;
   }
 
+  .exam-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .exam-box h4 { margin: 0 0 4px; font-size: 0.91rem; color: #b45309; }
+
+  /* Context Action Links inside Inspector */
+  .detail-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .detail-action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-family: "Prompt", "Sarabun", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .detail-action-link.flow {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .detail-action-link.flow:hover { background: #dbeafe; }
+  .detail-action-link.ops {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+  .detail-action-link.ops:hover { background: #fde68a; }
+
+  /* Audio / Teacher Voice Section (Ultra-Compact 1-Row Bar + Collapsible Settings) */
+  .audio-card {
+    background: #f8faf9;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 8px;
+  }
+  .audio-compact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .audio-btns {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+  }
+  .audio-settings-drawer {
+    display: none;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed #cbd5e1;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .audio-settings-drawer.open { display: flex; }
+  .audio-selectors { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tts-select-voice { flex: 1 1 150px; min-width: 130px; max-width: 100%; text-overflow: ellipsis; }
+  .tts-select-rate { flex: 0 0 auto; }
+  .tts-btn {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tts-btn:hover { background: #f1f5f9; }
+  .tts-btn.active { background: #059669; color: #fff; border-color: #059669; }
+  .tts-btn.speaking { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .tts-btn-gear {
+    padding: 4px 7px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .tts-btn-gear.open {
+    background: var(--army-dark);
+    color: #fde68a;
+    border-color: var(--army-dark);
+  }
+  .tts-select {
+    padding: 4px 7px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .voice-status {
+    font-size: 0.73rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+  .voice-status.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .voice-status.warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .script-preview {
+    margin-top: 6px;
+    padding: 7px 9px;
+    background: #fff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.79rem;
+    color: #334155;
+    display: none;
+  }
+  .script-preview.show { display: block; }
+
+  /* ================= DOCTRINAL OVERVIEW BOX (MOVED FROM MDMP-FLOW — EXPANDED BY DEFAULT) ================= */
+  .overview-section {
+    max-width: 1540px;
+    margin: 0 auto 20px;
+    padding: 0 14px;
+  }
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--army-mid);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .overview-head {
+    background: linear-gradient(90deg, #f3f8f5 0%, #ffffff 100%);
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .overview-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .overview-badge {
+    background: var(--army-dark);
+    color: var(--gold-bright);
+    font-family: "Prompt", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+  .overview-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--army-dark);
+  }
+  .btn-toggle-overview {
+    background: var(--army-light);
+    color: var(--army-dark);
+    border: 1px solid #b7d5c7;
+    border-radius: 8px;
+    padding: 4px 11px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-toggle-overview:hover { background: #d5ebe0; }
+  .overview-body {
+    padding: 16px 18px;
+  }
+  .overview-card.collapsed .overview-body { display: none; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 14px;
+  }
+  .ov-metric {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+  }
+  .ov-metric-k {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--army-mid);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .ov-metric-v {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .ov-metric-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .case-banner-intro {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #f59e0b;
+    border-left: 5px solid #d97706;
+    border-radius: 11px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .case-banner-intro strong { color: #92400e; }
+  .case-banner-text { font-size: 0.9rem; color: #451a03; flex: 1 1 520px; }
+
+  .gallery-head {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--army-dark);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gallery-hint {
+    font-family: "Sarabun", sans-serif;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 11px;
+  }
+  .slide-card {
+    background: #f8faf9;
+    border: 1px dashed #9fb5aa;
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.16s ease;
+  }
+  .slide-card.loaded {
+    border-style: solid;
+    border-color: var(--border);
+    background: #fff;
+    cursor: zoom-in;
+  }
+  .slide-card.loaded:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--army-mid);
+  }
+  .slide-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #eef4f1 0%, #e1ece7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .slide-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .slide-zoom-badge {
+    display: none;
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    background: rgba(19, 42, 34, 0.85);
+    color: #fff;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .slide-card.loaded .slide-zoom-badge { display: inline-flex; }
+  .slide-placeholder {
+    padding: 12px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+  }
+  .slide-ph-icon { font-size: 1.5rem; line-height: 1; }
+  .slide-ph-file {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--army-dark);
+    background: #fff;
+    border: 1px solid #bfd2c8;
+    padding: 2px 7px;
+    border-radius: 6px;
+    word-break: break-all;
+  }
+  .slide-ph-src {
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .slide-caption {
+    padding: 8px 11px;
+    border-top: 1px solid #e2ebe6;
+    background: #fff;
+  }
+  .slide-cap-title {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .slide-cap-meta {
+    font-size: 0.73rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Lightbox for Intro Slides */
+  .lightbox-inner {
+    position: relative;
+    max-width: 94vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .lightbox-inner img {
+    max-width: 92vw;
+    max-height: 78vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    background: #fff;
+  }
+  .lightbox-cap {
+    background: rgba(19, 42, 34, 0.92);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+  .lightbox-close-btn {
+    background: rgba(19, 42, 34, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    border-radius: 9px;
+    padding: 6px 14px;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lightbox-close-btn:hover { background: var(--army-mid); }
+
+  @media (max-width: 1120px) {
+    .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 720px) {
-    .header-right { width: 100%; align-items: flex-start; }
-    .creator-credit { align-self: flex-end; }
-    .books-grid { grid-template-columns: 1fr; }
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ================= LAUNCHPAD & REFERENCE LIBRARY (LIGHT WARM SURFACE) ================= */
+  .lower-section {
+    max-width: 1540px;
+    margin: 0 auto 24px;
+    padding: 0 14px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--army-dark);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .section-head span { font-size: 0.84rem; color: var(--muted); }
+
+  /* Primary 2 Cards: Flow & ห้องฝึก ฝอ. */
+  .primary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 820px) {
+    .primary-grid { grid-template-columns: 1fr; }
+  }
+  .launch-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .launch-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--army-mid);
+  }
+  .launch-card.ops-card::before { background: var(--gold); }
+  .launch-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--army-mid);
+  }
+  .launch-card.ops-card:hover { border-color: var(--gold); }
+  .launch-left { display: flex; align-items: flex-start; gap: 13px; }
+  .launch-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--army-light);
+    color: var(--army-dark);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .launch-card.ops-card .launch-icon { background: var(--gold-soft); }
+  .launch-card h3 {
+    margin: 0 0 4px;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--army-dark);
+  }
+  .launch-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+  .launch-cta {
+    background: var(--army-dark);
+    color: #fff;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .launch-card.ops-card .launch-cta {
+    background: var(--gold);
+    color: var(--army-dark);
+  }
+
+  /* Secondary 5 Reference Cards: 3 Manuals + IPB + Glossary */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 1200px) { .ref-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 720px) { .ref-grid { grid-template-columns: 1fr; } }
+
+  .ref-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--army-mid);
+    border-radius: 12px;
+    padding: 14px 15px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.18s ease;
+  }
+  .ref-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .ref-card.c-green { border-top-color: #059669; }
+  .ref-card.c-blue { border-top-color: #2563eb; }
+  .ref-card.c-purple { border-top-color: #7c3aed; }
+  .ref-card.c-amber { border-top-color: #d97706; }
+  .ref-card.c-teal { border-top-color: #0d9488; }
+
+  .ref-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  .ref-card h3 {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--army-dark);
+    line-height: 1.35;
+  }
+  .ref-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .ref-go {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--army-mid);
+  }
+
+  /* ================= FOOTER ================= */
+  .site-footer {
+    max-width: 1540px;
+    margin: 12px auto 28px;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .footer-credit {
+    color: var(--army-dark);
+    font-family: "Prompt", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  /* ================= MODAL: QUICK INDEX ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px;
+    background: var(--army-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 1.02rem; }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .modal-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 8px;
+  }
+  .idx-item {
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    transition: all 0.14s;
+  }
+  .idx-item:hover { background: var(--army-light); border-color: var(--army-mid); }
+  .idx-item.current { background: #fffbeb; border-color: var(--gold); font-weight: 700; }
+  .idx-code {
+    background: var(--army-dark);
+    color: #fcd34d;
+    font-weight: 800;
+    font-size: 0.74rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .idx-side {
+    margin-left: auto;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .z-label { display: none; }
+    .launch-card { flex-direction: column; align-items: stretch; }
+    .launch-cta { text-align: center; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="hero-brand">
-      <h1>🎖️ คลังสรุปตำราเสนาธิการ &amp; MDMP (ครบชุด 3 ตำรา)</h1>
-      <p>ทบทวนสอบแบบโต้ตอบ • มายแมพ • ตารางเปรียบเทียบ • เช็กลิสต์อ่านสอบ 95 หัวข้อ • บัตรคำศัพท์ 90 ใบ</p>
+<!-- TOP NAVIGATION BAR (IPB ARMY DARK + STAFF OS STANDARD) -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-left">
+      <a href="index.html" class="brand-title-wrap">
+        <span class="page-badge">STAFF OS</span>
+        <h1 class="topbar-title"><span class="brand-emoji" aria-hidden="true">🎖️</span><span>มายแมพ MDMP : 4 กลุ่มงาน 7 ขั้นตอน</span></h1>
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-pill active">🏠 มายแมพ</a>
+        <a href="mdmp-flow.html" class="nav-pill">🧭 สายพาน Step 1–7</a>
+        <a href="ops-hub.html" class="nav-pill ops-link">⚔️ ห้องฝึก ฝอ.</a>
+
+        <div class="nav-dropdown" id="manualsDropdown">
+          <button type="button" class="nav-pill" onclick="toggleManualsDropdown(event)">📚 คลังตำรา ▾</button>
+          <div class="dropdown-menu">
+            <a href="ns100-9.html" class="dropdown-item">
+              <span>🟢 นส. 100-9</span>
+              <span class="dropdown-sub">ประมาณสถานการณ์</span>
+            </a>
+            <a href="rs101-5.html" class="dropdown-item">
+              <span>🔵 รส. 101-5</span>
+              <span class="dropdown-sub">การจัด &amp; งาน ฝอ.</span>
+            </a>
+            <a href="mdmp-7steps.html" class="dropdown-item">
+              <span>🟣 ร่าง รส. 7 ขั้นตอน</span>
+              <span class="dropdown-sub">4 กลุ่มงาน MDMP</span>
+            </a>
+            <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener" class="dropdown-item">
+              <span>🗺️ บทที่ 6 : IPB</span>
+              <span class="dropdown-sub">Mind Map 27 จุด ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="glossary.html" class="nav-pill">📖 สมุดคำศัพท์</a>
+      </nav>
     </div>
-    <div class="header-right">
-      <div class="creator-credit">DEFF THANAWAT</div>
-      <div class="header-badges">
-        <a class="pill-badge" href="ns100-9.html" title="เปิดเว็บสรุป นส. 100-9 (MDMP)">🟢 นส. 100-9</a>
-        <a class="pill-badge" href="rs101-5.html" title="เปิดเว็บสรุป รส. 101-5 (ฝ่ายอำนวยการ)">🔵 รส. 101-5</a>
-        <a class="pill-badge" href="mdmp-7steps.html" title="เปิดเว็บสรุป (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน">🟣 4 กลุ่ม 7 ขั้น</a>
+
+    <div class="topbar-right">
+      <div class="topbar-right-row">
+        <span class="creator-credit">DEFF THANAWAT</span>
+        <div id="staff-search-mount" class="topbar-search-mount"></div>
+      </div>
+      <div class="topbar-right-row">
+        <span class="progress-chip" id="progressChip">✅ ศึกษาแล้ว 1 / 47 จุด</span>
+        <button type="button" class="btn-index" onclick="openIndexModal()">🗺️ สารบัญ 47 จุด</button>
       </div>
     </div>
   </div>
 </header>
 
-<main>
-  <!-- Overall Progress Bar -->
-  <section class="overview-bar" aria-label="สถิติความคืบหน้ารวม">
-    <div class="ov-metric">
-      <div class="ov-label">
-        <span>📋 ความคืบหน้าเช็กลิสต์รวมทั้ง 3 เล่ม</span>
-        <span id="totalChkPct">0%</span>
-      </div>
-      <div class="ov-value" id="totalChkText">0 / 95 หัวข้อ</div>
-      <div class="progress-track"><div class="progress-fill fill-green" id="totalChkFill"></div></div>
+<!-- STUDENT JOURNEY STRIP -->
+<div class="journey-strip">
+  <div class="journey-inner">
+    <div class="journey-steps">
+      <a href="index.html" class="j-step current">1️⃣ มายแมพภาพรวม (4 กลุ่ม 7 ขั้น)</a>
+      <span class="j-arrow">➜</span>
+      <a href="mdmp-flow.html" class="j-step">2️⃣ สายพาน Step 1–7 (Input → Output)</a>
+      <span class="j-arrow">➜</span>
+      <a href="ops-hub.html" class="j-step">3️⃣ ลงสนามฝึกใน ห้องฝึก ฝอ.</a>
     </div>
-
-    <div class="ov-metric">
-      <div class="ov-label">
-        <span>⚡ ความคืบหน้าบัตรคำศัพท์รวมทั้ง 3 เล่ม</span>
-        <span id="totalFcPct">0%</span>
-      </div>
-      <div class="ov-value" id="totalFcText">0 / 90 ใบ</div>
-      <div class="progress-track"><div class="progress-fill fill-gold" id="totalFcFill"></div></div>
-    </div>
-
-    <div class="ov-metric">
-      <div class="ov-label">
-        <span>🎯 คะแนนความพร้อมรวมทั้งหมด</span>
-        <span id="overallPct">0%</span>
-      </div>
-      <div class="ov-value" id="overallStatus">พร้อมเริ่มทบทวน!</div>
-      <div class="progress-track"><div class="progress-fill fill-blue" id="overallFill"></div></div>
-    </div>
-  </section>
-
-  <div class="sec-title">
-    <div>
-      <h2>📚 เลือกตำราที่ต้องการทบทวน</h2>
-      <p>ระบบดึงสถิติการอ่านและบัตรคำศัพท์ที่บันทึกไว้ในเครื่องของท่านมาแสดงอัตโนมัติ</p>
-    </div>
-    <button type="button" class="btn-reset" onclick="resetAllProgress()">🗑️ รีเซ็ตสถิติทั้งหมด</button>
+    <span class="journey-note">💡 คลิกแตกกิ่งซ้าย (กลุ่ม 1–2) และขวา (กลุ่ม 3–4) ได้ลึกถึงระดับ 4</span>
   </div>
+</div>
 
-  <!-- 3 Book Cards -->
-  <section class="books-grid">
-    <!-- Book 1: NS 100-9 -->
-    <article class="book-card">
-      <div class="book-head theme-green">
-        <span class="book-tag">ตำราที่ 1 • โทนเขียวทหาร–ทอง</span>
-        <h3>🟢 นส. 100-9 : การประมาณสถานการณ์ของกองบัญชาการ (MDMP)</h3>
-        <p>ครบทั้ง 6 บท • DDMP/CDMP/QDMP • 4 กลุ่มงาน • IPB 4 ขั้นตอน</p>
+<!-- MAIN SPLIT WORKSPACE -->
+<main class="workspace">
+
+  <!-- LEFT: BILATERAL TREE MIND MAP (EXACT IPB STYLE & MOTION) -->
+  <section class="map-panel" id="mapPanel" aria-label="แผนผังความคิด MDMP 4 กลุ่มงาน 7 ขั้นตอน ซ้าย-ขวา">
+    <div class="map-toolbar">
+      <div class="map-legend">
+        <span class="legend-item"><span class="dot-root"></span> ศูนย์กลาง MDMP</span>
+        <span class="legend-item"><span class="dot-step"></span> 4 กลุ่มงาน</span>
+        <span class="legend-item"><span class="dot-active"></span> จุดที่กำลังศึกษา</span>
       </div>
-      <div class="book-body">
-        <ul class="book-highlights">
-          <li><strong>บทที่ 1–5:</strong> ภาพรวม MDMP, วิเคราะห์ภารกิจ 14 ขั้น, พัฒนา หป., วาดภาพการรบ (Belt/Avenue/Box) และตกลงใจ/DST</li>
-          <li><strong>บทที่ 6 (IPB):</strong> เส้นเลือดใหญ่ 4 ขั้นตอน (AO/AI → OCOKA/MCOO → HVT 13 ประเภท → Situation/Event Template)</li>
-          <li><strong>เครื่องมือครบ:</strong> มายแมพ 6 บท + 6 ตาราง + เช็กลิสต์ 35 หัวข้อ + บัตรคำศัพท์ 30 ใบ</li>
-        </ul>
 
-        <div class="book-progress-box">
-          <div class="bp-row">
-            <div class="bp-meta"><span>☑️ เช็กลิสต์อ่านสอบ</span><span id="nsChkText">0 / 35 (0%)</span></div>
-            <div class="progress-track"><div class="progress-fill fill-green" id="nsChkFill"></div></div>
-          </div>
-          <div class="bp-row">
-            <div class="bp-meta"><span>⚡ บัตรคำศัพท์จำได้แล้ว</span><span id="nsFcText">0 / 30 (0%)</span></div>
-            <div class="progress-track"><div class="progress-fill fill-gold" id="nsFcFill"></div></div>
-          </div>
+      <div class="howto-card" id="howtoCard">
+        <span class="howto-title">💡 วิธีใช้งาน:</span>
+        <div class="howto-steps" id="howtoSteps">
+          <span class="howto-step">1️⃣ คลิกกิ่งแตกซ้าย–ขวา</span>
+          <span class="howto-step">2️⃣ อ่านสรุป &amp; เก็งสอบฝั่งขวา</span>
+          <span class="howto-step">3️⃣ กดถัดไป (#01→#47)</span>
         </div>
-
-        <a class="book-cta cta-green" href="ns100-9.html">📖 เปิดอ่าน นส. 100-9 →</a>
+        <button type="button" class="howto-toggle" onclick="toggleHowto()" id="howtoToggleBtn">ซ่อน</button>
       </div>
-    </article>
-
-    <!-- Book 2: RS 101-5 -->
-    <article class="book-card">
-      <div class="book-head theme-blue">
-        <span class="book-tag">ตำราที่ 2 • โทนน้ำเงิน–ทอง</span>
-        <h3>🔵 รส. 101-5 : การจัดและการดำเนินงานของฝ่ายอำนวยการ (พ.ศ. 2535)</h3>
-        <p>ครบทั้ง 8 บท + ผนวก ก–ฉ • หน้าที่ ฝอ. • แผน/คำสั่ง • ศปย.</p>
-      </div>
-      <div class="book-body">
-        <ul class="book-highlights">
-          <li><strong>บทที่ 1–4:</strong> ความสัมพันธ์ ผบ.–ฝอ., สมทบ vs OPCON, การจัด ฝอ. 3 กลุ่ม, หน้าที่ สธ.1–5, บชร. และ Completed Staff Work</li>
-          <li><strong>บทที่ 5–8 + ผนวก:</strong> แสวงข้อตกลงใจ, แผน 9 ขั้น, คำสั่ง OPORD/WARNORD/FRAGO, ทก.ยว./หลัก/สำรอง/หลัง และแผ่นบริวาร</li>
-          <li><strong>เครื่องมือครบ:</strong> มายแมพ 9 โหนด + ตารางเปรียบเทียบ + เช็กลิสต์ 28 หัวข้อ + บัตรคำศัพท์ 30 ใบ</li>
-        </ul>
-
-        <div class="book-progress-box">
-          <div class="bp-row">
-            <div class="bp-meta"><span>☑️ เช็กลิสต์อ่านสอบ</span><span id="rsChkText">0 / 28 (0%)</span></div>
-            <div class="progress-track"><div class="progress-fill fill-blue" id="rsChkFill"></div></div>
-          </div>
-          <div class="bp-row">
-            <div class="bp-meta"><span>⚡ บัตรคำศัพท์จำได้แล้ว</span><span id="rsFcText">0 / 30 (0%)</span></div>
-            <div class="progress-track"><div class="progress-fill fill-gold" id="rsFcFill"></div></div>
-          </div>
-        </div>
-
-        <a class="book-cta cta-blue" href="rs101-5.html">📖 เปิดอ่าน รส. 101-5 →</a>
-      </div>
-    </article>
-
-    <!-- Book 3: MDMP 4 Groups 7 Steps -->
-    <article class="book-card">
-      <div class="book-head theme-purple">
-        <span class="book-tag">ตำราที่ 3 • โทนม่วง–ทอง (หลักนิยมใหม่)</span>
-        <h3>🟣 (ร่าง) รส. กระบวนการแสวงข้อตกลงใจทางทหาร (4 กลุ่มงาน 7 ขั้นตอน)</h3>
-        <p>ครบทั้ง 3 บท + ผนวก ก–ถ • ADM (PMESII-PT) • FM 5-0 • RDSP</p>
-      </div>
-      <div class="book-body">
-        <ul class="book-highlights">
-          <li><strong>บทที่ 1–2:</strong> กระบวนการปฏิบัติการ 4 ขั้น, 5 วิธีวางแผน ทบ., วิธีการออกแบบ ทบ. (ADM), PMESII-PT และ Reframing</li>
-          <li><strong>บทที่ 3 + ผนวก ก–ถ:</strong> เทียบชัด 4 กลุ่มงานกับ 7 ขั้นตอน (ขั้น 1–7), WARNORD 3 ฉบับ, การเปลี่ยนผ่านสู่การปฏิบัติ, RDSP และ APS 7 ขั้น</li>
-          <li><strong>เครื่องมือครบ:</strong> มายแมพ 7 โหนด + 6 ตาราง + เช็กลิสต์ 32 หัวข้อ + บัตรคำศัพท์ 30 ใบ</li>
-        </ul>
-
-        <div class="book-progress-box">
-          <div class="bp-row">
-            <div class="bp-meta"><span>☑️ เช็กลิสต์อ่านสอบ</span><span id="m7ChkText">0 / 32 (0%)</span></div>
-            <div class="progress-track"><div class="progress-fill fill-purple" id="m7ChkFill"></div></div>
-          </div>
-          <div class="bp-row">
-            <div class="bp-meta"><span>⚡ บัตรคำศัพท์จำได้แล้ว</span><span id="m7FcText">0 / 30 (0%)</span></div>
-            <div class="progress-track"><div class="progress-fill fill-gold" id="m7FcFill"></div></div>
-          </div>
-        </div>
-
-        <a class="book-cta cta-purple" href="mdmp-7steps.html">📖 เปิดอ่าน 4 กลุ่มงาน 7 ขั้นตอน →</a>
-      </div>
-    </article>
-  </section>
-
-  <!-- Cross-Manual Comparison Table -->
-  <section class="card-panel">
-    <div class="card-panel-head">
-      <span>⚖️ ตารางเปรียบเทียบความเชื่อมโยงทั้ง 3 ตำรา (เข้าใจภาพใหญ่ก่อนลงลึก)</span>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:19%;">ประเด็นเปรียบเทียบ</th>
-            <th style="width:27%;">🔵 รส. 101-5 (พ.ศ. 2535)</th>
-            <th style="width:27%;">🟢 นส. 100-9 (MDMP เดิม)</th>
-            <th style="width:27%;">🟣 (ร่าง) รส. 4 กลุ่มงาน 7 ขั้นตอน</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>บทบาทหลักของตำรา</strong></td>
-            <td>รากฐานการจัด ฝอ., หน้าที่ สธ.1–5, หลักดำเนินงาน, แผน/คำสั่ง และ ทก.</td>
-            <td>ขยายรายละเอียดขั้นตอนการประมาณสถานการณ์ (MDMP 4 กลุ่มงาน + IPB)</td>
-            <td>ปรับปรุงทันสมัย ผสาน 4 กลุ่มงาน ทบ.ไทย + 7 ขั้นตอน FM 5-0 + ADM/RDSP</td>
-          </tr>
-          <tr>
-            <td><strong>โครงสร้างกระบวนการ</strong></td>
-            <td>ขั้นตอนการแสวงข้อตกลงใจพื้นฐาน + ประมาณการ 5 ข้อ + แผน 9 ขั้น</td>
-            <td>4 กลุ่มงานหลัก (DDMP / CDMP / QDMP) มี IPB 4 ขั้นหล่อเลี้ยงตลอดเวลา</td>
-            <td>4 กลุ่มงาน 7 ขั้นตอนย่อย (ขั้น 1–2 / ขั้น 3 / ขั้น 4 / ขั้น 5–7) + เปลี่ยนผ่าน</td>
-          </tr>
-          <tr>
-            <td><strong>การวางแผนแนวความคิด</strong></td>
-            <td>แนวทางวางแผนของ ผบ.หน่วย</td>
-            <td>เจตนารมณ์ ผบ. + จุดศูนย์ดุลย์ (CG) / จุดแตกหัก (DP)</td>
-            <td>เพิ่ม <strong>ADM</strong> (PMESII-PT → กรอบสภาพแวดล้อม/ปัญหา/แนวทาง + Reframing)</td>
-          </tr>
-          <tr>
-            <td><strong>การเร่งรัดเวลา / ระหว่างรบ</strong></td>
-            <td>กฎเวลา 2/3 ให้หน่วยรอง + คำสั่งเป็นส่วนๆ (FRAGO)</td>
-            <td>กฎ 1/3–2/3 + ลดระดับเป็น CDMP / QDMP</td>
-            <td>กฎ 1/3–2/3 + <strong>WARNORD 3 ฉบับ</strong> + <strong>RDSP</strong> (ผนวก ก)</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <div class="map-canvas-shell">
+      <div class="side-direction-bar">
+        <span class="side-badge">◀ ฝั่งซ้าย : กลุ่มงานที่ 1–2 (ขั้น 1–3)</span>
+        <span class="side-badge">ฝั่งขวา : กลุ่มงานที่ 3–4 (ขั้น 4–7) ▶</span>
+      </div>
+
+      <div class="map-viewport" id="mapViewport">
+        <div class="map-sizer" id="mapSizer">
+          <div class="map-stage" id="mapStage">
+            <svg class="map-svg" id="mapSvg"></svg>
+            <div id="mapNodesLayer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING ZOOM, OVERVIEW & FULLSCREEN CONTROLS -->
+      <div class="zoom-controls">
+        <button type="button" class="zoom-btn" onclick="changeZoom(-0.12)" title="ซูมออก">➖<span class="z-label"> ซูมออก</span></button>
+        <span class="zoom-level-tag" id="zoomTag">90%</span>
+        <button type="button" class="zoom-btn" onclick="changeZoom(0.12)" title="ซูมเข้า">➕<span class="z-label"> ซูมเข้า</span></button>
+        <button type="button" class="zoom-btn" onclick="resetView()" title="จัดกลางและรีเซ็ตมุมมอง">🎯<span class="z-label"> จัดกลาง</span></button>
+        <button type="button" class="zoom-btn" id="btnOverview7" onclick="toggleOverview7()" title="กางดูครบ 4 กลุ่ม 7 ขั้นตอนพร้อมกัน">🌿<span class="z-label"> กาง 7 ขั้น</span></button>
+        <button type="button" class="zoom-btn" id="btnExpandMode" onclick="toggleExpandMode()" title="สลับโหมดการกางกิ่ง: กางทีละกิ่ง (หุบกิ่งเก่าอัตโนมัติ) หรือ กางอิสระ (เปิดค้างหลายกิ่งและกดซ้ำเพื่อหุบ)">🎯<span class="z-label"> กางทีละกิ่ง</span></button>
+        <button type="button" class="zoom-btn" id="btnFullscreen" onclick="toggleMapFullscreen()" title="ขยายกระดานเต็มจอ">⛶<span class="z-label"> ขยายจอ</span></button>
+      </div>
     </div>
   </section>
 
-  <!-- Recommended Study Path -->
-  <section class="card-panel">
-    <div class="card-panel-head">
-      <span>🧭 เส้นทางอ่านสอบแนะนำ (อ่านเรียงลำดับนี้จำง่ายและเชื่อมโยงได้ไวที่สุด)</span>
+  <!-- RIGHT: SYNCHRONIZED EXPLANATION & EXAM PANEL -->
+  <aside class="detail-panel" aria-label="รายละเอียดและเก็งข้อสอบ">
+    <div class="detail-header">
+      <div class="detail-meta-row">
+        <span class="detail-seq-badge" id="detailSeq">#01 / 47</span>
+        <span class="detail-breadcrumb" id="detailBreadcrumb">MDMP : ภาพรวม 4 กลุ่มงาน 7 ขั้นตอน</span>
+      </div>
+      <h2 class="detail-title" id="detailTitle">🎖️ MDMP : 4 กลุ่มงาน 7 ขั้นตอน</h2>
     </div>
-    <div class="roadmap-grid">
-      <div class="road-step" style="border-left-color:#2563eb;">
-        <strong>ขั้นที่ 1 : ปูพื้นฐานด้วย 🔵 รส. 101-5</strong>
-        ทำความเข้าใจโครงสร้าง ฝอ. 3 กลุ่ม, หน้าที่ สธ.1–5, อำนาจสมทบ/OPCON, ทก. และโครงสร้างคำสั่งยุทธการ 5 ข้อให้แม่นก่อน
-      </div>
-      <div class="road-step" style="border-left-color:#059669;">
-        <strong>ขั้นที่ 2 : เจาะกลไก MDMP &amp; IPB ใน 🟢 นส. 100-9</strong>
-        เข้าใจลำดับ 4 กลุ่มงาน, กฎ 1/3–2/3, วิธีวาดภาพการรบ 3 แบบ, DST และ IPB 4 ขั้นตอนอย่างละเอียด
-      </div>
-      <div class="road-step" style="border-left-color:#7c3aed;">
-        <strong>ขั้นที่ 3 : อัปเดตหลักนิยมใหม่ใน 🟣 4 กลุ่มงาน 7 ขั้นตอน</strong>
-        จับคู่ 4 กลุ่มงานกับ 7 ขั้นตอน (FM 5-0), จำ ADM (PMESII-PT), WARNORD 3 ฉบับ, การเปลี่ยนผ่าน และ RDSP
-      </div>
-      <div class="road-step" style="border-left-color:#f59e0b;">
-        <strong>ขั้นที่ 4 : ตะลุยบัตรคำศัพท์ครบ 90 ใบ</strong>
-        ใช้โหมด "สุ่มลำดับ" และตัวกรอง "ยังไม่แม่น" ในทั้ง 3 ตำราจนขึ้น 100% บนหน้าหลักนี้ก่อนเข้าห้องสอบ!
-      </div>
+
+    <!-- PREV / NEXT SEQUENCE BUTTONS -->
+    <div class="step-nav-bar">
+      <button type="button" class="step-nav-btn" id="btnPrev" onclick="goStep(-1)">⬅️ ก่อนหน้า</button>
+      <button type="button" class="step-nav-btn primary" id="btnNext" onclick="goStep(1)">ถัดไป (#02) ➡️</button>
     </div>
-  </section>
+
+    <!-- SUMMARY BOX -->
+    <div class="info-box">
+      <h4>📖 สรุปสาระสำคัญ (อ่านจบใน 30 วินาที)</h4>
+      <ul id="detailSummary"></ul>
+    </div>
+
+    <!-- WORKFLOW / INPUT-OUTPUT BOX -->
+    <div class="example-box">
+      <h4>⚙️ หน้างาน ฝอ. (ใครทำ / Input → Output)</h4>
+      <div id="detailWorkflow"></div>
+    </div>
+
+    <!-- EXAM TRAP BOX -->
+    <div class="exam-box">
+      <h4>🔥 เก็งข้อสอบ &amp; จุดที่อาจารย์ชอบออกหลอก</h4>
+      <div id="detailExam"></div>
+    </div>
+
+    <!-- CONTEXTUAL JUMP LINKS -->
+    <div class="detail-actions">
+      <a href="mdmp-flow.html" class="detail-action-link flow" id="detailFlowLink">🧭 ดูสายพานขั้นนี้</a>
+      <a href="ops-hub.html" class="detail-action-link ops">⚔️ เข้า ห้องฝึก ฝอ.</a>
+    </div>
+
+    <!-- AUDIO / TEACHER SCRIPT SECTION (ULTRA-COMPACT 1-ROW BAR) -->
+    <div class="audio-card">
+      <div class="audio-compact-bar">
+        <div class="audio-btns">
+          <button type="button" class="tts-btn" id="btnSpeakOnce" onclick="toggleSpeakCurrentNode()" title="ฟังเสียงอธิบายจุดนี้">▶️ ฟังเสียง</button>
+          <button type="button" class="tts-btn" id="btnAutoSpeak" onclick="toggleAutoSpeak()" title="เปิด/ปิด คลิกปุ๊บพูดปั๊บ">🔇 อัตโนมัติ</button>
+          <button type="button" class="tts-btn" id="btnToggleScript" onclick="toggleScriptPreview()" title="แสดง/ซ่อนบทพูด">📜 บทพูด</button>
+        </div>
+        <button type="button" class="tts-btn tts-btn-gear" id="btnAudioSettings" onclick="toggleAudioSettings()" title="ตั้งค่าเสียงและความเร็ว">⚙️</button>
+      </div>
+      <div class="audio-settings-drawer" id="audioSettingsDrawer">
+        <div class="audio-selectors">
+          <select class="tts-select tts-select-voice" id="voiceSelect" onchange="onVoiceSelectChange()" title="เลือกเสียงผู้บรรยาย">
+            <option value="auto">✨ เสียงอัตโนมัติ (แนะนำ)</option>
+            <option value="cloud">🌐 เสียงออนไลน์ไทย (สปีดตั้งต้น 1.4x)</option>
+          </select>
+          <select class="tts-select tts-select-rate" id="speechRateSelect" onchange="onSpeechRateChange()" title="ปรับความเร็วเสียงพูด">
+            <option value="1.0">⚡ 1.0x</option>
+            <option value="1.12">⚡ 1.12x</option>
+            <option value="1.25">⚡ 1.25x</option>
+            <option value="1.4" selected>⚡ 1.4x</option>
+            <option value="1.5">⚡ 1.5x</option>
+            <option value="1.6">⚡ 1.6x</option>
+          </select>
+        </div>
+        <div class="voice-status ok" id="voiceStatus">🎙️ กำลังเตรียมระบบเสียงภาษาไทย...</div>
+      </div>
+      <div class="script-preview" id="scriptPreview"></div>
+    </div>
+  </aside>
+
 </main>
 
-<footer>
-  <div>🎖️ <strong>คลังสรุปตำราเสนาธิการ &amp; MDMP ครบชุด 3 ตำรา</strong> (นส. 100-9 • รส. 101-5 • ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน) • จัดทำโดย <strong>DEFF THANAWAT</strong></div>
-  <div class="footer-links">
-    <a class="footer-link-pill" href="ns100-9.html">🟢 นส. 100-9 (MDMP)</a>
-    <a class="footer-link-pill" href="rs101-5.html">🔵 รส. 101-5 (ฝ่ายอำนวยการ)</a>
-    <a class="footer-link-pill" href="mdmp-7steps.html">🟣 ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน</a>
+<!-- DOCTRINAL OVERVIEW BOX (ภาพรวมหลักนิยม — กางเปิดไว้เป็นค่าเริ่มต้นใต้กรอบมายแมพ) -->
+<section class="overview-section" aria-label="ภาพรวมหลักนิยม MDMP">
+  <div class="overview-card" id="doctrinalOverview">
+    <div class="overview-head">
+      <div class="overview-title-group">
+        <span class="overview-badge">ภาพรวมหลักนิยม</span>
+        <h2 class="overview-title">การเปลี่ยนผ่าน MDMP : 4 กลุ่มงาน (32 ขั้นย่อย) ➜ 7 ขั้นตอน (48 ขั้นย่อย) เชื่อม ADM &amp; RDSP</h2>
+      </div>
+      <button type="button" class="btn-toggle-overview" id="btnToggleOverview" onclick="toggleOverview()">🔼 ย่อกรอบภาพรวม</button>
+    </div>
+
+    <div class="overview-body">
+      <div class="overview-grid">
+        <div class="ov-metric">
+          <div class="ov-metric-k">Pre-MDMP • แนวความคิด</div>
+          <div class="ov-metric-v">ADM (3 ขั้นตอน)</div>
+          <div class="ov-metric-sub">วางกรอบสภาพแวดล้อม • กำหนดกรอบปัญหา • พัฒนาแนวทางปฏิบัติการ ก่อนเข้าสู่การวางแผนละเอียด</div>
+        </div>
+        <div class="ov-metric">
+          <div class="ov-metric-k">MDMP • สายพานวางแผน</div>
+          <div class="ov-metric-v">4 กลุ่มงาน • 7 ขั้นตอน (48 ย่อย)</div>
+          <div class="ov-metric-sub">กลุ่ม 1 (ขั้น 1–2) • กลุ่ม 2 (ขั้น 3) • กลุ่ม 3 (ขั้น 4–5) • กลุ่ม 4 (ขั้น 6–7) + WARNORD 1–2–3</div>
+        </div>
+        <div class="ov-metric">
+          <div class="ov-metric-k">Post-MDMP • ระหว่างรบ</div>
+          <div class="ov-metric-v">RDSP (5 ขั้นตอน)</div>
+          <div class="ov-metric-sub">กระบวนการตกลงใจอย่างรวดเร็วขณะปฏิบัติการ เมื่อสถานการณ์เปลี่ยนจากแผน เชื่อม DST/DP</div>
+        </div>
+        <div class="ov-metric">
+          <div class="ov-metric-k">เส้นเลือดใหญ่ &amp; กฎเหล็กเวลา</div>
+          <div class="ov-metric-v">IPB ต่อเนื่อง + กฎ 1/3 – 2/3</div>
+          <div class="ov-metric-sub">แบ่งเวลา บก. ≤ 1/3 (5%–20%–25%–30%–20%) • หน่วยรอง ≥ 2/3 • วางแผนคู่ขนานตลอดสายพาน</div>
+        </div>
+      </div>
+
+      <div class="case-banner-intro">
+        <div class="case-banner-text">
+          <strong>📌 สถานการณ์ต่อเนื่องตลอดสายพาน — เคส พล.ร.21 (แผนยุทธการที่ 1 – ทภ.1 “แผนพิทักษ์บูรพา”):</strong>
+          ตั้งรับในพื้นที่ จ.สระแก้ว (อ.อรัญประเทศ – อ.วัฒนานคร) ต้านทานการรุกรานของ <strong>ประเทศแดง (กทส.3 / ทส.31 ระลอกแรก และ ทส.33 ระลอกสอง)</strong>
+          พร้อมรบหน่วงเวลา 6 ชม. เข้าสู่แนวขั้นน้ำเงินเพื่อดึงเข้าพื้นที่สังหาร <strong>ทม.ช้าง</strong> — สามารถกดเปิดหน้าสายพาน Step 1–7 เพื่อไล่ดูผลผลิตจริงที่ไหลต่อกันได้ครบทุกขั้น
+        </div>
+      </div>
+
+      <!-- 3 Intro Slide Image Slots -->
+      <div class="gallery-head">
+        <span>🖼️ ภาพสไลด์ประกอบภาพรวมหลักนิยม (โฟลเดอร์ <code>images/w1/</code>)</span>
+        <span class="gallery-hint">แตะ/คลิกภาพเพื่อซูมเต็มจอ (Lightbox)</span>
+      </div>
+      <div class="gallery-grid" id="introGallery"></div>
+    </div>
   </div>
+</section>
+
+<!-- LOWER LAUNCHPAD: PRIMARY SHORTCUTS & REFERENCE LIBRARY -->
+<section class="lower-section" aria-label="ทางลัดเข้าสู่สายพานและห้องฝึก">
+  <div class="section-head">
+    <h2>🚀 ก้าวต่อไปจากมายแมพ</h2>
+    <span>เข้าใจภาพรวมแล้ว กดไปดูสายพานงานละเอียดหรือลงสนามฝึกปฏิบัติจริงได้ทันที</span>
+  </div>
+
+  <div class="primary-grid">
+    <a href="mdmp-flow.html" class="launch-card">
+      <div class="launch-left">
+        <div class="launch-icon">🧭</div>
+        <div>
+          <h3>หน้า 2 : สายพาน MDMP Step 1–7</h3>
+          <p>เจาะลึกทีละขั้นตอนว่า ฝอ. แต่ละฝ่ายทำอะไร Input → Output อะไรบ้าง พร้อมเคสตัวอย่าง <strong>พล.ร.21 (แผนพิทักษ์บูรพา)</strong> และภาพสไลด์จริง</p>
+        </div>
+      </div>
+      <span class="launch-cta">เปิดสายพาน ➜</span>
+    </a>
+
+    <a href="ops-hub.html" class="launch-card ops-card">
+      <div class="launch-left">
+        <div class="launch-icon">⚔️</div>
+        <div>
+          <h3>ห้องฝึก ฝอ. (ศูนย์ปฏิบัติการฝึก บก.)</h3>
+          <p>แบ่งห้องทำงาน ผบ./เสธ., ADM, ฝอ.1–5 และ ฝอ.พิเศษ เชื่อมข้อมูลและไฟล์กันทีละ Step พร้อมเช็คลิสต์และ Export คำสั่งยุทธการ (OPORD)</p>
+        </div>
+      </div>
+      <span class="launch-cta">เข้า ห้องฝึก ฝอ. ➜</span>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2>📚 คลังตำราทบทวนเจาะลึก &amp; สมุดคำศัพท์กลาง</h2>
+    <span>สงสัยหลักนิยมเรื่องใด กดเปิดทบทวนรายเล่มหรือเปิดมายแมพเจาะลึกได้ทันที</span>
+  </div>
+
+  <div class="ref-grid">
+    <a href="ns100-9.html" class="ref-card c-green">
+      <div>
+        <span class="ref-tag">🟢 นส. 100-9</span>
+        <h3>การประมาณสถานการณ์ของกองบัญชาการ</h3>
+        <p>ครบ 6 บท ตารางเปรียบเทียบ บัตรคำศัพท์ และโพยทบทวนสอบ</p>
+      </div>
+      <span class="ref-go">เปิดอ่าน นส. 100-9 ➜</span>
+    </a>
+
+    <a href="rs101-5.html" class="ref-card c-blue">
+      <div>
+        <span class="ref-tag">🔵 รส. 101-5</span>
+        <h3>การจัดและการดำเนินงานของฝ่ายอำนวยการ</h3>
+        <p>ครบ 8 บท + ผนวก ก–ฉ โครงสร้าง บก. หน้าที่ ฝอ. แผน/คำสั่ง และ ศปย.</p>
+      </div>
+      <span class="ref-go">เปิดอ่าน รส. 101-5 ➜</span>
+    </a>
+
+    <a href="mdmp-7steps.html" class="ref-card c-purple">
+      <div>
+        <span class="ref-tag">🟣 ร่าง รส. 7 ขั้นตอน</span>
+        <h3>กระบวนการแสวงข้อตกลงใจ 4 กลุ่มงาน 7 ขั้นตอน</h3>
+        <p>รายละเอียดครบทุกกิจย่อยทั้ง 7 ขั้นตอน พร้อมตัวอย่างประกอบ</p>
+      </div>
+      <span class="ref-go">เปิดอ่านเล่มม่วง ➜</span>
+    </a>
+
+    <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener" class="ref-card c-amber">
+      <div>
+        <span class="ref-tag">🗺️ IPB 27 จุด</span>
+        <h3>บทที่ 6 : การเตรียมสนามรบด้านการข่าว (IPB)</h3>
+        <p>Mind Map เจาะลึก 4 ขั้นตอน 27 จุด (OCOKA, MCOO, HVT/HPT, NAI/TAI)</p>
+      </div>
+      <span class="ref-go">เปิดเว็บมายแมพ IPB ↗</span>
+    </a>
+
+    <a href="glossary.html" class="ref-card c-teal">
+      <div>
+        <span class="ref-tag">📖 4 หมวดครบชุด</span>
+        <h3>สมุดคำศัพท์ &amp; เครื่องหมายทางทหาร</h3>
+        <p>คำย่อหลักนิยม กิจยุทธวิธี (ผนวก ง) เครื่องหมายทางทหาร และแฟลชการ์ด</p>
+      </div>
+      <span class="ref-go">เปิดสมุดคำศัพท์ ➜</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  🎖️ <strong>Staff OS — มายแมพ MDMP 4 กลุ่มงาน 7 ขั้นตอน</strong> • เชื่อมต่อสายพาน Step 1–7, คลังตำรา 3 เล่ม, IPB และ <strong>ห้องฝึก ฝอ.</strong> • จัดทำโดย <span class="footer-credit">DEFF THANAWAT</span>
 </footer>
 
-<script>
-function safeGetJSON(key, fallback) {
-  try {
-    const raw = window.localStorage ? window.localStorage.getItem(key) : null;
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) {
-    return fallback;
-  }
-}
-function countTrue(obj) {
-  if (!obj || typeof obj !== "object") return 0;
-  return Object.keys(obj).filter(k => !!obj[k]).length;
-}
+<!-- QUICK JUMP MODAL (ALL 47 NODES) -->
+<div class="modal-backdrop" id="indexModal" onclick="if(event.target===this) closeIndexModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🗺️ สารบัญลำดับการเรียนรู้ MDMP : 4 กลุ่มงาน 7 ขั้นตอน (ครบทั้ง 47 จุด)</h3>
+      <button type="button" class="modal-close" onclick="closeIndexModal()">✕</button>
+    </div>
+    <div class="modal-body" id="indexGrid"></div>
+  </div>
+</div>
 
-const BOOKS = [
-  { prefix: "ns", chkKey: "ns100_9_checklist_v1", chkTotal: 35, fcKey: "ns100_9_fc_30_v1", fcTotal: 30 },
-  { prefix: "rs", chkKey: "rs101_5_checklist_v1", chkTotal: 28, fcKey: "rs101_5_fc_30_v1", fcTotal: 30 },
-  { prefix: "m7", chkKey: "mdmp7_checklist_v1",   chkTotal: 32, fcKey: "mdmp7_fc_30_v1",   fcTotal: 30 }
+<!-- IMAGE LIGHTBOX MODAL (INTRO SLIDES) -->
+<div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="ภาพขยายสไลด์">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button type="button" class="lightbox-close-btn" onclick="closeLightbox()">✕ ปิดภาพขยาย (ESC)</button>
+  </div>
+</div>
+
+<script>
+// ================= 47-NODE BILATERAL DATA (MDMP 4 กลุ่มงาน 7 ขั้นตอน) =================
+const MDMP_NODES = [
+  {
+    "id": 1,
+    "code": "#01",
+    "parent": null,
+    "level": 0,
+    "side": "center",
+    "stepNum": 0,
+    "stepColor": "#132a22",
+    "icon": "🎖️",
+    "shortTitle": "MDMP : 4 กลุ่มงาน 7 ขั้นตอน",
+    "subLabel": "◀ ซ้าย: กลุ่ม 1–2 (วิเคราะห์ & พัฒนา) • ขวา: กลุ่ม 3–4 (วาดภาพ & ตกลงใจ) ▶",
+    "breadcrumb": [
+      "MDMP : ภาพรวม 4 กลุ่มงาน 7 ขั้นตอน"
+    ],
+    "summary": [
+      "<strong>ความหมาย:</strong> กระบวนการแสวงข้อตกลงใจทางทหาร (MDMP) เป็นเครื่องมือวางแผนแบบวนซ้ำและต่อเนื่อง ช่วยให้ <strong>ผบ.หน่วย และ ฝอ.</strong> เข้าใจสถานการณ์ ภารกิจ พัฒนาและเปรียบเทียบหนทางปฏิบัติ จนได้แผน/คำสั่งที่สมบูรณ์",
+      "<strong>โครงสร้างหลัก:</strong> แบ่งออกเป็น <strong>4 กลุ่มงาน 7 ขั้นตอน</strong> (คลิกกิ่งฝั่งซ้ายดูกลุ่มงาน 1–2 และกิ่งฝั่งขวาดูกลุ่มงาน 3–4)",
+      "<strong>จุดออกคำสั่งเตือน (WARNORD):</strong> ออกควบคู่ระหว่างกระบวนการอย่างน้อย 3 ครั้ง คือ ท้ายขั้นที่ 1, ท้ายขั้นที่ 2 และท้ายขั้นที่ 6"
+    ],
+    "workflow": "<strong>เจ้าภาพหลัก:</strong> ผบ.หน่วย (กำกับ/ตกลงใจ) + เสธ. (อำนวยการประสาน) + ฝอ. ทุกสายงานร่วมกันผลิตข้อมูลแบบขนาน และเชื่อมส่งผลผลิตเข้าสู่ <strong>ห้องฝึก ฝอ.</strong> ได้ทีละขั้น",
+    "examTip": "จำคู่โครงสร้างให้แม่น: <strong>กลุ่ม 1</strong> (ขั้น 1–2) → <strong>กลุ่ม 2</strong> (ขั้น 3) → <strong>กลุ่ม 3</strong> (ขั้น 4) → <strong>กลุ่ม 4</strong> (ขั้น 5–7) และเมื่อเข้าสู่การปฏิบัติจริงในห้วงเวลาจำกัด จะเปลี่ยนผ่านสู่ <strong>RDSP</strong> (กระบวนการตกลงใจและประสานสอดคล้องแบบเร่งด่วน)",
+    "speech": "สวัสดีครับ ยินดีต้อนรับสู่มายแมพกระบวนการแสวงข้อตกลงใจทางทหาร หรือ เอ็มดีเอ็มพี แบบสี่กลุ่มงาน เจ็ดขั้นตอน ฝั่งซ้ายคือกลุ่มงานที่หนึ่งและสอง เริ่มจากรับมอบภารกิจ วิเคราะห์ภารกิจ และพัฒนาหนทางปฏิบัติ ส่วนฝั่งขวาคือกลุ่มงานที่สามและสี่ คือการวาดภาพการรบ เปรียบเทียบ ตกลงใจ และจัดทำแผนหรือคำสั่งครับ"
+  },
+  {
+    "id": 2,
+    "code": "#02",
+    "parent": 1,
+    "level": 1,
+    "side": "left",
+    "stepNum": 1,
+    "stepColor": "#2563eb",
+    "icon": "📘",
+    "shortTitle": "กลุ่มงานที่ 1 : การวิเคราะห์ภารกิจ",
+    "subLabel": "ขั้นที่ 1 รับมอบภารกิจ • ขั้นที่ 2 วิเคราะห์ภารกิจ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1 : การวิเคราะห์ภารกิจ"
+    ],
+    "summary": [
+      "<strong>หัวใจของกลุ่มงานที่ 1:</strong> ทำความเข้าใจ <em>สถานการณ์ ภารกิจ และปัญหาที่แท้จริง</em> ให้ชัดเจนก่อนคิดวิธีรบ (หากวิเคราะห์ภารกิจผิด แผนทั้งหมดจะผิดตาม)",
+      "<strong>ประกอบด้วย 2 ขั้นตอน:</strong> ขั้นที่ 1 การรับมอบภารกิจ (6 กิจย่อย) และขั้นที่ 2 การวิเคราะห์ภารกิจ (17 กิจย่อย)",
+      "<strong>ผลผลิตส่งต่อ:</strong> ภารกิจแถลงใหม่ 5W, เจตนารมณ์ ผบ., แนวทางวางแผน ผบ., เกณฑ์ประเมิน หป. และคำสั่งเตือนฉบับที่ 1–2"
+    ],
+    "workflow": "<strong>Input:</strong> คำสั่ง/แผนหน่วยเหนือ (OPORD/OPLAN/WARNORD) → <strong>Process:</strong> ทุก ฝอ. แกะคำสั่งและทำ IPB ขั้นต้น → <strong>Output:</strong> กรอบภารกิจและแนวทาง ผบ. ส่งเข้ากลุ่มงานที่ 2",
+    "examTip": "กลุ่มงานที่ 1 กินสัดส่วนงานและเวลาวางแผนมากที่สุด (โดยเฉพาะขั้นที่ 2 ที่มีถึง 17 กิจย่อย) เพราะเป็นรากฐานของทุกขั้นถัดไป",
+    "speech": "กลุ่มงานที่หนึ่ง การวิเคราะห์ภารกิจ ประกอบด้วยสองขั้นตอนคือ ขั้นที่หนึ่งการรับมอบภารกิจ และขั้นที่สองการวิเคราะห์ภารกิจ หัวใจสำคัญคือต้องเข้าใจปัญหาและภารกิจให้ทะลุปรุโปร่งก่อนเริ่มออกแบบหนทางปฏิบัติครับ"
+  },
+  {
+    "id": 3,
+    "code": "#03",
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "stepNum": 1,
+    "stepColor": "#2563eb",
+    "icon": "📥",
+    "shortTitle": "ขั้นที่ 1 : การรับมอบภารกิจ",
+    "subLabel": "6 กิจย่อย • กฎเวลา 1/3–2/3 • WARNORD 1",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 1 : รับมอบภารกิจ"
+    ],
+    "summary": [
+      "<strong>จุดเริ่มต้นของ MDMP:</strong> เกิดขึ้นทันทีเมื่อได้รับคำสั่งใหม่จากหน่วยเหนือ หรือเมื่อ ผบ.หน่วย คาดการณ์ภารกิจใหม่จากสถานการณ์ที่เปลี่ยนไป",
+      "<strong>เป้าหมายหลัก:</strong> แจ้งเตือน บก. และหน่วยรองให้เร็วที่สุด บริหารเวลาวางแผนตาม <strong>กฎ 1/3 – 2/3</strong> และรับแนวทางเริ่มต้นของ ผบ.หน่วย",
+      "<strong>ผลผลิตบังคับ:</strong> แนวทางเริ่มต้นของ ผบ., กำหนดเวลาปฏิบัติการ และ <strong>คำสั่งเตือนฉบับที่ 1 (WARNORD 1)</strong>"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> เสธ. แจ้งเตือน ฝอ. ทุกสายงาน, ฝอ.3 คำนวณเวลาและร่าง WARNORD 1, ฝอ.2 รวบรวมข่าวสารขั้นต้น → <strong>ส่งต่อ:</strong> ให้หน่วยรองเตรียมตัวและเข้าขั้นที่ 2",
+    "examTip": "ห้ามลืม! <strong>คำสั่งเตือนฉบับที่ 1 (WARNORD 1)</strong> ออกในขั้นที่ 1 ทันทีหลัง ผบ. ให้แนวทางเริ่มต้น เพื่อซื้อเวลาให้หน่วยรองได้เริ่มเตรียมการไปพร้อมกับ บก.",
+    "speech": "ขั้นตอนที่หนึ่ง การรับมอบภารกิจ มีหกกิจย่อยสำคัญ จุดเน้นคือการแจ้งเตือนฝ่ายอำนวยการ การแบ่งเวลาตามกฎหนึ่งส่วนสาม สองส่วนสาม รับแนวทางเริ่มต้นของผู้บังคับหน่วย และรีบออกคำสั่งเตือนฉบับที่หนึ่งให้หน่วยรองครับ"
+  },
+  {
+    "id": 4,
+    "code": "#04",
+    "parent": 3,
+    "level": 3,
+    "side": "left",
+    "stepNum": 1,
+    "stepColor": "#2563eb",
+    "icon": "🔔",
+    "shortTitle": "แจ้งเตือน ฝอ. & เตรียมเครื่องมือวางแผน",
+    "subLabel": "รวบรวมคำสั่งหน่วยเหนือ • แผนที่ • รปจ. • สถานภาพหน่วย",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 1",
+      "แจ้งเตือน & เตรียมเครื่องมือ"
+    ],
+    "summary": [
+      "<strong>แจ้งเตือน บก. (Alert Staff):</strong> ฝ่ายยุทธการหรือเวร ศปย. แจ้ง ฝอ. ทุกสายงานและหน่วยเกี่ยวข้องทันทีตาม รปจ. หน่วย",
+      "<strong>เตรียมเครื่องมือ (Gather Tools):</strong> รวบรวมคำสั่ง/แผ่นบริวารหน่วยเหนือ, แผนที่ภูมิประเทศ, ข้อมูล IPB ล่าสุด, ประมาณการต่อเนื่อง (Running Estimates) ของแต่ละ ฝอ. และ รปจ. ทางยุทธวิธี"
+    ],
+    "workflow": "<strong>ทุก ฝอ.:</strong> อัปเดตประมาณการต่อเนื่องของสายงานตน (ฝอ.1 กำลังพล, ฝอ.2 ข้าศึก/ภูมิประเทศ, ฝอ.3 สถานภาพหน่วยรบ, ฝอ.4 สป./การส่งกลับ, ฝอ.5 พลเรือน)",
+    "examTip": "ประมาณการต่อเนื่อง (Running Estimates) ไม่ได้เพิ่งมาเริ่มทำตอนรับคำสั่ง แต่ทุก ฝอ. ต้องดูแลและอัปเดตให้พร้อมใช้งานตลอดเวลา!",
+    "speech": "กิจแรกของขั้นที่หนึ่งคือแจ้งเตือนฝ่ายอำนวยการทุกสายงานทันที พร้อมเตรียมเครื่องมือวางแผน ทั้งคำสั่งหน่วยเหนือ แผนที่ และประมาณการต่อเนื่องของแต่ละฝ่ายให้พร้อมครับ"
+  },
+  {
+    "id": 5,
+    "code": "#05",
+    "parent": 3,
+    "level": 3,
+    "side": "left",
+    "stepNum": 1,
+    "stepColor": "#2563eb",
+    "icon": "⏳",
+    "shortTitle": "ประเมินขั้นต้น & กฎเวลา 1/3 – 2/3",
+    "subLabel": "จัดสรรเวลาวางแผน • วางแผนย้อนกลับ (Backward Planning)",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 1",
+      "ประเมินขั้นต้น & กฎ 1/3–2/3"
+    ],
+    "summary": [
+      "<strong>กฎเวลา 1/3 – 2/3:</strong> บก. ใช้เวลาวางแผนและออกคำสั่งไม่เกิน <strong>1/3</strong> ของเวลาที่มีทั้งหมด และเหลือเวลาอย่างน้อย <strong>2/3</strong> ให้หน่วยรองวางแผน เตรียมกำลัง และซักซ้อม",
+      "<strong>การวางแผนย้อนกลับ (Backward Planning):</strong> ไล่ย้อนจากเวลา น. (H-Hour) หรือเวลาออกตี กลับมาจนถึงเวลาปัจจุบันเพื่อกำหนดตารางเวลา MDMP ทุกขั้น",
+      "<strong>ประเมินการใช้เทคนิคลดเวลา:</strong> หากเวลาจำกัดมาก เสธ./ฝอ.3 เสนอ ผบ. ใช้เทคนิคลดเวลา (เช่น ลดจำนวน หป. หรือให้ ผบ. ร่วมวางแผนใกล้ชิด)"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 คำนวณตารางเวลา MDMP (Time Allocation) และเสนอ เสธ. อนุมัติแจกจ่ายให้ทุก ฝอ. ถือปฏิบัติตรงกัน",
+    "examTip": "ออกสอบคำนวณแทบทุกปี! เช่น มีเวลาทั้งหมด 18 ชม. → บก. ใช้ได้ไม่เกิน <strong>6 ชม. (1/3)</strong> และต้องเหลือให้หน่วยรองอย่างน้อย <strong>12 ชม. (2/3)</strong>",
+    "speech": "การประเมินขั้นต้นต้องใช้กฎเวลาหนึ่งส่วนสาม สองส่วนสามเสมอครับ คือฝ่ายอำนวยการใช้เวลาวางแผนไม่เกินหนึ่งในสามของเวลาที่มี และต้องเหลืออย่างน้อยสองในสามให้หน่วยรองเตรียมตัวและซักซ้อมครับ"
+  },
+  {
+    "id": 6,
+    "code": "#06",
+    "parent": 3,
+    "level": 3,
+    "side": "left",
+    "stepNum": 1,
+    "stepColor": "#2563eb",
+    "icon": "📣",
+    "shortTitle": "แถลงขั้นต้น & ออก WARNORD 1",
+    "subLabel": "What / So What / Recommendation → แนวทางเริ่มต้น ผบ.",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 1",
+      "แถลงขั้นต้น & WARNORD 1"
+    ],
+    "summary": [
+      "<strong>แนวทางเริ่มต้น ผบ. (Initial Guidance):</strong> ระบุเวลาวางแผน, การประสานงาน, การเคลื่อนย้ายขั้นต้น, ข้อกำหนด ลว. และความเร่งด่วนในการออก WARNORD",
+      "<strong>คำสั่งเตือนฉบับที่ 1 (WARNORD 1):</strong> แจ้งข้อมูลขั้นต่ำที่หน่วยรองต้องรู้ทันที ได้แก่ <em>ประเภทการปฏิบัติ, พื้นที่ปฏิบัติการทั่วไป, ห้วงเวลาเริ่มต้น, การเคลื่อนย้าย/ลาดตระเวนเบื้องต้น</em>"
+    ],
+    "workflow": "<strong>Input:</strong> แนวทางเริ่มต้น ผบ. → <strong>Process:</strong> ฝอ.3 ร่างและส่ง WARNORD 1 → <strong>Output:</strong> หน่วยรองเริ่มเตรียมกำลังและ ลว. ทันที (Parallel Planning)",
+    "examTip": "WARNORD 1 ยัง <strong>ไม่มี</strong> ภารกิจแถลงใหม่สมบูรณ์ (ภารกิจแถลงใหม่จะอยู่ใน WARNORD 2 ท้ายขั้นที่ 2)",
+    "speech": "ปิดท้ายขั้นที่หนึ่งด้วยการรับแนวทางเริ่มต้นของผู้บังคับหน่วย และรีบออกคำสั่งเตือนฉบับที่หนึ่ง เพื่อให้หน่วยรองทราบประเภทการปฏิบัติและห้วงเวลาเริ่มต้น สามารถเตรียมกำลังขนานกันไปได้เลยครับ"
+  },
+  {
+    "id": 7,
+    "code": "#07",
+    "parent": 2,
+    "level": 2,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "🔍",
+    "shortTitle": "ขั้นที่ 2 : การวิเคราะห์ภารกิจ",
+    "subLabel": "17 กิจย่อย • IPB • คัดกรองกิจ • 5W • WARNORD 2",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2 : วิเคราะห์ภารกิจ"
+    ],
+    "summary": [
+      "<strong>ความสำคัญสูงสุด:</strong> เป็นขั้นตอนที่ละเอียดและสำคัญที่สุดใน MDMP (17 กิจย่อย) เพื่อตอบให้ได้ว่า <em>\"หน่วยเราต้องทำอะไร เพื่ออะไร และมีข้อจำกัดอะไรบ้าง\"</em>",
+      "<strong>ผลผลิตหลักของขั้นที่ 2:</strong> ข้อความปัญหา (Problem Statement), ภารกิจแถลงใหม่ (5W), เจตนารมณ์ ผบ., แนวทางวางแผน ผบ., CCIR/EEFI, เกณฑ์ประเมิน หป. และ <strong>WARNORD 2</strong>"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ทุก ฝอ. วิเคราะห์พร้อมกัน (ฝอ.2 ทำ IPB ขั้นต้น, ฝอ.3 คัดกรองกิจ/ร่าง 5W, ฝอ.1/4/5 ประเมินกำลัง/ข้อจำกัด) → บรรยายสรุปวิเคราะห์ภารกิจต่อ ผบ.",
+    "examTip": "คลิกแตกกิ่งย่อย 7 กิ่งด้านซ้ายของขั้นที่ 2 เพื่อเจาะลึกทุกจุดออกสอบสำคัญ โดยเฉพาะ IPB ขั้นต้น, การคัดกรองกิจ, CCIR/EEFI และภารกิจแถลงใหม่ 5W!",
+    "speech": "ขั้นตอนที่สอง การวิเคราะห์ภารกิจ เป็นขั้นตอนที่สำคัญและมีรายละเอียดมากที่สุดถึงสิบเจ็ดกิจย่อย เพื่อให้ได้ข้อความปัญหา ภารกิจแถลงใหม่ห้าดับเบิลยู เจตนารมณ์ผู้บังคับหน่วย และออกคำสั่งเตือนฉบับที่สองครับ"
+  },
+  {
+    "id": 8,
+    "code": "#08",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "🏛️",
+    "shortTitle": "วิเคราะห์คำสั่งหน่วยเหนือ (ทางดิ่ง & ทางระดับ)",
+    "subLabel": "เข้าใจเจตนารมณ์ ขึ้น 2 ระดับ • ลง 2 ระดับ • หน่วยข้างเคียง",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "วิเคราะห์คำสั่งหน่วยเหนือ"
+    ],
+    "summary": [
+      "<strong>การวิเคราะห์ทางดิ่ง:</strong> ศึกษาภารกิจและเจตนารมณ์ของหน่วยเหนือ <strong>สูงขึ้นไป 2 ระดับ</strong> เพื่อให้การปฏิบัติของเราสอดคล้องกับเป้าหมายภาพใหญ่",
+      "<strong>การวิเคราะห์ทางระดับ:</strong> ศึกษาภารกิจของ <strong>หน่วยข้างเคียง</strong> (ซ้าย–ขวา–หน้า–หลัง) และหน่วยสนับสนุน เพื่อป้องกันช่องว่างและประสานการยิง/แนวเขต"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 และทุก ฝอ. แกะข้อ 1–5 และผนวกของ OPORD หน่วยเหนือ ตรวจหาจุดคลุมเครือเพื่อสอบถามหน่วยเหนือทันที",
+    "examTip": "จุดจำเทียบข้อสอบ: วิเคราะห์คำสั่งฝ่ายเราดู <strong>ขึ้น 2 ระดับ</strong> แต่การวิเคราะห์ภัยคุกคามใน IPB ดูข้าศึก <strong>ขึ้น 1 ระดับ ถึง ลง 2 ระดับ</strong>!",
+    "speech": "กิจแรกของขั้นที่สองคือวิเคราะห์คำสั่งหน่วยเหนือ โดยต้องเข้าใจภารกิจและเจตนารมณ์ของหน่วยเหนือสูงขึ้นไปสองระดับ รวมถึงภารกิจของหน่วยข้างเคียง เพื่อให้การรบสอดคล้องกันทั้งแนวรบครับ"
+  },
+  {
+    "id": 9,
+    "code": "#09",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "🗺️",
+    "shortTitle": "ปฏิบัติการข่าวกรองสนามรบขั้นต้น (IPB)",
+    "subLabel": "OCOKA → MCOO • CG & DP • หป. ข้าศึกขั้นต้น (คลิกแตกต่อ)",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "IPB ขั้นต้น"
+    ],
+    "summary": [
+      "<strong>บทบาท IPB ในขั้นที่ 2:</strong> ฝอ.2 นำ ฝอ. อื่นร่วมวิเคราะห์สภาพแวดล้อมสนามรบและภัยคุกคาม เพื่อสร้างภาพสนามรบจริงก่อนพัฒนา หป.",
+      "<strong>ผลผลิตสำคัญ:</strong> แผ่นบริวารเครื่องกีดขวางผสมดัดแปลง (<strong>MCOO</strong>), ตารางผลกระทบอากาศ, จุดศูนย์ดุลย์ (CG), หป. ข้าศึก (<strong>MLCOA / MDCOA</strong>) และ HVT ขั้นต้น"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.2 เป็นหลัก ร่วมกับ ฝอ.3/ช่าง/ป. → <strong>Output:</strong> MCOO, SITEMP, Event Template ขั้นต้น (ศึกษาเจาะลึก 27 จุดได้จากปุ่มลิงก์เว็บ IPB ด้านล่าง)",
+    "examTip": "คลิกแตกกิ่งระดับ 4 เพื่อดู OCOKA→MCOO และสูตรจำจุดศูนย์ดุลย์ (CG: CC–CR–CV) & จุดแตกหัก (DP) ที่ออกสอบบ่อย!",
+    "speech": "ต่อมาคือการทำไอพีบีขั้นต้นโดย สธ.2 เป็นเจ้าภาพหลัก เพื่อสร้างแผ่นบริวาร เอ็มซีโอโอ วิเคราะห์จุดศูนย์ดุลย์ และคาดการณ์หนทางปฏิบัติของข้าศึกทั้งแบบที่เป็นไปได้มากที่สุดและอันตรายมากที่สุดครับ"
+  },
+  {
+    "id": 10,
+    "code": "#10",
+    "parent": 9,
+    "level": 4,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "⛰️",
+    "shortTitle": "OCOKA → MCOO & สภาพลมฟ้าอากาศ",
+    "subLabel": "GO / SLOW-GO / NO-GO • Key vs Decisive Terrain • AA",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "IPB ขั้นต้น",
+      "OCOKA → MCOO"
+    ],
+    "summary": [
+      "<strong>OCOKA 5 ประการ:</strong> O การตรวจการณ์/พื้นการยิง • C การกำบัง/ซ่อนพราง • O เครื่องกีดขวาง (GO / SLOW-GO / NO-GO) • K/D ภูมิประเทศสำคัญ/สำคัญยิ่ง • A แนวทางเคลื่อนที่",
+      "<strong>MCOO & อากาศ:</strong> รวมผลวิเคราะห์ภูมิประเทศและผลกระทบสภาพลมฟ้าอากาศ 5 องค์ประกอบ (+ แสงสว่าง BMNT/EENT) ลงในแผ่นบริวารเดียว"
+    ],
+    "workflow": "<strong>ฝอ.2 + ช่าง:</strong> จัดทำ MCOO และ Weather Effects Matrix เพื่อส่งให้ ฝอ.3 ใช้วางแผนแนวทางเคลื่อนที่และที่หมายในขั้นที่ 3",
+    "examTip": "จำแม่นๆ: <strong>Key Terrain (K)</strong> ยึดแล้วได้เปรียบอย่างมาก แต่ <strong>Decisive Terrain (D)</strong> ยึดไม่ได้ภารกิจล้มเหลว! และตัวแม่น้ำเป็น O (เครื่องกีดขวาง) ไม่ใช่ K!",
+    "speech": "เจาะลึก โอโคค่า สู่ เอ็มซีโอโอ ครับ ประกอบด้วยการตรวจการณ์ การกำบัง เครื่องกีดขวาง ภูมิประเทศสำคัญ และแนวทางเคลื่อนที่ ผสานกับสภาพลมฟ้าอากาศและแสงสว่าง เพื่อชี้จุดได้เปรียบในสนามรบครับ"
+  },
+  {
+    "id": 11,
+    "code": "#11",
+    "parent": 9,
+    "level": 4,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "🎯",
+    "shortTitle": "จุดศูนย์ดุลย์ (CG: CC–CR–CV) & จุดแตกหัก (DP)",
+    "subLabel": "แหล่งพลังหลัก • ขีดความสามารถ/ความต้องการ/จุดเปราะบางสำคัญ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "IPB ขั้นต้น",
+      "CG & DP"
+    ],
+    "summary": [
+      "<strong>จุดศูนย์ดุลย์ (Center of Gravity - CG):</strong> แหล่งพลังอำนาจหลักที่ทำให้ฝ่ายเราหรือข้าศึกมีเสรีภาพในการปฏิบัติและบรรลุวัตถุประสงค์",
+      "<strong>องค์ประกอบ 3 ส่วน:</strong> <strong>CC</strong> (ขีดความสามารถสำคัญ) → <strong>CR</strong> (ความต้องการสำคัญ) → <strong>CV</strong> (จุดเปราะบางสำคัญ ที่เราเข้าโจมตี/ป้องกันได้)",
+      "<strong>จุดแตกหัก (Decisive Point - DP):</strong> สถานที่ เหตุการณ์ หรือระบบที่เมื่อควบคุมได้จะสร้างความได้เปรียบชี้ขาดต่อ CG"
+    ],
+    "workflow": "<strong>ฝอ.2 + ฝอ.3:</strong> วิเคราะห์ทั้ง <strong>CG ข้าศึก</strong> (เพื่อหา CV เข้าทำลาย) และ <strong>CG ฝ่ายเรา</strong> (เพื่อหา CV ป้องกันไม่ให้ข้าศึกโจมตี)",
+    "examTip": "สูตรไล่สายโจมตี CG: อย่าพุ่งชน CG ตรงๆ ให้หา <strong>CV (จุดเปราะบางสำคัญ)</strong> แล้วเข้าตีที่ <strong>DP (จุดแตกหัก)</strong> เพื่อทำให้ CG ข้าศึกพังทลาย!",
+    "speech": "การวิเคราะห์จุดศูนย์ดุลย์ หรือ ซีจี ต้องแยกสามส่วนคือ ขีดความสามารถสำคัญ ความต้องการสำคัญ และจุดเปราะบางสำคัญ จากนั้นกำหนดจุดแตกหักเพื่อเข้าโจมตีจุดเปราะบางของข้าศึกและป้องกันจุดเปราะบางของฝ่ายเราครับ"
+  },
+  {
+    "id": 12,
+    "code": "#12",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "📋",
+    "shortTitle": "คัดกรองกิจ (เฉพาะ / แฝง / สำคัญยิ่ง)",
+    "subLabel": "Specified • Implied • Essential Tasks (คลิกแตกต่อ)",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "คัดกรองกิจ"
+    ],
+    "summary": [
+      "<strong>เป้าหมาย:</strong> แยกแยะงานทั้งหมดที่หน่วยต้องทำจากคำสั่งหน่วยเหนือและจากการวิเคราะห์สถานการณ์ เพื่อคัดเลือกเฉพาะงานหัวใจไปเขียนเป็นภารกิจแถลงใหม่",
+      "<strong>แบ่งเป็น 3 ประเภท:</strong> กิจเฉพาะ (Specified), กิจแฝง (Implied) และกิจสำคัญยิ่ง (Essential)"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 นำทุก ฝอ. แกะคำสั่งข้อ 2, ข้อ 3 และผนวกทุกฉบับ เพื่อดึงรายการกิจให้ครบไม่ตกหล่น",
+    "examTip": "คลิกแตกกิ่งระดับ 4 เพื่อดูความแตกต่างระหว่าง กิจเฉพาะ กิจแฝง และกิจสำคัญยิ่ง (จุดออกสอบยอดฮิต!)",
+    "speech": "การคัดกรองกิจเป็นหัวใจก่อนเขียนภารกิจแถลงใหม่ครับ โดยแยกออกเป็นสามประเภท คือ กิจเฉพาะ กิจแฝง และกิจสำคัญยิ่ง คลิกดูรายละเอียดความต่างในกิ่งย่อยได้เลยครับ"
+  },
+  {
+    "id": 13,
+    "code": "#13",
+    "parent": 12,
+    "level": 4,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "📌",
+    "shortTitle": "กิจเฉพาะ (Specified) vs กิจแฝง (Implied)",
+    "subLabel": "ระบุตรงในคำสั่ง vs ต้องทำเพื่อให้กิจเฉพาะสำเร็จ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "คัดกรองกิจ",
+      "เฉพาะ vs แฝง"
+    ],
+    "summary": [
+      "<strong>กิจเฉพาะ (Specified Tasks):</strong> กิจที่หน่วยเหนือ <strong>มอบหมายระบุไว้อย่างชัดเจน</strong> ในคำสั่งยุทธการ/แผน/แผ่นบริวาร (มักอยู่ในข้อ 2 และข้อ 3)",
+      "<strong>กิจแฝง (Implied Tasks):</strong> กิจที่ <strong>ไม่ได้ระบุตรงๆ</strong> ในคำสั่งหน่วยเหนือ แต่หน่วย <em>จำเป็นต้องปฏิบัติ</em> เพื่อให้กิจเฉพาะสำเร็จ (เช่น การข้ามลำน้ำ การเจาะช่องสนามทุ่นระเบิด)"
+    ],
+    "workflow": "<strong>ข้อควรระวัง:</strong> กิจที่เป็นงานประจำตาม รปจ. (เช่น การระวังป้องกันปกติ การส่งกำลังประจำวัน) ไม่นับเป็นกิจแฝง เว้นแต่มีเงื่อนไขพิเศษจากสถานการณ์",
+    "examTip": "ข้อสอบชอบยกตัวอย่าง: 'คำสั่งสั่งให้เข้ายึดเนิน 400 แต่มีแม่น้ำขวางอยู่ การข้ามแม่น้ำเป็นกิจประเภทใด?' → คำตอบคือ <strong>กิจแฝง (Implied Task)</strong>!",
+    "speech": "กิจเฉพาะคือกิจที่หน่วยเหนือเขียนสั่งมาตรงๆ ในคำสั่ง ส่วนกิจแฝงไม่ได้เขียนสั่งไว้ตรงๆ แต่เราจำเป็นต้องทำเพื่อให้กิจเฉพาะสำเร็จ เช่น ต้องข้ามลำน้ำก่อนจึงจะเข้ายึดที่หมายได้ครับ"
+  },
+  {
+    "id": 14,
+    "code": "#14",
+    "parent": 12,
+    "level": 4,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "⭐",
+    "shortTitle": "กิจสำคัญยิ่ง (Essential Tasks)",
+    "subLabel": "ต้องทำสำเร็จมิฉะนั้นภารกิจล้มเหลว → เขียนลง 5W",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "คัดกรองกิจ",
+      "กิจสำคัญยิ่ง"
+    ],
+    "summary": [
+      "<strong>กิจสำคัญยิ่ง (Essential Tasks):</strong> กิจที่คัดเลือกมาจากกิจเฉพาะและ/หรือกิจแฝง ซึ่ง <strong>จำเป็นต้องปฏิบัติให้สำเร็จ มิฉะนั้นภารกิจของหน่วยจะล้มเหลว</strong>",
+      "<strong>การนำไปใช้:</strong> กิจสำคัญยิ่งทุกข้อจะถูกนำไปเขียนไว้ในส่วน <strong>\"ทำอะไร (What)\"</strong> ของข้อความภารกิจแถลงใหม่ (Restated Mission)"
+    ],
+    "workflow": "<strong>ฝอ.3:</strong> คัดกรองกิจสำคัญยิ่งเสนอ ผบ.หน่วย อนุมัติในขั้นบรรยายสรุปวิเคราะห์ภารกิจ",
+    "examTip": "จำจุดหลอก: กิจสำคัญยิ่ง <strong>มาจากได้ทั้งกิจเฉพาะและกิจแฝง</strong> (ไม่ใช่มาจากกิจเฉพาะอย่างเดียว) และต้องปรากฏในข้อความภารกิจแถลงใหม่เสมอ!",
+    "speech": "กิจสำคัญยิ่งคือกิจที่คัดเลือกมาจากกิจเฉพาะหรือกิจแฝง ซึ่งหากทำไม่สำเร็จภารกิจของหน่วยจะล้มเหลวทันที และกิจสำคัญยิ่งนี้เองที่จะถูกนำไปใส่ในข้อความภารกิจแถลงใหม่ครับ"
+  },
+  {
+    "id": 15,
+    "code": "#15",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "⚖️",
+    "shortTitle": "กำลังที่มี ข้อจำกัด สมมุติฐาน & ความเสี่ยง",
+    "subLabel": "ทรัพยากร • ข้อกำหนด/ข้อห้าม • สมมุติฐาน • บริหารความเสี่ยง",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "กำลัง ข้อจำกัด สมมุติฐาน เสี่ยง"
+    ],
+    "summary": [
+      "<strong>กำลังที่มี (Available Assets):</strong> ตรวจสอบการจัดเฉพาะกิจ หน่วยขึ้นตรง/ขึ้นสมทบ/สนับสนุน และขาดแคลนกำลังพล-ยุทโธปกรณ์",
+      "<strong>ข้อจำกัด (Constraints):</strong> แบ่งเป็น 2 แบบ คือ <em>สิ่งที่ต้องทำ (Requirements)</em> และ <em>สิ่งที่ห้ามทำ (Prohibitions)</em> เช่น กฎการใช้กำลัง (ROE) หรือแนวเขตห้ามข้าม",
+      "<strong>ข้อเท็จจริง & สมมุติฐาน:</strong> แยกข้อเท็จจริงออกจากสมมุติฐาน (ต้องเข้าเกณฑ์ <strong>สมเหตุสมผล</strong> และ <strong>จำเป็น</strong>) พร้อมประเมิน <strong>ความเสี่ยงทางยุทธวิธีและอุบัติเหตุ</strong>"
+    ],
+    "workflow": "<strong>ทุก ฝอ.:</strong> รวบรวมข้อจำกัดและสมมุติฐานในสายงานตน ส่งให้ ฝอ.3 รวมตารางและแจ้ง ฝอ.2 ออกแผนหาข่าวยืนยันสมมุติฐานให้เป็นข้อเท็จจริง",
+    "examTip": "หลักเกณฑ์ตรวจสอบสมมุติฐาน 2 ข้อ (ออกสอบบ่อย): (1) <strong>มีความเป็นไปได้/สมเหตุสมผล (Valid)</strong> และ (2) <strong>มีความจำเป็นต่อการวางแผนต่อเนื่อง (Necessary)</strong>!",
+    "speech": "ต่อมาคือการตรวจสอบกำลังที่มี ข้อจำกัดทั้งสิ่งที่ต้องทำและห้ามทำ การแยกข้อเท็จจริงกับสมมุติฐานซึ่งต้องสมเหตุสมผลและจำเป็น รวมถึงการประเมินความเสี่ยงทางยุทธวิธีและอุบัติเหตุครับ"
+  },
+  {
+    "id": 16,
+    "code": "#16",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "📡",
+    "shortTitle": "CCIR (PIR / FFIR) & EEFI + แผน รวข.",
+    "subLabel": "ข่าวสารสำคัญยิ่ง ผบ. • สิ่งต้องปกปิด • แผนลาดตระเวนเฝ้าตรวจ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "CCIR & EEFI"
+    ],
+    "summary": [
+      "<strong>CCIR (ความต้องการข่าวสารสำคัญยิ่งของ ผบ.):</strong> ประกอบด้วย 2 ส่วนหลัก คือ<br>• <strong>PIR</strong> (ความต้องการข่าวกรองสำคัญยิ่ง — เกี่ยวกับข้าศึกและสภาพแวดล้อม: ฝอ.2 ดูแล)<br>• <strong>FFIR</strong> (ความต้องการข่าวสารฝ่ายเรา — เกี่ยวกับสถานภาพกำลังฝ่ายเรา: ฝอ.3/1/4 ดูแล)",
+      "<strong>EEFI (ส่วนสำคัญของข่าวสารฝ่ายเราที่ต้องปกปิด):</strong> ข้อมูลจุดอ่อนหรือแผนสำคัญของฝ่ายเราที่ต้องป้องกันไม่ให้ข้าศึกรู้ (OPSEC)"
+    ],
+    "workflow": "<strong>ฝอ.2 + ฝอ.3:</strong> เสนอรายการ CCIR/EEFI ให้ ผบ. อนุมัติ (ควรจำกัดจำนวนไม่เกิน ~10 ข้อ) เพื่อนำไปออก <strong>แผนรวบรวมข่าวสาร (R&S Plan)</strong> ทันที",
+    "examTip": "ออกสอบทุกสนาม! <strong>CCIR = PIR + FFIR</strong> (จำว่า EEFI ไม่ได้อยู่ใน CCIR แต่เป็นข้อมูลที่ต้องปกปิดไม่ให้ข้าศึกรู้ ดูแลคู่กัน!)",
+    "speech": "ซีซีไออาร์ คือความต้องการข่าวสารสำคัญยิ่งของผู้บังคับหน่วย ประกอบด้วย พีไออาร์ เรื่องข้าศึกและสนามรบ กับ เอฟเอฟไออาร์ เรื่องสถานภาพฝ่ายเรา ส่วน อีอีเอฟไอ คือความลับสำคัญของฝ่ายเราที่ต้องปกปิดไม่ให้ข้าศึกรู้ครับ"
+  },
+  {
+    "id": 17,
+    "code": "#17",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "✍️",
+    "shortTitle": "ข้อความปัญหา & ภารกิจแถลงใหม่ (5W)",
+    "subLabel": "Problem Statement • ใคร ทำอะไร เมื่อไหร่ ที่ไหน เพื่ออะไร",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "ข้อความปัญหา & ภารกิจ 5W"
+    ],
+    "summary": [
+      "<strong>ข้อความปัญหา (Problem Statement):</strong> ประโยคสรุปปัญหาหลักหรืออุปสรรคสำคัญที่หน่วยต้องแก้ไขเพื่อให้บรรลุสภาวะสุดท้ายที่ต้องการ",
+      "<strong>ภารกิจแถลงใหม่ (Restated Mission — 5W):</strong> เขียนให้กระชับชัดเจนในประโยคเดียว ครบ 5 องค์ประกอบ:<br><strong>Who</strong> (ใคร) + <strong>What</strong> (กิจสำคัญยิ่ง) + <strong>When</strong> (เมื่อไหร่) + <strong>Where</strong> (ที่ไหน) + <strong>Why</strong> (เพื่ออะไร — สำคัญที่สุด!)"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 ร่างข้อความปัญหาและภารกิจแถลงใหม่ โดยร่วมตรวจทานกับ เสธ. ก่อนนำเสนอ ผบ. อนุมัติ",
+    "examTip": "ใน 5W ของข้อความภารกิจ องค์ประกอบที่สำคัญที่สุดคือ <strong>\"Why (เพื่ออะไร / ความมุ่งหมาย)\"</strong> เพราะเป็นตัวขับเคลื่อนให้หน่วยรองริเริ่มแก้ปัญหาได้เมื่อสถานการณ์เปลี่ยน!",
+    "speech": "หัวใจก่อนปิดขั้นวิเคราะห์ภารกิจคือการร่างข้อความปัญหา และภารกิจแถลงใหม่ให้ครบห้าดับเบิลยู ได้แก่ ใคร ทำอะไร เมื่อไหร่ ที่ไหน และเพื่ออะไร โดยคำว่าเพื่ออะไรหรือความมุ่งหมายสำคัญที่สุดครับ"
+  },
+  {
+    "id": 18,
+    "code": "#18",
+    "parent": 7,
+    "level": 3,
+    "side": "left",
+    "stepNum": 2,
+    "stepColor": "#2563eb",
+    "icon": "🎤",
+    "shortTitle": "บรรยายวิเคราะห์ภารกิจ → แนวทาง ผบ. & WARNORD 2",
+    "subLabel": "อนุมัติ 5W • เจตนารมณ์ ผบ. • เกณฑ์ประเมิน หป. • WARNORD 2",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 1",
+      "ขั้นที่ 2",
+      "บรรยายสรุป & WARNORD 2"
+    ],
+    "summary": [
+      "<strong>บรรยายสรุปวิเคราะห์ภารกิจ (MA Briefing):</strong> ฝอ. ทุกสายงานแถลงผลวิเคราะห์ให้ ผบ.หน่วย เห็นภาพร่วมกันทั้ง บก.",
+      "<strong>ผลลัพธ์จาก ผบ.หน่วย:</strong> อนุมัติภารกิจแถลงใหม่, แถลง <strong>เจตนารมณ์ ผบ. (Commander's Intent: ความมุ่งหมาย–กิจสำคัญ–สภาวะสุดท้าย)</strong>, ให้ <strong>แนวทางการวางแผน (Planning Guidance)</strong> และอนุมัติ <strong>เกณฑ์ประเมิน หป.</strong>",
+      "<strong>ออกคำสั่งเตือนฉบับที่ 2 (WARNORD 2):</strong> แจ้งภารกิจแถลงใหม่ เจตนารมณ์ ผบ. และพื้นที่ปฏิบัติการให้หน่วยรองทันที"
+    ],
+    "workflow": "<strong>Output ส่งต่อขั้นที่ 3:</strong> ภารกิจที่อนุมัติแล้ว + เจตนารมณ์ ผบ. + แนวทางวางแผน + เกณฑ์ประเมิน หป. + WARNORD 2",
+    "examTip": "จำองค์ประกอบ <strong>เจตนารมณ์ ผบ. (Commander's Intent)</strong> 3 ส่วน: (1) ความมุ่งหมายขยายความ (2) กิจสำคัญยิ่ง และ (3) สภาวะสุดท้าย (End State) — ออกสอบประจำ!",
+    "speech": "ปิดท้ายขั้นที่สองด้วยการบรรยายสรุปวิเคราะห์ภารกิจ เพื่อให้ผู้บังคับหน่วยอนุมัติภารกิจแถลงใหม่ แถลงเจตนารมณ์ ให้แนวทางการวางแผนพร้อมเกณฑ์ประเมินหนทางปฏิบัติ และออกคำสั่งเตือนฉบับที่สองให้หน่วยรองครับ"
+  },
+  {
+    "id": 19,
+    "code": "#19",
+    "parent": 1,
+    "level": 1,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "📗",
+    "shortTitle": "กลุ่มงานที่ 2 : การพัฒนาหนทางปฏิบัติ",
+    "subLabel": "ขั้นที่ 3 พัฒนา หป. • ออกแบบทางเลือกการรบที่เป็นไปได้",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2 : พัฒนาหนทางปฏิบัติ"
+    ],
+    "summary": [
+      "<strong>หัวใจของกลุ่มงานที่ 2:</strong> เปลี่ยนเจตนารมณ์และแนวทางของ ผบ. ให้กลายเป็น <strong>ทางเลือกการปฏิบัติการ (COAs)</strong> ที่เป็นรูปธรรม ชัดเจน และแตกต่างกันอย่างแท้จริง",
+      "<strong>ประกอบด้วย 1 ขั้นตอนหลัก:</strong> ขั้นที่ 3 การพัฒนาหนทางปฏิบัติ (8 กิจย่อย)",
+      "<strong>ผลผลิตส่งต่อ:</strong> ข้อความและภาพสังเขป หป. ที่ผ่านเกณฑ์คัดกรอง 5 ประการ และได้รับอนุมัติจาก ผบ. เพื่อนำไปทดสอบในขั้นวาดภาพการรบ"
+    ],
+    "workflow": "<strong>Input:</strong> แนวทางวางแผน ผบ. + MCOO + หป. ข้าศึก → <strong>Process:</strong> ฝอ.3 นำทุก ฝอ. ออกแบบ หป. → <strong>Output:</strong> COA Statements & Sketches ส่งเข้ากลุ่มงานที่ 3",
+    "examTip": "การพัฒนา หป. ไม่ได้ออกแบบแค่แผนเดินทัพของ ฝอ.3 แต่ต้องบูรณาการครบทุก <strong>ระบบปฏิบัติการในสนามรบ (WFF/BOS)</strong> ตั้งแต่ต้น!",
+    "speech": "กลุ่มงานที่สอง การพัฒนาหนทางปฏิบัติ มีหนึ่งขั้นตอนหลักคือขั้นตอนที่สาม เพื่อแปลงแนวทางของผู้บังคับหน่วยให้เป็นทางเลือกในการรบที่เป็นรูปธรรมและแตกต่างกันอย่างชัดเจนครับ"
+  },
+  {
+    "id": 20,
+    "code": "#20",
+    "parent": 19,
+    "level": 2,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "🧩",
+    "shortTitle": "ขั้นที่ 3 : การพัฒนาหนทางปฏิบัติ (COA Dev)",
+    "subLabel": "8 กิจย่อย • อำนาจกำลังรบ • วางกำลัง • คัดกรอง 5 ปัจจัย",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3 : พัฒนา หป."
+    ],
+    "summary": [
+      "<strong>8 กิจย่อยมาตรฐาน:</strong> (1) วิเคราะห์อำนาจกำลังรบเปรียบเทียบ (2) กำหนดทางเลือก (3) วางกำลังขั้นต้น (4) พัฒนาแนวคิดปฏิบัติ (5) มอบหมาย บก. (6) จัดทำข้อความ & ภาพสังเขป หป. (7) บรรยายสรุป หป. (8) เลือก/ปรับปรุง หป. เพื่อนำไปวิเคราะห์",
+      "<strong>จำนวน หป. ที่เหมาะสม:</strong> ปกติพัฒนาอย่างน้อย 2–3 หป. ที่แตกต่างกัน (เว้นแต่เวลาจำกัดมาก ผบ. อาจสั่งพัฒนาเพียง 1 หป.)"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 เป็นแกนกลางร่วมกับ ฝอ.2 (ตรวจสอบเทียบ หป. ข้าศึก), ป./ช./ปภอ./ฝอ.4 (ประเมินความเหมาะสมด้านการยิงและส่งกำลัง)",
+    "examTip": "ข้อสอบชอบถามเรียงลำดับ 6 ขั้นหลักในการสร้าง หป.: <strong>อำนาจกำลังรบ → ทางเลือก → วางกำลังขั้นต้น → แนวคิดปฏิบัติ → มอบหมาย บก. → ข้อความและภาพสังเขป</strong>!",
+    "speech": "ขั้นตอนที่สาม การพัฒนาหนทางปฏิบัติ มีแปดกิจย่อย เริ่มจากการวิเคราะห์อำนาจกำลังรบเปรียบเทียบ การกำหนดทางเลือก วางกำลังขั้นต้น พัฒนาแนวคิดปฏิบัติ คัดกรองห้าปัจจัย จนถึงจัดทำข้อความและภาพสังเขปหนทางปฏิบัติครับ"
+  },
+  {
+    "id": 21,
+    "code": "#21",
+    "parent": 20,
+    "level": 3,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "⚡",
+    "shortTitle": "วิเคราะห์อำนาจกำลังรบเปรียบเทียบ (RCPA)",
+    "subLabel": "เปรียบเทียบอัตราส่วนกำลังรบ • เชิงปริมาณ & คุณภาพ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "อำนาจกำลังรบเปรียบเทียบ"
+    ],
+    "summary": [
+      "<strong>เชิงปริมาณ (Quantitative):</strong> เปรียบเทียบจำนวนหน่วยดำเนินกลยุทธ์และระบบอาวุธหลักกับข้าศึกตาม <strong>อัตราส่วนทางประวัติศาสตร์</strong> (เช่น เข้าตีเร่งด่วน <strong>3:1</strong>, เข้าตีประณีต <strong>3:1+</strong>, ตั้งรับเร่งด่วน <strong>1:2.5</strong>, ตั้งรับประณีต <strong>1:3</strong>, หน่วงเวลา <strong>1:6</strong>)",
+      "<strong>เชิงคุณภาพ (Qualitative):</strong> ประเมินขวัญกำลังใจ การฝึก ภูมิประเทศ การยิงสนับสนุน สงครามอิเล็กทรอนิกส์ และการส่งกำลังบำรุง เพื่อหาจุดอ่อน-จุดแข็ง"
+    ],
+    "workflow": "<strong>ฝอ.3 + ฝอ.2:</strong> จัดทำตารางเปรียบเทียบอำนาจกำลังรบ (ใช้เครื่องมือคำนวณใน <strong>ห้องฝึก ฝอ.</strong> ได้ทันที) เพื่อกำหนดว่าพื้นที่ใดควรรุกและพื้นที่ใดควรออมกำลัง",
+    "examTip": "ท่องอัตราส่วนกำลังรบวางแผนขั้นต่ำให้แม่น: <strong>เข้าตี 3:1 | ตั้งรับประณีต 1:3 | ตั้งรับเร่งด่วน 1:2.5 | เข้าตีโต้ตอบ/เจาะ 3:1 | หน่วงเวลา 1:6</strong>!",
+    "speech": "กิจแรกของขั้นที่สามคือการวิเคราะห์อำนาจกำลังรบเปรียบเทียบ ทั้งเชิงปริมาณตามอัตราส่วนทางประวัติศาสตร์ เช่น เข้าตีสามต่อหนึ่ง ตั้งรับประณีตหนึ่งต่อสาม และเชิงคุณภาพเช่นขวัญกำลังใจและการยิงสนับสนุนครับ"
+  },
+  {
+    "id": 22,
+    "code": "#22",
+    "parent": 20,
+    "level": 3,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "♟️",
+    "shortTitle": "กำหนดทางเลือก & วางกำลังขั้นต้น",
+    "subLabel": "ปฏิบัติการแตกหัก (Decisive) • สนับสนุน (Shaping) • ค้ำจุน • กองหนุน",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "ทางเลือก & วางกำลังขั้นต้น"
+    ],
+    "summary": [
+      "<strong>กำหนดการปฏิบัติการแตกหัก (Decisive Operation):</strong> ระบุจุดที่หน่วยจะทุ่มเทกำลังหลักเพื่อให้บรรลุภารกิจโดยตรง จากนั้นจึงกำหนดการปฏิบัติการเกื้อกูล (Shaping) และการค้ำจุน (Sustaining)",
+      "<strong>วางกำลังขั้นต้น (Array Forces):</strong> จัดวางหน่วยรอง (ต่ำลง 2 ระดับ) ลงบนแผนที่ตามความเหมาะสมของภูมิประเทศและอัตราส่วนกำลังรบ โดย <em>ยังไม่ระบุชื่อหน่วยจริง</em> (ใช้สัญลักษณ์ขนาดหน่วยก่อน) และกำหนด <strong>กองหนุน</strong>"
+    ],
+    "workflow": "<strong>ฝอ.3:</strong> วางสัญลักษณ์กำลังบนแผนที่คู่กับ MCOO โดยเน้นให้เกิดการรวมกำลัง ณ จุดแตกหักและออมกำลังในพื้นที่รอง",
+    "examTip": "จุดจำ: ตอน <strong>วางกำลังขั้นต้น (Array Forces)</strong> ใช้สัญลักษณ์หน่วยทั่วไปก่อน (เช่น กองพัน ร. 2 กองพัน) ยังไม่ต้องระบุชื่อหน่วยเฉพาะจนกว่าจะถึงขั้นมอบหมาย บก.!",
+    "speech": "จากนั้นกำหนดการปฏิบัติการแตกหักหรือความพยายามหลักก่อน แล้วค่อยวางการปฏิบัติการเกื้อกูลและกองหนุน โดยวางกำลังขั้นต้นเป็นสัญลักษณ์ขนาดหน่วยลงบนแผนที่เพื่อตรวจสอบความเพียงพอครับ"
+  },
+  {
+    "id": 23,
+    "code": "#23",
+    "parent": 20,
+    "level": 3,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "🗺️",
+    "shortTitle": "พัฒนาแนวคิดปฏิบัติ & มอบหมาย บก.",
+    "subLabel": "Scheme of Maneuver • 3 พื้นที่ (ลึก–ประชิด–หลัง) • จัดเฉพาะกิจ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "แนวคิดปฏิบัติ & มอบหมาย บก."
+    ],
+    "summary": [
+      "<strong>พัฒนาแนวคิดการปฏิบัติ (Concept of Operations):</strong> อธิบายลำดับการรบตั้งแต่เริ่มต้นจนบรรลุสภาวะสุดท้าย เชื่อมโยงการดำเนินกลยุทธ์ การยิงสนับสนุน การช่าง ปตอ. และส่งกำลังบำรุง",
+      "<strong>มอบหมายกองบัญชาการ (Assign HQ):</strong> จัดตั้ง <strong>การจัดเฉพาะกิจ (Task Organization)</strong> โดยคำนึงถึง <em>ช่วงการควบคุม (Span of Control: ปกติ 2–5 หน่วยรอง)</em> และความคุ้นเคยของหน่วย"
+    ],
+    "workflow": "<strong>ฝอ.3 + ฝอ.พิเศษ:</strong> เขียนมาตรการควบคุมยุทธวิธี (LD, PL, AA, OBJ, ขอบเขตหน่วย) ลงบนแผ่นบริวารร่าง หป.",
+    "examTip": "ช่วงการควบคุมมาตรฐาน (Span of Control) คือ <strong>2 ถึง 5 หน่วยรอง</strong> ต่อ 1 กองบัญชาการ (ดีที่สุดคือ 3 หน่วยรอง) เพื่อไม่ให้ ผบ. แบกรับภาระสั่งการเกินขีดความสามารถ",
+    "speech": "เมื่อวางกำลังแล้วจึงพัฒนาแนวคิดการปฏิบัติให้เชื่อมโยงทุกสายงาน ตั้งแต่การดำเนินกลยุทธ์จนถึงการยิงและส่งกำลัง จากนั้นมอบหมายกองบัญชาการและจัดเฉพาะกิจโดยคุมช่วงการควบคุมให้อยู่ระหว่างสองถึงห้าหน่วยรองครับ"
+  },
+  {
+    "id": 24,
+    "code": "#24",
+    "parent": 20,
+    "level": 3,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "✅",
+    "shortTitle": "คัดกรอง หป. ด้วยเกณฑ์ 5 ประการ (FASDC)",
+    "subLabel": "เหมาะสม • เป็นไปได้ • ยอมรับได้ • แตกต่าง • สมบูรณ์ (คลิกแตกต่อ)",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "คัดกรอง 5 ปัจจัย"
+    ],
+    "summary": [
+      "<strong>เกณฑ์คัดกรอง หป. (Screening Criteria — 5 ประการ):</strong> ทุก หป. ที่พัฒนาขึ้นต้องผ่านการทดสอบครบทั้ง 5 ข้อ หากตกข้อใดข้อหนึ่งต้องปรับแก้หรือตัดทิ้งทันที",
+      "<strong>สูตรจำสั้นๆ:</strong> <strong>F</strong>easible (เป็นไปได้) • <strong>A</strong>cceptable (ยอมรับได้) • <strong>S</strong>uitable (เหมาะสม) • <strong>D</strong>istinguishable (แตกต่างกัน) • <strong>C</strong>omplete (สมบูรณ์)"
+    ],
+    "workflow": "<strong>ฝอ.3 + เสธ.:</strong> ตรวจสอบทุก หป. ตามเช็คลิสต์ 5 ข้อก่อนจัดทำสไลด์บรรยายสรุป หป. ให้ ผบ.",
+    "examTip": "คลิกแตกกิ่งระดับ 4 เพื่อดูความหมายเจาะลึกของเกณฑ์ทั้ง 5 ข้อ (ออกสอบทุกปีแน่นอน!)",
+    "speech": "หนทางปฏิบัติทุกอันต้องผ่านการคัดกรองด้วยเกณฑ์ห้าประการครับ คือ เหมาะสม เป็นไปได้ ยอมรับได้ แตกต่างกัน และสมบูรณ์ คลิกดูความหมายแต่ละตัวในกิ่งย่อยได้เลยครับ"
+  },
+  {
+    "id": 25,
+    "code": "#25",
+    "parent": 24,
+    "level": 4,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "🛡️",
+    "shortTitle": "เหมาะสม (S) – เป็นไปได้ (F) – ยอมรับได้ (A)",
+    "subLabel": "บรรลุภารกิจ • ทำได้ด้วยทรัพยากรที่มี • คุ้มค่าความเสี่ยง",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "คัดกรอง 5 ปัจจัย",
+      "S-F-A"
+    ],
+    "summary": [
+      "<strong>เหมาะสม (Suitable):</strong> สามารถ <strong>บรรลุภารกิจ</strong> และสอดคล้องกับ <strong>เจตนารมณ์และแนวทาง ผบ.</strong> ได้จริง",
+      "<strong>เป็นไปได้ (Feasible):</strong> สามารถปฏิบัติได้จริงภายในข้อจำกัดของ <strong>เวลา พื้นที่ และทรัพยากร/กำลังที่มีอยู่</strong>",
+      "<strong>ยอมรับได้ (Acceptable):</strong> ข้อได้เปรียบทางยุทธวิธีหรือปฏิบัติการ <strong>คุ้มค่ากับความสูญเสีย ความเสี่ยง และทรัพยากรที่ต้องจ่ายไป</strong>"
+    ],
+    "workflow": "<strong>จุดตรวจ:</strong> ฝอ.1 และ ฝอ.4 ช่วยตรวจสอบความ <em>เป็นไปได้</em> และ <em>ยอมรับได้</em> ด้านกำลังพลและการส่งกำลังบำรุง",
+    "examTip": "ระวังจำสลับระหว่าง 'เป็นไปได้' กับ 'ยอมรับได้': <strong>เป็นไปได้</strong> = มีกำลัง/เวลาทำได้ไหม? | <strong>ยอมรับได้</strong> = ทำได้แต่มันเสี่ยง/สูญเสียหนักเกินไปไหม?",
+    "speech": "สามข้อแรกคือ เหมาะสม แปลว่าบรรลุภารกิจและตรงเจตนารมณ์ผู้บังคับหน่วย เป็นไปได้ แปลว่ามีเวลาและกำลังพอทำได้จริง และยอมรับได้ แปลว่าผลลัพธ์คุ้มค่ากับความเสี่ยงและความสูญเสียครับ"
+  },
+  {
+    "id": 26,
+    "code": "#26",
+    "parent": 24,
+    "level": 4,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "🔀",
+    "shortTitle": "แตกต่างกัน (D) – สมบูรณ์ (C)",
+    "subLabel": "ไม่ซ้ำแนวคิดกัน • ครบ 5W และสภาวะสุดท้าย",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "คัดกรอง 5 ปัจจัย",
+      "D-C"
+    ],
+    "summary": [
+      "<strong>แตกต่างกัน (Distinguishable):</strong> แต่ละ หป. ต้องมีความแตกต่างกันอย่างมีนัยสำคัญ เช่น ต่างกันที่ <em>จุดเข้าตีหลัก, รูปแบบดำเนินกลยุทธ์, การจัดเฉพาะกิจ, การใช้กองหนุน หรือห้วงเวลา</em> (ไม่ใช่แค่สลับชื่อกองพัน)",
+      "<strong>สมบูรณ์ (Complete):</strong> ตอบคำถามครบ <strong>ใคร ทำอะไร เมื่อไหร่ ที่ไหน อย่างไร และเพื่ออะไร</strong> พร้อมระบุจุดแตกหัก สภาวะสุดท้าย และการใช้กำลังทุกประเภท"
+    ],
+    "workflow": "<strong>จุดตรวจ:</strong> เสธ. ตรวจว่าทั้ง 2–3 หป. ให้ทางเลือกที่แตกต่างกันจริงต่อ ผบ.หน่วย ก่อนอนุมัติไปวาดภาพการรบ",
+    "examTip": "หลอกบ่อย: 'หป.1 ให้ พัน.ร.1 โอบซ้าย กับ หป.2 ให้ พัน.ร.2 โอบซ้ายเส้นทางเดิม ถือว่าแตกต่างกันหรือไม่?' → <strong>ไม่ถือว่าแตกต่างกัน!</strong>",
+    "speech": "อีกสองข้อคือ แตกต่างกัน หมายถึงแต่ละหนทางปฏิบัติต้องมีแนวคิดหรือรูปแบบกลยุทธ์ต่างกันจริง ไม่ใช่แค่สลับชื่อหน่วย และสมบูรณ์ คือมีรายละเอียดครบถ้วนทั้งห้าดับเบิลยูและวิธีปฏิบัติครับ"
+  },
+  {
+    "id": 27,
+    "code": "#27",
+    "parent": 20,
+    "level": 3,
+    "side": "left",
+    "stepNum": 3,
+    "stepColor": "#059669",
+    "icon": "🖼️",
+    "shortTitle": "ข้อความ & ภาพสังเขป หป. + บรรยายสรุป หป.",
+    "subLabel": "COA Statement & Sketch Map → ผบ. อนุมัติเข้าขั้นที่ 4",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 2",
+      "ขั้นที่ 3",
+      "ข้อความ & ภาพสังเขป หป."
+    ],
+    "summary": [
+      "<strong>ข้อความ หป. (COA Statement):</strong> บรรยายแนวคิดการปฏิบัติอย่างกระชับ ชัดเจน ว่าหน่วยจะดำเนินกลยุทธ์และบรรลุภารกิจอย่างไร",
+      "<strong>ภาพสังเขป หป. (COA Sketch):</strong> แผนภาพแสดงตำแหน่งหน่วย ขอบเขต แนวออกตี ทิศทางเข้าตี ที่หมาย และจุดแตกหักคู่กับข้อความ",
+      "<strong>บรรยายสรุป หป. (COA Briefing):</strong> นำเสนอ ผบ.หน่วย เพื่ออนุมัติ หป. ที่จะนำไปทดสอบในขั้นที่ 4 (วาดภาพการรบ) พร้อมทบทวนเกณฑ์ประเมิน"
+    ],
+    "workflow": "<strong>Output ส่งต่อขั้นที่ 4:</strong> หป. ฝ่ายเราที่ได้รับอนุมัติ (ข้อความ + แผ่นบริวาร) + หป. ข้าศึก (MLCOA/MDCOA) + เกณฑ์ประเมินที่ปรับปรุงแล้ว",
+    "examTip": "การบรรยายสรุป หป. (ขั้น 3) <strong>ยังไม่ใช่การเลือก หป. สุดท้าย!</strong> แต่เป็นการขออนุมัติจาก ผบ. ว่าจะเอา หป. ไหนไปทดสอบวาดภาพการรบในขั้นที่ 4 บ้าง",
+    "speech": "ปิดท้ายขั้นที่สามด้วยการทำข้อความและภาพสังเขปหนทางปฏิบัติ แล้วบรรยายสรุปให้ผู้บังคับหน่วยอนุมัติว่าจะนำหนทางปฏิบัติใดไปทดสอบในขั้นวาดภาพการรบต่อไปครับ"
+  },
+  {
+    "id": 28,
+    "code": "#28",
+    "parent": 1,
+    "level": 1,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "📙",
+    "shortTitle": "กลุ่มงานที่ 3 : การวิเคราะห์หนทางปฏิบัติ",
+    "subLabel": "ขั้นที่ 4 วิเคราะห์ หป. / วาดภาพการรบ (Wargaming)",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3 : วิเคราะห์หนทางปฏิบัติ"
+    ],
+    "summary": [
+      "<strong>หัวใจของกลุ่มงานที่ 3:</strong> นำแต่ละ หป. ของฝ่ายเรามาลองรบจำลองกับ หป. ข้าศึก (<strong>Wargaming</strong>) เพื่อค้นหาจุดอ่อน ประสานสอดคล้องทุกสายงาน และสร้างแผนเผชิญเหตุก่อนรบจริง",
+      "<strong>ประกอบด้วย 1 ขั้นตอนหลัก:</strong> ขั้นที่ 4 การวิเคราะห์หนทางปฏิบัติ (8 กิจย่อย)",
+      "<strong>ผลผลิตส่งต่อ:</strong> หป. ที่ปรับปรุงสมบูรณ์แล้ว, ตารางประสานสอดคล้อง (Sync Matrix), แผ่นภาพตกลงใจ (DST), HPTL และข้อมูลเปรียบเทียบสำหรับขั้นที่ 5"
+    ],
+    "workflow": "<strong>Input:</strong> หป. ฝ่ายเรา + หป. ข้าศึก + แผนที่/MCOO → <strong>Process:</strong> เสธ. นำทุก ฝอ. เล่นเกมจำลองรบ → <strong>Output:</strong> Sync Matrix, DST, ข้อดี–ข้อเสีย ส่งเข้ากลุ่มงานที่ 4",
+    "examTip": "กฎทองของการวาดภาพการรบ: <strong>ห้ามเปรียบเทียบ หป. ระหว่างกำลังวาดภาพการรบ!</strong> ต้องทดสอบทีละ หป. ให้จบก่อน แล้วค่อยเปรียบเทียบในขั้นที่ 5",
+    "speech": "ข้ามมาฝั่งขวาครับ กลุ่มงานที่สาม การวิเคราะห์หนทางปฏิบัติ หรือการวาดภาพการรบ หัวใจคือการจำลองการรบระหว่างฝ่ายเรากับข้าศึกเพื่อหาจุดอ่อนและประสานสอดคล้องทุกสายงานก่อนปฏิบัติจริงครับ"
+  },
+  {
+    "id": 29,
+    "code": "#29",
+    "parent": 28,
+    "level": 2,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "🎲",
+    "shortTitle": "ขั้นที่ 4 : การวิเคราะห์ หป. (วาดภาพการรบ)",
+    "subLabel": "8 กิจย่อย • 3 วิธีวาดภาพ • ปฏิบัติ–ตอบโต้–ต่อต้าน",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4 : วาดภาพการรบ"
+    ],
+    "summary": [
+      "<strong>8 กิจย่อยมาตรฐาน:</strong> (1) รวบรวมเครื่องมือ (2) ระบุกำลังทั้งหมด (3) ระบุสมมุติฐาน (4) ระบุเหตุการณ์วิกฤตและจุดตกลงใจ (5) กำหนดเกณฑ์ประเมิน (6) เลือกวิธีวาดภาพการรบ (7) เลือกวิธีบันทึกผล (8) ดำเนินการวาดภาพการรบและประเมินผล",
+      "<strong>ประโยชน์สูงสุด:</strong> ทำให้ทุก ฝอ. เห็นภาพสนามรบเดียวกัน (Shared Visualization) และระบุ <strong>จุดตกลงใจ (Decision Points)</strong> ได้แม่นยำ"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> เสธ. เป็นประธานควบคุมเกม, ฝอ.3 เดินหมากฝ่ายเรา, ฝอ.2 สวมบท ผบ.ข้าศึก, ฝอ.1/4/5/ฝอ.พิเศษ ประเมินผลและจดบันทึกทุกเทิร์น",
+    "examTip": "จำกฎการวาดภาพการรบ 4 ข้อ: (1) เป็นกลางไม่ลำเอียง (2) บันทึกข้อดี–ข้อเสียตามจริง (3) ประเมินความเหมาะสม/เป็นไปได้/ยอมรับได้ตลอดเวลา (4) <strong>ไม่เปรียบเทียบระหว่าง หป.</strong> ในขั้นนี้!",
+    "speech": "ขั้นตอนที่สี่ การวิเคราะห์หนทางปฏิบัติหรือการวาดภาพการรบ มีแปดกิจย่อย จุดสำคัญคือทุกฝ่ายอำนวยการต้องเล่นเกมจำลองรบอย่างเป็นกลาง ห้ามเปรียบเทียบหนทางปฏิบัติกันในขั้นนี้ และต้องจดบันทึกผลทุกรอบครับ"
+  },
+  {
+    "id": 30,
+    "code": "#30",
+    "parent": 29,
+    "level": 3,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "👥",
+    "shortTitle": "เตรียมกระดาน เครื่องมือ & แบ่งบทบาท ฝอ.",
+    "subLabel": "เสธ. ประธาน • ฝอ.3 ฝ่ายเรา • ฝอ.2 เป็น ผบ.ขศ.",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "เตรียมกระดาน & บทบาท ฝอ."
+    ],
+    "summary": [
+      "<strong>บทบาทสำคัญในห้องวาดภาพการรบ:</strong><br>• <strong>เสธ.:</strong> ประธานควบคุมลำดับ เวลา และความเป็นกลาง<br>• <strong>ฝอ.2:</strong> สวมบทบาท <strong>ผบ.ข้าศึก</strong> คิดและตอบโต้สมจริงตามหลักนิยมข้าศึก + คุม NAI/HVT<br>• <strong>ฝอ.3:</strong> เดินกำลังฝ่ายเรา + เลือกจุดตกลงใจ (DP) + กำหนด HPT<br>• <strong>ฝอ.1/4/5 & ฝอ.พิเศษ:</strong> ประเมินสูญเสีย ส่งกำลังบำรุง การยิง ช่าง ปตอ. พลเรือน",
+      "<strong>วิธีบันทึกผล 2 แบบ:</strong> (1) ตารางประสานสอดคล้อง (Sync Matrix) และ (2) แบบร่างจดบันทึก (Sketch Note)"
+    ],
+    "workflow": "<strong>อุปกรณ์:</strong> แผนที่ขนาดใหญ่/MCOO, แผ่นบริวาร หป. ฝ่ายเรา–ข้าศึก, หมากสัญลักษณ์หน่วย, กระดาน Sync Matrix และรายการเหตุการณ์วิกฤต",
+    "examTip": "ออกสอบบ่อย: <strong>ใครรับบทเป็น ผบ.ข้าศึกในการวาดภาพการรบ?</strong> → คำตอบคือ <strong>ฝอ.2 (สธ.2)</strong>! และใครคุมตารางเวลา/เป็นประธาน? → <strong>เสธ.</strong>!",
+    "speech": "การแบ่งบทบาทในการวาดภาพการรบต้องชัดเจนครับ เสนาธิการเป็นประธานควบคุมเกม ฝอ.3 เดินกำลังฝ่ายเรา ส่วน ฝอ.2 สวมบทบาทเป็นผู้บังคับหน่วยข้าศึกเพื่อตอบโต้อย่างสมจริงครับ"
+  },
+  {
+    "id": 31,
+    "code": "#31",
+    "parent": 29,
+    "level": 3,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "🧭",
+    "shortTitle": "เลือก 3 วิธีวาดภาพการรบ & เหตุการณ์วิกฤต",
+    "subLabel": "Belt (แนวกว้าง) • Avenue (แนวเคลื่อนที่) • Box (พื้นที่สำคัญ)",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "3 วิธีวาดภาพการรบ"
+    ],
+    "summary": [
+      "<strong>เหตุการณ์วิกฤต (Critical Events):</strong> เหตุการณ์ที่มีผลโดยตรงต่อความสำเร็จของภารกิจ เช่น การข้ามลำน้ำ การผ่านแนวออกตี การเจาะช่อง การปะทะกองหนุนข้าศึก",
+      "<strong>3 วิธีวาดภาพการรบมาตรฐาน:</strong> เลือกใช้ให้เหมาะกับลักษณะภูมิประเทศ ภารกิจ และเวลาที่มี (คลิกแตกกิ่งระดับ 4 เพื่อเทียบทั้ง 3 วิธี!)"
+    ],
+    "workflow": "<strong>เสธ. + ฝอ.3:</strong> ระบุรายการเหตุการณ์วิกฤตและเลือกวิธีวาดภาพการรบก่อนเริ่มเทิร์นแรก",
+    "examTip": "คลิกแตกกิ่งระดับ 4 เพื่อจำจุดเด่นและสถานการณ์ที่เหมาะกับทั้ง 3 วิธี (Belt / Avenue / Box) — ออกสอบเปรียบเทียบทุกปี!",
+    "speech": "ก่อนเริ่มเดินหมากต้องกำหนดเหตุการณ์วิกฤต และเลือกวิธีวาดภาพการรบให้เหมาะกับเวลาและภารกิจ ซึ่งมีสามวิธีมาตรฐานคือ แนวกว้าง แนวทางเคลื่อนที่ และเฉพาะพื้นที่สำคัญ คลิกดูรายละเอียดแต่ละวิธีได้เลยครับ"
+  },
+  {
+    "id": 32,
+    "code": "#32",
+    "parent": 31,
+    "level": 4,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "📏",
+    "shortTitle": "วิธีแนวกว้าง (Belt Method)",
+    "subLabel": "แบ่งพื้นที่เป็นแถบขวางสนามรบ • วิเคราะห์พร้อมกันทุกหน่วย • นิยมสุด",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "3 วิธีวาดภาพ",
+      "แนวกว้าง (Belt)"
+    ],
+    "summary": [
+      "<strong>ลักษณะ:</strong> แบ่งสนามรบออกเป็น <strong>แถบกว้างตามขวาง (Belts)</strong> ตลอดแนวหน้ากว้างของพื้นที่ปฏิบัติการ แล้วจำลองเหตุการณ์ทั้งหมดที่เกิดขึ้นพร้อมกันในแต่ละแถบ",
+      "<strong>เหมาะสำหรับ:</strong> พื้นที่เปิดกว้าง การตั้งรับ การรบที่มีแนวทางเคลื่อนที่หลายสายสัมพันธ์กัน — <strong>เป็นวิธีที่มีประสิทธิผลและนิยมใช้มากที่สุด</strong>"
+    ],
+    "workflow": "<strong>ข้อดี:</strong> เห็นการประสานงานพร้อมกันระหว่างหน่วยข้างเคียงและการยิงสนับสนุนได้ชัดเจนที่สุด (หากเวลาน้อยอาจทำแค่ 1–2 แถบหลัก)",
+    "examTip": "คีย์เวิร์ดออกสอบ: วิธีที่ <strong>มีประสิทธิผลสูงสุด / เห็นผลกระทบพร้อมกันทั้งแนวรบ</strong> = <strong>วิธีแนวกว้าง (Belt Method)</strong>!",
+    "speech": "วิธีแรก วิธีแนวกว้าง หรือ เบลต์เมธอด เป็นการแบ่งสนามรบเป็นแถบตามขวางแล้วจำลองทุกเหตุการณ์ที่เกิดขึ้นพร้อมกันในแถบนั้น เป็นวิธีที่นิยมและมีประสิทธิผลมากที่สุดครับ"
+  },
+  {
+    "id": 33,
+    "code": "#33",
+    "parent": 31,
+    "level": 4,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "🛣️",
+    "shortTitle": "วิธีแนวทางเคลื่อนที่ (Avenue-in-Depth)",
+    "subLabel": "เจาะลึกทีละแนวทางเคลื่อนที่ • เหมาะกับเข้าตี/ภูมิประเทศบังคับช่องทาง",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "3 วิธีวาดภาพ",
+      "แนวทางเคลื่อนที่"
+    ],
+    "summary": [
+      "<strong>ลักษณะ:</strong> มุ่งวิเคราะห์ <strong>ทีละแนวทางเคลื่อนที่ (Avenue of Approach)</strong> ลึกเข้าไปตั้งแต่ต้นจนจบที่หมายทีละเส้นทาง",
+      "<strong>เหมาะสำหรับ:</strong> การปฏิบัติการรุก (เข้าตี) หรือการตั้งรับในภูมิประเทศแบบช่องทางบังคับ (เช่น หุบเขา ป่าทึบ) ที่แนวทางเคลื่อนที่แยกขาดจากกันไม่ค่อยเกื้อกูลกัน"
+    ],
+    "workflow": "<strong>ข้อควรระวัง:</strong> ต้องคอยตรวจสอบการประสานการใช้ทรัพยากรส่วนกลาง (เช่น ปืนใหญ่ กองหนุน) ไม่ให้ใช้ซ้ำซ้อนกันในเวลาเดียวกันระหว่างสองแนวทาง",
+    "examTip": "คีย์เวิร์ดออกสอบ: <strong>เจาะลึกทีละเส้นทาง / เหมาะกับรุกหรือภูมิประเทศบังคับช่องทาง</strong> = <strong>วิธีแนวทางเคลื่อนที่ (Avenue-in-Depth)</strong>!",
+    "speech": "วิธีที่สอง วิธีแนวทางเคลื่อนที่ เป็นการเจาะลึกจำลองการรบทีละเส้นทางตั้งแต่ต้นจนจบที่หมาย เหมาะกับการเข้าตีหรือภูมิประเทศที่เป็นช่องเขาบังคับเส้นทางครับ"
+  },
+  {
+    "id": 34,
+    "code": "#34",
+    "parent": 31,
+    "level": 4,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "📦",
+    "shortTitle": "วิธีเฉพาะพื้นที่สำคัญ (Box Method)",
+    "subLabel": "เจาะเฉพาะพื้นที่วิกฤต (เช่น จุดข้ามลำน้ำ/EA) • ใช้เมื่อเวลาจำกัดมาก",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "3 วิธีวาดภาพ",
+      "เฉพาะพื้นที่สำคัญ (Box)"
+    ],
+    "summary": [
+      "<strong>ลักษณะ:</strong> วิเคราะห์เจาะลึกเฉพาะ <strong>พื้นที่วิกฤตจุดใดจุดหนึ่ง (Critical Area)</strong> เช่น พื้นที่สังหาร (EA), จุดข้ามลำน้ำ, ที่หมายหลัก หรือจุดลงสู่พื้นทางอากาศ",
+      "<strong>เหมาะสำหรับ:</strong> สถานการณ์ที่ <strong>มีเวลาจำกัดมาก (Time-Constrained)</strong> หรือภารกิจที่ความสำเร็จชี้ขาดอยู่ในพื้นที่จุดเดียว"
+    ],
+    "workflow": "<strong>ข้อดี:</strong> ประหยัดเวลาที่สุด โฟกัสทรัพยากรและแผนเผชิญเหตุตรงจุดที่อันตรายที่สุดได้ทันที",
+    "examTip": "คีย์เวิร์ดออกสอบ: <strong>เวลาจำกัดมาก / โฟกัสเฉพาะพื้นที่สังหารหรือจุดข้ามลำน้ำ</strong> = <strong>วิธีเฉพาะพื้นที่สำคัญ (Box Method)</strong>!",
+    "speech": "วิธีที่สาม วิธีเฉพาะพื้นที่สำคัญ หรือ บ็อกซ์เมธอด เป็นการเจาะจำลองเฉพาะพื้นที่วิกฤตจุดเดียว เช่น พื้นที่สังหารหรือจุดข้ามลำน้ำ เหมาะอย่างยิ่งเมื่อมีเวลาจำกัดมากครับ"
+  },
+  {
+    "id": 35,
+    "code": "#35",
+    "parent": 29,
+    "level": 3,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "🔄",
+    "shortTitle": "วงรอบการรบ : ปฏิบัติ – ตอบโต้ – ต่อต้าน",
+    "subLabel": "Action → Reaction → Counteraction • เดินเกมทีละเทิร์น",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "ปฏิบัติ–ตอบโต้–ต่อต้าน"
+    ],
+    "summary": [
+      "<strong>1. ปฏิบัติ (Action):</strong> ฝ่ายที่เริ่มก่อน (ฝ่ายเข้าตีเริ่มก่อน) แถลงการเคลื่อนที่ การยิง และการใช้กำลังในเหตุการณ์วิกฤต",
+      "<strong>2. ตอบโต้ (Reaction):</strong> อีกฝ่าย (เช่น ฝอ.2 ในบทข้าศึก) แถลงการตอบโต้ต่อการปฏิบัตินั้นอย่างสมจริงตามขีดความสามารถและตำแหน่งกำลัง",
+      "<strong>3. ต่อต้าน (Counteraction):</strong> ฝ่ายเริ่มต้นแถลงวิธีแก้เกม ใช้กองหนุน หรือปรับการยิงเพื่อเอาชนะการตอบโต้ พร้อมประเมินผลและปรับแก้ หป."
+    ],
+    "workflow": "<strong>ทุก ฝอ.:</strong> บันทึกผลกระทบลง Sync Matrix ทุกเทิร์น (ความสูญเสีย สป.3/สป.5 การส่งกลับ เวลาที่ใช้ และจุดตกลงใจใหม่ที่เกิดขึ้น)",
+    "examTip": "จำให้แม่นว่าใครเริ่มเทิร์นก่อน: ในการวาดภาพการรบ <strong>\"ฝ่ายที่เป็นฝ่ายรุก/เข้าตี\" จะเป็นผู้เริ่ม Action ก่อนเสมอ</strong> (ถ้าเราตั้งรับ ฝอ.2 ข้าศึกจะเป็นฝ่ายเริ่ม Action ก่อน!)",
+    "speech": "วงรอบหัวใจของการวาดภาพการรบคือ ปฏิบัติ ตอบโต้ และต่อต้าน หรือ แอ็กชัน รีแอ็กชัน เคาน์เตอร์แอ็กชัน โดยฝ่ายเข้าตีเริ่มก่อนเสมอ ถ้าเราตั้งรับ ฝอ.2 ในบทข้าศึกจะเริ่มเดินหมากก่อนครับ"
+  },
+  {
+    "id": 36,
+    "code": "#36",
+    "parent": 29,
+    "level": 3,
+    "side": "right",
+    "stepNum": 4,
+    "stepColor": "#d97706",
+    "icon": "📊",
+    "shortTitle": "ผลผลิตขั้น 4 : Sync Matrix, DST & Branches/Sequels",
+    "subLabel": "ตารางประสานสอดคล้อง • แผ่นภาพตกลงใจ • HPTL • แผนเผชิญเหตุ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 3",
+      "ขั้นที่ 4",
+      "ผลผลิต Sync Matrix & DST"
+    ],
+    "summary": [
+      "<strong>ตารางประสานสอดคล้อง (Synchronization Matrix):</strong> ตารางคุมเวลาเชื่อมทุกสายงาน (ดำเนินกลยุทธ์, ข่าวกรอง, ยิงสนับสนุน, ช่าง, ปตอ., ส่งกำลัง, กิจการพลเรือน) ให้ทำงานเข้าจังหวะกัน",
+      "<strong>แผ่นภาพตกลงใจ (DST) & ตารางตกลงใจ (DSM):</strong> พัฒนาต่อจาก Event Template ของ ฝอ.2 โดยผูก <strong>NAI → DP (จุดตกลงใจ) → TAI (พื้นที่ทำลาย)</strong> และ <strong>HPTL</strong> (เป้าหมายคุ้มค่า)",
+      "<strong>แผนเผชิญเหตุ (Branches) & แผนต่อเนื่อง (Sequels):</strong> เตรียมทางแก้ไว้ล่วงหน้าหากสถานการณ์เปลี่ยนระหว่างรบหรือหลังจบขั้น"
+    ],
+    "workflow": "<strong>Output ส่งต่อขั้นที่ 5:</strong> หป. ที่ขัดเกลาแล้ว + Sync Matrix + DST/DSM + HPTL + ข้อดี–ข้อเสียของแต่ละ หป.",
+    "examTip": "แยกให้ออก! <strong>Branch (แผนเผชิญเหตุ)</strong> = แผนสำรอง <em>\"ถ้าเกิดเหตุไม่คาดฝันระหว่างปฏิบัติ\"</em> | <strong>Sequel (แผนต่อเนื่อง)</strong> = แผนขั้นต่อไป <em>\"หลังจากการปฏิบัติปัจจุบันจบลง\"</em>!",
+    "speech": "ผลผลิตสำคัญที่สุดของขั้นที่สี่คือ ตารางประสานสอดคล้อง แผ่นภาพตกลงใจหรือดีเอสที รายการเป้าหมายคุ้มค่า และแผนเผชิญเหตุกับแผนต่อเนื่องครับ จำง่ายๆ ว่า แบรนช์คือเผชิญเหตุระหว่างรบ ซีเควลคือขั้นต่อไปหลังจบครับ"
+  },
+  {
+    "id": 37,
+    "code": "#37",
+    "parent": 1,
+    "level": 1,
+    "side": "right",
+    "stepNum": 5,
+    "stepColor": "#dc2626",
+    "icon": "📕",
+    "shortTitle": "กลุ่มงานที่ 4 : การตกลงใจและปฏิบัติ",
+    "subLabel": "ขั้น 5 เปรียบเทียบ • ขั้น 6 ตกลงใจ • ขั้น 7 แผน/คำสั่ง & เปลี่ยนผ่าน",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4 : การตกลงใจและปฏิบัติ"
+    ],
+    "summary": [
+      "<strong>หัวใจของกลุ่มงานที่ 4:</strong> นำผลจากขั้นวาดภาพการรบมา <strong>เปรียบเทียบอย่างเป็นวิทยาศาสตร์</strong> เสนอให้ ผบ.หน่วย <strong>ตกลงใจเลือก หป. ที่ดีที่สุด</strong> แล้วแปลงเป็น <strong>แผน/คำสั่งยุทธการสมบูรณ์</strong> พร้อมซักซ้อมเปลี่ยนผ่านสู่การปฏิบัติ",
+      "<strong>ประกอบด้วย 3 ขั้นตอน:</strong> ขั้นที่ 5 เปรียบเทียบ หป., ขั้นที่ 6 ตกลงใจเลือก หป. และขั้นที่ 7 จัดทำแผน/คำสั่ง & เปลี่ยนผ่าน"
+    ],
+    "workflow": "<strong>Input:</strong> ผลวาดภาพการรบ + เกณฑ์ประเมิน หป. → <strong>Process:</strong> Decision Matrix → Decision Briefing → เขียน OPORD 5 ข้อ + ผนวก → <strong>Output:</strong> OPORD สมบูรณ์พร้อมปฏิบัติ!",
+    "examTip": "กลุ่มงานที่ 4 ปิดจ๊อบครบวงจร MDMP และเชื่อมต่อไปยัง <strong>ห้องฝึก ฝอ. Step 7 (Auto-Compile OPORD)</strong> เพื่อออกคำสั่งยุทธการฉบับสมบูรณ์!",
+    "speech": "กลุ่มงานสุดท้าย กลุ่มงานที่สี่ การตกลงใจและปฏิบัติ รวมสามขั้นตอนปิดจบครับ คือ ขั้นห้าเปรียบเทียบหนทางปฏิบัติ ขั้นหกตกลงใจเลือกหนทางปฏิบัติ และขั้นเจ็ดจัดทำแผนคำสั่งและเปลี่ยนผ่านสู่การปฏิบัติครับ"
+  },
+  {
+    "id": 38,
+    "code": "#38",
+    "parent": 37,
+    "level": 2,
+    "side": "right",
+    "stepNum": 5,
+    "stepColor": "#dc2626",
+    "icon": "⚖️",
+    "shortTitle": "ขั้นที่ 5 : การเปรียบเทียบหนทางปฏิบัติ",
+    "subLabel": "3 กิจย่อย • 3 วิธีเปรียบเทียบ • Decision Matrix",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 5 : เปรียบเทียบ หป."
+    ],
+    "summary": [
+      "<strong>3 กิจย่อยมาตรฐาน:</strong> (1) วิเคราะห์ข้อดี–ข้อเสียของแต่ละ หป. (2) เปรียบเทียบ หป. ตามเกณฑ์ประเมินที่ ผบ. อนุมัติ (3) จัดทำข้อเสนอแนะของ ฝอ. ว่า หป. ใดดีที่สุด",
+      "<strong>หลักความเป็นกลาง:</strong> ทุก ฝอ. เปรียบเทียบ หป. ในสายงานตนก่อน แล้ว เสธ. นำมารวมวิเคราะห์ภาพรวม (ไม่ใช่แค่บวกเลขเฉยๆ แต่ต้องใช้ดุลยพินิจทางยุทธวิธีประกอบด้วย)"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ทุก ฝอ. ให้คะแนน/ประเมินตามเกณฑ์ของ ผบ. → ฝอ.3 และ เสธ. จัดทำ <strong>Decision Matrix</strong> (ตารางเปรียบเทียบ) เพื่อเตรียมบรรยายตกลงใจ",
+    "examTip": "เกณฑ์ประเมินที่ใช้ในขั้นที่ 5 ต้องเป็นเกณฑ์ที่ <strong>ผบ.หน่วย กำหนด/อนุมัติไว้ตั้งแต่ขั้นที่ 2–3</strong> (และปรับแก้ได้หากจำเป็น) พร้อมกำหนด <strong>ค่าน้ำหนัก (Weight)</strong> ให้ชัดเจน!",
+    "speech": "ขั้นตอนที่ห้า การเปรียบเทียบหนทางปฏิบัติ มีสามกิจย่อยคือ วิเคราะห์ข้อดีข้อเสีย เปรียบเทียบตามเกณฑ์ประเมินที่ผู้บังคับหน่วยอนุมัติ และสรุปข้อเสนอแนะของฝ่ายอำนวยการครับ"
+  },
+  {
+    "id": 39,
+    "code": "#39",
+    "parent": 38,
+    "level": 3,
+    "side": "right",
+    "stepNum": 5,
+    "stepColor": "#dc2626",
+    "icon": "🔍",
+    "shortTitle": "วิเคราะห์ข้อดี–ข้อเสียของแต่ละ หป.",
+    "subLabel": "ดึงข้อมูลจาก Sync Matrix • จุดเด่น & จุดเสี่ยงทุกสายงาน",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 5",
+      "ข้อดี–ข้อเสีย"
+    ],
+    "summary": [
+      "<strong>วิเคราะห์อิสระแต่ละสายงาน:</strong> ฝอ.1–5 และ ฝอ.พิเศษ รวบรวมข้อดี–ข้อเสียที่พบจริงจากการวาดภาพการรบ (ไม่คิดเอาเอง)",
+      "<strong>โฟกัสความแตกต่างสำคัญ:</strong> ตัดเกณฑ์ที่ทุก หป. ให้ผลเท่ากันออก และเน้นชี้ให้เห็นความแตกต่างที่มีผลต่อความสำเร็จของภารกิจและความสูญเสีย"
+    ],
+    "workflow": "<strong>ทุก ฝอ.:</strong> ส่งสรุปข้อดี–ข้อเสียสายงานตนให้ เสธ. และ ฝอ.3 เพื่อนำไปประกอบตารางเปรียบเทียบ",
+    "examTip": "ข้อดี–ข้อเสียที่ดีต้องระบุ <strong>ผลกระทบเชิงยุทธวิธี</strong> (So What?) ไม่ใช่แค่บรรยายลักษณะของแผนซ้ำ",
+    "speech": "เริ่มจากการดึงข้อดีข้อเสียที่เกิดขึ้นจริงจากการวาดภาพการรบในแต่ละสายงานมาวิเคราะห์ โดยเน้นความแตกต่างที่ส่งผลต่อความสำเร็จและความสูญเสียครับ"
+  },
+  {
+    "id": 40,
+    "code": "#40",
+    "parent": 38,
+    "level": 3,
+    "side": "right",
+    "stepNum": 5,
+    "stepColor": "#dc2626",
+    "icon": "🧮",
+    "shortTitle": "เปรียบเทียบ หป. ด้วย 3 วิธีมาตรฐาน",
+    "subLabel": "ตารางคะแนนถ่วงน้ำหนัก (Decision Matrix) • ข้อดี-ข้อเสีย • บรรยาย",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 5",
+      "3 วิธีเปรียบเทียบ"
+    ],
+    "summary": [
+      "<strong>1. ตารางวิเคราะห์เชิงตัวเลข/ถ่วงน้ำหนัก (Weighted Decision Matrix):</strong> นิยมมากที่สุด ให้คะแนนแต่ละ หป. คูณค่าน้ำหนักของเกณฑ์ประเมิน (ระวัง! ต้องตกลงกันให้ชัดว่า <em>คะแนนมาก = ดี</em> หรือ <em>อันดับ 1 = ดี</em>)",
+      "<strong>2. ตารางข้อดี–ข้อเสีย (Plus/Minus หรือ Advantages/Disadvantages):</strong> ชัดเจน รวดเร็ว แสดงจุดเด่นจุดด้อยเทียบกันเป็นตาราง",
+      "<strong>3. การเปรียบเทียบแบบบรรยายความ (Broad Categories / Narrative):</strong> อธิบายเชิงคุณภาพเปรียบเทียบภาพรวม เหมาะเมื่อเวลาจำกัด"
+    ],
+    "workflow": "<strong>ฝอ.3:</strong> ใช้เครื่องมือ <strong>Decision Matrix</strong> ในห้องฝึก ฝอ. คำนวณคะแนนถ่วงน้ำหนักอัตโนมัติพร้อมกราฟเทียบชัดเจน",
+    "examTip": "ข้อควรระวังออกสอบ: ตารางตัวเลข Decision Matrix <strong>เป็นเพียงเครื่องมือช่วยคิด (Tool)</strong> ไม่ใช่คำตอบตายตัว หาก หป. ที่คะแนนรวมสูงสุดมีความเสี่ยงร้ายแรงบางข้อ ฝอ. ต้องแจ้ง ผบ. เสมอ!",
+    "speech": "การเปรียบเทียบหนทางปฏิบัติทำได้สามวิธีครับ คือ ตารางคะแนนถ่วงน้ำหนัก ตารางข้อดีข้อเสีย และแบบบรรยายความ โดยตารางคะแนนถ่วงน้ำหนักนิยมมากที่สุด แต่จำไว้ว่าเป็นเพียงเครื่องมือช่วยคิดไม่ใช่คำตอบตายตัวครับ"
+  },
+  {
+    "id": 41,
+    "code": "#41",
+    "parent": 38,
+    "level": 3,
+    "side": "right",
+    "stepNum": 5,
+    "stepColor": "#dc2626",
+    "icon": "💡",
+    "shortTitle": "จัดทำข้อเสนอแนะ ฝอ. (Staff Recommendation)",
+    "subLabel": "สรุป หป. ที่ดีที่สุด + วิธีลดความเสี่ยง → เตรียมเข้าขั้นที่ 6",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 5",
+      "ข้อเสนอแนะ ฝอ."
+    ],
+    "summary": [
+      "<strong>ข้อเสนอแนะที่เป็นเอกภาพ:</strong> เสธ. ประชุมสรุปร่วมกับทุก ฝอ. เพื่อคัดเลือก <strong>1 หป. ที่ดีที่สุด</strong> พร้อมระบุเหตุผลสนับสนุนและมาตรการลดจุดอ่อนของ หป. นั้น",
+      "<strong>กรณีเห็นต่าง:</strong> หากมี ฝอ. สายงานใดไม่เห็นด้วย (เช่น ฝอ.4 เห็นว่าส่งกำลังบำรุงไม่ไหว) ต้องบันทึกข้อสังเกตและเสนอให้ ผบ.หน่วย รับทราบอย่างตรงไปตรงมา"
+    ],
+    "workflow": "<strong>Output ส่งต่อขั้นที่ 6:</strong> สไลด์บรรยายสรุปตกลงใจ + Decision Matrix + ข้อเสนอแนะ ฝอ. ที่พร้อมนำเสนอ ผบ.",
+    "examTip": "ฝอ. มีหน้าที่ <strong>\"เสนอแนะ\"</strong> แต่ผู้มีอำนาจ <strong>\"ตกลงใจ\"</strong> คือ <strong>ผบ.หน่วย เพียงผู้เดียว</strong>!",
+    "speech": "ท้ายขั้นที่ห้า ฝ่ายอำนวยการจะสรุปข้อเสนอแนะหนทางปฏิบัติที่ดีที่สุดหนึ่งหนทาง พร้อมมาตรการลดความเสี่ยง เพื่อเตรียมบรรยายสรุปให้ผู้บังคับหน่วยตกลงใจในขั้นที่หกครับ"
+  },
+  {
+    "id": 42,
+    "code": "#42",
+    "parent": 37,
+    "level": 2,
+    "side": "right",
+    "stepNum": 6,
+    "stepColor": "#dc2626",
+    "icon": "👑",
+    "shortTitle": "ขั้นที่ 6 : การตกลงใจเลือกหนทางปฏิบัติ",
+    "subLabel": "บรรยายสรุปตกลงใจ • ผบ. อนุมัติ หป. • WARNORD 3",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 6 : ตกลงใจเลือก หป."
+    ],
+    "summary": [
+      "<strong>เป้าหมายหลัก:</strong> ฝอ. บรรยายสรุปผลเปรียบเทียบให้ ผบ.หน่วย ตกลงใจเลือก หป. ที่จะนำไปเขียนเป็นแผน/คำสั่งยุทธการ",
+      "<strong>ผลผลิตบังคับ:</strong> หป. ที่ได้รับอนุมัติ, เจตนารมณ์ ผบ. ฉบับสุดท้าย, CCIR ฉบับสุดท้าย, ความเสี่ยงที่ยอมรับได้ และ <strong>คำสั่งเตือนฉบับที่ 3 (WARNORD 3)</strong>"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> เสธ./ฝอ.3/ฝอ.2 และทุก ฝอ. ร่วมแถลง → <strong>ผบ.หน่วย</strong> ตกลงใจ → ฝอ.3 รีบออก <strong>WARNORD 3</strong> ให้หน่วยรอง",
+    "examTip": "จำ 4 ทางเลือกการตกลงใจของ ผบ. ในขั้นที่ 6: (1) อนุมัติตามที่ ฝอ. เสนอ (2) เลือก หป. อื่น (3) ปรับแก้/ผสมผสาน หป. หรือ (4) <strong>ปฏิเสธทั้งหมดและสั่งพัฒนา หป. ใหม่</strong>!",
+    "speech": "ขั้นตอนที่หก การตกลงใจเลือกหนทางปฏิบัติ ฝ่ายอำนวยการจะบรรยายสรุปเพื่อตกลงใจ ให้ผู้บังคับหน่วยเลือก ปรับแก้ หรือสั่งพัฒนาใหม่ เมื่ออนุมัติแล้วต้องรีบออกคำสั่งเตือนฉบับที่สามทันทีครับ"
+  },
+  {
+    "id": 43,
+    "code": "#43",
+    "parent": 42,
+    "level": 3,
+    "side": "right",
+    "stepNum": 6,
+    "stepColor": "#dc2626",
+    "icon": "🎙️",
+    "shortTitle": "บรรยายสรุปเพื่อตกลงใจ (Decision Briefing)",
+    "subLabel": "แถลงสถานภาพ • ข้อดี–เสีย • Decision Matrix • ข้อเสนอแนะ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 6",
+      "บรรยายสรุปตกลงใจ"
+    ],
+    "summary": [
+      "<strong>หัวข้อหลักในการแถลง:</strong> เจตนารมณ์หน่วยเหนือ, ภารกิจหน่วย, สถานภาพกำลังพล/ส่งกำลัง, IPB และ หป. ข้าศึก, สรุป หป. ฝ่ายเราทุกอัน, ผลวาดภาพการรบ, ตารางเปรียบเทียบ และ <strong>ข้อเสนอแนะ ฝอ.</strong>",
+      "<strong>กรณี ผบ. ปรับแก้ หป. มาก:</strong> หาก ผบ. ผสม หป. หรือปรับแก้สาระสำคัญ ฝอ. ต้องนำ หป. ที่ปรับใหม่ไป <strong>วาดภาพการรบซ้ำอย่างเร่งด่วน</strong> เพื่อเช็กจุดขัดข้องก่อนออกคำสั่ง"
+    ],
+    "workflow": "<strong>ลำดับแถลง:</strong> เสธ. เปิด → ฝอ.2 แถลงข้าศึก/สนามรบ → ฝอ.3 แถลง หป. และผลเปรียบเทียบ → ฝอ.1/4/5/ฝอ.พิเศษ เสริมจุดวิกฤต → เสนอ ผบ. ตกลงใจ",
+    "examTip": "ถ้า ผบ. สั่งปรับแก้ หป. ในขั้นที่ 6 อย่างมีนัยสำคัญ ต้องทำอะไรต่อ? → ต้อง <strong>วาดภาพการรบส่วนที่ปรับแก้เพิ่มเติม</strong> ก่อนเขียนคำสั่งยุทธการ!",
+    "speech": "ในการบรรยายสรุปเพื่อตกลงใจ ฝ่ายอำนวยการจะแถลงครบทั้งสถานการณ์ ผลวาดภาพการรบ ตารางเปรียบเทียบ และข้อเสนอแนะ หากผู้บังคับหน่วยปรับแก้หนทางปฏิบัติมาก ต้องวาดภาพการรบส่วนที่ปรับเพิ่มเติมด้วยครับ"
+  },
+  {
+    "id": 44,
+    "code": "#44",
+    "parent": 42,
+    "level": 3,
+    "side": "right",
+    "stepNum": 6,
+    "stepColor": "#dc2626",
+    "icon": "📨",
+    "shortTitle": "อนุมัติ หป. แนวทางสุดท้าย & WARNORD 3",
+    "subLabel": "คำสั่งเตือนฉบับที่ 3 (ละเอียดใกล้เคียง OPORD) → หน่วยรองเตรียมรบ",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 6",
+      "อนุมัติ & WARNORD 3"
+    ],
+    "summary": [
+      "<strong>แนวทางสุดท้ายของ ผบ. (Final Guidance):</strong> ยืนยันเจตนารมณ์สุดท้าย, ลำดับความเร่งด่วนการยิง/ส่งกำลัง, การยอมรับความเสี่ยง, ประเภทการซักซ้อม และเวลาเผยแพร่ OPORD",
+      "<strong>คำสั่งเตือนฉบับที่ 3 (WARNORD 3):</strong> ระบุภารกิจ, เจตนารมณ์ ผบ., แนวคิดการปฏิบัติที่อนุมัติแล้ว, การจัดเฉพาะกิจ, กิจหลักของหน่วยรอง และตารางการซักซ้อม"
+    ],
+    "workflow": "<strong>Output ส่งต่อขั้นที่ 7:</strong> หป. ที่อนุมัติ + แนวทางสุดท้าย ผบ. + WARNORD 3 ส่งให้หน่วยรองเริ่มวางแผนละเอียดคู่ขนานไปกับการเขียน OPORD",
+    "examTip": "เทียบ <strong>WARNORD 1–2–3</strong> (ออกสอบประจำ!): <strong>ฉบับ 1</strong> (ขั้น 1) = เตือนล่วงหน้า/เวลา • <strong>ฉบับ 2</strong> (ขั้น 2) = ภารกิจแถลงใหม่ 5W/เจตนารมณ์ • <strong>ฉบับ 3</strong> (ขั้น 6) = แนวคิดการปฏิบัติที่ ผบ. อนุมัติแล้ว!",
+    "speech": "เมื่อผู้บังคับหน่วยอนุมัติหนทางปฏิบัติและให้แนวทางสุดท้ายแล้ว ฝอ.3 ต้องรีบออกคำสั่งเตือนฉบับที่สามทันที ซึ่งจะมีรายละเอียดแนวคิดการปฏิบัติและการจัดเฉพาะกิจ เพื่อให้หน่วยรองวางแผนคู่ขนานได้ทันทีครับ"
+  },
+  {
+    "id": 45,
+    "code": "#45",
+    "parent": 37,
+    "level": 2,
+    "side": "right",
+    "stepNum": 7,
+    "stepColor": "#dc2626",
+    "icon": "📜",
+    "shortTitle": "ขั้นที่ 7 : จัดทำแผน/คำสั่ง & เปลี่ยนผ่าน",
+    "subLabel": "OPORD 5 ข้อ + ผนวก • ตรวจร่วม • ซักซ้อม • สู่ RDSP",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 7 : แผน/คำสั่ง & เปลี่ยนผ่าน"
+    ],
+    "summary": [
+      "<strong>เป้าหมายหลัก:</strong> แปลง หป. ที่ได้รับอนุมัติให้เป็น <strong>คำสั่งยุทธการ (OPORD) หรือ แผนยุทธการ (OPLAN)</strong> ที่ชัดเจน ครบถ้วน ไม่มีข้อขัดแย้งระหว่างผนวก แล้วส่งมอบและซักซ้อมให้ทุกหน่วยเข้าใจตรงกัน",
+      "<strong>การเปลี่ยนผ่าน (Transition):</strong> ส่งไม้ต่อจากฝ่ายวางแผนสู่ฝ่ายปฏิบัติการ/ศปย. และเปลี่ยนผ่านสู่ <strong>RDSP</strong> เมื่อเริ่มปฏิบัติการจริง"
+    ],
+    "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 เขียนตัวคำสั่งหลัก 5 ข้อ, ทุก ฝอ. เขียนผนวกสายงานตน → <strong>เสธ. + ฝอ.2 + ฝอ.3</strong> ตรวจสอดคล้องร่วมกัน → ผบ. ลงนามเผยแพร่",
+    "examTip": "ใน <strong>ห้องฝึก ฝอ.</strong> ขั้นที่ 7 มีระบบรวมร่าง OPORD 5 ข้อ + ผนวก จากทุกห้องสายงาน และส่งออกเป็นไฟล์ Word (.doc ฟอนต์ TH SarabunPSK) ได้ทันที!",
+    "speech": "ขั้นตอนสุดท้าย ขั้นที่เจ็ด การจัดทำแผนหรือคำสั่งและการเปลี่ยนผ่าน คือการเขียนคำสั่งยุทธการห้าข้อพร้อมผนวก ตรวจความสอดคล้อง แจกจ่าย ซักซ้อม และส่งมอบเข้าสู่การปฏิบัติจริงครับ"
+  },
+  {
+    "id": 46,
+    "code": "#46",
+    "parent": 45,
+    "level": 3,
+    "side": "right",
+    "stepNum": 7,
+    "stepColor": "#dc2626",
+    "icon": "📝",
+    "shortTitle": "จัดทำร่าง & ตรวจความสอดคล้อง OPORD 5 ข้อ + ผนวก",
+    "subLabel": "1.สถานการณ์ • 2.ภารกิจ • 3.ปฏิบัติ • 4.ช่วยรบ • 5.บังคับบัญชาสื่อสาร",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 7",
+      "ร่าง & ตรวจ OPORD"
+    ],
+    "summary": [
+      "<strong>โครงสร้าง OPORD 5 ข้อหลัก:</strong> (1) สถานการณ์ (2) ภารกิจ (3) การปฏิบัติ (4) การช่วยรบ/ส่งกำลังบำรุง (5) การบังคับบัญชาและการสื่อสาร — พร้อมแผ่นบริวารและผนวก ก–ฮ",
+      "<strong>การตรวจสอบความสอดคล้อง (Plans Reconciliation & Crosswalk):</strong> <strong>เสธ. + ฝอ.2 + ฝอ.3</strong> ตรวจเทียบทั้ง <em>แนวตั้ง</em> (ตรงคำสั่งหน่วยเหนือ) และ <em>แนวนอน</em> (ตัวคำสั่งหลัก ผนวก แผ่นบริวาร Sync Matrix และ DST ตรงกันทุกพิกัด/เวลา)"
+    ],
+    "workflow": "<strong>จุดตรวจสำคัญ:</strong> ตรวจสอบว่าไม่มีความขัดแย้งระหว่างข้อ 3 กับผนวกการข่าว (ผนวก ข), ผนวกยิงสนับสนุน (ผนวก ง), และผนวกส่งกำลังบำรุง (ผนวก ฉ)",
+    "examTip": "จำให้แม่น: การตรวจความสอดคล้องของ OPORD ต้องตรวจทั้ง <strong>การเทียบภายใน (Internal — ตัวคำสั่งกับผนวก)</strong> และ <strong>การเทียบภายนอก (External — กับคำสั่งหน่วยเหนือและหน่วยข้างเคียง)</strong>!",
+    "speech": "การจัดทำคำสั่งยุทธการต้องครบห้าข้อหลักและผนวก โดยเสนาธิการ ฝอ.2 และ ฝอ.3 จะช่วยกันตรวจความสอดคล้องทั้งภายในระหว่างตัวคำสั่งกับผนวก และภายนอกให้ตรงกับหน่วยเหนือและหน่วยข้างเคียงครับ"
+  },
+  {
+    "id": 47,
+    "code": "#47",
+    "parent": 45,
+    "level": 3,
+    "side": "right",
+    "stepNum": 7,
+    "stepColor": "#dc2626",
+    "icon": "🏁",
+    "shortTitle": "อนุมัติ เผยแพร่คำสั่ง ซักซ้อม & เปลี่ยนผ่านสู่ RDSP",
+    "subLabel": "Orders Brief • Backbrief • Rehearsal (โต๊ะทราย/แผนที่) → ปฏิบัติจริง",
+    "breadcrumb": [
+      "MDMP",
+      "กลุ่มงานที่ 4",
+      "ขั้นที่ 7",
+      "เผยแพร่ ซักซ้อม & RDSP"
+    ],
+    "summary": [
+      "<strong>อนุมัติและเผยแพร่คำสั่ง:</strong> ผบ.หน่วย ลงนามอนุมัติ (หรือมอบ เสธ. ลงนามแทนตามอำนาจ) แล้วแถลงคำสั่งให้ ผบ.หน่วยรอง พร้อมรับฟัง <strong>การแถลงย้อนกลับ (Confirmation Brief / Backbrief)</strong> เพื่อยืนยันความเข้าใจตรงกัน",
+      "<strong>การซักซ้อม (Rehearsal):</strong> ซักซ้อมตามเวลาที่มี (เช่น ภูมิประเทศจำลอง/โต๊ะทราย, แผนที่, โครงข่ายสื่อสาร หรือซักซ้อมเต็มรูป) เพื่อแก้จุดติดขัดก่อนออกตี",
+      "<strong>เปลี่ยนผ่านสู่ RDSP:</strong> เมื่อเริ่มปฏิบัติการจริง หากสถานการณ์เปลี่ยนกะทันหัน จะใช้ <strong>RDSP</strong> (กระบวนการตกลงใจและประสานสอดคล้องแบบเร่งด่วน) ปรับแผนทันท่วงที!"
+    ],
+    "workflow": "<strong>จุดเชื่อมต่อ:</strong> ศึกษาสายพานครบทุก ฝอ. ต่อได้ที่ <strong>หน้า 2 (สายพาน Step 1–7)</strong> หรือเข้าลงมือปฏิบัติจริงกับเพื่อนใน <strong>ห้องฝึก ฝอ.</strong>!",
+    "examTip": "ลำดับปิดท้ายที่ข้อสอบชอบถาม: <strong>เผยแพร่ OPORD → Confirmation Brief (ยืนยันความเข้าใจทันที) → Backbrief (หน่วยรองกลับมาแถลงแผนตน) → Rehearsal (ซักซ้อมร่วมกัน) → ปฏิบัติจริง/RDSP</strong>!",
+    "speech": "จุดสุดท้ายของเอ็มดีเอ็มพีครับ เมื่อผู้บังคับหน่วยอนุมัติและเผยแพร่คำสั่งยุทธการแล้ว จะมีการยืนยันความเข้าใจ การแถลงย้อนกลับ และการซักซ้อมร่วมกัน ก่อนเข้าสู่การรบจริงและใช้ อาร์ดีเอสพี ในการปรับแผนเร่งด่วน ครบทั้งสี่สิบเจ็ดจุดแล้วครับ"
+  }
 ];
 
-function refreshDashboard() {
-  let sumChk = 0, maxChk = 0, sumFc = 0, maxFc = 0;
+const nodeById = Object.fromEntries(MDMP_NODES.map(n => [n.id, n]));
+const childrenMap = {};
+MDMP_NODES.forEach(n => {
+  if (n.parent !== null) {
+    if (!childrenMap[n.parent]) childrenMap[n.parent] = [];
+    childrenMap[n.parent].push(n.id);
+  }
+});
 
-  BOOKS.forEach(b => {
-    const c = Math.min(countTrue(safeGetJSON(b.chkKey, {})), b.chkTotal);
-    const f = Math.min(countTrue(safeGetJSON(b.fcKey, {})), b.fcTotal);
-    const cPct = Math.round((c / b.chkTotal) * 100);
-    const fPct = Math.round((f / b.fcTotal) * 100);
+// ================= STATE =================
+const STORAGE_KEY = "staff_os_mdmp_mindmap_visited_v1";
+let visitedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[1]"));
+let activeNodeId = 1;
+// Expanded set: tracks which node IDs currently show their children
+// Default: Root (1) expanded -> shows 4 Workgroups (2 on left, 2 on right)
+let expandedIds = new Set([1]);
+let isOverview7 = false;
+let multiExpandMode = false; // false = โหมด 1 กางทีละกิ่ง (auto-collapse), true = โหมด 2 กางอิสระ (free multi-expand)
+let currentZoom = window.innerWidth < 768 ? 0.72 : 0.90;
 
-    document.getElementById(b.prefix + "ChkText").textContent = `${c} / ${b.chkTotal} (${cPct}%)`;
-    document.getElementById(b.prefix + "ChkFill").style.width = cPct + "%";
-    document.getElementById(b.prefix + "FcText").textContent = `${f} / ${b.fcTotal} (${fPct}%)`;
-    document.getElementById(b.prefix + "FcFill").style.width = fPct + "%";
+// Fixed Bilateral Canvas Anchor so expanding left NEVER shifts right nodes!
+const ROOT_W = 248;
+const NODE_W = 232;
+const H_GAP = 54;
+const COL_STEP = NODE_W + H_GAP; // 286px per depth tier
+const MAX_SIDE_DEPTH = 4;
+const PAD_X = 48;
+const CENTER_X = PAD_X + MAX_SIDE_DEPTH * COL_STEP + ROOT_W / 2; // Center X of Root
+const STAGE_W = CENTER_X + ROOT_W / 2 + MAX_SIDE_DEPTH * COL_STEP + PAD_X;
 
-    sumChk += c; maxChk += b.chkTotal;
-    sumFc += f;  maxFc += b.fcTotal;
+// ================= TREE EXPANSION LOGIC (IPB AUTO-COLLAPSE + BILATERAL) =================
+function syncExpansionToNode(targetId) {
+  isOverview7 = false;
+  updateOverviewBtnUI();
+
+  // Build ancestor chain from Root (1) down to targetId
+  const chain = [];
+  let curr = nodeById[targetId];
+  while (curr) {
+    chain.unshift(curr);
+    curr = curr.parent ? nodeById[curr.parent] : null;
+  }
+
+  // Always keep Root (1) open so both Left & Right Level-1 workgroups remain visible,
+  // and expand only the active path (auto-collapses sibling branches cleanly like IPB!)
+  const nextSet = new Set([1]);
+  chain.forEach(node => {
+    if (childrenMap[node.id] && childrenMap[node.id].length > 0) {
+      nextSet.add(node.id);
+    }
   });
-
-  const chkPct = Math.round((sumChk / maxChk) * 100);
-  const fcPct = Math.round((sumFc / maxFc) * 100);
-  const allPct = Math.round(((sumChk + sumFc) / (maxChk + maxFc)) * 100);
-
-  document.getElementById("totalChkText").textContent = `${sumChk} / ${maxChk} หัวข้อ`;
-  document.getElementById("totalChkPct").textContent = `${chkPct}%`;
-  document.getElementById("totalChkFill").style.width = chkPct + "%";
-
-  document.getElementById("totalFcText").textContent = `${sumFc} / ${maxFc} ใบ`;
-  document.getElementById("totalFcPct").textContent = `${fcPct}%`;
-  document.getElementById("totalFcFill").style.width = fcPct + "%";
-
-  document.getElementById("overallPct").textContent = `${allPct}%`;
-  document.getElementById("overallFill").style.width = allPct + "%";
-
-  let status = "พร้อมเริ่มทบทวน!";
-  if (allPct === 100) status = "🏆 ครบ 100% พร้อมลุยสอบ!";
-  else if (allPct >= 75) status = "🔥 แม่นยำมาก ใกล้ครบแล้ว!";
-  else if (allPct >= 40) status = "💪 ก้าวหน้าดี เดินหน้าต่อ!";
-  else if (allPct > 0) status = "🚀 เริ่มต้นได้ดี ลุยต่อเลย!";
-  document.getElementById("overallStatus").textContent = status;
+  expandedIds = nextSet;
 }
 
-function resetAllProgress() {
-  if (!confirm("ต้องการรีเซ็ตสถิติเช็กลิสต์และบัตรคำศัพท์ของทั้ง 3 ตำราใช่หรือไม่?")) return;
-  BOOKS.forEach(b => {
-    try {
-      window.localStorage.removeItem(b.chkKey);
-      window.localStorage.removeItem(b.fcKey);
-    } catch (e) {}
-  });
-  refreshDashboard();
+function toggleOverview7() {
+  isOverview7 = !isOverview7;
+  if (isOverview7) {
+    // Expand Root (1) + all 4 Workgroups (2, 19, 28, 37) to display all 7 Steps on Left & Right
+    expandedIds = new Set([1, 2, 19, 28, 37]);
+    activeNodeId = 1;
+    // Slightly zoom out so the bilateral 7-step view fits nicely
+    currentZoom = window.innerWidth < 768 ? 0.56 : 0.76;
+    applyStageZoom(false);
+    renderMindMap(true);
+    renderDetailPanel();
+  } else {
+    currentZoom = window.innerWidth < 768 ? 0.72 : 0.90;
+    applyStageZoom(false);
+    selectNode(1, { autoCenter: true, speakIfAuto: false });
+  }
+  updateOverviewBtnUI();
 }
 
-window.addEventListener("focus", refreshDashboard);
-window.addEventListener("storage", refreshDashboard);
-refreshDashboard();
+function updateOverviewBtnUI() {
+  const btn = document.getElementById("btnOverview7");
+  if (!btn) return;
+  if (isOverview7) {
+    btn.classList.add("is-on");
+    btn.innerHTML = '📥<span class="z-label"> ยุบภาพรวม</span>';
+  } else {
+    btn.classList.remove("is-on");
+    btn.innerHTML = '🌿<span class="z-label"> กาง 7 ขั้น</span>';
+  }
+}
+
+function collapseBranch(rootId) {
+  expandedIds.delete(rootId);
+  const kids = childrenMap[rootId] || [];
+  kids.forEach(k => collapseBranch(k.id));
+}
+
+function toggleExpandMode() {
+  multiExpandMode = !multiExpandMode;
+  updateExpandModeBtnUI();
+  if (!multiExpandMode) {
+    // Returning to single-branch focus mode: cleanly snap to active node's path
+    syncExpansionToNode(activeNodeId);
+    renderMindMap(true);
+  }
+}
+
+function updateExpandModeBtnUI() {
+  const btn = document.getElementById("btnExpandMode");
+  if (!btn) return;
+  if (multiExpandMode) {
+    btn.classList.add("is-on");
+    btn.innerHTML = '🌳<span class="z-label"> กางอิสระ</span>';
+  } else {
+    btn.classList.remove("is-on");
+    btn.innerHTML = '🎯<span class="z-label"> กางทีละกิ่ง</span>';
+  }
+}
+
+function selectNode(id, options = { autoCenter: true, speakIfAuto: true, fromNodeClick: false }) {
+  activeNodeId = id;
+  visitedSet.add(id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedSet]));
+
+  if (!multiExpandMode) {
+    syncExpansionToNode(id);
+  } else {
+    isOverview7 = false;
+    updateOverviewBtnUI();
+    expandedIds.add(1);
+
+    // Ensure all ancestors of target node are expanded so it is visible
+    let anc = nodeById[id] && nodeById[id].parent ? nodeById[nodeById[id].parent] : null;
+    while (anc) {
+      expandedIds.add(anc.id);
+      anc = anc.parent ? nodeById[anc.parent] : null;
+    }
+
+    const hasKids = !!(childrenMap[id] && childrenMap[id].length > 0);
+    if (hasKids) {
+      if (options.fromNodeClick && id !== 1 && expandedIds.has(id)) {
+        // Click an already-expanded node in free mode -> collapse only that branch
+        collapseBranch(id);
+      } else {
+        expandedIds.add(id);
+      }
+    }
+  }
+
+  renderMindMap(options.autoCenter);
+  renderDetailPanel();
+
+  if (options.speakIfAuto && autoSpeakEnabled) {
+    speakCurrentNode();
+  }
+}
+
+// ================= ULTRA-SMOOTH BILATERAL TREE LAYOUT & SVG RENDERER (EXACT IPB 840ms MOTION) =================
+let prevPositions = {};
+let animFrameId = null;
+let scrollAnimId = null;
+let currentStageH = 660;
+
+// Smooth deceleration curve matching IPB cubic-bezier(0.22, 1, 0.36, 1)
+function easeOutExpoSmooth(t) {
+  return t >= 1 ? 1 : 1 - Math.pow(1 - t, 4.2);
+}
+
+function getBrightLineColor(hex) {
+  const map = {
+    "#2563eb": "#60a5fa",
+    "#059669": "#34d399",
+    "#d97706": "#fbbf24",
+    "#dc2626": "#f87171",
+    "#132a22": "#6ee7b7"
+  };
+  return map[hex] || "#6ee7b7";
+}
+
+function smoothScrollViewport(vp, targetLeft, targetTop, duration = 850) {
+  if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+  const startLeft = vp.scrollLeft;
+  const startTop = vp.scrollTop;
+  const startTime = performance.now();
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    const e = easeOutExpoSmooth(p);
+    vp.scrollLeft = startLeft + (targetLeft - startLeft) * e;
+    vp.scrollTop = startTop + (targetTop - startTop) * e;
+    if (p < 1) {
+      scrollAnimId = requestAnimationFrame(tick);
+    }
+  }
+  scrollAnimId = requestAnimationFrame(tick);
+}
+
+function getNodeBoxHeight(n) {
+  if (n.level === 0) return 120;
+  if (n.level === 1) return 88;
+  return 84;
+}
+
+function renderMindMap(autoCenter = false, instantCenter = false) {
+  const nodesLayer = document.getElementById("mapNodesLayer");
+  const svg = document.getElementById("mapSvg");
+  const stage = document.getElementById("mapStage");
+
+  // 1. Collect visible nodes
+  const visibleNodes = [];
+  function collectVisible(nodeId) {
+    const node = nodeById[nodeId];
+    visibleNodes.push(node);
+    const kids = childrenMap[nodeId] || [];
+    if (kids.length > 0 && expandedIds.has(nodeId)) {
+      kids.forEach(kidId => collectVisible(kidId));
+    }
+  }
+  collectVisible(1);
+
+  const vGap = 18;
+  const memoHeight = {};
+
+  function calcSubtreeHeight(nodeId) {
+    const node = nodeById[nodeId];
+    const kids = expandedIds.has(nodeId) ? (childrenMap[nodeId] || []) : [];
+    const ownH = getNodeBoxHeight(node);
+    if (kids.length === 0) {
+      memoHeight[nodeId] = ownH;
+      return ownH;
+    }
+    let sumKids = 0;
+    kids.forEach((kidId, idx) => {
+      sumKids += calcSubtreeHeight(kidId);
+      if (idx > 0) sumKids += vGap;
+    });
+    memoHeight[nodeId] = Math.max(ownH, sumKids);
+    return memoHeight[nodeId];
+  }
+
+  // Split Root's Level-1 children into Left and Right groups
+  const rootKids = childrenMap[1] || [];
+  const leftRoots = rootKids.filter(id => nodeById[id].side === "left");
+  const rightRoots = rootKids.filter(id => nodeById[id].side === "right");
+
+  const leftTotalH = leftRoots.reduce((acc, id, i) => acc + calcSubtreeHeight(id) + (i > 0 ? vGap * 1.4 : 0), 0);
+  const rightTotalH = rightRoots.reduce((acc, id, i) => acc + calcSubtreeHeight(id) + (i > 0 ? vGap * 1.4 : 0), 0);
+  const rootH = getNodeBoxHeight(nodeById[1]);
+
+  const stageH = Math.max(660, Math.max(leftTotalH, rightTotalH, rootH) + 120);
+  currentStageH = stageH;
+
+  // 2. Assign Bilateral X, Y Coordinates
+  const targetPositions = {};
+  targetPositions[1] = {
+    x: CENTER_X - ROOT_W / 2,
+    y: (stageH - rootH) / 2,
+    w: ROOT_W,
+    h: rootH
+  };
+
+  function getSideX(level, side) {
+    if (side === "right") {
+      return CENTER_X + ROOT_W / 2 + H_GAP + (level - 1) * COL_STEP;
+    } else {
+      return CENTER_X - ROOT_W / 2 - H_GAP - NODE_W - (level - 1) * COL_STEP;
+    }
+  }
+
+  function assignSubtreePos(nodeId, topY) {
+    const node = nodeById[nodeId];
+    const subH = memoHeight[nodeId];
+    const ownH = getNodeBoxHeight(node);
+    const x = getSideX(node.level, node.side);
+    const y = topY + (subH - ownH) / 2;
+    targetPositions[nodeId] = { x, y, w: NODE_W, h: ownH };
+
+    const kids = expandedIds.has(nodeId) ? (childrenMap[nodeId] || []) : [];
+    if (kids.length > 0) {
+      const totalKidsH = kids.reduce((acc, k, i) => acc + memoHeight[k] + (i > 0 ? vGap : 0), 0);
+      let cursorY = topY + (subH - totalKidsH) / 2;
+      kids.forEach(kidId => {
+        assignSubtreePos(kidId, cursorY);
+        cursorY += memoHeight[kidId] + vGap;
+      });
+    }
+  }
+
+  let leftCursorY = (stageH - leftTotalH) / 2;
+  leftRoots.forEach((id, idx) => {
+    if (idx > 0) leftCursorY += vGap * 1.4;
+    assignSubtreePos(id, leftCursorY);
+    leftCursorY += memoHeight[id];
+  });
+
+  let rightCursorY = (stageH - rightTotalH) / 2;
+  rightRoots.forEach((id, idx) => {
+    if (idx > 0) rightCursorY += vGap * 1.4;
+    assignSubtreePos(id, rightCursorY);
+    rightCursorY += memoHeight[id];
+  });
+
+  // Resize stage & sizer
+  stage.style.width = STAGE_W + "px";
+  stage.style.height = stageH + "px";
+  svg.setAttribute("width", STAGE_W);
+  svg.setAttribute("height", stageH);
+  syncSizerDimensions();
+
+  // 3. Prepare Start States for Ultra-Smooth 840ms Glide + Staggered Directional Peel-out
+  const isFirstRender = Object.keys(prevPositions).length === 0;
+  let newSiblingIndex = 0;
+  const startStates = {};
+
+  nodesLayer.innerHTML = visibleNodes.map(node => {
+    const pos = targetPositions[node.id];
+    const kids = childrenMap[node.id] || [];
+    const isExpanded = expandedIds.has(node.id);
+    const isActive = node.id === activeNodeId;
+    const isVisited = visitedSet.has(node.id);
+
+    let branchTag = "";
+    if (kids.length > 0 && node.level > 0) {
+      const arrow = node.side === "left" ? "◀" : "▶";
+      branchTag = `<span class="node-branch-pill">${isExpanded ? "▼ เปิดอยู่" : arrow + " +" + kids.length + " กิ่ง"}</span>`;
+    }
+
+    // Accent border on the side facing parent
+    let borderStyle = "";
+    if (node.level >= 1 && !isActive) {
+      borderStyle = node.side === "left"
+        ? `border-right-color: ${node.stepColor};`
+        : `border-left-color: ${node.stepColor};`;
+    }
+
+    const existed = !!prevPositions[node.id];
+    if (isFirstRender || existed) {
+      const sp = existed ? prevPositions[node.id] : pos;
+      startStates[node.id] = { x: sp.x, y: sp.y, opacity: 1, scale: 1, delay: 0 };
+    } else {
+      const parentPos = prevPositions[node.parent] || targetPositions[node.parent] || pos;
+      const offsetDir = node.side === "left" ? -26 : 26;
+      startStates[node.id] = {
+        x: parentPos.x + offsetDir,
+        y: parentPos.y,
+        opacity: 0,
+        scale: 0.91,
+        delay: (newSiblingIndex++) * 65
+      };
+    }
+
+    const st = startStates[node.id];
+    return `
+      <div class="mm-node level-${node.level} side-${node.side} ${isActive ? "is-active" : ""} ${isExpanded ? "is-expanded" : ""}"
+           id="mm-node-${node.id}"
+           style="left:${st.x}px; top:${st.y}px; width:${pos.w}px; min-height:${pos.h}px; opacity:${st.opacity}; transform:scale(${st.scale}); ${borderStyle}"
+           onclick="selectNode(${node.id}, { autoCenter: true, speakIfAuto: true, fromNodeClick: true })">
+        <div class="node-top-row">
+          <span class="node-num">${node.code} ${node.icon}</span>
+          <div>
+            ${branchTag}
+            ${isVisited ? '<span class="node-read-dot" title="อ่านแล้ว"></span>' : ''}
+          </div>
+        </div>
+        <div class="node-title">${node.shortTitle}</div>
+        <div class="node-sub">${node.subLabel}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Update progress chip
+  document.getElementById("progressChip").textContent = `✅ ศึกษาแล้ว ${visitedSet.size} / ${MDMP_NODES.length} จุด`;
+
+  // 4. Synchronized 60fps 840ms Glide + Live Bilateral SVG Bezier Connectors
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  const DURATION = 840;
+  const t0 = performance.now();
+  const currentPos = {};
+
+  function renderFrame(now) {
+    let allDone = true;
+    visibleNodes.forEach(node => {
+      const el = document.getElementById(`mm-node-${node.id}`);
+      const st = startStates[node.id];
+      const tp = targetPositions[node.id];
+      const elapsed = Math.max(0, now - t0 - st.delay);
+      const rawT = isFirstRender ? 1 : Math.min(1, elapsed / DURATION);
+      if (rawT < 1) allDone = false;
+
+      const e = easeOutExpoSmooth(rawT);
+      const cx = st.x + (tp.x - st.x) * e;
+      const cy = st.y + (tp.y - st.y) * e;
+      const op = st.opacity + (1 - st.opacity) * Math.min(1, e * 1.25);
+      const sc = st.scale + (1 - st.scale) * e;
+
+      currentPos[node.id] = { x: cx, y: cy, w: tp.w, h: tp.h };
+      if (el) {
+        el.style.left = cx + "px";
+        el.style.top = cy + "px";
+        el.style.opacity = op.toFixed(3);
+        el.style.transform = sc < 0.999 ? `scale(${sc.toFixed(3)})` : "";
+      }
+    });
+
+    // Redraw Bilateral SVG Bezier Connectors locked to live card edges
+    let pathsHtml = "";
+    visibleNodes.forEach(node => {
+      if (node.parent && currentPos[node.parent] && currentPos[node.id]) {
+        const p = currentPos[node.parent];
+        const c = currentPos[node.id];
+        let x1, x2;
+        if (node.side === "left") {
+          x1 = p.x;          // Parent's LEFT edge
+          x2 = c.x + c.w;    // Child's RIGHT edge
+        } else {
+          x1 = p.x + p.w;    // Parent's RIGHT edge
+          x2 = c.x;          // Child's LEFT edge
+        }
+        const y1 = p.y + p.h / 2;
+        const y2 = c.y + c.h / 2;
+        const midX = (x1 + x2) / 2;
+
+        const isHighlighted = (node.id === activeNodeId || expandedIds.has(node.id));
+        const strokeColor = isHighlighted ? getBrightLineColor(node.stepColor) : "#86b8a5";
+        const strokeWidth = isHighlighted ? 3.2 : 2.1;
+        const opacity = isHighlighted ? 0.98 : 0.62;
+        pathsHtml += `<path d="M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-opacity="${opacity}" stroke-linecap="round" />`;
+      }
+    });
+    svg.innerHTML = pathsHtml;
+
+    if (!allDone) {
+      animFrameId = requestAnimationFrame(renderFrame);
+    } else {
+      prevPositions = { ...targetPositions };
+    }
+  }
+
+  animFrameId = requestAnimationFrame(renderFrame);
+
+  // 5. Smart Camera Centering (biases slightly toward newly opened children!)
+  if (autoCenter && targetPositions[activeNodeId]) {
+    const vp = document.getElementById("mapViewport");
+    const pos = targetPositions[activeNodeId];
+    const activeNode = nodeById[activeNodeId];
+    const hasOpenKids = expandedIds.has(activeNodeId) && (childrenMap[activeNodeId] || []).length > 0;
+
+    // Focus point shifts slightly outward when expanding so user sees both clicked card and new children
+    let focusX = pos.x + pos.w / 2;
+    if (activeNode.level > 0 && hasOpenKids) {
+      focusX += (activeNode.side === "left" ? -125 : 125);
+    }
+    const focusY = pos.y + pos.h / 2;
+
+    const targetScrollLeft = Math.max(0, (focusX * currentZoom) - vp.clientWidth / 2);
+    const targetScrollTop = Math.max(0, (focusY * currentZoom) - vp.clientHeight / 2);
+
+    if (instantCenter) {
+      vp.scrollLeft = targetScrollLeft;
+      vp.scrollTop = targetScrollTop;
+    } else {
+      smoothScrollViewport(vp, targetScrollLeft, targetScrollTop, 850);
+    }
+  }
+}
+
+// ================= STRUCTURED WORKFLOW HIGHLIGHTER (INPUT / PROCESS / OUTPUT / CAUTION) =================
+function classifyWorkflowTag(label) {
+  const clean = label.trim();
+  if (/^Input/i.test(clean)) return { cls: "wf-input", icon: "📥" };
+  if (/^(Output|ส่งต่อ|จุดเชื่อมต่อ)/i.test(clean)) return { cls: "wf-output", icon: "📤" };
+  if (/^(ข้อควรระวัง|จุดตรวจ)/i.test(clean)) return { cls: "wf-warn", icon: "⚠️" };
+  if (/^ข้อดี/i.test(clean)) return { cls: "wf-benefit", icon: "✨" };
+  return { cls: "wf-process", icon: "⚙️" };
+}
+
+function formatWorkflowHTML(rawHtml) {
+  if (!rawHtml) return "";
+  const parts = rawHtml.split(/\s*→\s*(?=<strong>[^<]+:<\/strong>)/);
+  const rows = parts.map(part => {
+    const trimmed = part.trim();
+    const m = trimmed.match(/^<strong>([^<]+):<\/strong>\s*([\s\S]*)$/);
+    if (m) {
+      const label = m[1].trim();
+      const body = m[2].trim().replace(/\s*→\s*/g, ' <span class="wf-inline-arrow">➜</span> ');
+      const { cls, icon } = classifyWorkflowTag(label);
+      return `<div class="wf-row ${cls}"><span class="wf-badge">${icon} ${label}</span><div class="wf-body">${body}</div></div>`;
+    }
+    const body = trimmed.replace(/\s*→\s*/g, ' <span class="wf-inline-arrow">➜</span> ');
+    return `<div class="wf-row wf-process"><div class="wf-body">${body}</div></div>`;
+  });
+  return `<div class="wf-stack">${rows.join('<div class="wf-connector" aria-hidden="true">↓</div>')}</div>`;
+}
+
+// ================= RIGHT EXPLANATION PANEL =================
+function renderDetailPanel() {
+  const node = nodeById[activeNodeId];
+  document.getElementById("detailSeq").textContent = `${node.code} / ${MDMP_NODES.length}`;
+  document.getElementById("detailBreadcrumb").textContent = node.breadcrumb.join("  ›  ");
+  document.getElementById("detailTitle").textContent = `${node.icon} ${node.shortTitle}`;
+
+  document.getElementById("detailSummary").innerHTML = node.summary.map(s => `<li>${s}</li>`).join("");
+  document.getElementById("detailWorkflow").innerHTML = formatWorkflowHTML(node.workflow);
+  document.getElementById("detailExam").innerHTML = node.examTip;
+  document.getElementById("scriptPreview").textContent = "🎙️ บทพูดอาจารย์ติว: " + node.speech;
+
+  // Dynamic Step link to Page 2 (mdmp-flow.html)
+  const flowLink = document.getElementById("detailFlowLink");
+  if (node.stepNum > 0) {
+    flowLink.href = `mdmp-flow.html#step-${node.stepNum}`;
+    flowLink.textContent = `🧭 ดูสายพาน Step ${node.stepNum}`;
+  } else {
+    flowLink.href = "mdmp-flow.html";
+    flowLink.textContent = "🧭 ดูสายพาน Step 1–7";
+  }
+
+  // Prev / Next buttons
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+
+  if (node.id <= 1) {
+    btnPrev.disabled = true;
+    btnPrev.textContent = "⬅️ จุดเริ่มต้น";
+  } else {
+    btnPrev.disabled = false;
+    const prevNode = nodeById[node.id - 1];
+    btnPrev.textContent = `⬅️ ก่อนหน้า (${prevNode.code})`;
+  }
+
+  if (node.id >= MDMP_NODES.length) {
+    btnNext.disabled = true;
+    btnNext.textContent = `🎉 ครบทั้ง ${MDMP_NODES.length} จุด`;
+  } else {
+    btnNext.disabled = false;
+    const nextNode = nodeById[node.id + 1];
+    btnNext.textContent = `ถัดไป (${nextNode.code}) ➡️`;
+  }
+}
+
+function goStep(delta) {
+  const nextId = activeNodeId + delta;
+  if (nextId >= 1 && nextId <= MDMP_NODES.length) {
+    selectNode(nextId, { autoCenter: true, speakIfAuto: true });
+  }
+}
+
+// Keyboard navigation (Left / Right arrows + Esc to exit fullscreen/modal)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeIndexModal();
+    closeLightbox();
+    const panel = document.getElementById("mapPanel");
+    if (panel.classList.contains("is-fullscreen")) toggleMapFullscreen();
+    return;
+  }
+  if (document.getElementById("indexModal").classList.contains("open")) return;
+  if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    goStep(1);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    goStep(-1);
+  }
+});
+
+// ================= PAN, ZOOM, PINCH & FULLSCREEN =================
+function syncSizerDimensions() {
+  const sizer = document.getElementById("mapSizer");
+  sizer.style.width = Math.round(STAGE_W * currentZoom) + "px";
+  sizer.style.height = Math.round(currentStageH * currentZoom) + "px";
+}
+
+function applyStageZoom(keepCenter = true) {
+  const vp = document.getElementById("mapViewport");
+  const prevZoom = parseFloat(document.getElementById("mapStage").dataset.zoom || currentZoom);
+  const centerRatioX = (vp.scrollLeft + vp.clientWidth / 2) / (STAGE_W * prevZoom);
+  const centerRatioY = (vp.scrollTop + vp.clientHeight / 2) / (currentStageH * prevZoom);
+
+  const stage = document.getElementById("mapStage");
+  stage.style.transform = `scale(${currentZoom})`;
+  stage.dataset.zoom = String(currentZoom);
+  document.getElementById("zoomTag").textContent = Math.round(currentZoom * 100) + "%";
+  syncSizerDimensions();
+
+  if (keepCenter && prevZoom) {
+    vp.scrollLeft = Math.max(0, centerRatioX * (STAGE_W * currentZoom) - vp.clientWidth / 2);
+    vp.scrollTop = Math.max(0, centerRatioY * (currentStageH * currentZoom) - vp.clientHeight / 2);
+  }
+}
+
+function changeZoom(delta) {
+  currentZoom = Math.min(1.45, Math.max(0.50, +(currentZoom + delta).toFixed(2)));
+  applyStageZoom(true);
+}
+
+function resetView() {
+  currentZoom = window.innerWidth < 768 ? 0.72 : 0.90;
+  applyStageZoom(false);
+  renderMindMap(true);
+}
+
+function toggleMapFullscreen() {
+  const panel = document.getElementById("mapPanel");
+  const btn = document.getElementById("btnFullscreen");
+  const entering = !panel.classList.contains("is-fullscreen");
+  panel.classList.toggle("is-fullscreen", entering);
+  document.body.style.overflow = entering ? "hidden" : "";
+  btn.innerHTML = entering ? '✕<span class="z-label"> ออกจากเต็มจอ</span>' : '⛶<span class="z-label"> ขยายจอ</span>';
+  setTimeout(() => renderMindMap(true), 80);
+}
+
+// Drag-to-pan + Ctrl/Pinch Wheel Zoom + Mobile 2-Finger Pinch Zoom
+(function enablePanAndPinch() {
+  const vp = document.getElementById("mapViewport");
+  let isDown = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+
+  vp.addEventListener("mousedown", (e) => {
+    if (e.target.closest(".mm-node") || e.target.closest(".zoom-controls")) return;
+    isDown = true;
+    startX = e.pageX - vp.offsetLeft;
+    startY = e.pageY - vp.offsetTop;
+    scrollL = vp.scrollLeft;
+    scrollT = vp.scrollTop;
+  });
+  window.addEventListener("mouseup", () => { isDown = false; });
+  vp.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - vp.offsetLeft;
+    const y = e.pageY - vp.offsetTop;
+    vp.scrollLeft = scrollL - (x - startX);
+    vp.scrollTop = scrollT - (y - startY);
+  });
+
+  // Trackpad / Ctrl+Wheel pinch zoom
+  vp.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 0.08 : -0.08;
+      changeZoom(step);
+    }
+  }, { passive: false });
+
+  // Mobile 2-finger pinch zoom
+  let pinchStartDist = 0;
+  let pinchStartZoom = currentZoom;
+  vp.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartZoom = currentZoom;
+    }
+  }, { passive: true });
+  vp.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && pinchStartDist > 0) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const ratio = dist / pinchStartDist;
+      currentZoom = Math.min(1.45, Math.max(0.50, +(pinchStartZoom * ratio).toFixed(2)));
+      applyStageZoom(true);
+    }
+  }, { passive: false });
+  vp.addEventListener("touchend", () => { pinchStartDist = 0; }, { passive: true });
+})();
+
+// ================= DROPDOWN, HOW-TO & INDEX MODAL =================
+function toggleManualsDropdown(e) {
+  e.stopPropagation();
+  document.getElementById("manualsDropdown").classList.toggle("open");
+}
+document.addEventListener("click", (e) => {
+  const dd = document.getElementById("manualsDropdown");
+  if (dd && !dd.contains(e.target)) dd.classList.remove("open");
+});
+
+function toggleHowto() {
+  const steps = document.getElementById("howtoSteps");
+  const btn = document.getElementById("howtoToggleBtn");
+  const hidden = steps.style.display === "none";
+  steps.style.display = hidden ? "flex" : "none";
+  btn.textContent = hidden ? "ซ่อน" : "แสดง";
+}
+
+function openIndexModal() {
+  const grid = document.getElementById("indexGrid");
+  grid.innerHTML = MDMP_NODES.map(n => {
+    const sideLabel = n.side === "left" ? "◀ ซ้าย" : (n.side === "right" ? "ขวา ▶" : "ศูนย์กลาง");
+    return `
+      <div class="idx-item ${n.id === activeNodeId ? "current" : ""}" onclick="selectNode(${n.id}); closeIndexModal();">
+        <span class="idx-code">${n.code}</span>
+        <span>${n.icon} ${n.shortTitle}</span>
+        <span class="idx-side">${sideLabel}</span>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("indexModal").classList.add("open");
+}
+function closeIndexModal() {
+  document.getElementById("indexModal").classList.remove("open");
+}
+
+// ================= NATURAL CROSS-BROWSER THAI TTS ENGINE (EXACT IPB MASTER V3) =================
+const DEFAULT_CLOUD_RATE = 1.4;
+const DEFAULT_NATIVE_RATE = 1.12;
+
+let availableThaiVoices = [];
+let selectedVoiceKey = localStorage.getItem("staffos_selected_voice_v3") || "auto";
+let cloudSpeechRate = parseFloat(localStorage.getItem("staffos_rate_cloud_v3") || String(DEFAULT_CLOUD_RATE));
+let nativeSpeechRate = parseFloat(localStorage.getItem("staffos_rate_native_v3") || String(DEFAULT_NATIVE_RATE));
+
+if (isNaN(cloudSpeechRate) || cloudSpeechRate < 0.8 || cloudSpeechRate > 2.0) cloudSpeechRate = DEFAULT_CLOUD_RATE;
+if (isNaN(nativeSpeechRate) || nativeSpeechRate < 0.8 || nativeSpeechRate > 2.0) nativeSpeechRate = DEFAULT_NATIVE_RATE;
+
+let autoSpeakEnabled = false;
+let isSpeakingNow = false;
+let speechSessionId = 0;
+let activeCloudAudio = null;
+let preloadedCloudAudio = null;
+
+function normalizeMilitaryThaiSpeech(rawText) {
+  if (!rawText) return "";
+  const thaiDigits = { "1": "หนึ่ง", "2": "สอง", "3": "สาม", "4": "สี่", "5": "ห้า", "6": "หก", "7": "เจ็ด", "8": "แปด", "9": "เก้า", "0": "ศูนย์" };
+  let t = rawText;
+
+  t = t.replace(/สธ\.\s*([1-9])/g, (_, d) => `สอ ทอ ${thaiDigits[d] || d}`);
+  t = t.replace(/สธ\./g, "สอ ทอ ");
+  t = t.replace(/ฝอ\.\s*([1-9])/g, (_, d) => `ฝอ ออ ${thaiDigits[d] || d}`);
+  t = t.replace(/ฝอ\./g, "ฝ่ายอำนวยการ ");
+  t = t.replace(/ผบ\.หน่วย/g, "ผู้บังคับหน่วย");
+  t = t.replace(/ผบ\./g, "ผู้บังคับหน่วย ");
+  t = t.replace(/เสธ\./g, "เสนาธิการ ");
+  t = t.replace(/หป\./g, "หนทางปฏิบัติ ");
+  t = t.replace(/รปจ\./g, "ระเบียบปฏิบัติประจำ ");
+  t = t.replace(/ศปย\./g, "ศูนย์ปฏิบัติการยุทธ ");
+  t = t.replace(/ปตอ\./g, "ปอ ตอ ออ ");
+  t = t.replace(/ลว\./g, "ลาดตระเวน ");
+  t = t.replace(/รวข\./g, "รวบรวมข่าวสาร ");
+
+  const termMap = [
+    [/\bMDMP\b|เอ็มดีเอ็มพี/g, " เอ็ม ดี เอ็ม พี "],
+    [/\bIPB\b|ไอพีบี/g, " ไอ พี บี "],
+    [/\bRDSP\b|อาร์ดีเอสพี/g, " อาร์ ดี เอส พี "],
+    [/\bOCOKA\b|โอโคค่า/g, " โอ โค ค่า "],
+    [/\bMCOO\b|เอ็มซีโอโอ/g, " เอ็ม ซี โอ โอ "],
+    [/\bCCIR\b|ซีซีไออาร์/g, " ซี ซี ไอ อาร์ "],
+    [/\bPIR\b|พีไออาร์/g, " พี ไอ อาร์ "],
+    [/\bFFIR\b|เอฟเอฟไออาร์/g, " เอฟ เอฟ ไอ อาร์ "],
+    [/\bEEFI\b|อีอีเอฟไอ/g, " อี อี เอฟ ไอ "],
+    [/\bWARNORD\b/g, " วอร์น ออร์ด "],
+    [/\bOPORD\b/g, " ออป ออร์ด "],
+    [/\bOPLAN\b/g, " ออป แพลน "],
+    [/\bDST\b|ดีเอสที/g, " ดี เอส ที "],
+    [/\bHVT\b/g, " เอช วี ที "],
+    [/\bHPTL?\b/g, " เอช พี ที "],
+    [/\bNAI\b/g, " เอ็น เอ ไอ "],
+    [/\bTAI\b/g, " ที เอ ไอ "],
+    [/\bCG\b|ซีจี/g, " ซี จี "]
+  ];
+  termMap.forEach(([regex, rep]) => { t = t.replace(regex, rep); });
+  return t.replace(/\s+/g, " ").trim();
+}
+
+function getVoiceKey(v) { return `native::${v.voiceURI || v.name}`; }
+function rankThaiVoice(v) {
+  const n = (v.name || "").toLowerCase();
+  if (/niwat/.test(n) && /natural|online/.test(n)) return 1;
+  if (/premwadee/.test(n) && /natural|online/.test(n)) return 2;
+  if (/natural|online/.test(n)) return 3;
+  if (/google/.test(n)) return 4;
+  if (/pattara|somsak|kanya|narisa/.test(n)) return 5;
+  return 6;
+}
+function formatThaiVoiceLabel(v) {
+  const name = v.name || "Thai Voice";
+  const lower = name.toLowerCase();
+  const isNatural = /natural|online/.test(lower);
+  if (/niwat/.test(lower)) return isNatural ? "👨 Niwat (ชาย • เสียงธรรมชาติ Edge)" : "👨 Microsoft Niwat (ชาย)";
+  if (/premwadee/.test(lower)) return isNatural ? "👩 Premwadee (หญิง • เสียงธรรมชาติ Edge)" : "👩 Microsoft Premwadee (หญิง)";
+  if (/pattara/.test(lower)) return "👨 Microsoft Pattara (ชาย • ในเครื่อง)";
+  if (/kanya/.test(lower)) return "👩 Kanya (หญิง • ในเครื่อง)";
+  if (/narisa/.test(lower)) return "👩 Narisa (หญิง • ในเครื่อง)";
+  if (/google/.test(lower)) return `🎙️ ${name} (Google)`;
+  const cleaned = name.replace(/\s*-\s*Thai\s*\(Thailand\)/i, "").replace(/\s*\(Thailand\)/i, "").trim();
+  const icon = /male|man|somsak|somchai/i.test(lower) ? "👨" : (/female|woman/i.test(lower) ? "👩" : "🎙️");
+  return `${icon} ${cleaned || name}`;
+}
+
+function resolveActiveEngine() {
+  if (selectedVoiceKey === "cloud") return { type: "cloud", voice: null, label: "เสียงออนไลน์ไทย" };
+  if (selectedVoiceKey.startsWith("native::")) {
+    const matched = availableThaiVoices.find(v => getVoiceKey(v) === selectedVoiceKey);
+    if (matched) return { type: "native", voice: matched, label: formatThaiVoiceLabel(matched) };
+  }
+  if (availableThaiVoices.length > 0) {
+    const best = availableThaiVoices[0];
+    return { type: "native", voice: best, label: formatThaiVoiceLabel(best) };
+  }
+  return { type: "cloud", voice: null, label: "เสียงออนไลน์ไทย" };
+}
+
+function getActiveSpeechRate(engineType) {
+  const type = engineType || resolveActiveEngine().type;
+  return type === "cloud" ? cloudSpeechRate : nativeSpeechRate;
+}
+
+function syncRateSelectUI(engineType) {
+  const rateSel = document.getElementById("speechRateSelect");
+  if (!rateSel) return;
+  const activeRate = getActiveSpeechRate(engineType);
+  const matchOpt = Array.from(rateSel.options).find(opt => parseFloat(opt.value) === activeRate);
+  rateSel.value = matchOpt ? matchOpt.value : String(activeRate);
+}
+
+function populateVoiceSelectUI() {
+  const voiceSel = document.getElementById("voiceSelect");
+  if (!voiceSel) return;
+  const opts = [];
+  if (availableThaiVoices.length > 0) {
+    opts.push({ value: "auto", label: `✨ อัตโนมัติ (${formatThaiVoiceLabel(availableThaiVoices[0])})` });
+    availableThaiVoices.forEach(v => opts.push({ value: getVoiceKey(v), label: formatThaiVoiceLabel(v) }));
+  } else {
+    opts.push({ value: "auto", label: "✨ อัตโนมัติ (ออนไลน์ 1.4x)" });
+  }
+  opts.push({ value: "cloud", label: "🌐 เสียงออนไลน์ไทย (สปีดตั้งต้น 1.4x)" });
+  voiceSel.innerHTML = opts.map(o => `<option value="${o.value.replace(/"/g, '&quot;')}">${o.label}</option>`).join("");
+  voiceSel.value = opts.some(o => o.value === selectedVoiceKey) ? selectedVoiceKey : "auto";
+}
+
+function detectVoiceEnvironment() {
+  availableThaiVoices = [];
+  if ("speechSynthesis" in window) {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const seen = new Set();
+    availableThaiVoices = voices
+      .filter(v => (v.lang && v.lang.toLowerCase().startsWith("th")) || /thai|niwat|premwadee|pattara|somsak|kanya|narisa/i.test(v.name || ""))
+      .filter(v => { const k = getVoiceKey(v); if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => rankThaiVoice(a) - rankThaiVoice(b));
+  }
+  populateVoiceSelectUI();
+  const active = resolveActiveEngine();
+  syncRateSelectUI(active.type);
+  updateVoiceStatusUI();
+}
+
+function updateVoiceStatusUI() {
+  const statusEl = document.getElementById("voiceStatus");
+  if (!statusEl) return;
+  const active = resolveActiveEngine();
+  const rate = getActiveSpeechRate(active.type);
+  statusEl.className = "voice-status ok";
+  if (active.type === "native") {
+    statusEl.innerHTML = `🎙️ กำลังใช้เสียง: <b>${active.label}</b> • ความเร็ว <b>${rate}x</b>`;
+  } else {
+    statusEl.innerHTML = `🌐 กำลังใช้เสียง: <b>เสียงออนไลน์ไทย</b> • ความเร็ว <b>${rate}x</b> <span style="opacity:0.82;">(เปิดด้วย <b>Microsoft Edge</b> เลือกเสียงธรรมชาติเพิ่มได้)</span>`;
+  }
+}
+
+function onVoiceSelectChange() {
+  const voiceSel = document.getElementById("voiceSelect");
+  selectedVoiceKey = voiceSel ? voiceSel.value : "auto";
+  localStorage.setItem("staffos_selected_voice_v3", selectedVoiceKey);
+  const active = resolveActiveEngine();
+  syncRateSelectUI(active.type);
+  updateVoiceStatusUI();
+  if (isSpeakingNow) speakCurrentNode();
+}
+
+function onSpeechRateChange() {
+  const sel = document.getElementById("speechRateSelect");
+  const active = resolveActiveEngine();
+  const newRate = parseFloat(sel ? sel.value : String(getActiveSpeechRate(active.type))) || getActiveSpeechRate(active.type);
+  if (active.type === "cloud") {
+    cloudSpeechRate = newRate;
+    localStorage.setItem("staffos_rate_cloud_v3", String(cloudSpeechRate));
+  } else {
+    nativeSpeechRate = newRate;
+    localStorage.setItem("staffos_rate_native_v3", String(nativeSpeechRate));
+  }
+  updateVoiceStatusUI();
+  if (activeCloudAudio && isSpeakingNow) {
+    activeCloudAudio.preservesPitch = true;
+    activeCloudAudio.playbackRate = newRate;
+    if (preloadedCloudAudio) preloadedCloudAudio.playbackRate = newRate;
+  } else if (isSpeakingNow) {
+    speakCurrentNode();
+  }
+}
+
+if ("speechSynthesis" in window) {
+  detectVoiceEnvironment();
+  window.speechSynthesis.onvoiceschanged = detectVoiceEnvironment;
+  setTimeout(detectVoiceEnvironment, 400);
+} else {
+  populateVoiceSelectUI();
+  syncRateSelectUI("cloud");
+  updateVoiceStatusUI();
+}
+
+function splitSpeechChunks(text, firstMax = 75, restMax = 155) {
+  const sentences = text.split(/(?<=[.!?])|(?<=ครับ)|(?<=ค่ะ)|(?<=,)|(?<=—)|(?<=;)/g).map(s => s.trim()).filter(Boolean);
+  const chunks = [];
+  sentences.forEach(part => {
+    const limit = chunks.length === 0 ? firstMax : restMax;
+    if (part.length <= limit) chunks.push(part);
+    else {
+      let buf = "";
+      part.split(" ").forEach(w => {
+        const curLimit = chunks.length === 0 ? firstMax : restMax;
+        if ((buf + " " + w).trim().length > curLimit && buf) { chunks.push(buf.trim()); buf = w; }
+        else buf = (buf + " " + w).trim();
+      });
+      if (buf) chunks.push(buf);
+    }
+  });
+  return chunks.length ? chunks : [text];
+}
+
+function buildCloudTtsUrl(chunkText, mirrorIdx = 0) {
+  const client = mirrorIdx === 0 ? "tw-ob" : "gtx";
+  return `https://translate.google.com/translate_tts?ie=UTF-8&client=${client}&tl=th&q=${encodeURIComponent(chunkText)}`;
+}
+
+function applyNaturalAudioSettings(audioEl) {
+  audioEl.preservesPitch = true;
+  audioEl.mozPreservesPitch = true;
+  audioEl.webkitPreservesPitch = true;
+  audioEl.playbackRate = cloudSpeechRate;
+}
+
+function stopSpeaking() {
+  speechSessionId++;
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  if (activeCloudAudio) {
+    try { activeCloudAudio.onended = null; activeCloudAudio.onerror = null; activeCloudAudio.pause(); activeCloudAudio.src = ""; } catch (e) {}
+    activeCloudAudio = null;
+  }
+  if (preloadedCloudAudio) { try { preloadedCloudAudio.src = ""; } catch (e) {} preloadedCloudAudio = null; }
+  isSpeakingNow = false;
+  const btn = document.getElementById("btnSpeakOnce");
+  if (btn) { btn.classList.remove("speaking"); btn.textContent = "▶️ ฟังเสียง"; }
+}
+
+function toggleSpeakCurrentNode() {
+  if (isSpeakingNow) stopSpeaking();
+  else speakCurrentNode();
+}
+
+function speakViaNativeSpeech(text, voiceObj, mySession) {
+  const chunks = splitSpeechChunks(text, 75, 130);
+  let idx = 0;
+  function nextChunk() {
+    if (mySession !== speechSessionId || !isSpeakingNow || idx >= chunks.length) {
+      if (mySession === speechSessionId) stopSpeaking();
+      return;
+    }
+    const utt = new SpeechSynthesisUtterance(chunks[idx]);
+    utt.voice = voiceObj;
+    utt.lang = "th-TH";
+    utt.pitch = 1.0;
+    utt.rate = nativeSpeechRate;
+    utt.onend = () => { idx++; nextChunk(); };
+    utt.onerror = () => {
+      if (mySession === speechSessionId) { syncRateSelectUI("cloud"); speakViaCloudAudio(text, mySession); }
+    };
+    window.speechSynthesis.speak(utt);
+  }
+  nextChunk();
+}
+
+function speakViaCloudAudio(text, mySession) {
+  const chunks = splitSpeechChunks(text, 72, 155);
+  function createChunkAudio(chunkIdx, mirrorIdx = 0) {
+    const a = new Audio(buildCloudTtsUrl(chunks[chunkIdx], mirrorIdx));
+    a.preload = "auto";
+    applyNaturalAudioSettings(a);
+    return a;
+  }
+  function playChunk(chunkIdx, mirrorIdx = 0) {
+    if (mySession !== speechSessionId || !isSpeakingNow || chunkIdx >= chunks.length) {
+      if (mySession === speechSessionId) stopSpeaking();
+      return;
+    }
+    let audio = (mirrorIdx === 0 && preloadedCloudAudio && preloadedCloudAudio._chunkIdx === chunkIdx)
+      ? preloadedCloudAudio : createChunkAudio(chunkIdx, mirrorIdx);
+    if (audio === preloadedCloudAudio) preloadedCloudAudio = null;
+    activeCloudAudio = audio;
+    applyNaturalAudioSettings(audio);
+
+    if (chunkIdx + 1 < chunks.length) {
+      preloadedCloudAudio = createChunkAudio(chunkIdx + 1, 0);
+      preloadedCloudAudio._chunkIdx = chunkIdx + 1;
+      try { preloadedCloudAudio.load(); } catch (e) {}
+    }
+    audio.onended = () => { if (mySession === speechSessionId) playChunk(chunkIdx + 1, 0); };
+    audio.onerror = () => {
+      if (mySession !== speechSessionId) return;
+      if (mirrorIdx === 0) playChunk(chunkIdx, 1);
+      else {
+        stopSpeaking();
+        const statusEl = document.getElementById("voiceStatus");
+        if (statusEl) { statusEl.className = "voice-status warn"; statusEl.innerHTML = "⚠️ ไม่สามารถเชื่อมต่อเสียงออนไลน์ได้ (อ่านบทพูดด้านล่างแทนได้ครับ)"; }
+        document.getElementById("scriptPreview").classList.add("show");
+      }
+    };
+    const p = audio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        if (mySession !== speechSessionId) return;
+        if (mirrorIdx === 0) playChunk(chunkIdx, 1);
+        else { stopSpeaking(); document.getElementById("scriptPreview").classList.add("show"); }
+      });
+    }
+  }
+  playChunk(0, 0);
+}
+
+function speakCurrentNode() {
+  stopSpeaking();
+  speechSessionId++;
+  const mySession = speechSessionId;
+  const node = nodeById[activeNodeId];
+  const normalizedSpeech = normalizeMilitaryThaiSpeech(node.speech);
+
+  isSpeakingNow = true;
+  const btn = document.getElementById("btnSpeakOnce");
+  btn.classList.add("speaking");
+  btn.textContent = "⏹️ หยุด";
+
+  if (availableThaiVoices.length === 0 && "speechSynthesis" in window) detectVoiceEnvironment();
+  const active = resolveActiveEngine();
+  syncRateSelectUI(active.type);
+  updateVoiceStatusUI();
+
+  if (active.type === "native" && active.voice) speakViaNativeSpeech(normalizedSpeech, active.voice, mySession);
+  else speakViaCloudAudio(normalizedSpeech, mySession);
+}
+
+function toggleAutoSpeak() {
+  autoSpeakEnabled = !autoSpeakEnabled;
+  const btn = document.getElementById("btnAutoSpeak");
+  if (autoSpeakEnabled) {
+    btn.classList.add("active");
+    btn.textContent = "🔊 อัตโนมัติ";
+    speakCurrentNode();
+  } else {
+    btn.classList.remove("active");
+    btn.textContent = "🔇 อัตโนมัติ";
+    stopSpeaking();
+  }
+}
+
+function toggleScriptPreview() {
+  document.getElementById("scriptPreview").classList.toggle("show");
+}
+
+function toggleAudioSettings() {
+  const drawer = document.getElementById("audioSettingsDrawer");
+  const gear = document.getElementById("btnAudioSettings");
+  if (!drawer) return;
+  const isOpen = drawer.classList.toggle("open");
+  if (gear) gear.classList.toggle("open", isOpen);
+}
+
+// ================= DOCTRINAL OVERVIEW & INTRO SLIDES GALLERY =================
+const INTRO_SLIDES = [
+  {
+    file: "images/w1/w1-00-overview-7steps.png",
+    title: "ผังเปลี่ยนผ่าน 4 กลุ่มงาน → 7 ขั้นตอน",
+    source: "เตรียมสอนแสวงข้อตกลงใจทางทหารชั้นนายพัน.pdf (หน้า 9–10)",
+    desc: "เปรียบเทียบโครงสร้างเดิม 32 ขั้นย่อย กับ 7 ขั้นตอน 48 ขั้นย่อย เชื่อม ADM (3) และ RDSP (5)"
+  },
+  {
+    file: "images/w1/w1-00-cdr-vs-staff.png",
+    title: "บทบาทคู่ขนาน ผบ. vs ฝสธ.",
+    source: "02 บำรุงความรู้ MDMP .pptx (สไลด์ 6)",
+    desc: "ตารางแสดงการปฏิบัติคู่ขนานของ ผบ. (ให้แนวทาง/อนุมัติ) กับ ฝสธ. (วิเคราะห์/บรรยายสรุป) ครบ 7 ขั้น"
+  },
+  {
+    file: "images/w1/w1-00-48-substeps.png",
+    title: "ตาราง 48 ขั้นย่อย (ไฮไลต์จุดเปลี่ยนสำคัญ)",
+    source: "02 บำรุงความรู้ MDMP .pptx (สไลด์ 9)",
+    desc: "สรุป 48 ขั้นย่อย พร้อมสีระบุจุดที่เพิ่มใหม่ในขั้น 1, 5, 6 และ 7"
+  }
+];
+
+function renderIntroGallery() {
+  const el = document.getElementById("introGallery");
+  if (!el) return;
+  el.innerHTML = INTRO_SLIDES.map(s => {
+    const safeTitle = s.title.replace(/"/g, "&quot;");
+    const safeSrc = s.source.replace(/"/g, "&quot;");
+    return `
+      <div class="slide-card" data-file="${s.file}" data-title="${safeTitle}" data-source="${safeSrc}">
+        <div class="slide-media">
+          <img src="${s.file}" alt="${safeTitle}" loading="lazy"
+               onload="onSlideImgLoad(this)"
+               onerror="onSlideImgError(this)">
+          <div class="slide-placeholder" style="display:none;">
+            <div class="slide-ph-icon">🖼️</div>
+            <div class="slide-ph-file">${s.file}</div>
+            <div class="slide-ph-src"><strong>ต้นทาง:</strong> ${s.source}</div>
+          </div>
+          <span class="slide-zoom-badge">🔍 แตะซูมเต็มจอ</span>
+        </div>
+        <div class="slide-caption">
+          <div class="slide-cap-title">${s.title}</div>
+          <div class="slide-cap-meta">${s.desc} • <em>${s.source}</em></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function onSlideImgLoad(imgEl) {
+  const card = imgEl.closest(".slide-card");
+  if (!card) return;
+  card.classList.add("loaded");
+  const ph = card.querySelector(".slide-placeholder");
+  if (ph) ph.style.display = "none";
+  imgEl.style.display = "block";
+  card.onclick = () => openLightbox(card.dataset.file, `${card.dataset.title} — ${card.dataset.source}`);
+}
+
+function onSlideImgError(imgEl) {
+  const card = imgEl.closest(".slide-card");
+  if (!card) return;
+  card.classList.remove("loaded");
+  imgEl.style.display = "none";
+  const ph = card.querySelector(".slide-placeholder");
+  if (ph) ph.style.display = "flex";
+  card.onclick = null;
+}
+
+function toggleOverview() {
+  const card = document.getElementById("doctrinalOverview");
+  const btn = document.getElementById("btnToggleOverview");
+  if (!card || !btn) return;
+  const collapsed = card.classList.toggle("collapsed");
+  btn.textContent = collapsed ? "🔽 ขยายกรอบภาพรวมหลักนิยม" : "🔼 ย่อกรอบภาพรวม";
+}
+
+function openLightbox(src, caption) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxCap").textContent = caption;
+  document.getElementById("lightboxModal").classList.add("open");
+}
+
+function closeLightbox() {
+  const modal = document.getElementById("lightboxModal");
+  if (modal) modal.classList.remove("open");
+}
+
+// ================= INITIALIZE =================
+renderIntroGallery();
+updateExpandModeBtnUI();
+applyStageZoom(false);
+renderMindMap(true, true);
+renderDetailPanel();
 </script>
+
+<!-- Optional Shared Repo Integrations (Search + AI + Glossary Quick Drawer) -->
+<script src="search-index.js" defer></script>
+<script src="staff-search.js" defer></script>
+<script src="glossary-drawer.js" defer></script>
 </body>
 </html>
