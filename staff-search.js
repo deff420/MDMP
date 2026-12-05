@@ -1,7 +1,7 @@
 /**
- * Staff OS — Cross-System Search & Live AI Analyst v2.3
- * รองรับทั้ง W1 (index.html + ตำรา 3 เล่ม: นส. 100-9, รส. 101-5, ร่าง รส. 7 ขั้นตอน)
- * และ W2 (OPS Hub: ops-hub, ops-adm, ops-s2, ops-s3)
+ * Staff OS — Cross-System Search & Live AI Analyst v2.4 (Set 2A WAR ROOM + IPB)
+ * รองรับทั้งคลังตำรา/มายแมพ (index, mdmp-flow, นส. 100-9, รส. 101-5, ร่าง รส. 7 ขั้นตอน, บทที่ 6 IPB, glossary)
+ * และ WAR ROOM ห้องฝึก ฝอ. (ops-hub, ops-adm, ops-s1, ops-s2, ops-s3)
  * ปุ่มมุมขวาบนแบบที่ 4 (Split Dual-Action Pill): 🔍 ค้นหา | ✨ ใช้ AI ช่วยวิเคราะห์
  * ล็อกชิดมุมขวาบน 100% ทุกหน้าจอ (Desktop / Laptop / Mobile) ไม่ดันปุ่มไปฝั่งซ้าย
  * โมเดลเริ่มต้น: gemini-3.5-flash-lite
@@ -244,6 +244,9 @@
     const candidates = document.querySelectorAll(`[data-tab="${tabKey}"], [onclick*="'${tabKey}'"], [onclick*='"${tabKey}"']`);
     if (candidates.length) {
       candidates[0].click();
+      setTimeout(() => {
+        candidates[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
     }
   }
 
@@ -416,7 +419,7 @@
         ).join("\n\n")
       : "(ไม่พบหัวข้อตรงตัวในฐานข้อมูล — วิเคราะห์ตามหลักนิยม ทบ.ไทย)";
 
-    const systemInstruction = `คุณคือ "อาจารย์เสนาธิการ ทบ.ไทย" ผู้เชี่ยวชาญ นส. 100-9, รส. 101-5, (ร่าง) รส. MDMP 4 กลุ่มงาน 7 ขั้นตอน และระบบปฏิบัติการ W2 (ADM, ฝอ.2, ฝอ.3) วิเคราะห์โจทย์จริงอย่างเป็นระบบ ไม่ใช่แค่คัดลอกข้อความมาแปะ อ้างอิงด้วย [แหล่งที่ X] เมื่อใช้ข้อมูลที่แนบ และตอบเป็นภาษาไทยทางทหารที่ชัดเจน อ่านง่าย`;
+    const systemInstruction = `คุณคือ "อาจารย์เสนาธิการ ทบ.ไทย" ผู้เชี่ยวชาญ นส. 100-9, รส. 101-5, (ร่าง) รส. MDMP 4 กลุ่มงาน 7 ขั้นตอน และระบบปฏิบัติการ WAR ROOM (ADM, ฝอ.1, ฝอ.2, ฝอ.3) และบทที่ 6 IPB วิเคราะห์โจทย์จริงอย่างเป็นระบบ ไม่ใช่แค่คัดลอกข้อความมาแปะ อ้างอิงด้วย [แหล่งที่ X] เมื่อใช้ข้อมูลที่แนบ และตอบเป็นภาษาไทยทางทหารที่ชัดเจน อ่านง่าย`;
 
     const contents = payloadHistory.map(h => ({ role: h.role, parts: [{ text: h.text }] }));
     contents.push({
@@ -1199,9 +1202,9 @@
     group.id = "sos-trigger-btn";
     group.className = "sos-trigger-group";
     group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "ค้นหาข้ามระบบ W1+W2 และใช้ AI ช่วยวิเคราะห์");
+    group.setAttribute("aria-label", "ค้นหาข้ามระบบ คลังตำรา + WAR ROOM และใช้ AI ช่วยวิเคราะห์");
     group.innerHTML = `
-      <button type="button" class="sos-trigger-part sos-part-search" id="sosTriggerSearch" title="ค้นหาด่วนข้ามตำรา W1+W2 (Ctrl+K)" aria-label="ค้นหาด่วนข้ามตำรา W1 และ W2">
+      <button type="button" class="sos-trigger-part sos-part-search" id="sosTriggerSearch" title="ค้นหาด่วนข้ามตำรา + WAR ROOM (Ctrl+K)" aria-label="ค้นหาด่วนข้ามตำรา W1 และ W2">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
@@ -1280,10 +1283,10 @@
     overlayEl.id = "sos-overlay";
     overlayEl.className = "sos-overlay";
     overlayEl.innerHTML = `
-      <div class="sos-modal" role="dialog" aria-modal="true" aria-label="ค้นหาข้ามระบบ W1+W2 และ AI วิเคราะห์เสนาธิการ">
+      <div class="sos-modal" role="dialog" aria-modal="true" aria-label="ค้นหาข้ามระบบ คลังตำรา + WAR ROOM และ AI วิเคราะห์เสนาธิการ">
         <div class="sos-head">
           <div class="sos-tabs">
-            <button type="button" class="sos-tab active" data-sos-tab="search">🔎 ค้นหาด่วน W1+W2</button>
+            <button type="button" class="sos-tab active" data-sos-tab="search">🔎 ค้นหาด่วน คลังตำรา + WAR ROOM</button>
             <button type="button" class="sos-tab" data-sos-tab="ai">🤖 AI วิเคราะห์สด</button>
           </div>
           <div class="sos-head-right">
@@ -1316,16 +1319,17 @@
         <div class="sos-pane active" id="sosPaneSearch">
           <div class="sos-search-bar-wrap">
             <div class="sos-search-row">
-              <input type="text" class="sos-input" id="sosSearchInput" placeholder="ค้นหาข้ามตำรา W1 + ห้องปฏิบัติการ W2 เช่น กฎ 1/3, IPB, OCOKA, COG, 3:1, RDSP..." autocomplete="off" />
+              <input type="text" class="sos-input" id="sosSearchInput" placeholder="ค้นหาข้ามตำรา + WAR ROOM เช่น กฎ 1/3, IPB, OCOKA, ตาราง ๓-๑๖, ฝอ.1, COG, 3:1, RDSP..." autocomplete="off" />
               <button type="button" class="sos-ask-ai-mini" id="sosJumpToAiBtn">🤖 ให้ AI วิเคราะห์</button>
             </div>
             <div class="sos-filters" id="sosFilterRow">
               <button type="button" class="sos-filter-chip active" data-filter="ALL">ทั้งหมด</button>
-              <button type="button" class="sos-filter-chip" data-filter="W1">📚 W1 ตำรา 3 เล่ม</button>
-              <button type="button" class="sos-filter-chip" data-filter="W2">⚡ W2 ปฏิบัติการ ฝอ.</button>
+              <button type="button" class="sos-filter-chip" data-filter="W1">📚 คลังตำรา &amp; IPB</button>
+              <button type="button" class="sos-filter-chip" data-filter="W2">⚔️ WAR ROOM ห้องฝึก ฝอ.</button>
               <button type="button" class="sos-filter-chip" data-filter="นส. 100-9">นส. 100-9</button>
               <button type="button" class="sos-filter-chip" data-filter="รส. 101-5">รส. 101-5</button>
               <button type="button" class="sos-filter-chip" data-filter="ร่าง รส. 7 ขั้นตอน">ร่าง รส. 7 ขั้นตอน</button>
+              <button type="button" class="sos-filter-chip" data-filter="บทที่ 6 : IPB">🗺️ บทที่ 6 : IPB</button>
             </div>
           </div>
           <div class="sos-results" id="sosResults"></div>
@@ -1341,7 +1345,7 @@
         </div>
 
         <div class="sos-foot-hint">
-          <span>ฐานข้อมูลกลาง W1 (ตำรา 3 เล่ม) + W2 (ADM / ฝอ.2 / ฝอ.3) • เชื่อมต่อ AI สดผ่าน Gemini 3.5 Flash-Lite</span>
+          <span>ฐานข้อมูลกลาง คลังตำรา &amp; IPB + WAR ROOM (ADM / ฝอ.1 / ฝอ.2 / ฝอ.3) • เชื่อมต่อ AI สดผ่าน Gemini 3.5 Flash-Lite</span>
           <span>คีย์ลัด: <strong>Ctrl+K</strong> เปิด • <strong>Esc</strong> ปิด</span>
         </div>
       </div>
@@ -1532,7 +1536,7 @@
     }
 
     const metaText = q
-      ? `พบ ${hits.length} หัวข้อที่เกี่ยวข้อง (จากฐานข้อมูลทั้งหมด ${totalDB} หัวข้อ W1+W2)`
+      ? `พบ ${hits.length} หัวข้อที่เกี่ยวข้อง (จากฐานข้อมูลทั้งหมด ${totalDB} หัวข้อ คลังตำรา + WAR ROOM)`
       : `ฐานข้อมูลพร้อมค้นหา ${totalDB} หัวข้อ — แสดง ${hits.length} รายการ (คลิกเพื่อกระโดดเปิดบทนั้นทันที)`;
 
     let html = `<div class="sos-result-meta"><span>${metaText}</span></div>`;
@@ -1586,7 +1590,7 @@
     if (!chatMessages.length) {
       chatScrollEl.innerHTML = `
         <div class="sos-welcome-box">
-          <div class="sos-welcome-title">🎖️ อาจารย์เสนาธิการ AI (วิเคราะห์สดด้วย Gemini 3.5 Flash-Lite + ฐานข้อมูล W1 & W2)</div>
+          <div class="sos-welcome-title">🎖️ อาจารย์เสนาธิการ AI (วิเคราะห์สดด้วย Gemini 3.5 Flash-Lite + ฐานข้อมูลคลังตำรา & WAR ROOM)</div>
           <div class="sos-welcome-sub">
             พิมพ์โจทย์คำนวณเวลา, เปรียบเทียบตำรา, ตรวจร่าง Problem Statement/Mission Statement หรือถามต่อยอดได้ต่อเนื่อง ระบบจะดึงหลักนิยมที่เกี่ยวข้องจากตำรา 3 เล่ม + ห้องปฏิบัติการ W2 ไปประกอบการคิดวิเคราะห์จริงให้ครับ
           </div>
@@ -1623,7 +1627,7 @@
             <div class="sos-bubble">
               <div class="sos-thinking">
                 <span class="sos-spinner"></span>
-                <span>กำลังค้นหลักนิยม W1+W2 (${msg.ctxCount || 0} แหล่ง) และส่งให้ AI วิเคราะห์โจทย์จริง...</span>
+                <span>กำลังค้นหลักนิยม คลังตำรา + WAR ROOM (${msg.ctxCount || 0} แหล่ง) และส่งให้ AI วิเคราะห์โจทย์จริง...</span>
               </div>
             </div>
           </div>
