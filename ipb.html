@@ -1,0 +1,4048 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover">
+<meta name="theme-color" content="#132a22">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d240d'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<title>🗺️ บทที่ 6 : การเตรียมสนามรบด้านการข่าว (IPB) — Mind Map เจาะลึก 27 จุด • Staff OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #f1f5f3;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #d5e0da;
+    --army-dark: #132a22;
+    --army-mid: #1d4434;
+    --army-light: #e8f3ee;
+    --gold: #f59e0b;
+    --gold-bright: #fcd34d;
+    --gold-soft: #fef3c7;
+
+    --s1: #2563eb; --s1-bg: #eff6ff; --s1-bd: #bfdbfe;
+    --s2: #059669; --s2-bg: #ecfdf5; --s2-bd: #a7f3d0;
+    --s3: #d97706; --s3-bg: #fffbeb; --s3-bd: #fde68a;
+    --s4: #dc2626; --s4-bg: #fef2f2; --s4-bd: #fecaca;
+
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Sarabun", "Prompt", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+  body.map-fs-lock {
+    overflow: hidden;
+  }
+
+  /* ================= COMPACT TOP BAR ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, var(--army-dark) 0%, var(--army-mid) 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 3px 14px rgba(0,0,0,0.18);
+  }
+  .topbar-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .topbar-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .topbar-sub {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #a7f3d0;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .topbar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .creator-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    color: var(--gold-bright);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    padding: 2px 9px;
+    border-radius: 999px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-chip {
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: #d1fae5;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-index {
+    background: #fff;
+    color: var(--army-dark);
+    border: none;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    transition: transform 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-index:hover { transform: translateY(-1px); background: #f8faf9; }
+
+  /* ================= MAIN WORKSPACE (LEFT MAP / RIGHT DETAIL) ================= */
+  .workspace {
+    max-width: 1520px;
+    margin: 14px auto 24px;
+    padding: 0 14px;
+    display: grid;
+    grid-template-columns: 1.62fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  /* Tablet / iPad & Landscape Mobile: Keep side-by-side PC-like layout! */
+  @media (max-width: 1079px) and (min-width: 768px) {
+    .workspace {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      padding: 0 10px;
+    }
+  }
+  @media (max-width: 767px) {
+    .workspace {
+      grid-template-columns: 1fr;
+      margin: 10px auto 20px;
+      padding: 0 8px;
+      gap: 12px;
+    }
+  }
+
+  /* ================= LEFT: HORIZONTAL TREE MIND MAP ================= */
+  .map-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-panel.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    border-radius: 0;
+    border: none;
+    width: 100vw;
+    height: 100dvh;
+    height: 100vh;
+  }
+  .map-panel.is-fullscreen .map-canvas-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .map-panel.is-fullscreen .map-viewport {
+    height: 100% !important;
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+
+  .map-toolbar {
+    padding: 9px 12px;
+    background: #f8faf9;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .map-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dot-root { width: 11px; height: 11px; border-radius: 3px; background: var(--army-dark); border: 1.5px solid var(--gold); display: inline-block; }
+  .dot-step { width: 11px; height: 11px; border-radius: 3px; background: #fff; border: 2px solid #64748b; display: inline-block; }
+  .dot-active { width: 11px; height: 11px; border-radius: 3px; background: #fef3c7; border: 2px solid var(--gold); display: inline-block; }
+
+  /* Compact 1-2-3 How-To Guide */
+  .howto-card {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+  }
+  .howto-title {
+    font-weight: 800;
+    color: #92400e;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .howto-steps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .howto-step {
+    background: #fff;
+    border: 1px solid #fde68a;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .howto-toggle {
+    background: transparent;
+    border: none;
+    color: #92400e;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.78rem;
+    padding: 2px 5px;
+    border-radius: 5px;
+  }
+  .howto-toggle:hover { background: rgba(245, 158, 11, 0.15); }
+
+  /* Shell keeping floating zoom controls pinned to bottom-left of visible board */
+  .map-canvas-shell {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0f231c;
+  }
+
+  /* Viewport for Pan/Zoom Mind Map — Tactical Dark Green Board */
+  .map-viewport {
+    position: relative;
+    width: 100%;
+    height: 690px;
+    background-color: #0f231c;
+    background-image: radial-gradient(rgba(110, 231, 183, 0.16) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    box-shadow: inset 0 4px 22px rgba(0, 0, 0, 0.35);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .map-viewport:active { cursor: grabbing; }
+
+  @media (max-width: 1079px) and (min-width: 768px) {
+    .map-viewport {
+      height: calc(100vh - 155px);
+      min-height: 480px;
+      max-height: 680px;
+    }
+  }
+  @media (max-width: 767px) {
+    .map-viewport {
+      height: 44vh;
+      min-height: 310px;
+      max-height: 410px;
+    }
+  }
+
+  /* Sizer ensures scrollbars always match zoomed dimensions cleanly */
+  .map-sizer {
+    position: relative;
+    min-width: 100%;
+    min-height: 100%;
+  }
+  .map-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .map-stage.zoom-animate {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .map-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  /* Subtle Gesture Hint Badge (Top-Right of Green Board) */
+  .gesture-hint {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 25;
+    background: rgba(15, 35, 28, 0.78);
+    color: #a7f3d0;
+    border: 1px solid rgba(110, 231, 183, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    pointer-events: none;
+    letter-spacing: 0.1px;
+  }
+
+  /* Floating Zoom Controls (Always pinned Bottom-Left of Visible Board) */
+  .zoom-controls {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  }
+  .zoom-btn {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: var(--text);
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .zoom-btn:hover { background: var(--army-light); border-color: var(--army-mid); }
+  .zoom-btn.fs-active {
+    background: var(--army-dark);
+    color: var(--gold-bright);
+    border-color: var(--army-dark);
+  }
+  .zoom-level-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    padding: 0 4px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--army-dark);
+  }
+
+  /* ================= MIND MAP NODE CARDS (HIGH-CONTRAST ON #0f231c) ================= */
+  .mm-node {
+    position: absolute;
+    border-radius: 12px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    will-change: left, top, opacity, transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mm-node:hover {
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    filter: brightness(1.02);
+  }
+
+  /* LEVEL 0: ROOT NODE (Emerald Crest + Thick Gold Border + Glow) */
+  .mm-node.level-0 {
+    background: linear-gradient(145deg, #1b4332 0%, #2d6a4f 100%);
+    color: #ffffff;
+    border: 3px solid #fbbf24;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 10px 28px rgba(0, 0, 0, 0.48);
+  }
+  .mm-node.level-0 .node-num {
+    background: #fbbf24;
+    color: #132a22;
+  }
+  .mm-node.level-0 .node-title {
+    color: #ffffff;
+    font-size: 1.02rem;
+    font-weight: 800;
+  }
+  .mm-node.level-0 .node-sub {
+    color: #a7f3d0;
+    font-size: 0.78rem;
+  }
+
+  /* LEVEL 1: 4 MAIN STEPS (Crisp White Boxes) */
+  .mm-node.level-1 {
+    background: #ffffff;
+    color: #0f172a;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  }
+  .mm-node.level-1 .node-num {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* LEVEL 2, 3, 4: BRIGHT TIERED SUB-BRANCHES */
+  .mm-node.level-2, .mm-node.level-3, .mm-node.level-4 {
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    border-left-width: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  }
+  .mm-node.level-2 { background: #eef6ff; border-color: #bfdbfe; }
+  .mm-node.level-3 { background: #fffdf2; border-color: #fde68a; }
+  .mm-node.level-4 { background: #f5f3ff; border-color: #ddd6fe; }
+
+  /* ACTIVE / SELECTED NODE HIGHLIGHT */
+  .mm-node.is-active:not(.level-0) {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+  .mm-node.level-0.is-active {
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.55), 0 12px 32px rgba(0, 0, 0, 0.52);
+  }
+
+  /* EXPANDED PATH NODE (Parent of open branch) */
+  .mm-node.is-expanded:not(.level-0):not(.is-active) {
+    background: #ecfdf5;
+    border-color: #34d399;
+  }
+
+  .node-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .node-num {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+  .node-branch-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+  }
+  .mm-node.is-expanded .node-branch-pill {
+    background: var(--army-dark);
+    color: #fff;
+  }
+  .node-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--text);
+  }
+  .node-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .node-read-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    margin-left: 4px;
+  }
+
+  /* ================= RIGHT: EXPLANATION & EXAM PANEL ================= */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 18px;
+    position: sticky;
+    top: 78px;
+  }
+  @media (max-width: 1079px) and (min-width: 768px) {
+    .detail-panel {
+      padding: 14px;
+      top: 72px;
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+    }
+  }
+  @media (max-width: 767px) {
+    .detail-panel {
+      position: static;
+      padding: 14px 13px;
+    }
+  }
+
+  .detail-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+  }
+  .detail-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .detail-seq-badge {
+    background: var(--army-dark);
+    color: #fcd34d;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 3px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+  .detail-breadcrumb {
+    font-size: 0.77rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .detail-title {
+    margin: 4px 0 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--army-dark);
+    line-height: 1.38;
+  }
+
+  /* Nav Buttons (Prev / Next) */
+  .step-nav-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 13px;
+  }
+  .step-nav-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #f8faf9;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .step-nav-btn:hover:not(:disabled) {
+    background: var(--army-light);
+    border-color: var(--army-mid);
+  }
+  .step-nav-btn.primary {
+    background: var(--army-dark);
+    color: #fff;
+    border-color: var(--army-dark);
+  }
+  .step-nav-btn.primary:hover:not(:disabled) {
+    background: var(--army-mid);
+  }
+  .step-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Content Boxes */
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 11px;
+  }
+  .info-box h4 {
+    margin: 0 0 7px;
+    font-size: 0.93rem;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-box ul {
+    margin: 0;
+    padding-left: 19px;
+    font-size: 0.92rem;
+  }
+  .info-box li { margin-bottom: 6px; }
+  .info-box li:last-child { margin-bottom: 0; }
+
+  .example-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 11px;
+    font-size: 0.9rem;
+  }
+  .example-box h4 {
+    margin: 0 0 4px;
+    font-size: 0.9rem;
+    color: #15803d;
+  }
+
+  .exam-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 13px;
+    font-size: 0.9rem;
+  }
+  .exam-box h4 {
+    margin: 0 0 4px;
+    font-size: 0.91rem;
+    color: #b45309;
+  }
+
+  /* Audio / Teacher Voice Section (Smart Thai Detection) */
+  .audio-card {
+    background: #f8faf9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .audio-top {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .audio-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .audio-selectors {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tts-select-voice {
+    flex: 1 1 180px;
+    min-width: 150px;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .tts-select-rate {
+    flex: 0 0 auto;
+  }
+  .tts-btn {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+  .tts-btn:hover { background: #f1f5f9; }
+  .tts-btn.active {
+    background: #059669;
+    color: #fff;
+    border-color: #059669;
+  }
+  .tts-btn.speaking {
+    background: #dc2626;
+    color: #fff;
+    border-color: #dc2626;
+  }
+  .tts-select {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tts-select:focus { outline: 2px solid var(--army-mid); }
+  .voice-status {
+    margin-top: 7px;
+    font-size: 0.77rem;
+    padding: 6px 9px;
+    border-radius: 7px;
+    line-height: 1.45;
+  }
+  .voice-status.ok {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .voice-status.warn {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  .script-preview {
+    margin-top: 7px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.83rem;
+    color: #334155;
+    display: none;
+  }
+  .script-preview.show { display: block; }
+
+  /* ================= FOOTER (CREATOR CREDIT) ================= */
+  .site-footer {
+    max-width: 1520px;
+    margin: 0 auto 24px;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 2px solid #d5e0da;
+  }
+  .site-footer strong {
+    color: var(--army-dark);
+  }
+  .footer-credit {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--army-dark);
+    color: var(--gold-bright);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    font-size: 0.76rem;
+  }
+
+  /* ================= MOBILE PORTRAIT POLISH (MATCH DESKTOP CLEANLINESS) ================= */
+  @media (max-width: 767px) {
+    .topbar-inner {
+      padding: 8px 10px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .topbar-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topbar-title {
+      font-size: 0.93rem;
+      line-height: 1.28;
+    }
+    .topbar-sub {
+      font-size: 0.72rem;
+    }
+    .topbar-right {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+    }
+    .creator-credit {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      letter-spacing: 0.6px;
+    }
+    .topbar-actions {
+      gap: 6px;
+    }
+    .progress-chip {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+    }
+    .btn-index {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+    }
+
+    .map-toolbar {
+      padding: 7px 10px;
+      gap: 6px;
+    }
+    .map-legend {
+      gap: 8px;
+      font-size: 0.73rem;
+    }
+    .howto-card {
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      gap: 6px;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .howto-steps {
+      width: 100%;
+    }
+    .gesture-hint {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      top: 8px;
+      right: 8px;
+    }
+    .zoom-controls {
+      bottom: 8px;
+      left: 8px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .zoom-btn {
+      padding: 5px 8px;
+      font-size: 0.76rem;
+    }
+    .zoom-btn .z-label {
+      display: none;
+    }
+    .zoom-level-tag {
+      min-width: 36px;
+      font-size: 0.74rem;
+    }
+    .detail-title {
+      font-size: 1.06rem;
+    }
+    .step-nav-btn {
+      font-size: 0.82rem;
+      padding: 8px 8px;
+    }
+    .info-box ul, .example-box, .exam-box {
+      font-size: 0.88rem;
+    }
+  }
+
+  /* ================= MODAL: 27-NODE QUICK INDEX ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 84vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 13px 16px;
+    background: var(--army-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-head h3 { margin: 0; font-size: 1rem; }
+  .modal-close {
+    background: rgba(255,255,255,0.16);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-body {
+    padding: 12px 14px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 8px;
+  }
+  .idx-item {
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    transition: all 0.14s;
+  }
+  .idx-item:hover { background: var(--army-light); border-color: var(--army-mid); }
+  .idx-item.current { background: #fffbeb; border-color: var(--gold); font-weight: 700; }
+  .idx-code {
+    background: var(--army-dark);
+    color: #fcd34d;
+    font-weight: 800;
+    font-size: 0.74rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+/* ==========================================================================
+   STAFF OS — LUXURY CAVALRY MILITARY EDITION (v4.2.1 FINAL — SET 1 MANUALS)
+   Book Signature Theme: Tactical Bronze (น้ำตาลบรอนซ์–อำพันเข้ม)
+   ========================================================================== */
+:root {
+  --font-brand: 'Montserrat', 'Prompt', sans-serif;
+  --font-ui: 'Prompt', sans-serif;
+  --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Book Signature Header/Footer Palette (Tactical Bronze (น้ำตาลบรอนซ์–อำพันเข้ม)) */
+  --book-950: #211307;
+  --book-900: #3d240d;
+  --book-800: #593514;
+  --book-dd-top: #261608;
+  --book-dd-bot: #482b10;
+  --book-pop-arrow: #2e1b0a;
+  --book-shadow: rgba(26, 14, 4, 0.36);
+
+  /* Default Theme B: ทรายทองทหารม้า (theme-sand) */
+  --bg: #e6dfd1;
+  --bg-pattern: rgba(58, 42, 18, 0.06);
+  --surface: #fffefb;
+  --surface-soft: #f6f1e4;
+  --border: #d3c5aa;
+  --card-bg: #fffefb;
+  --card-border: #d3c5aa;
+  --card-shadow: 0 6px 20px rgba(58, 42, 18, 0.08), 0 1px 3px rgba(58, 42, 18, 0.06);
+  --gold-main: #d4af37;
+  --gold-champagne: #f3d98b;
+  --staff-hdr-h: 105px;
+}
+
+/* Theme A: เขียวหม่นยุทธวิธี (theme-sage) */
+body.theme-sage {
+  --bg: #d6e0da;
+  --bg-pattern: rgba(12, 34, 24, 0.055);
+  --surface: #ffffff;
+  --surface-soft: #eef4f1;
+  --border: #bccbc2;
+  --card-bg: #ffffff;
+  --card-border: #bccbc2;
+  --card-shadow: 0 6px 20px rgba(12, 34, 24, 0.08), 0 1px 3px rgba(12, 34, 24, 0.06);
+}
+
+/* Theme B: ทรายทองทหารม้า (theme-sand — Default) */
+body.theme-sand {
+  --bg: #e6dfd1;
+  --bg-pattern: rgba(58, 42, 18, 0.06);
+  --surface: #fffefb;
+  --surface-soft: #f6f1e4;
+  --border: #d3c5aa;
+  --card-bg: #fffefb;
+  --card-border: #d3c5aa;
+  --card-shadow: 0 6px 20px rgba(58, 42, 18, 0.08), 0 1px 3px rgba(58, 42, 18, 0.06);
+}
+
+/* Theme C: สเลตฟ้าอำนวยการ (theme-slate) */
+body.theme-slate {
+  --bg: #d8e1eb;
+  --bg-pattern: rgba(15, 29, 52, 0.055);
+  --surface: #ffffff;
+  --surface-soft: #eef3f9;
+  --border: #bac8d8;
+  --card-bg: #ffffff;
+  --card-border: #bac8d8;
+  --card-shadow: 0 6px 20px rgba(15, 29, 52, 0.08), 0 1px 3px rgba(15, 29, 52, 0.06);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(var(--bg-pattern) 1.15px, transparent 1.15px) !important;
+  background-size: 20px 20px !important;
+  transition: background-color 0.25s ease;
+}
+
+/* ================= LOCKED UNIFIED MASTER HEADER (v4.2.1 FINAL) ================= */
+header.topbar.staff-v4-header,
+.topbar.staff-v4-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1200 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.032) 0px,
+      rgba(212, 175, 55, 0.032) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, var(--book-950) 0%, var(--book-900) 50%, var(--book-800) 100%) !important;
+  border-bottom: 1px solid rgba(158, 119, 27, 0.65) !important;
+  box-shadow:
+    0 3px 0 0 #d4af37,
+    0 8px 26px var(--book-shadow) !important;
+  color: #ffffff !important;
+  text-align: left !important;
+}
+
+.staff-v4-header .staff-header-inner {
+  max-width: 1540px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 102px !important;
+  padding: 9px 20px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+
+.topbar.staff-v4-header.is-scrolled .staff-header-inner {
+  min-height: 90px !important;
+  padding: 6px 20px 7px !important;
+  gap: 6px !important;
+}
+
+.staff-hdr-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.staff-hdr-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Modern Frosted Glass STAFF OS Brand Badge */
+.staff-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 11px;
+  border-radius: 6px 10px 10px 6px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid #d4af37;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+  text-decoration: none !important;
+  flex-shrink: 0;
+  user-select: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.staff-brand-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(212, 175, 55, 0.5);
+  border-left-color: #f3d98b;
+}
+
+.staff-brand-text {
+  font-family: var(--font-brand);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.staff-brand-text .brand-staff { color: #ffffff; }
+.staff-brand-text .brand-os { color: #f3d98b; }
+
+.hdr-v-divider {
+  width: 1.5px;
+  height: 24px;
+  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.6), transparent);
+  flex-shrink: 0;
+}
+
+.hdr-book-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hdr-page-title {
+  font-family: var(--font-ui) !important;
+  font-size: clamp(1.02rem, 1.55vw, 1.24rem) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 !important;
+}
+
+.staff-hdr-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.staff-hdr-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Single-Row Navigation */
+.staff-hdr-bottom-row .hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+
+.hdr-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: rgba(244, 246, 250, 0.92);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hdr-nav-btn:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.5);
+  color: #fff6d6;
+}
+
+.hdr-nav-btn.active {
+  background: linear-gradient(135deg, #ebd07a 0%, #d4af37 55%, #b6891f 100%) !important;
+  color: var(--book-950) !important;
+  font-weight: 700 !important;
+  border-color: #f6df96 !important;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+}
+
+.hdr-nav-btn.ops-link {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.48);
+  color: #f6d88b;
+  font-weight: 600;
+}
+
+.hdr-nav-btn.ops-link:hover {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: #f3d98b;
+  color: #ffffff;
+}
+
+/* Unified Textbook Dropdown */
+.staff-v4-header .nav-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.staff-v4-header .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  min-width: 286px;
+  background: linear-gradient(155deg, var(--book-dd-top) 0%, var(--book-dd-bot) 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.6) !important;
+  border-radius: 11px !important;
+  padding: 6px !important;
+  box-shadow: 0 16px 36px rgba(4, 8, 16, 0.55) !important;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1600;
+}
+
+.staff-v4-header .nav-dropdown.open .dropdown-menu {
+  display: flex !important;
+}
+
+.staff-v4-header .dropdown-item {
+  width: 100%;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px !important;
+  border-radius: 8px !important;
+  color: #f1f5f9 !important;
+  text-decoration: none !important;
+  font-family: var(--font-ui);
+  font-size: 0.81rem !important;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.staff-v4-header .dropdown-item:hover {
+  background: rgba(212, 175, 55, 0.18) !important;
+  color: #fce7a8 !important;
+}
+
+.staff-v4-header .dropdown-item.is-current {
+  background: rgba(212, 175, 55, 0.22) !important;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #fde68a !important;
+  font-weight: 700 !important;
+}
+
+.staff-v4-header .dropdown-sub {
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  color: #f3d783 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  white-space: nowrap;
+}
+
+.staff-v4-header .dropdown-item.is-current .dropdown-sub {
+  background: #d4af37;
+  color: var(--book-950) !important;
+  border-color: #f6df96;
+}
+
+/* Right-Side Controls */
+.hdr-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #d3f2e1;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  white-space: nowrap;
+}
+
+.hdr-ivory-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--book-950);
+  background: linear-gradient(135deg, #fbf4df 0%, #ebd28f 55%, #d4af37 100%);
+  border: 1px solid #fff3c7;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.hdr-ivory-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Compact Mini 3-Theme Switcher Pill */
+.theme-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  flex-shrink: 0;
+}
+
+.theme-swatch-btn {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-swatch-btn:hover { transform: scale(1.16); }
+.theme-swatch-btn.active {
+  box-shadow: 0 0 0 2px var(--book-950), 0 0 0 3.5px #f5d36c;
+  transform: scale(1.12);
+}
+
+/* Bottom-Right: Search+AI Mount + Cavalry Credit Gimmick (v4.2.1 Final) */
+.staff-hdr-bottom-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.staff-hdr-bottom-right .topbar-search-mount {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.staff-hdr-bottom-right .topbar-search-mount:empty {
+  display: none;
+}
+
+.cavalry-credit-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  flex-shrink: 0;
+}
+
+#cavalry-credit-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 1px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+#cavalry-credit-trigger:hover,
+.cavalry-credit-anchor.open #cavalry-credit-trigger {
+  background: rgba(212, 175, 55, 0.13);
+  border-color: rgba(212, 175, 55, 0.38);
+}
+
+#cavalry-credit-trigger .cav-word {
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(240, 212, 146, 0.86);
+  transition: color 0.2s ease;
+}
+
+#cavalry-credit-trigger:hover .cav-word,
+.cavalry-credit-anchor.open #cavalry-credit-trigger .cav-word {
+  color: #f8dfa0;
+}
+
+.cavalry-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2200;
+  width: max-content;
+  min-width: 0;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--book-dd-top) 0%, var(--book-dd-bot) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  pointer-events: none;
+  text-align: center;
+}
+
+.cavalry-popover::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  background: var(--book-pop-arrow);
+  border-top: 1px solid rgba(212, 175, 55, 0.85);
+  border-left: 1px solid rgba(212, 175, 55, 0.85);
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+  .cavalry-credit-anchor:hover .cavalry-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.cavalry-credit-anchor.open .cavalry-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cav-pop-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #f6d88b;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.cav-pop-line2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.cav-pop-divider {
+  width: 56%;
+  height: 1px;
+  margin: 5px auto 4px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+}
+
+.cav-pop-line3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.60rem;
+  font-weight: 500;
+  color: rgba(238, 242, 248, 0.84);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.cav-pop-author {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f6d88b;
+}
+
+/* ================= UNIVERSAL LUXURY FOOTER (v4.2.1 FINAL) ================= */
+footer.staff-footer,
+.staff-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: auto 0 0 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.028) 0px,
+      rgba(212, 175, 55, 0.028) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, var(--book-950) 0%, var(--book-900) 50%, var(--book-800) 100%) !important;
+  border-top: 2px solid #d4af37 !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 -4px 20px var(--book-shadow) !important;
+}
+
+.staff-footer-inner {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 13px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.staff-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.staff-footer-brand {
+  font-family: var(--font-brand);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.staff-footer-brand .brand-staff { color: #ffffff; }
+.staff-footer-brand .brand-os { color: #f3d98b; }
+
+.staff-footer-sep {
+  color: rgba(212, 175, 55, 0.48);
+  font-size: 0.78rem;
+}
+
+.staff-footer-sub {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: rgba(241, 245, 249, 0.8);
+}
+
+.staff-footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+
+.staff-footer-motto {
+  color: rgba(241, 245, 249, 0.78);
+  font-weight: 500;
+}
+
+.staff-footer-credit {
+  color: rgba(241, 245, 249, 0.42);
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.staff-footer-author {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(243, 217, 139, 0.50);
+  margin-left: 2px;
+}
+
+/* Non-Intrusive Theme Switch Toast */
+.staff-v4-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 3000;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--book-dd-top), var(--book-dd-bot));
+  border: 1px solid rgba(212, 175, 55, 0.75);
+  color: #f8fafc;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.staff-v4-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth Dynamic Lift for Floating Glossary FAB */
+.sos-gl-fab,
+button[data-staff-fab-lifted="1"] {
+  transition: bottom 0.12s ease-out, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+/* Responsive Header Adjustments */
+@media (max-width: 1200px) {
+  .staff-hdr-top-row {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .staff-hdr-top-row .staff-hdr-controls {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .staff-hdr-bottom-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .staff-v4-header .staff-header-inner {
+    padding: 9px 14px 10px !important;
+    gap: 8px !important;
+  }
+  .staff-hdr-bottom-row .hdr-nav {
+    flex-wrap: wrap !important;
+  }
+  .staff-hdr-top-row .staff-hdr-controls {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+  .staff-hdr-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+  .hdr-v-divider { display: none; }
+  .hdr-page-title { white-space: normal; }
+}
+
+@media (max-width: 600px) {
+  .staff-brand-pill { padding: 4px 10px 4px 8px; gap: 6px; }
+  .staff-brand-text { font-size: 1.02rem; }
+  .hdr-nav-btn { height: 30px; padding: 0 9px; font-size: 0.76rem; }
+  .staff-footer-inner { padding: 12px 14px; }
+}
+
+/* ================= IPB WORKSPACE + STICKY OFFSET SYNC (v4.2.1) ================= */
+.detail-panel {
+  top: calc(var(--staff-hdr-h, 114px) + 12px) !important;
+  max-height: calc(100vh - var(--staff-hdr-h, 114px) - 24px);
+  overflow-y: auto;
+}
+@media (max-width: 1120px) {
+  .detail-panel {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+}
+.map-panel.is-fullscreen {
+  z-index: 2500 !important;
+}
+.modal-backdrop {
+  z-index: 2600 !important;
+}
+.modal-head {
+  background: linear-gradient(135deg, #211307 0%, #3d240d 55%, #593514 100%) !important;
+  border-bottom: 2px solid #d4af37;
+}
+.hdr-progress-pill {
+  color: #fde68a;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+}
+
+
+</style>
+</head>
+<body class="theme-sand">
+  <!-- Staff OS v4.2.1 Final — Custom Metallic Gold Crossed Cavalry Sabers SVG Sprite -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="cavGoldBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff3b8" />
+        <stop offset="35%" stop-color="#e5bd56" />
+        <stop offset="72%" stop-color="#b68628" />
+        <stop offset="100%" stop-color="#7a5310" />
+      </linearGradient>
+      <linearGradient id="cavGoldHilt" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff0ad" />
+        <stop offset="50%" stop-color="#d4a63b" />
+        <stop offset="100%" stop-color="#7d5611" />
+      </linearGradient>
+      <linearGradient id="cavGuardInlay" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#824e1e" />
+        <stop offset="100%" stop-color="#301b08" />
+      </linearGradient>
+    </defs>
+
+    <!-- Custom Metallic Gold Crossed Cavalry Sabers (Tips Pointing UPWARD) -->
+    <symbol id="cavalry-sabers-icon" viewBox="0 0 160 104">
+      <g id="saber-left-pointing">
+        <path d="M 118 70 Q 74 44 18 10 Q 13 8 15 14 Q 65 55 112 78 Z"
+              fill="url(#cavGoldBlade)" stroke="#4c3208" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M 108 69 Q 68 46 27 19" fill="none" stroke="#6c490d" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+        <path d="M 115 65 C 127 59, 146 72, 143 86 C 141 94, 130 96, 122 90"
+              fill="none" stroke="url(#cavGoldHilt)" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M 115 65 C 127 59, 146 72, 143 86 C 141 94, 130 96, 122 90"
+              fill="none" stroke="#4c3208" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M 116 68 C 125 65, 137 74, 135 83 C 134 88, 127 89, 121 85 Z"
+              fill="url(#cavGuardInlay)" stroke="#4c3208" stroke-width="1.2" />
+        <path d="M 114 75 L 136 89 L 131 96 L 109 81 Z"
+              fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.5" stroke-linejoin="round" />
+        <line x1="118" y1="78" x2="114" y2="84" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="124" y1="82" x2="120" y2="88" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="130" y1="86" x2="126" y2="92" stroke="#4c3208" stroke-width="1.2" />
+        <circle cx="137" cy="94" r="4" fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.4" />
+      </g>
+      <g id="saber-right-pointing">
+        <path d="M 42 70 Q 86 44 142 10 Q 147 8 145 14 Q 95 55 48 78 Z"
+              fill="url(#cavGoldBlade)" stroke="#4c3208" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M 52 69 Q 92 46 133 19" fill="none" stroke="#fff6cc" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+        <path d="M 45 65 C 33 59, 14 72, 17 86 C 19 94, 30 96, 38 90"
+              fill="none" stroke="url(#cavGoldHilt)" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M 45 65 C 33 59, 14 72, 17 86 C 19 94, 30 96, 38 90"
+              fill="none" stroke="#4c3208" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M 44 68 C 35 65, 23 74, 25 83 C 26 88, 33 89, 39 85 Z"
+              fill="url(#cavGuardInlay)" stroke="#4c3208" stroke-width="1.2" />
+        <path d="M 46 75 L 24 89 L 29 96 L 51 81 Z"
+              fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.5" stroke-linejoin="round" />
+        <line x1="42" y1="78" x2="46" y2="84" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="36" y1="82" x2="40" y2="88" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="30" y1="86" x2="34" y2="92" stroke="#4c3208" stroke-width="1.2" />
+        <circle cx="23" cy="94" r="4" fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.4" />
+      </g>
+    </symbol>
+  </svg>
+
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topbar staff-v4-header" id="mainTopbar">
+  <div class="staff-header-inner">
+    <!-- ROW 1: Brand + Book Tag + Page Title (Left) | Controls (Right) -->
+    <div class="staff-hdr-top-row">
+      <div class="staff-hdr-brand-row">
+        <a href="index.html" class="staff-brand-pill" title="Staff OS — Luxury Cavalry Military Edition (v4.2.1 Final)">
+          <svg width="34" height="22" viewBox="0 0 160 104" aria-hidden="true">
+            <use href="#cavalry-sabers-icon"></use>
+          </svg>
+          <span class="staff-brand-text"><span class="brand-staff">STAFF</span><span class="brand-os">OS</span></span>
+        </a>
+        <span class="hdr-v-divider" aria-hidden="true"></span>
+        <span class="hdr-book-tag">🗺️ บทที่ 6 : IPB</span>
+        <h1 class="hdr-page-title">การเตรียมสนามรบด้านการข่าว (IPB) • Mind Map เจาะลึก 4 ขั้นตอน 27 จุด</h1>
+      </div>
+      <div class="staff-hdr-controls">
+        <span class="hdr-progress-pill" id="progressChip">✅ ศึกษาแล้ว 1 / 27 จุด</span>
+        <button type="button" class="hdr-ivory-btn" onclick="openIndexModal()">🗺️ สารบัญ 27 จุด</button>
+        <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
+          <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
+          <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
+          <button type="button" class="theme-swatch-btn" data-theme="theme-slate" style="background:#7e98b5;" title="C. สเลตฟ้าอำนวยการ" onclick="setStaffOsTheme('theme-slate', 'C. สเลตฟ้าอำนวยการ')"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Single-Row Navigation (Left) | Search+AI + Cavalry Credit (Right) -->
+    <div class="staff-hdr-bottom-row">
+      <nav class="hdr-nav" aria-label="เมนูหลัก Staff OS">
+          <a href="index.html" class="hdr-nav-btn">🏠 มายแมพ</a>
+          <a href="mdmp-flow.html" class="hdr-nav-btn">🧭 สายพาน Step 1–7</a>
+          <a href="ops-hub.html" class="hdr-nav-btn ops-link">⚔️ WAR ROOM ห้องฝึก ฝอ.</a>
+          <div class="nav-dropdown" id="manualsDropdown">
+            <button type="button" class="hdr-nav-btn active" onclick="toggleManualsDropdown(event)">📚 คลังตำรา <span style="font-size:0.65rem;opacity:0.85;">▾</span></button>
+            <div class="dropdown-menu">
+              <a href="ns100-9.html" class="dropdown-item">
+                <span>📕 นส. 100-9</span>
+                <span class="dropdown-sub">ประมาณสถานการณ์</span>
+              </a>
+              <a href="rs101-5.html" class="dropdown-item">
+                <span>📘 รส. 101-5</span>
+                <span class="dropdown-sub">การจัด &amp; งาน ฝอ.</span>
+              </a>
+              <a href="mdmp-7steps.html" class="dropdown-item">
+                <span>🟣 ร่าง รส. 7 ขั้นตอน</span>
+                <span class="dropdown-sub">4 กลุ่มงาน MDMP</span>
+              </a>
+              <a href="ipb.html" class="dropdown-item is-current">
+                <span>🗺️ บทที่ 6 : IPB</span>
+                <span class="dropdown-sub">กำลังอ่าน</span>
+              </a>
+            </div>
+          </div>
+          <a href="glossary.html" class="hdr-nav-btn">📖 สมุดคำศัพท์</a>
+      </nav>
+      <div class="staff-hdr-bottom-right">
+        <div id="staff-search-mount" class="topbar-search-mount"></div>
+        <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.2.1 Final) -->
+        <div id="cavalryCreditAnchor" class="cavalry-credit-anchor">
+          <div id="cavalry-credit-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="cavalryPopover" onclick="toggleCavalryPopover(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCavalryPopover(event);}">
+            <svg width="42" height="27" viewBox="0 0 160 104" aria-hidden="true">
+              <use href="#cavalry-sabers-icon"></use>
+            </svg>
+            <span class="cav-word">CAVALRY</span>
+          </div>
+
+          <div id="cavalryPopover" class="cavalry-popover" role="dialog" aria-label="ข้อมูลผู้จัดทำทหารม้า">
+            <div class="cav-pop-line1">🐎 ⚔️ - รวดเร็ว รุนแรง เด็ดขาด</div>
+            <div class="cav-pop-line2">
+              <svg width="14" height="11" viewBox="0 0 24 18" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                <rect x="13.5" y="4.2" width="9.5" height="2" rx="1" fill="#d9bd73" stroke="#3b3112" stroke-width="0.6" />
+                <path d="M7 7.5 L9.2 3.2 L15 3.2 L16.2 7.5 Z" fill="#6f7d45" stroke="#e5c773" stroke-width="0.9" stroke-linejoin="round" />
+                <path d="M2.5 11.2 L5.2 7.5 L18.8 7.5 L21.5 11.2 Z" fill="#525f32" stroke="#d4af37" stroke-width="0.9" stroke-linejoin="round" />
+                <rect x="2" y="11" width="20" height="5" rx="2.5" fill="#1e2418" stroke="#c8a84e" stroke-width="1" />
+                <circle cx="5.5" cy="13.5" r="1.15" fill="#d9bd73" />
+                <circle cx="9.8" cy="13.5" r="1.15" fill="#d9bd73" />
+                <circle cx="14.2" cy="13.5" r="1.15" fill="#d9bd73" />
+                <circle cx="18.5" cy="13.5" r="1.15" fill="#d9bd73" />
+              </svg>
+              <span>ทหารม้า ชักปืนช้า แก้ผ้าไว</span>
+            </div>
+            <div class="cav-pop-divider"></div>
+            <div class="cav-pop-line3">
+              <span>จัดทำโดย</span>
+              <span class="cav-pop-author">DEFF THANAWAT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN SPLIT WORKSPACE -->
+<main class="workspace">
+
+  <!-- LEFT: HORIZONTAL TREE MIND MAP -->
+  <section class="map-panel" id="mapPanel" aria-label="แผนผังความคิดเจาะลึก บทที่ 6 IPB">
+    <div class="map-toolbar">
+      <div class="map-legend">
+        <span class="legend-item"><span class="dot-root"></span> หัวข้อหลัก (IPB)</span>
+        <span class="legend-item"><span class="dot-step"></span> ขั้นตอน 1–4</span>
+        <span class="legend-item"><span class="dot-active"></span> จุดที่เลือก</span>
+      </div>
+
+      <!-- COMPACT 1-2-3 HOW-TO -->
+      <div class="howto-card" id="howtoCard">
+        <span class="howto-title">💡 วิธีใช้:</span>
+        <div class="howto-steps" id="howtoSteps">
+          <span class="howto-step">1️⃣ แตะกิ่งเพื่อขยายขวา</span>
+          <span class="howto-step">2️⃣ คีบนิ้ว / เมาส์แพด ซูมเข้า-ออก</span>
+          <span class="howto-step">3️⃣ กดถัดไป (#01→#27)</span>
+        </div>
+        <button type="button" class="howto-toggle" onclick="toggleHowto()" id="howtoToggleBtn" title="ย่อ/ขยายคำแนะนำ">ซ่อน</button>
+      </div>
+    </div>
+
+    <div class="map-canvas-shell">
+      <div class="gesture-hint" id="gestureHint">🤏 คีบนิ้ว / เมาส์แพด เพื่อซูม</div>
+
+      <div class="map-viewport" id="mapViewport">
+        <div class="map-sizer" id="mapSizer">
+          <div class="map-stage" id="mapStage">
+            <svg class="map-svg" id="mapSvg"></svg>
+            <div id="mapNodesLayer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING ZOOM, CENTER & FULLSCREEN CONTROLS -->
+      <div class="zoom-controls">
+        <button type="button" class="zoom-btn" onclick="changeZoom(-0.12)" title="ซูมออก">➖<span class="z-label"> ซูมออก</span></button>
+        <span class="zoom-level-tag" id="zoomTag">100%</span>
+        <button type="button" class="zoom-btn" onclick="changeZoom(0.12)" title="ซูมเข้า">➕<span class="z-label"> ซูมเข้า</span></button>
+        <button type="button" class="zoom-btn" onclick="resetView()" title="รีเซ็ตและจัดกลาง">🎯<span class="z-label"> จัดกลาง</span></button>
+        <button type="button" class="zoom-btn" id="btnFullscreen" onclick="toggleMapFullscreen()" title="ขยายกระดานมายแมพเต็มจอ">⛶<span class="z-label"> ขยายจอ</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: SYNCHRONIZED EXPLANATION & EXAM PANEL -->
+  <aside class="detail-panel" aria-label="รายละเอียดและเก็งข้อสอบ">
+    <div class="detail-header">
+      <div class="detail-meta-row">
+        <span class="detail-seq-badge" id="detailSeq">#01 / 27</span>
+        <span class="detail-breadcrumb" id="detailBreadcrumb">บทที่ 6 : IPB (ภาพรวม)</span>
+      </div>
+      <h2 class="detail-title" id="detailTitle">บทที่ 6 : การเตรียมสนามรบด้านการข่าว (IPB)</h2>
+    </div>
+
+    <!-- PREV / NEXT SEQUENCE BUTTONS -->
+    <div class="step-nav-bar">
+      <button type="button" class="step-nav-btn" id="btnPrev" onclick="goStep(-1)">⬅️ ก่อนหน้า</button>
+      <button type="button" class="step-nav-btn primary" id="btnNext" onclick="goStep(1)">ถัดไป (#02) ➡️</button>
+    </div>
+
+    <!-- SUMMARY BOX -->
+    <div class="info-box">
+      <h4>📖 สรุปสาระสำคัญ (อ่านจบใน 30 วินาที)</h4>
+      <ul id="detailSummary"></ul>
+    </div>
+
+    <!-- FIELD EXAMPLE BOX -->
+    <div class="example-box">
+      <h4>💡 ตัวอย่างประกอบความเข้าใจ (หน้างาน ฝอ.2)</h4>
+      <div id="detailExample"></div>
+    </div>
+
+    <!-- EXAM TRAP BOX -->
+    <div class="exam-box">
+      <h4>🔥 เก็งข้อสอบ &amp; จุดที่อาจารย์ชอบออกหลอก</h4>
+      <div id="detailExam"></div>
+    </div>
+
+    <!-- AUDIO / TEACHER SCRIPT SECTION -->
+    <div class="audio-card">
+      <div class="audio-top">
+        <div class="audio-btns">
+          <button type="button" class="tts-btn" id="btnSpeakOnce" onclick="toggleSpeakCurrentNode()">▶️ ฟังอธิบายจุดนี้</button>
+          <button type="button" class="tts-btn" id="btnAutoSpeak" onclick="toggleAutoSpeak()">🔇 คลิกปุ๊บพูดปั๊บ: ปิด</button>
+          <button type="button" class="tts-btn" id="btnToggleScript" onclick="toggleScriptPreview()">📜 ดูบทพูด</button>
+        </div>
+        <div class="audio-selectors">
+          <select class="tts-select tts-select-voice" id="voiceSelect" onchange="onVoiceSelectChange()" title="เลือกเสียงผู้บรรยาย">
+            <option value="auto">✨ เสียงอัตโนมัติ (แนะนำ)</option>
+            <option value="cloud">🌐 เสียงออนไลน์ไทย (สปีดตั้งต้น 1.4x)</option>
+          </select>
+          <select class="tts-select tts-select-rate" id="speechRateSelect" onchange="onSpeechRateChange()" title="ปรับความเร็วเสียงพูด">
+            <option value="1.0">⚡ 1.0x (ปกติ)</option>
+            <option value="1.12">⚡ 1.12x (กระชับ)</option>
+            <option value="1.25">⚡ 1.25x (ติวไว)</option>
+            <option value="1.4" selected>⚡ 1.4x (สปีด • ออนไลน์)</option>
+            <option value="1.5">⚡ 1.5x (เร็วมาก)</option>
+            <option value="1.6">⚡ 1.6x (เร่งสอบ)</option>
+          </select>
+        </div>
+      </div>
+      <div class="voice-status ok" id="voiceStatus">🎙️ กำลังเตรียมระบบเสียงภาษาไทยธรรมชาติ (รองรับทุกเบราว์เซอร์)...</div>
+      <div class="script-preview" id="scriptPreview"></div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="staff-footer">
+  <div class="staff-footer-inner">
+    <div class="staff-footer-left">
+      <svg width="30" height="19" viewBox="0 0 160 104" aria-hidden="true" style="flex-shrink:0;">
+        <use href="#cavalry-sabers-icon"></use>
+      </svg>
+      <span class="staff-footer-brand"><span class="brand-staff">STAFF</span><span class="brand-os">OS</span></span>
+      <span class="staff-footer-sep" aria-hidden="true">|</span>
+      <span class="staff-footer-sub">บทที่ 6 : การเตรียมสนามรบด้านการข่าว (IPB) • นส. 100-9 Mind Map เจาะลึก 4 ขั้นตอน 27 จุด</span>
+    </div>
+    <div class="staff-footer-right">
+      <span class="staff-footer-motto">🐎 ⚔️ ทหารม้า • รวดเร็ว รุนแรง เด็ดขาด</span>
+      <span class="staff-footer-sep" aria-hidden="true">•</span>
+      <span class="staff-footer-credit">จัดทำโดย <strong class="staff-footer-author">DEFF THANAWAT</strong></span>
+    </div>
+  </div>
+</footer>
+
+<!-- QUICK JUMP MODAL (ALL 27 NODES) -->
+<div class="modal-backdrop" id="indexModal" onclick="if(event.target===this) closeIndexModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🗺️ สารบัญลำดับการเรียนรู้ บทที่ 6 : IPB (ครบทั้ง 27 จุด)</h3>
+      <button type="button" class="modal-close" onclick="closeIndexModal()">✕</button>
+    </div>
+    <div class="modal-body" id="indexGrid"></div>
+  </div>
+</div>
+
+<script>
+// ================= 27-NODE DATA (นส. 100-9 บทที่ 6 : IPB) =================
+const IPB_NODES = [
+  {
+    "id": 1,
+    "code": "#01",
+    "parent": null,
+    "level": 0,
+    "stepColor": "#132a22",
+    "shortTitle": "บทที่ 6 : การเตรียมสนามรบด้านการข่าว (IPB)",
+    "subLabel": "เส้นเลือดใหญ่ของ MDMP • 4 ขั้นตอน • แผ่นภาพ (Templates)",
+    "icon": "🧭",
+    "breadcrumb": [
+      "บทที่ 6 : IPB (ภาพรวม)"
+    ],
+    "summary": [
+      "<strong>ความหมาย:</strong> IPB (Intelligence Preparation of the Battlefield) คือกระบวนการวิเคราะห์ภัยคุกคามและสภาพแวดล้อมของสนามรบอย่างเป็นระบบและต่อเนื่อง ในรูป <strong>แผ่นภาพ (Templates)</strong>",
+      "<strong>ความรับผิดชอบ:</strong> เป็นความรับผิดชอบร่วมกันของ <strong>ผบ.หน่วย และ ฝอ. ทุกสายงาน</strong> โดยมี <strong>สธ.2 เป็นผู้รับผิดชอบหลัก</strong> ทางฝ่ายอำนวยการ",
+      "<strong>บทบาทสำคัญ:</strong> เปรียบเสมือน <strong>\"เส้นเลือดใหญ่\"</strong> ที่หล่อเลี้ยงทุกขั้นตอนของ MDMP การดำเนินกรรมวิธีเป้าหมาย (HVT/HPT) และงานข่าวกรอง (ISOS) ตลอดเวลา"
+    ],
+    "example": "ก่อนเริ่มวางแผนรบ สธ.2 ไม่ได้นั่งวิเคราะห์คนเดียว แต่ต้องดึง สธ.3 (ภูมิประเทศ/แนวเคลื่อนที่), สธ.4 (เส้นทางส่งกำลัง), และ น.ป. (พื้นที่ยิง) มาร่วมวิเคราะห์สนามรบตั้งแต่นาทีแรกที่รับภารกิจ",
+    "examTip": "ข้อสอบชอบถามว่า 'ใครรับผิดชอบ IPB?' — คำตอบที่ถูกต้องที่สุดคือ 'ผบ.หน่วย และ ฝอ. ทุกคนร่วมกันรับผิดชอบ (โดยมี สธ.2 เป็นผู้รับผิดชอบหลัก)' ไม่ใช่ สธ.2 ทำคนเดียว!",
+    "speech": "สวัสดีครับ มาเริ่มบทที่หก การเตรียมสนามรบด้านการข่าว หรือ ไอพีบี หัวใจสำคัญที่ต้องจำคือ ไอพีบีเปรียบเสมือนเส้นเลือดใหญ่ที่หล่อเลี้ยงกระบวนการแสวงข้อตกลงใจทางทหารตลอดเวลา ทำต่อเนื่องในรูปแผ่นภาพ และเป็นความรับผิดชอบร่วมกันของผู้บังคับหน่วยกับฝ่ายอำนวยการทุกสายงาน โดยมี สธ.2 เป็นผู้รับผิดชอบหลักครับ"
+  },
+  {
+    "id": 2,
+    "code": "#02",
+    "parent": 1,
+    "level": 1,
+    "stepColor": "#2563eb",
+    "shortTitle": "ขั้นที่ 1 : กำหนดสภาพแวดล้อมของสนามรบ",
+    "subLabel": "กำหนด AO • มิติการรบ • AI • ช่องว่างข่าวสาร",
+    "icon": "🌐",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 1 : กำหนดสภาพแวดล้อม"
+    ],
+    "summary": [
+      "<strong>เป้าหมายหลัก:</strong> กำหนดขอบเขตพื้นที่และปัจจัยแวดล้อมทั้งหมดที่อาจส่งผลกระทบต่อการปฏิบัติการของฝ่ายเราและข้าศึก เพื่อไม่ให้วิเคราะห์หลุดกรอบหรือแคบเกินไป",
+      "<strong>กิจสำคัญ 5 ประการ:</strong> (1) พิสูจน์ทราบลักษณะสภาพแวดล้อมสำคัญ (2) กำหนดพื้นที่ปฏิบัติการ (AO) (3) กำหนดห้วงมิติการรบและพื้นที่สนใจ (AI) (4) ประเมินข้อมูลที่มีอยู่และช่องว่างข่าวสาร (5) ตั้งสมมุติฐานและออกความต้องการข่าวกรองเบื้องต้น"
+    ],
+    "example": "เมื่อ กรม ร. ได้รับมอบพื้นที่รับผิดชอบ (AO) สธ.2 ต้องมองเลยออกไปนอกแนวเขตหน่วยเพื่อขออนุมัติพื้นที่สนใจ (AI) ครอบคลุมที่ตั้งปืนใหญ่ระยะไกลและกองหนุนของข้าศึกที่อาจยิงหรือเคลื่อนเข้ามาในพื้นที่เราได้",
+    "examTip": "ผลผลิตหลักของขั้นที่ 1 คือ 'ความต้องการข่าวกรองเบื้องต้น (Initial PIR)' และ 'รายการสมมุติฐาน' ยังไม่ใช่ MCOO (MCOO เป็นผลผลิตของขั้นที่ 2)",
+    "speech": "ขั้นตอนที่หนึ่ง กำหนดสภาพแวดล้อมของสนามรบ ขั้นนี้เป็นการตีกรอบสนามรบให้ชัดเจน ทั้งพื้นที่ปฏิบัติการ ห้วงมิติการรบ และพื้นที่สนใจ พร้อมเช็กว่าเรายังขาดข้อมูลอะไรบ้าง เพื่อออกความต้องการข่าวกรองเบื้องต้นครับ"
+  },
+  {
+    "id": 3,
+    "code": "#03",
+    "parent": 2,
+    "level": 2,
+    "stepColor": "#2563eb",
+    "shortTitle": "พื้นที่ปฏิบัติการ (AO) vs พื้นที่สนใจ (AI)",
+    "subLabel": "หน่วยเหนือกำหนด AO • สธ.2 เสนอ ผบ. อนุมัติ AI",
+    "icon": "📐",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 1 : กำหนดสภาพแวดล้อม",
+      "AO vs AI"
+    ],
+    "summary": [
+      "<strong>พื้นที่ปฏิบัติการ (AO - Area of Operations):</strong> พื้นที่ทางภูมิศาสตร์ที่ <strong>หน่วยเหนือกำหนดให้</strong> เพื่อให้ ผบ.หน่วย ดำเนินกลยุทธ์และยิงสนับสนุนได้อย่างอิสระตามความรับผิดชอบ",
+      "<strong>พื้นที่สนใจ (AI - Area of Interest):</strong> พื้นที่ซึ่ง <strong>สธ.2 เสนอแนะและ ผบ.หน่วย อนุมัติ</strong> ครอบคลุมปัจจัยและกำลังข้าศึกนอก AO ที่อาจส่งผลกระทบต่อความสำเร็จของภารกิจในอนาคต"
+    ],
+    "example": "AO ของกองพันอาจกว้าง 8x12 กม. แต่ AI จะกว้างกว่ามาก เช่น ครอบคลุมช่องเขาห่างออกไป 25 กม. ที่กองหนุนยานเกราะข้าศึกกำลังรวมพลเตรียมเคลื่อนที่เข้ามา",
+    "examTip": "จุดออกสอบบ่อย: AO หน่วยเหนือเป็นคนกำหนดให้ แต่ AI ผบ.หน่วยของเราเป็นผู้อนุมัติ (ตามข้อเสนอของ สธ.2) และ AI จะมีขนาดใหญ่กว่า AO เสมอ!",
+    "speech": "จุดนี้ข้อสอบชอบเทียบกันครับ ระหว่าง เอโอ กับ เอไอ จำง่ายๆ ว่า พื้นที่ปฏิบัติการ หรือ เอโอ หน่วยเหนือเป็นคนขีดเส้นกำหนดให้เรา แต่พื้นที่สนใจ หรือ เอไอ ฝ่ายอำนวยการ สธ.2 เป็นคนเสนอให้ผู้บังคับหน่วยของเราอนุมัติ ซึ่งจะกว้างกว่า เอโอ เสมอครับ"
+  },
+  {
+    "id": 4,
+    "code": "#04",
+    "parent": 2,
+    "level": 2,
+    "stepColor": "#2563eb",
+    "shortTitle": "ห้วงมิติการรบและห้วงเวลา (Battlespace)",
+    "subLabel": "กว้าง • ลึก • สูง (อากาศ) • คลื่นแม่เหล็กไฟฟ้า",
+    "icon": "⏱️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 1 : กำหนดสภาพแวดล้อม",
+      "ห้วงมิติการรบ"
+    ],
+    "summary": [
+      "<strong>ขอบเขต 4 มิติ:</strong> ไม่ได้ดูแค่พื้นดิน 2 มิติ แต่ต้องกำหนดขอบเขตทั้ง <strong>ความกว้าง ความลึก ความสูง (ห้วงอากาศ)</strong> และ <strong>สเปกตรัมคลื่นแม่เหล็กไฟฟ้า / ข่าวสาร</strong>",
+      "<strong>กรอบห้วงเวลา (Time Horizon):</strong> พิจารณาเวลาที่ต้องใช้ในการรวบรวมข่าวสาร แปลความ และเวลาที่ข้าศึกใช้ในการเคลื่อนย้ายกำลังเข้าสู่พื้นที่"
+    ],
+    "example": "การวิเคราะห์ห้วงอากาศเหนือ AO เพื่อดูเส้นทางบินของโดรนตรวจการณ์ข้าศึกและเฮลิคอปเตอร์โจมตี รวมถึงย่านความถี่วิทยุที่ข้าศึกใช้สั่งการ",
+    "examTip": "ห้วงมิติการรบ (Battlespace) เป็นแนวคิดเชิงการวิเคราะห์ที่กว้างกว่าเส้นแบ่งเขตบนแผนที่ เพราะรวมทั้งมิติทางอากาศ อิเล็กทรอนิกส์ และเวลาไว้ด้วย",
+    "speech": "การกำหนดสภาพแวดล้อมไม่ได้ดูแค่แผนที่แบนๆ สองมิติครับ แต่ต้องดูห้วงมิติการรบครบทั้งความกว้าง ความลึก ความสูงในห้วงอากาศ รวมถึงมิติคลื่นแม่เหล็กไฟฟ้าและกรอบเวลาด้วยครับ"
+  },
+  {
+    "id": 5,
+    "code": "#05",
+    "parent": 2,
+    "level": 2,
+    "stepColor": "#2563eb",
+    "shortTitle": "ช่องว่างข่าวสาร สมมุติฐาน และ PIR ขั้นต้น",
+    "subLabel": "แยกข้อเท็จจริง vs สมมุติฐาน • สั่งหาข่าวทันที",
+    "icon": "🔎",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 1 : กำหนดสภาพแวดล้อม",
+      "ช่องว่างข่าวสาร"
+    ],
+    "summary": [
+      "<strong>ช่องว่างข่าวสาร (Intelligence Gaps):</strong> เปรียบเทียบข้อมูลที่มีอยู่กับสิ่งที่ต้องรู้ เพื่อชี้จุดที่ยังมืดบอด",
+      "<strong>สมมุติฐาน (Assumptions):</strong> ตั้งสมมุติฐานทดแทนข้อมูลที่ขาดชั่วคราว (ต้องเข้าเกณฑ์ <strong>จำเป็น</strong> และ <strong>เป็นไปได้</strong>) แล้วแจ้ง ฝอ.3 ทราบ",
+      "<strong>ความต้องการข่าวกรองเบื้องต้น:</strong> ส่งคำขอข่าวสารไปยังหน่วยเหนือและหน่วยรองทันทีเพื่อปิดช่องว่างข่าวสารก่อนขั้นต่อไป"
+    ],
+    "example": "ยังไม่ทราบว่าสะพานข้ามลำน้ำหลักรับน้ำหนักรถถังได้หรือไม่ → สธ.2 ตั้งสมมุติฐานชั่วคราวว่า 'สะพานรับน้ำหนักได้ 50 ตัน' พร้อมออก PIR สั่งชุดลาดตระเวนไปตรวจสอบทันที",
+    "examTip": "สมมุติฐานทุกข้อที่ตั้งขึ้นในขั้นที่ 1 ต้องถูกบันทึกไว้และติดตามพิสูจน์ให้เป็น 'ข้อเท็จจริง' ให้เร็วที่สุด ห้ามปล่อยทิ้งไว้โดยไม่ตรวจสอบ",
+    "speech": "เมื่อรู้ว่าเรายังขาดข้อมูลอะไร เรียกว่าช่องว่างข่าวสาร สธ.2 จะตั้งสมมุติฐานที่จำเป็นและเป็นไปได้ขึ้นมาทดแทนชั่วคราว พร้อมออกความต้องการข่าวกรองเบื้องต้นเพื่อส่งชุดลาดตระเวนออกไปหาคำตอบทันทีครับ"
+  },
+  {
+    "id": 6,
+    "code": "#06",
+    "parent": 1,
+    "level": 1,
+    "stepColor": "#059669",
+    "shortTitle": "ขั้นที่ 2 : อธิบายผลกระทบของสภาพแวดล้อม",
+    "subLabel": "วิเคราะห์ OCOKA • ลมฟ้าอากาศ • ประชากร → MCOO",
+    "icon": "🗺️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2 : ผลกระทบสภาพแวดล้อม"
+    ],
+    "summary": [
+      "<strong>เป้าหมายหลัก:</strong> ประเมินว่าสภาพแวดล้อมสนามรบ <strong>เอื้ออำนวยหรือจำกัด</strong> ต่อหนทางปฏิบัติของทั้งฝ่ายเราและข้าศึกอย่างไร",
+      "<strong>3 องค์ประกอบหลัก:</strong> (1) วิเคราะห์ภูมิประเทศตามแง่คิดทางทหาร 5 ประการ (<strong>OCOKA</strong>) (2) วิเคราะห์สภาพลมฟ้าอากาศและแสงสว่าง (3) วิเคราะห์ลักษณะอื่น ๆ (โครงสร้างพื้นฐาน ประชากร)",
+      "<strong>ผลผลิตสำคัญ:</strong> แผ่นบริวารเครื่องกีดขวางผสมดัดแปลง (<strong>MCOO</strong>) และตารางผลกระทบสภาพลมฟ้าอากาศ"
+    ],
+    "example": "ฝนตกหนักต่อเนื่องทำให้ดินเลนในที่ลุ่มกลายเป็นพื้นที่เคลื่อนที่ไม่ได้ (NO-GO) สำหรับรถถัง บีบให้ข้าศึกต้องใช้เฉพาะถนนสายหลักผ่านช่องเขา",
+    "examTip": "ขั้นที่ 2 เน้น 'ผลกระทบต่อการปฏิบัติการ' ไม่ใช่แค่บรรยายลักษณะภูมิประเทศเฉยๆ (ต้องตอบให้ได้ว่า 'แล้วมันส่งผลดี/ผลเสียต่อการรบอย่างไร?')",
+    "speech": "ขั้นตอนที่สอง อธิบายผลกระทบของสภาพแวดล้อม ขั้นนี้หัวใจคือต้องตอบให้ได้ว่า ภูมิประเทศและอากาศส่งผลเกื้อกูลหรือจำกัดการรบอย่างไร โดยวิเคราะห์ผ่านสามส่วน คือ โอโคค่า ลมฟ้าอากาศ และโครงสร้างพื้นฐาน เพื่อสร้างแผ่นบริวารเครื่องกีดขวางผสมดัดแปลงครับ"
+  },
+  {
+    "id": 7,
+    "code": "#07",
+    "parent": 6,
+    "level": 2,
+    "stepColor": "#059669",
+    "shortTitle": "ภูมิประเทศตามหลัก OCOKA (5 ประการ)",
+    "subLabel": "O ตรวจการณ์ • C กำบัง • O กีดขวาง • K/D สำคัญ • A แนวเคลื่อนที่",
+    "icon": "⛰️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2 : ผลกระทบสภาพแวดล้อม",
+      "ภูมิประเทศ OCOKA"
+    ],
+    "summary": [
+      "<strong>OCOKA (หรือ OAKOC):</strong> คือแง่คิดทางทหาร 5 ประการที่ใช้เป็นมาตรฐานในการวิเคราะห์ภูมิประเทศทางยุทธวิธี",
+      "<strong>ลำดับการวิเคราะห์:</strong> เริ่มจาก O (ตรวจการณ์/พื้นการยิง) → C (กำบัง/ซ่อนพราง) → O (เครื่องกีดขวาง) → K/D (ภูมิประเทศสำคัญ) แล้วสรุปรวมเป็น A (แนวทางเคลื่อนที่)"
+    ],
+    "example": "การวิเคราะห์พื้นที่ก่อนวางแผนตั้งรับ ต้องไล่จากจุดตรวจการณ์ของข้าศึก พื้นที่อับกระสุน แนวเครื่องกีดขวางธรรมชาติ เนินสำคัญ และเส้นทางที่ข้าศึกจะบุกเข้ามา",
+    "examTip": "คลิกแตกกิ่ง OCOKA เพื่อเจาะลึกทั้ง 5 ตัวอักษร โดยเฉพาะตัว K กับ D ที่ออกสอบเปรียบเทียบความแตกต่างบ่อยที่สุด!",
+    "speech": "แง่คิดทางทหารในการวิเคราะห์ภูมิประเทศห้าประการ หรือ โอโคค่า ประกอบด้วย การตรวจการณ์และพื้นการยิง การกำบังและซ่อนพราง เครื่องกีดขวาง ภูมิประเทศสำคัญ และแนวทางเคลื่อนที่ คลิกดูรายละเอียดทีละตัวได้เลยครับ"
+  },
+  {
+    "id": 8,
+    "code": "#08",
+    "parent": 7,
+    "level": 3,
+    "stepColor": "#059669",
+    "shortTitle": "O — การตรวจการณ์และพื้นการยิง",
+    "subLabel": "Observation & Fields of Fire • ระยะยิง • พื้นที่อับกระสุน",
+    "icon": "🔭",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "O : ตรวจการณ์/พื้นการยิง"
+    ],
+    "summary": [
+      "<strong>การตรวจการณ์ (Observation):</strong> ความสามารถในการมองเห็นสนามรบด้วยสายตาหรือเครื่องมือเฝ้าตรวจ (เรดาร์ กล้องตรวจการณ์กลางคืน โดรน)",
+      "<strong>พื้นการยิง (Fields of Fire):</strong> พื้นที่ซึ่งอาวุธยิงชนิดหนึ่งสามารถยิงคลุมได้อย่างมีประสิทธิภาพจากที่ตั้งยิงหนึ่ง ต้องพิจารณาทั้งระยะยิงหวังผลและ <strong>พื้นที่อับกระสุน (Dead Space)</strong>"
+    ],
+    "example": "สันเขาที่โล่งเตียนให้พื้นการยิงกว้างไกลสำหรับอาวุธต่อสู้รถถัง แต่ร่องห้วยด้านล่างเป็นพื้นที่อับกระสุนที่อาวุธยิงเล็งตรงยิงไม่ถึง ต้องใช้เครื่องยิงลูกระเบิดยิงคลุมแทน",
+    "examTip": "การตรวจการณ์และพื้นการยิงมักสัมพันธ์กัน แต่ไม่เหมือนกันเสมอไป เช่น ป่าโปร่งอาจตรวจการณ์เห็นข้าศึกเดินผ่าน แต่ต้นไม้บังวิถีกระสุนทำให้พื้นการยิงไม่ดี",
+    "speech": "ตัวโอตัวแรก การตรวจการณ์และพื้นการยิง การตรวจการณ์คือการมองเห็นด้วยสายตาและเครื่องมือ ส่วนพื้นการยิงคือพื้นที่ที่อาวุธยิงคลุมได้ ต้องระวังจุดอับกระสุนที่วิถีกระสุนเล็งตรงยิงไม่ถึงด้วยครับ"
+  },
+  {
+    "id": 9,
+    "code": "#09",
+    "parent": 7,
+    "level": 3,
+    "stepColor": "#059669",
+    "shortTitle": "C — การกำบังและการซ่อนพราง",
+    "subLabel": "Cover (กันกระสุน) vs Concealment (ซ่อนสายตา)",
+    "icon": "🛡️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "C : กำบัง/ซ่อนพราง"
+    ],
+    "summary": [
+      "<strong>การกำบัง (Cover):</strong> การป้องกันกำลังพลและยุทโธปกรณ์จาก <strong>อำนาจการยิงและสะเก็ดระเบิด</strong> (เช่น หลุมบุคคล เนินดิน คูน้ำ กำแพงคอนกรีต ลาดหลังเนิน)",
+      "<strong>การซ่อนพราง (Concealment):</strong> การป้องกันจากการ <strong>ตรวจการณ์และการตรวจจับ</strong> ของข้าศึก แต่ <strong>ไม่สามารถป้องกันกระสุนได้</strong> (เช่น พุ่มไม้ หญ้าสูง ตาข่ายพราง ความมืด หมอกควัน)"
+    ],
+    "example": "การวางกำลังในป่าทึบมีแนวร่องน้ำลึก ได้ทั้งการซ่อนพรางจากโดรนตรวจการณ์ (เรือนยอดไม้) และการกำบังจากกระสุนปืนใหญ่ (ร่องน้ำลึก)",
+    "examTip": "ข้อสอบมักถามสลับคำนิยาม: Cover = กันกระสุน / Concealment = ซ่อนสายตา (กันกระสุนไม่ได้) จำคำสั้นๆ ว่า 'กำบังกันลูกปืน ซ่อนพรางพรางตา'",
+    "speech": "ตัวซี การกำบังและการซ่อนพราง สองคำนี้ต่างกันชัดเจนครับ การกำบังคือกันกระสุนและสะเก็ดระเบิดได้ เช่น เนินดิน หลุมบุคคล ส่วนการซ่อนพรางคือซ่อนจากสายตาและกล้องตรวจจับ แต่กันกระสุนไม่ได้ เช่น พุ่มไม้หรือตาข่ายพรางครับ"
+  },
+  {
+    "id": 10,
+    "code": "#10",
+    "parent": 7,
+    "level": 3,
+    "stepColor": "#059669",
+    "shortTitle": "O — เครื่องกีดขวาง (Obstacles)",
+    "subLabel": "ธรรมชาติ vs สร้างขึ้น • GO / SLOW-GO / NO-GO",
+    "icon": "🚧",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "O : เครื่องกีดขวาง"
+    ],
+    "summary": [
+      "<strong>ประเภทเครื่องกีดขวาง:</strong> แบ่งเป็น <strong>ตามธรรมชาติ</strong> (แม่น้ำ หน้าผา หนองบึง ป่าทึบ เมืองใหญ่) และ <strong>ที่มนุษย์สร้างขึ้น</strong> (สนามทุ่นระเบิด ลวดหนาม คูดักรถถัง การระเบิดสะพาน)",
+      "<strong>การจำแนกพื้นที่เคลื่อนที่ (3 ระดับ):</strong> (1) เคลื่อนที่ได้สะดวก (<strong>GO</strong> - ไม่ระบายสี) (2) เคลื่อนที่ได้ยากลำบาก (<strong>SLOW-GO</strong> - แรเงาเส้นเฉียงเขียว) (3) เคลื่อนที่ไม่ได้ (<strong>NO-GO</strong> - แรเงาเส้นกากบาทเขียว)"
+    ],
+    "example": "พื้นที่ลาดชันเกิน 30% หรือป่าทึบที่มีขนาดต้นไม้ใหญ่เกินขีดความสามารถรถถังจะจัดเป็นพื้นที่ NO-GO สำหรับหน่วยยานเกราะ แต่อาจเป็น SLOW-GO สำหรับทหารราบเดินเท้า",
+    "examTip": "จำสัญลักษณ์สีบนแผ่นบริวาร MCOO: พื้นที่เคลื่อนที่สะดวก (GO) = ไม่ต้องระบายสี / เคลื่อนที่ยาก (SLOW-GO) = เส้นเฉียงสีเขียว / เคลื่อนที่ไม่ได้ (NO-GO) = เส้นตัดกากบาทสีเขียว!",
+    "speech": "ตัวโอตัวที่สอง เครื่องกีดขวาง ทั้งตามธรรมชาติและที่มนุษย์สร้างขึ้น ซึ่งจะนำมาแบ่งพื้นที่ออกเป็นสามระดับ คือ เคลื่อนที่ได้สะดวกไม่ต้องระบายสี เคลื่อนที่ยากลำบากแรเงาเส้นเฉียงสีเขียว และเคลื่อนที่ไม่ได้แรเงาเส้นกากบาทสีเขียวครับ"
+  },
+  {
+    "id": 11,
+    "code": "#11",
+    "parent": 7,
+    "level": 3,
+    "stepColor": "#059669",
+    "shortTitle": "K / D — ภูมิประเทศสำคัญ & สำคัญยิ่ง",
+    "subLabel": "Key Terrain vs Decisive Terrain (คลิกเจาะลึก)",
+    "icon": "🏔️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "K / D : ภูมิประเทศสำคัญ"
+    ],
+    "summary": [
+      "<strong>ภูมิประเทศสำคัญ (Key Terrain - K):</strong> ตำบลหรือพื้นที่ใด ๆ ซึ่งหากฝ่ายใดยึดครองหรือควบคุมไว้ได้ จะทำให้ฝ่ายนั้น <strong>\"ได้เปรียบอย่างมาก\" (Marked Advantage)</strong> เหนืออีกฝ่ายหนึ่ง",
+      "<strong>ภูมิประเทศสำคัญยิ่ง (Decisive Terrain - D):</strong> ภูมิประเทศสำคัญที่มีความสำคัญสูงสุดต่อภารกิจ ซึ่ง <strong>\"จำเป็นต้องยึดครองหรือควบคุมให้ได้ มิฉะนั้นภารกิจจะล้มเหลว\"</strong>"
+    ],
+    "example": "เนิน 450 ที่มองเห็นและยิงคุมทางแยกถนนสายหลักทั้งหมดเป็น Key Terrain; แต่ถ้าภารกิจคือเปิดเส้นทางส่งกำลังข้ามแม่น้ำสายเดียวที่มี สะพานแห่งนั้นจะเป็น Decisive Terrain",
+    "examTip": "คลิกแตกกิ่งย่อย #12 และ #13 เพื่อดูจุดเปรียบเทียบ K vs D และข้อควรระวังที่อาจารย์ชอบออกสอบหลอก!",
+    "speech": "ตัวเคและตัวดี ภูมิประเทศสำคัญ และภูมิประเทศสำคัญยิ่ง จุดนี้สำคัญมากครับ เค คือยึดแล้วได้เปรียบอย่างมาก แต่ ดี คือต้องยึดให้ได้ไม่อย่างนั้นภารกิจล้มเหลว คลิกดูรายละเอียดเปรียบเทียบต่อได้เลยครับ"
+  },
+  {
+    "id": 12,
+    "code": "#12",
+    "parent": 11,
+    "level": 4,
+    "stepColor": "#059669",
+    "shortTitle": "เปรียบเทียบ Key (K) vs Decisive (D)",
+    "subLabel": "ได้เปรียบอย่างมาก vs ภารกิจล้มเหลว",
+    "icon": "⚖️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "K / D",
+      "เทียบ K vs D"
+    ],
+    "summary": [
+      "<strong>ระดับผลกระทบ:</strong> <strong>Key (K)</strong> = ยึดได้จะ <em>ได้เปรียบอย่างมาก</em> (ช่วยให้ง่ายขึ้น) แต่ <strong>Decisive (D)</strong> = ยึดไม่ได้คือ <em>ภารกิจล้มเหลว</em> (ชี้เป็นชี้ตายภารกิจ)",
+      "<strong>จำนวนในพื้นที่:</strong> ในพื้นที่ปฏิบัติการหนึ่งมักมี <strong>Key Terrain หลายจุด</strong> แต่จะมี <strong>Decisive Terrain น้อยมาก หรืออาจไม่มีเลยก็ได้</strong> (ขึ้นอยู่กับภารกิจ)",
+      "<strong>การกำหนด:</strong> ผบ.หน่วย เป็นผู้พิจารณาคัดเลือกจาก K ที่ สธ.2 เสนอ เพื่อกำหนดให้เป็น D ของหน่วย"
+    ],
+    "example": "ในการเข้าตีเพื่อยึดเมือง มีเนินสูงรอบเมือง 3 ลูกเป็น Key Terrain แต่จุดผ่านช่องเขาเพียงแห่งเดียวที่กำลังหลักต้องใช้ผ่านเข้าเมืองคือ Decisive Terrain",
+    "examTip": "ประโยคทองออกสอบ: 'ไม่ใช่ทุกภารกิจต้องมี Decisive Terrain (D) แต่เกือบทุกพื้นที่ปฏิบัติการมักมี Key Terrain (K)' ห้ามจำสลับเด็ดขาด!",
+    "speech": "เปรียบเทียบให้ชัดครับ คีย์เทอร์เรน หรือตัวเค ในพื้นที่หนึ่งมีได้หลายจุด ยึดได้จะได้เปรียบอย่างมาก ส่วน ดีไซซีฟเทอร์เรน หรือตัวดี เป็นจุดชี้เป็นชี้ตาย ยึดไม่ได้ภารกิจพังเลย และจำไว้ว่า ไม่ใช่ทุกภารกิจต้องมีตัวดีครับ"
+  },
+  {
+    "id": 13,
+    "code": "#13",
+    "parent": 11,
+    "level": 4,
+    "stepColor": "#059669",
+    "shortTitle": "วิธีวิเคราะห์ K/D และผลต่อการวางแผน",
+    "subLabel": "ขึ้นกับภารกิจและระดับหน่วย • กำหนดที่หมาย",
+    "icon": "🎯",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "K / D",
+      "วิธีวิเคราะห์"
+    ],
+    "summary": [
+      "<strong>ขึ้นอยู่กับภารกิจและระดับหน่วย:</strong> สิ่งเดียวกันอาจเป็น K ของหน่วยหนึ่ง แต่ไม่สำคัญกับอีกหน่วย (เช่น สะพานข้ามแม่น้ำเป็น K ของหน่วยยานเกราะ แต่อาจไม่สำคัญสำหรับหน่วยยุทธศาสตร์ทางอากาศ)",
+      "<strong>ข้อพิจารณา:</strong> เครื่องกีดขวาง (เช่น แม่น้ำ) <strong>ไม่ใช่</strong> K แต่ <strong>ภูมิประเทศที่ควบคุมเครื่องกีดขวางนั้นได้</strong> (เช่น หัวสะพาน เนินสูงข่มฝั่งแม่น้ำ) ต่างหากที่เป็น K",
+      "<strong>การนำไปใช้:</strong> นำ K/D ไปกำหนดเป็น <strong>ที่หมาย (Objectives)</strong>, พื้นที่ขัดขวาง หรือจุดวางกำลังป้องกันหลัก"
+    ],
+    "example": "แม่น้ำเจ้าพระยาเป็น 'เครื่องกีดขวาง (O)' ไม่ใช่ K แต่ 'สะพานพระราม 8 และตลิ่งสูงสองฝั่งที่ยิงคุมสะพานได้' คือ Key Terrain (K)",
+    "examTip": "หลอกบ่อยมาก: 'แม่น้ำหรือเครื่องกีดขวางเป็น Key Terrain ใช่หรือไม่?' — คำตอบคือ 'ไม่ใช่!' ตัวเครื่องกีดขวางคือ O แต่พื้นที่สูงข่มหรือหัวสะพานที่ควบคุมมันได้ต่างหากคือ K!",
+    "speech": "วิธีวิเคราะห์ตัวเคและตัวดี ต้องดูตามภารกิจและระดับหน่วยครับ และข้อควรระวังที่อาจารย์ชอบหลอกคือ ตัวแม่น้ำหรือเครื่องกีดขวางไม่ใช่ตัวเค แต่หัวสะพานหรือเนินสูงข่มที่ยิงคุมแม่น้ำได้ต่างหากที่เป็นตัวเคครับ"
+  },
+  {
+    "id": 14,
+    "code": "#14",
+    "parent": 7,
+    "level": 3,
+    "stepColor": "#059669",
+    "shortTitle": "A — แนวทางเคลื่อนที่ (Avenues of Approach)",
+    "subLabel": "รวมช่องทางเคลื่อนที่ (Mobility Corridors) • จัดลำดับความสำคัญ",
+    "icon": "🛣️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2",
+      "OCOKA",
+      "A : แนวทางเคลื่อนที่"
+    ],
+    "summary": [
+      "<strong>ช่องทางเคลื่อนที่ (Mobility Corridor):</strong> พื้นที่ที่หน่วยกำลังรบขนาดหนึ่งสามารถเคลื่อนที่ผ่านไปได้สะดวกตามหลักนิยมการจัดรูปขบวน",
+      "<strong>แนวทางเคลื่อนที่ (AA):</strong> เกิดจากการนำ <strong>ช่องทางเคลื่อนที่หลายช่องมารวมกัน</strong> เพื่อมุ่งไปสู่ที่หมายหรือภูมิประเทศสำคัญ (เช่น AA ระดับกรม ควรมีช่องทางเคลื่อนที่ระดับกองพันอย่างน้อย 2 ช่องคู่ขนานกัน)",
+      "<strong>การประเมินค่า:</strong> จัดลำดับความสำคัญของ AA ตามความสะดวกในการดำเนินกลยุทธ์ ความเร็ว การเข้าถึงที่หมาย และแนวทางเคลื่อนที่ทางอากาศ"
+    ],
+    "example": "ช่องทางเคลื่อนที่สายเหนือ (กว้าง 1.5 กม.) + ช่องทางเคลื่อนที่สายกลาง (กว้าง 2 กม.) ที่มุ่งเข้าสู่ที่หมายเดียวกัน รวมกันเรียกว่า 'แนวทางเคลื่อนที่ที่ 1 (AA 1)' สำหรับกำลังระดับกรม",
+    "examTip": "จำความสัมพันธ์: 'ช่องทางเคลื่อนที่ (Mobility Corridors) หลายช่องรวมกัน = แนวทางเคลื่อนที่ (Avenue of Approach)' และต้องพิจารณาทั้งทางพื้นดินและทางอากาศ!",
+    "speech": "ตัวเอ แนวทางเคลื่อนที่ เกิดจากการนำช่องทางเคลื่อนที่หลายๆ ช่องมารวมกันเพื่อมุ่งสู่ที่หมายเดียวกัน เช่น แนวทางเคลื่อนที่ระดับกรม ควรมีช่องทางระดับกองพันอย่างน้อยสองช่องคู่ขนานกัน แล้วจัดลำดับว่าเส้นทางไหนดีที่สุดครับ"
+  },
+  {
+    "id": 15,
+    "code": "#15",
+    "parent": 6,
+    "level": 2,
+    "stepColor": "#059669",
+    "shortTitle": "การวิเคราะห์สภาพลมฟ้าอากาศ (Weather)",
+    "subLabel": "5 องค์ประกอบ + แสงสว่าง → ตารางผลกระทบอากาศ",
+    "icon": "🌦️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2 : ผลกระทบสภาพแวดล้อม",
+      "ลมฟ้าอากาศ"
+    ],
+    "summary": [
+      "<strong>5 องค์ประกอบหลัก:</strong> (1) ทัศนวิสัย (Visibility) (2) ลม (Wind) (3) หยาดน้ำฟ้า (Precipitation) (4) ปริมาณเมฆ (Cloud Cover) (5) อุณหภูมิและความชื้น",
+      "<strong>ข้อมูลแสงสว่าง:</strong> เวลาเริ่มแสงเงินแสงทองทางทหาร (<strong>BMNT</strong>), เวลาสิ้นแสงสนธยาทางทหาร (<strong>EENT</strong>), ดวงจันทร์ขึ้น-ตก และข้างขึ้นข้างแรม",
+      "<strong>ผลผลิต:</strong> <strong>ตารางผลกระทบสภาพลมฟ้าอากาศ (Weather Effects Matrix)</strong> แยกสีเขียว/เหลือง/แดง ต่อระบบอาวุธ การบิน การตรวจการณ์ และความคล่องแคล่ว"
+    ],
+    "example": "หมอกลงจัดช่วงเช้ามืดลดทัศนวิสัยเหลือ 100 เมตร ทำให้การตรวจการณ์ด้วยสายตาและอาวุธนำวิถีด้วยเลเซอร์เสียเปรียบ แต่เอื้อต่อการแทรกซึมเข้าตีประชิดของทหารราบ",
+    "examTip": "วิเคราะห์อากาศต้องดูผลกระทบ 2 ด้านเสมอ คือ ผลกระทบต่อ 'กำลังพล/ยุทโธปกรณ์' และผลกระทบที่ไปเปลี่ยน 'สภาพภูมิประเทศ' (เช่น ฝนตกเปลี่ยนดินแข็งเป็นโคลน)",
+    "speech": "ส่วนที่สองของขั้นที่สอง คือการวิเคราะห์สภาพลมฟ้าอากาศ ดูห้าองค์ประกอบหลักคือ ทัศนวิสัย ลม หยาดน้ำฟ้า เมฆ อุณหภูมิ รวมถึงเวลาแสงเงินแสงทอง เพื่อสรุปออกมาเป็นตารางผลกระทบสภาพลมฟ้าอากาศครับ"
+  },
+  {
+    "id": 16,
+    "code": "#16",
+    "parent": 6,
+    "level": 2,
+    "stepColor": "#059669",
+    "shortTitle": "ลักษณะอื่น ๆ (โครงสร้างพื้นฐาน & ประชากร)",
+    "subLabel": "ประชากร • ทัศนคติ • คมนาคม • สาธารณูปโภค",
+    "icon": "🏙️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2 : ผลกระทบสภาพแวดล้อม",
+      "โครงสร้างพื้นฐาน/ประชากร"
+    ],
+    "summary": [
+      "<strong>ปัจจัยด้านพลเรือนและพื้นที่:</strong> วิเคราะห์โครงสร้างพื้นฐาน (ถนน สะพาน ไฟฟ้า ประปา โทรคมนาคม) และคุณลักษณะประชากร (เชื้อชาติ ศาสนา ภาษา ทัศนคติต่อฝ่ายเราและข้าศึก)",
+      "<strong>ผลต่อการปฏิบัติการ:</strong> อาจเป็นทั้งข้อจำกัด (กฎการใช้กำลัง ROE, การอพยพผู้ลี้ภัยกีดขวางเส้นทาง) หรือโอกาส (แหล่งข่าวกรองจากประชาชนในพื้นที่)"
+    ],
+    "example": "การรบในพื้นที่ชุมชนที่มีประชาชนหนาแน่น จำกัดการใช้อาวุธยิงสนับสนุนขนาดหนัก และต้องวางแผนเส้นทางอพยพพลเรือนแยกจากแนวเคลื่อนที่หลักของหน่วย",
+    "examTip": "ในการปฏิบัติการยุคปัจจุบัน (รวมถึงปฏิบัติการรักษาเสถียรภาพ/ป้องกันชายแดน) ปัจจัยด้านประชากรและโครงสร้างพื้นฐานมีความสำคัญเทียบเท่าภูมิประเทศและอากาศ",
+    "speech": "ส่วนที่สามของขั้นที่สอง คือลักษณะอื่นๆ ของสนามรบ ได้แก่ โครงสร้างพื้นฐาน ระบบคมนาคม สาธารณูปโภค และทัศนคติของประชากร ซึ่งส่งผลทั้งเรื่องกฎการใช้กำลังและเส้นทางเคลื่อนย้ายครับ"
+  },
+  {
+    "id": 17,
+    "code": "#17",
+    "parent": 6,
+    "level": 2,
+    "stepColor": "#059669",
+    "shortTitle": "ผลผลิตขั้นที่ 2 : แผ่นบริวาร MCOO",
+    "subLabel": "Modified Combined Obstacle Overlay • ทับซ้อนทุกปัจจัย",
+    "icon": "📑",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 2 : ผลกระทบสภาพแวดล้อม",
+      "ผลผลิต MCOO"
+    ],
+    "summary": [
+      "<strong>MCOO (Modified Combined Obstacle Overlay):</strong> คือแผ่นบริวารที่รวมผลวิเคราะห์ภูมิประเทศทั้งหมด (GO / SLOW-GO / NO-GO, เครื่องกีดขวาง, K/D, แนวทางเคลื่อนที่ AA) และผลกระทบสภาพอากาศเข้าด้วยกัน",
+      "<strong>บทบาทสำคัญ:</strong> เป็น <strong>ฐานรากสำคัญของขั้นที่ 4</strong> เพราะ สธ.2 จะนำแผ่นภาพหลักนิยมข้าศึกมาทาบลงบน MCOO นี้เพื่อคาดการณ์เส้นทางบุกและรูปขบวนจริงของข้าศึก"
+    ],
+    "example": "MCOO แสดงพื้นที่ภูเขาสูงแรเงาเส้นกากบาทเขียว (NO-GO) เว้นช่องทางสีขาวตามหุบเขาพร้อมลูกศรแนวทางเคลื่อนที่ AA1–AA3 และวงกลม K1–K4 บนจุดสูงข่ม",
+    "examTip": "จำชื่อเต็มและหน้าที่: MCOO = แผ่นบริวารเครื่องกีดขวางผสมดัดแปลง เป็นผลผลิตหลักของขั้นที่ 2 และใช้ประกอบร่วมกับตารางผลกระทบสภาพลมฟ้าอากาศ",
+    "speech": "ผลผลิตสำคัญที่สุดของขั้นตอนที่สอง คือ เอ็มซีโอโอ หรือแผ่นบริวารเครื่องกีดขวางผสมดัดแปลง ซึ่งรวมพื้นที่เคลื่อนที่สะดวก ยาก ไม่ได้ ภูมิประเทศสำคัญ และแนวทางเคลื่อนที่ไว้ในแผ่นเดียว เพื่อนำไปใช้ต่อในขั้นที่สี่ครับ"
+  },
+  {
+    "id": 18,
+    "code": "#18",
+    "parent": 1,
+    "level": 1,
+    "stepColor": "#d97706",
+    "shortTitle": "ขั้นที่ 3 : ประเมินค่าภัยคุกคาม (Threat Evaluation)",
+    "subLabel": "Threat Model • แผ่นภาพหลักนิยม • HVT 13 ประเภท",
+    "icon": "🎯",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 3 : ประเมินค่าภัยคุกคาม"
+    ],
+    "summary": [
+      "<strong>เป้าหมายหลัก:</strong> ศึกษาทำความเข้าใจหลักนิยม การจัดหน่วย อาวุธยุทโธปกรณ์ และขีดความสามารถที่แท้จริงของข้าศึก",
+      "<strong>ข้อควรจำสำคัญ:</strong> ขั้นนี้ประเมินข้าศึก <strong>ตามหลักนิยมในสภาพแวดล้อมที่เป็นกลาง (ยังไม่อิงภูมิประเทศจริงของ AO)</strong>",
+      "<strong>ผลผลิตหลัก 3 อย่าง:</strong> (1) รูปแบบการปฏิบัติของภัยคุกคาม (2) <strong>แผ่นภาพหลักนิยมข้าศึก (Doctrinal Template)</strong> (3) <strong>รายการเป้าหมายที่มีค่าสูง (HVT)</strong>"
+    ],
+    "example": "ศึกษาว่ารูปขบวนเข้าตีมาตรฐานของกองพันยานเกราะข้าศึกตามตำราของเขา มีหน้ากว้างกี่ กม. วางกำลังส่วนล่วงหน้า กองหนุน และปืนใหญ่อยู่ห่างกี่ กม.",
+    "examTip": "ความต่างระหว่าง ขั้น 3 กับ ขั้น 4: ขั้น 3 ดูข้าศึก 'ตามตำรา/หลักนิยม (Doctrinal Template)' ยังไม่เอาแผนที่จริงมาทาบ — พอเอาแผนที่จริง (MCOO) มาทาบในขั้น 4 จะกลายเป็น 'แผ่นภาพสถานการณ์ (Situation Template)'!",
+    "speech": "ขั้นตอนที่สาม ประเมินค่าภัยคุกคาม ขั้นนี้เราจะศึกษาหลักนิยม การจัดหน่วย และขีดความสามารถของข้าศึกในสภาพแวดล้อมที่เป็นกลาง ยังไม่อิงแผนที่จริง เพื่อสร้างแผ่นภาพหลักนิยมข้าศึกและรายการเป้าหมายที่มีค่าสูงครับ"
+  },
+  {
+    "id": 19,
+    "code": "#19",
+    "parent": 18,
+    "level": 2,
+    "stepColor": "#d97706",
+    "shortTitle": "รูปแบบการปฏิบัติของภัยคุกคาม (Threat Model)",
+    "subLabel": "หลักนิยม • การจัดหน่วย • ขีดความสามารถยุทธวิธี",
+    "icon": "📋",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 3 : ประเมินค่าภัยคุกคาม",
+      "Threat Model"
+    ],
+    "summary": [
+      "<strong>Threat Model:</strong> คือการสร้างแบบจำลองวิธีรบของข้าศึกโดยรวบรวมจากหลักนิยม ยุทธวิธีปกติ/นอกแบบ การจัดกำลัง และประสบการณ์รบที่ผ่านมาของข้าศึก",
+      "<strong>การปรับปรุงฐานข้อมูล:</strong> ตรวจสอบสถานภาพกำลังพล อาวุธที่ชำรุดหรือเพิ่มเติม และขีดความสามารถในการปฏิบัติการร่วม (เช่น การสนธิกำลังรบตามแบบกับกองโจร/ไซเบอร์)"
+    ],
+    "example": "บันทึกข้อมูลว่ากองพลข้าศึกเพิ่งได้รับการเสริมหน่วยสงครามอิเล็กทรอนิกส์และโดรน FPV ทำให้มีขีดความสามารถรบกวนการสื่อสารระยะ 15 กม. เพิ่มขึ้นจากตำราเดิม",
+    "examTip": "Threat Model ประกอบด้วย 2 ส่วนคู่กันเสมอ คือ (1) แผ่นภาพหลักนิยม (ภาพกราฟิก) และ (2) คำอธิบายยุทธวิธีและขีดความสามารถ (ข้อความประกอบ)",
+    "speech": "รูปแบบการปฏิบัติของภัยคุกคาม คือการถอดรหัสวิธีรบของข้าศึก ทั้งการจัดหน่วย อาวุธ ยุทธวิธีปกติและนอกแบบ รวมถึงการอัปเดตขีดความสามารถล่าสุดของข้าศึกหน่วยนั้นๆ ครับ"
+  },
+  {
+    "id": 20,
+    "code": "#20",
+    "parent": 18,
+    "level": 2,
+    "stepColor": "#d97706",
+    "shortTitle": "แผ่นภาพหลักนิยมข้าศึก (Doctrinal Template)",
+    "subLabel": "รูปขบวนมาตรฐานตามตำรา • ระยะต่อ-ระยะเคียง",
+    "icon": "📐",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 3 : ประเมินค่าภัยคุกคาม",
+      "Doctrinal Template"
+    ],
+    "summary": [
+      "<strong>Doctrinal Template:</strong> แผ่นภาพแสดงการจัดรูปขบวนมาตรฐานของข้าศึกตามหลักนิยมในแต่ละแบบการปฏิบัติ (เช่น การเข้าตี การตั้งรับ การเคลื่อนที่เข้าปะทะ)",
+      "<strong>รายละเอียดในแผ่นภาพ:</strong> แสดงแนวเขตรับผิดชอบ ระยะกว้างด้านหน้า ความลึก ระยะห่างระหว่างส่วนล่วงหน้า-กำลังหลัก-กองหนุน และจุดอ่อนตามหลักนิยม"
+    ],
+    "example": "แผ่นภาพหลักนิยมกองร้อยรถถังข้าศึกตั้งรับ แสดงความกว้างด้านหน้า 1.5 กม. ลึก 1 กม. มีแนวเครื่องกีดขวางด้านหน้าและจุดอ่อนบริเวณปีกเปิด",
+    "examTip": "จำรหัสคำ: Doctrinal Template = ขั้นที่ 3 (ตามตำรา/ไม่อิงภูมิประเทศ) → พอเข้าขั้นที่ 4 เอาไปวางบน MCOO จะเปลี่ยนชื่อเป็น Situation Template!",
+    "speech": "แผ่นภาพหลักนิยมข้าศึก คือภาพวาดรูปขบวนมาตรฐานตามตำราของข้าศึก แสดงระยะกว้างด้านหน้า ความลึก และจุดอ่อนตามหลักนิยม โดยยังไม่มีข้อจำกัดของภูมิประเทศจริงครับ"
+  },
+  {
+    "id": 21,
+    "code": "#21",
+    "parent": 18,
+    "level": 2,
+    "stepColor": "#d97706",
+    "shortTitle": "เป้าหมายที่มีค่าสูง (HVT - 13 ประเภท) vs HPT",
+    "subLabel": "HVT (มุมมองข้าศึก) → HPT (มุมมองฝ่ายเรา)",
+    "icon": "💥",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 3 : ประเมินค่าภัยคุกคาม",
+      "HVT 13 ประเภท vs HPT"
+    ],
+    "summary": [
+      "<strong>HVT (High-Value Target - เป้าหมายที่มีค่าสูง):</strong> ทรัพยากรหรือขีดความสามารถที่ <strong>ผบ.ข้าศึกจำเป็นต้องมี</strong> เพื่อให้บรรลุภารกิจ (แบ่งตามระบบปฏิบัติการในสนามรบเป็น <strong>13 ประเภท</strong> เช่น ที่บังคับการ, ยิงสนับสนุน, ปตอ., ช่าง, ส่งกำลัง, สงครามอิเล็กทรอนิกส์ ฯลฯ)",
+      "<strong>HPT (High-Payoff Target - เป้าหมายคุ้มค่า):</strong> คือ <strong>HVT ที่ถูกคัดเลือกมาแล้ว</strong> ในขั้นจำลองยุทธ์ของฝ่ายเรา ว่าหากทำลาย/ทำให้เป็นอัมพาตได้ จะส่งผลให้ <strong>หนทางปฏิบัติของฝ่ายเราสำเร็จ</strong>"
+    ],
+    "example": "รถสะพานเครื่องหนุนมั่นของข้าศึกเป็น HVT (เพราะข้าศึกต้องใช้ข้ามแม่น้ำ); เมื่อฝ่ายเราจำลองยุทธ์แล้วพบว่าถ้าทำลายรถสะพานนี้ได้ ข้าศึกจะข้ามแม่น้ำไม่ได้เลย มันจึงกลายเป็น HPT ลำดับที่ 1 ของเรา",
+    "examTip": "ออกสอบแทบทุกปี! HVT มี 13 ประเภท (เกิดในขั้นที่ 3 ของ IPB - มุมมองข้าศึก) ส่วน HPT เกิดในขั้นวาดภาพการรบ (มุมมองฝ่ายเราว่ายิงตัวไหนแล้วคุ้มค่าที่สุด)",
+    "speech": "จุดนี้ข้อสอบออกบ่อยมากครับ ความต่างระหว่าง เอชวีที กับ เอชพีที จำง่ายๆ ว่า เอชวีที มีสิบสามประเภท คือเป้าหมายที่มีค่าสูงในมุมมองของข้าศึก ถ้าข้าศึกเสียไปจะรบไม่ได้ ส่วน เอชพีที คือเป้าหมายคุ้มค่าที่เราคัดเลือกมาจาก เอชวีที ในขั้นวาดภาพการรบ ว่ายิงตัวไหนแล้วฝ่ายเราได้เปรียบที่สุดครับ"
+  },
+  {
+    "id": 22,
+    "code": "#22",
+    "parent": 1,
+    "level": 1,
+    "stepColor": "#dc2626",
+    "shortTitle": "ขั้นที่ 4 : พิจารณาเลือก หป. ของภัยคุกคาม",
+    "subLabel": "ทาบ Doctrinal บน MCOO • MLCOA/MDCOA • NAI/TAI → DST",
+    "icon": "♟️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 4 : เลือก หป. ของภัยคุกคาม"
+    ],
+    "summary": [
+      "<strong>เป้าหมายหลัก:</strong> สังเคราะห์ผลจาก 3 ขั้นตอนแรกเข้าด้วยกัน เพื่อคาดการณ์ว่าข้าศึกจะปฏิบัติอย่างไรในสนามรบจริง และวางระบบเฝ้าตรวจเพื่อจับทางข้าศึก",
+      "<strong>5 กิจสำคัญ:</strong> (1) กำหนดที่หมายและ End State ข้าศึก (2) สร้างและจัดลำดับ หป. ข้าศึก (3) เขียนแผ่นภาพสถานการณ์ (4) กำหนด NAI และ TAI (5) จัดทำแผ่นภาพเหตุการณ์และตารางเหตุการณ์"
+    ],
+    "example": "สธ.2 นำรูปขบวนกองพันรถถังข้าศึก (ขั้น 3) มาวางบนเส้นทางหุบเขาใน MCOO (ขั้น 2) ได้เป็น หป. ข้าศึก 2 แบบ พร้อมปักจุดเฝ้าตรวจ NAI และพื้นที่สังหาร TAI",
+    "examTip": "ผลผลิตขั้นที่ 4 มี 3 อย่างหลัก คือ (1) แผ่นภาพสถานการณ์ (Situation Template) (2) แผ่นภาพเหตุการณ์ (Event Template) (3) ตารางเหตุการณ์ (Event Matrix) แล้วส่งต่อให้ ฝอ.3 ทำ DST!",
+    "speech": "ขั้นตอนที่สี่ พิจารณาเลือกหนทางปฏิบัติของภัยคุกคาม เป็นขั้นสรุปรวมยอด นำแผ่นภาพหลักนิยมจากขั้นสาม มาทาบลงบน เอ็มซีโอโอ จากขั้นสอง เพื่อคาดการณ์หนทางปฏิบัติของข้าศึก และกำหนดพื้นที่เฝ้าตรวจครับ"
+  },
+  {
+    "id": 23,
+    "code": "#23",
+    "parent": 22,
+    "level": 2,
+    "stepColor": "#dc2626",
+    "shortTitle": "กำหนดที่หมายและ End State ของภัยคุกคาม",
+    "subLabel": "มองกรอบข้าศึก สูงขึ้น 1 ระดับ ถึง ต่ำลง 2 ระดับ",
+    "icon": "🔭",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 4 : เลือก หป. ภัยคุกคาม",
+      "ที่หมาย/End State ข้าศึก"
+    ],
+    "summary": [
+      "<strong>กรอบระดับหน่วยข้าศึก:</strong> สธ.2 ต้องวิเคราะห์เจตนารมณ์และที่หมายของข้าศึกในระดับ <strong>สูงขึ้น 1 ระดับ ถึง ต่ำลง 2 ระดับ</strong>",
+      "<strong>ผลลัพธ์สุดท้ายที่ข้าศึกต้องการ (Threat End State):</strong> คาดการณ์สภาวะที่ข้าศึกต้องการบรรลุ (เช่น ยึดพื้นที่สูงข่ม ชะลอการรุก หรือทำลายกำลังหลักฝ่ายเรา)"
+    ],
+    "example": "หากหน่วยเราเป็นระดับกองพัน สธ.2 ต้องวิเคราะห์ข้าศึกตั้งแต่ระดับกรม (สูงขึ้น 1 ระดับ) ลงไปจนถึงระดับหมวด (ต่ำลง 2 ระดับ)",
+    "examTip": "เปรียบเทียบกฎระดับหน่วย: วิเคราะห์ภารกิจฝ่ายเรา (บทที่ 2) ดูขึ้น 2 / ลง 2 ระดับ แต่การวิเคราะห์ภัยคุกคาม (บทที่ 6) ดู 'สูงขึ้น 1 ระดับ ถึง ต่ำลง 2 ระดับ'",
+    "speech": "การกำหนดที่หมายและผลลัพธ์สุดท้ายของข้าศึก สธ.2 ต้องมองกรอบหน่วยข้าศึกตั้งแต่สูงขึ้นหนึ่งระดับ ลงไปจนถึงต่ำลงสองระดับ เพื่อให้เข้าใจภาพใหญ่และกลยุทธ์ย่อยของข้าศึกครับ"
+  },
+  {
+    "id": 24,
+    "code": "#24",
+    "parent": 22,
+    "level": 2,
+    "stepColor": "#dc2626",
+    "shortTitle": "จัดทำ หป. ข้าศึก (อย่างน้อย 2 หป. บังคับ)",
+    "subLabel": "เป็นไปได้มากที่สุด (MLCOA) + อันตรายมากที่สุด (MDCOA)",
+    "icon": "⚔️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 4 : เลือก หป. ภัยคุกคาม",
+      "MLCOA & MDCOA"
+    ],
+    "summary": [
+      "<strong>พัฒนา หป. ที่เป็นไปได้ทั้งหมด:</strong> กำหนดหนทางปฏิบัติที่ข้าศึกสามารถทำได้ภายใต้ข้อจำกัดของภูมิประเทศและอากาศ แล้วจัดลำดับความน่าจะเป็น",
+      "<strong>2 หป. ขั้นต่ำที่ต้องจัดทำเสมอ:</strong><br>• <strong>หป. ที่เป็นไปได้มากที่สุด (MLCOA):</strong> หป. ที่ข้าศึกมีแนวโน้มจะเลือกใช้มากที่สุดตามสถานการณ์<br>• <strong>หป. ที่อันตรายมากที่สุด (MDCOA):</strong> หป. ที่จะสร้างความเสียหายหรือขัดขวางภารกิจฝ่ายเราได้รุนแรงที่สุด"
+    ],
+    "example": "MLCOA: ข้าศึกตั้งรับเหนียวแน่นตามแนวคลองเพื่อรอหน่วยหนุน / MDCOA: ข้าศึกฉวยโอกาสเข้าตีโอบปีกซ้ายด้วยกำลังรถถังก่อนฝ่ายเราจัดระเบียบเสร็จ",
+    "examTip": "การจำกัด หป. ข้าศึกให้เหลือเฉพาะ 'ที่เป็นไปได้มากที่สุด' และ 'ที่อันตรายมากที่สุด' เป็นหนึ่งใน 4 เทคนิคลดเวลาวางแผนในบทที่ 1 ด้วย!",
+    "speech": "ในการจัดทำหนทางปฏิบัติของข้าศึก อย่างน้อยที่สุดต้องมีสองหนทางเสมอครับ คือ หนทางปฏิบัติที่เป็นไปได้มากที่สุด และหนทางปฏิบัติที่อันตรายมากที่สุด เพื่อใช้วาดภาพการรบทดสอบแผนของฝ่ายเราครับ"
+  },
+  {
+    "id": 25,
+    "code": "#25",
+    "parent": 22,
+    "level": 2,
+    "stepColor": "#dc2626",
+    "shortTitle": "แผ่นภาพสถานการณ์ (Situation Template)",
+    "subLabel": "Doctrinal Template + MCOO = รูปขบวนข้าศึกบนแผนที่จริง",
+    "icon": "🗺️",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 4 : เลือก หป. ภัยคุกคาม",
+      "Situation Template"
+    ],
+    "summary": [
+      "<strong>Situation Template:</strong> คือการนำ <strong>แผ่นภาพหลักนิยมข้าศึก (ขั้น 3)</strong> มาทาบและปรับแต่งให้เข้ากับ <strong>ภูมิประเทศจริงและอากาศ (MCOO ขั้น 2)</strong> สำหรับแต่ละ หป. ของข้าศึก",
+      "<strong>สิ่งที่แสดงในแผ่นภาพ:</strong> เส้นทางการเคลื่อนที่ จุดวางกำลัง ปืนใหญ่ กองหนุน เส้นแบ่งขั้นเวลา (Phase Lines) และจุดอ่อนที่เกิดขึ้นจริงจากสภาพภูมิประเทศ"
+    ],
+    "example": "บน MCOO ช่องเขาแคบทำให้ข้าศึกวางกำลังหน้ากระดานไม่ได้ ต้องแปรขบวนเป็นรูปขบวนเรียงแถวลึก — ภาพที่ปรับตามภูมิประเทศจริงนี้คือ Situation Template",
+    "examTip": "สูตรจำ: Doctrinal Template (ตำรา) + MCOO (แผนที่จริง) = Situation Template (สถานการณ์จริงแต่ละ หป.)",
+    "speech": "แผ่นภาพสถานการณ์ หรือ ซิทเทมป์ เกิดจากการนำแผ่นภาพหลักนิยมตามตำรา มาทาบลงบนแผ่นบริวาร เอ็มซีโอโอ แล้วปรับรูปขบวนให้เข้ากับภูมิประเทศจริงแยกตามแต่ละหนทางปฏิบัติของข้าศึกครับ"
+  },
+  {
+    "id": 26,
+    "code": "#26",
+    "parent": 22,
+    "level": 2,
+    "stepColor": "#dc2626",
+    "shortTitle": "พื้นที่สนใจกำหนด (NAI) vs พื้นที่สนใจเป้าหมาย (TAI)",
+    "subLabel": "NAI (จุดเฝ้าตรวจข่าว) vs TAI (จุดโจมตี/ขัดขวาง)",
+    "icon": "📍",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 4 : เลือก หป. ภัยคุกคาม",
+      "NAI vs TAI"
+    ],
+    "summary": [
+      "<strong>พื้นที่สนใจกำหนด (NAI - Named Area of Interest):</strong> จุดหรือพื้นที่เฉพาะเจาะจงบนภูมิประเทศ ที่เราวางเครื่องมือเฝ้าตรวจ/ลาดตระเวน เพื่อ <strong>ยืนยันหรือปฏิเสธ</strong> ว่าข้าศึกกำลังใช้ หป. ใด (เป็นจุดเก็บข่าวกรอง)",
+      "<strong>พื้นที่สนใจเป้าหมาย (TAI - Target Area of Interest):</strong> จุดหรือพื้นที่ตามแนวทางเคลื่อนที่ของข้าศึก ที่ฝ่ายเราเตรียม <strong>เข้าโจมตี ขัดขวาง หรือทำลาย</strong> เป้าหมายคุ้มค่า (HPT) เมื่อข้าศึกเคลื่อนเข้ามา (เป็นจุดปฏิบัติการ/ยิงทำลาย)"
+    ],
+    "example": "NAI 1 คือทางแยกห่างออกไป 15 กม. ส่งโดรนเฝ้าดูว่าข้าศึกเลี้ยวซ้ายหรือขวา; หากเลี้ยวซ้ายเข้าสู่ช่องเขาแคบ (TAI 1) ปืนใหญ่ฝ่ายเราที่เล็งรอไว้จะเปิดฉากยิงทำลายทันที",
+    "examTip": "จำคู่ตรงข้ามออกสอบชัวร์: NAI = จุดเฝ้าตรวจเพื่อ 'หาข่าว/ยืนยัน หป. ข้าศึก' (งาน สธ.2) / TAI = จุด 'ยิงทำลาย/ขัดขวางเป้าหมาย' (งาน สธ.3 และยิงสนับสนุน)!",
+    "speech": "อีกหนึ่งคู่ที่ออกสอบแน่นอนครับ เอ็นเอไอ กับ ทีเอไอ จำง่ายๆ ว่า เอ็นเอไอ คือพื้นที่สนใจกำหนด เอาไว้เฝ้าตรวจเพื่อยืนยันว่าข้าศึกมาทางไหน ส่วน ทีเอไอ คือพื้นที่สนใจเป้าหมาย เอาไว้ดักโจมตีหรือยิงทำลายข้าศึกครับ"
+  },
+  {
+    "id": 27,
+    "code": "#27",
+    "parent": 22,
+    "level": 2,
+    "stepColor": "#dc2626",
+    "shortTitle": "แผ่นภาพเหตุการณ์ (Event Template/Matrix) → DST",
+    "subLabel": "เชื่อม NAI + เวลา + ตัวบ่งชี้ → ส่งต่อทำ DST",
+    "icon": "📊",
+    "breadcrumb": [
+      "บทที่ 6 : IPB",
+      "ขั้นที่ 4 : เลือก หป. ภัยคุกคาม",
+      "Event Template → DST"
+    ],
+    "summary": [
+      "<strong>แผ่นภาพเหตุการณ์ (Event Template):</strong> แผ่นบริวารที่แสดงตำแหน่ง <strong>NAI ทั้งหมด</strong> เส้นแบ่งขั้นเวลา (Time Phase Lines) และลำดับเหตุการณ์ที่คาดว่าจะเกิดขึ้น",
+      "<strong>ตารางเหตุการณ์ (Event Matrix):</strong> ตารางคู่กับ Event Template ระบุรายละเอียดของแต่ละ NAI ว่า <em>จะเกิดอะไรขึ้น (ตัวบ่งชี้ Indicators), เกิดเมื่อไหร่, และหมายถึง หป. ใดของข้าศึก</em> เพื่อนำไปทำ <strong>แผนรวบรวมข่าวสาร (R&S Plan)</strong>",
+      "<strong>การต่อยอดสู่ DST:</strong> ฝอ.3 นำ Event Template/Matrix และตารางประสานสอดคล้อง มาพัฒนาต่อเป็น <strong>แผ่นภาพตกลงใจ (DST - Decision Support Template)</strong> ในขั้นวาดภาพการรบ!"
+    ],
+    "example": "Event Matrix ระบุ: 'หาก NAI 2 พบรถถังข้าศึกมากกว่า 10 คัน ผ่านระหว่าง H-2 ถึง H-1 แสดงว่าข้าศึกใช้ MDCOA → ผบ. ตกลงใจสั่งยิงเตรียมและส่งกองหนุนสกัดกั้นที่ DP 1'",
+    "examTip": "ลำดับการส่งไม้ต่อของแผ่นภาพ 4 ชนิด (ออกสอบเรียงลำดับบ่อย): (1) Doctrinal Template → (2) Situation Template → (3) Event Template → (4) Decision Support Template (DST)!",
+    "speech": "จุดสุดท้ายของบทที่หก แผ่นภาพเหตุการณ์และตารางเหตุการณ์ ซึ่งผูก เอ็นเอไอ เข้ากับห้วงเวลาและตัวบ่งชี้ เพื่อนำไปสร้างแผนรวบรวมข่าวสาร และส่งไม้ต่อให้ สธ.3 พัฒนาเป็นแผ่นภาพตกลงใจ หรือ ดีเอสที ในขั้นวาดภาพการรบครับ จบบทที่หกครบทั้งยี่สิบเจ็ดจุดแล้วครับ"
+  }
+];
+
+const nodeById = Object.fromEntries(IPB_NODES.map(n => [n.id, n]));
+const childrenMap = {};
+IPB_NODES.forEach(n => {
+  if (n.parent !== null) {
+    if (!childrenMap[n.parent]) childrenMap[n.parent] = [];
+    childrenMap[n.parent].push(n.id);
+  }
+});
+
+// ================= STATE =================
+const STORAGE_KEY = "w1_ipb_master_visited_v1";
+let visitedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[1]"));
+let activeNodeId = 1;
+// Track expanded node per depth level so sibling branches auto-collapse cleanly!
+let expandedByLevel = { 0: 1 };
+
+const MIN_ZOOM = 0.35;
+const MAX_ZOOM = 1.80;
+
+function getDefaultZoom() {
+  const w = window.innerWidth;
+  if (w < 768) return 0.62;
+  if (w < 1080) return 0.82;
+  return 1.0;
+}
+
+let currentZoom = getDefaultZoom();
+let baseStageW = 920;
+let baseStageH = 620;
+let isMapFullscreen = false;
+
+// ================= TREE EXPANSION LOGIC (AUTO-COLLAPSE SIBLINGS) =================
+function syncExpansionToNode(targetId) {
+  const chain = [];
+  let curr = nodeById[targetId];
+  while (curr) {
+    chain.unshift(curr);
+    curr = curr.parent ? nodeById[curr.parent] : null;
+  }
+
+  const nextExpanded = { 0: 1 };
+  chain.forEach(node => {
+    if (childrenMap[node.id] && childrenMap[node.id].length > 0) {
+      nextExpanded[node.level] = node.id;
+    }
+  });
+  expandedByLevel = nextExpanded;
+}
+
+function selectNode(id, options = { autoCenter: true, speakIfAuto: true }) {
+  activeNodeId = id;
+  visitedSet.add(id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedSet]));
+
+  syncExpansionToNode(id);
+  renderMindMap(options.autoCenter);
+  renderDetailPanel();
+
+  if (options.speakIfAuto && autoSpeakEnabled) {
+    speakCurrentNode();
+  }
+}
+
+// ================= ULTRA-SMOOTH HORIZONTAL TREE LAYOUT & SVG RENDERER (0.84s) =================
+let prevPositions = {};
+let lastTargetPositions = {};
+let animFrameId = null;
+let scrollAnimId = null;
+
+function easeOutExpoSmooth(t) {
+  return t >= 1 ? 1 : 1 - Math.pow(1 - t, 4.2);
+}
+
+function getBrightLineColor(hex) {
+  const map = {
+    "#2563eb": "#60a5fa",
+    "#059669": "#34d399",
+    "#d97706": "#fbbf24",
+    "#dc2626": "#f87171",
+    "#132a22": "#6ee7b7"
+  };
+  return map[hex] || "#6ee7b7";
+}
+
+function cancelSmoothScroll() {
+  if (scrollAnimId) {
+    cancelAnimationFrame(scrollAnimId);
+    scrollAnimId = null;
+  }
+}
+
+function smoothScrollViewport(vp, targetLeft, targetTop, duration = 760) {
+  cancelSmoothScroll();
+  const maxL = Math.max(0, vp.scrollWidth - vp.clientWidth);
+  const maxT = Math.max(0, vp.scrollHeight - vp.clientHeight);
+  const clampedL = Math.max(0, Math.min(maxL, targetLeft));
+  const clampedT = Math.max(0, Math.min(maxT, targetTop));
+
+  const startLeft = vp.scrollLeft;
+  const startTop = vp.scrollTop;
+  const startTime = performance.now();
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    const e = easeOutExpoSmooth(p);
+    vp.scrollLeft = startLeft + (clampedL - startLeft) * e;
+    vp.scrollTop = startTop + (clampedT - startTop) * e;
+    if (p < 1) {
+      scrollAnimId = requestAnimationFrame(tick);
+    } else {
+      scrollAnimId = null;
+    }
+  }
+  scrollAnimId = requestAnimationFrame(tick);
+}
+
+function syncStageScale(animate = false) {
+  const stage = document.getElementById("mapStage");
+  const sizer = document.getElementById("mapSizer");
+  const zoomTag = document.getElementById("zoomTag");
+
+  stage.classList.toggle("zoom-animate", !!animate);
+  stage.style.transform = `scale(${currentZoom})`;
+  sizer.style.width = Math.ceil(baseStageW * currentZoom) + "px";
+  sizer.style.height = Math.ceil(baseStageH * currentZoom) + "px";
+  if (zoomTag) {
+    zoomTag.textContent = Math.round(currentZoom * 100) + "%";
+  }
+}
+
+function centerOnNode(nodeId, duration = 760) {
+  const vp = document.getElementById("mapViewport");
+  const pos = lastTargetPositions[nodeId];
+  if (!vp || !pos) return;
+  const nodeCenterX = (pos.x + pos.w / 2) * currentZoom;
+  const nodeCenterY = (pos.y + pos.h / 2) * currentZoom;
+  const targetLeft = nodeCenterX - vp.clientWidth * 0.45;
+  const targetTop = nodeCenterY - vp.clientHeight * 0.48;
+  smoothScrollViewport(vp, targetLeft, targetTop, duration);
+}
+
+function renderMindMap(autoCenter = false) {
+  const nodesLayer = document.getElementById("mapNodesLayer");
+  const svg = document.getElementById("mapSvg");
+  const stage = document.getElementById("mapStage");
+
+  const visibleNodes = [];
+  function collectVisible(nodeId) {
+    const node = nodeById[nodeId];
+    visibleNodes.push(node);
+    const kids = childrenMap[nodeId] || [];
+    if (kids.length > 0 && expandedByLevel[node.level] === nodeId) {
+      kids.forEach(kidId => collectVisible(kidId));
+    }
+  }
+  collectVisible(1);
+
+  const colWidth = 285;
+  const startX = 28;
+  const nodeW = 236;
+  const vGap = 18;
+
+  const memoHeight = {};
+  function getNodeBoxHeight(n) {
+    if (n.level === 0) return 118;
+    if (n.level === 1) return 86;
+    return 82;
+  }
+  function calcSubtreeHeight(nodeId) {
+    const node = nodeById[nodeId];
+    const kids = (expandedByLevel[node.level] === nodeId) ? (childrenMap[nodeId] || []) : [];
+    const ownH = getNodeBoxHeight(node);
+    if (kids.length === 0) {
+      memoHeight[nodeId] = ownH;
+      return ownH;
+    }
+    let sumKids = 0;
+    kids.forEach((kidId, idx) => {
+      sumKids += calcSubtreeHeight(kidId);
+      if (idx > 0) sumKids += vGap;
+    });
+    memoHeight[nodeId] = Math.max(ownH, sumKids);
+    return memoHeight[nodeId];
+  }
+
+  const totalTreeH = Math.max(580, calcSubtreeHeight(1) + 84);
+  const targetPositions = {};
+
+  function assignPos(nodeId, topY) {
+    const node = nodeById[nodeId];
+    const subH = memoHeight[nodeId];
+    const ownH = getNodeBoxHeight(node);
+    const x = startX + node.level * colWidth;
+    const y = topY + (subH - ownH) / 2;
+    targetPositions[nodeId] = { x, y, w: nodeW, h: ownH };
+
+    const kids = (expandedByLevel[node.level] === nodeId) ? (childrenMap[nodeId] || []) : [];
+    if (kids.length > 0) {
+      let totalKidsH = kids.reduce((acc, k, i) => acc + memoHeight[k] + (i > 0 ? vGap : 0), 0);
+      let cursorY = topY + (subH - totalKidsH) / 2;
+      kids.forEach(kidId => {
+        assignPos(kidId, cursorY);
+        cursorY += memoHeight[kidId] + vGap;
+      });
+    }
+  }
+  assignPos(1, 36);
+  lastTargetPositions = targetPositions;
+
+  const maxLevel = Math.max(...visibleNodes.map(n => n.level));
+  baseStageW = Math.max(760, startX + (maxLevel + 1) * colWidth + 60);
+  baseStageH = totalTreeH;
+
+  stage.style.width = baseStageW + "px";
+  stage.style.height = baseStageH + "px";
+  svg.setAttribute("width", baseStageW);
+  svg.setAttribute("height", baseStageH);
+  syncStageScale(false);
+
+  const isFirstRender = Object.keys(prevPositions).length === 0;
+  let newSiblingIndex = 0;
+  const startStates = {};
+
+  nodesLayer.innerHTML = visibleNodes.map(node => {
+    const pos = targetPositions[node.id];
+    const kids = childrenMap[node.id] || [];
+    const isExpanded = expandedByLevel[node.level] === node.id;
+    const isActive = node.id === activeNodeId;
+    const isVisited = visitedSet.has(node.id);
+
+    let branchTag = "";
+    if (kids.length > 0 && node.level > 0) {
+      branchTag = `<span class="node-branch-pill">${isExpanded ? "▼ เปิดอยู่" : "+" + kids.length + " กิ่ง"}</span>`;
+    }
+
+    const borderStyle = (node.level >= 2 && !isActive)
+      ? `border-left-color: ${node.stepColor};`
+      : "";
+
+    const existed = !!prevPositions[node.id];
+    if (isFirstRender || existed) {
+      const sp = existed ? prevPositions[node.id] : pos;
+      startStates[node.id] = { x: sp.x, y: sp.y, opacity: 1, scale: 1, delay: 0 };
+    } else {
+      const parentPos = prevPositions[node.parent] || targetPositions[node.parent] || pos;
+      startStates[node.id] = {
+        x: parentPos.x + 24,
+        y: parentPos.y,
+        opacity: 0,
+        scale: 0.91,
+        delay: (newSiblingIndex++) * 65
+      };
+    }
+
+    const st = startStates[node.id];
+    return `
+      <div class="mm-node level-${node.level} ${isActive ? "is-active" : ""} ${isExpanded ? "is-expanded" : ""}"
+           id="mm-node-${node.id}"
+           style="left:${st.x}px; top:${st.y}px; width:${pos.w}px; min-height:${pos.h}px; opacity:${st.opacity}; transform:scale(${st.scale}); ${borderStyle}"
+           onclick="selectNode(${node.id})">
+        <div class="node-top-row">
+          <span class="node-num">${node.code} ${node.icon}</span>
+          <div>
+            ${branchTag}
+            ${isVisited ? '<span class="node-read-dot" title="อ่านแล้ว"></span>' : ''}
+          </div>
+        </div>
+        <div class="node-title">${node.shortTitle}</div>
+        <div class="node-sub">${node.subLabel}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("progressChip").textContent = `✅ ศึกษาแล้ว ${visitedSet.size} / ${IPB_NODES.length} จุด`;
+
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  const DURATION = 840;
+  const t0 = performance.now();
+  const currentPos = {};
+
+  function renderFrame(now) {
+    let allDone = true;
+    visibleNodes.forEach(node => {
+      const el = document.getElementById(`mm-node-${node.id}`);
+      const st = startStates[node.id];
+      const tp = targetPositions[node.id];
+      const elapsed = Math.max(0, now - t0 - st.delay);
+      const rawT = isFirstRender ? 1 : Math.min(1, elapsed / DURATION);
+      if (rawT < 1) allDone = false;
+
+      const e = easeOutExpoSmooth(rawT);
+      const cx = st.x + (tp.x - st.x) * e;
+      const cy = st.y + (tp.y - st.y) * e;
+      const op = st.opacity + (1 - st.opacity) * Math.min(1, e * 1.25);
+      const sc = st.scale + (1 - st.scale) * e;
+
+      currentPos[node.id] = { x: cx, y: cy, w: tp.w, h: tp.h };
+      if (el) {
+        el.style.left = cx + "px";
+        el.style.top = cy + "px";
+        el.style.opacity = op.toFixed(3);
+        el.style.transform = sc < 0.999 ? `scale(${sc.toFixed(3)})` : "";
+      }
+    });
+
+    let pathsHtml = "";
+    visibleNodes.forEach(node => {
+      if (node.parent && currentPos[node.parent] && currentPos[node.id]) {
+        const p = currentPos[node.parent];
+        const c = currentPos[node.id];
+        const x1 = p.x + p.w;
+        const y1 = p.y + p.h / 2;
+        const x2 = c.x;
+        const y2 = c.y + c.h / 2;
+        const midX = (x1 + x2) / 2;
+        const isHighlighted = (node.id === activeNodeId || expandedByLevel[node.level] === node.id);
+        const strokeColor = isHighlighted ? getBrightLineColor(node.stepColor) : "#86b8a5";
+        const strokeWidth = isHighlighted ? 3.2 : 2.1;
+        const opacity = isHighlighted ? 0.98 : 0.62;
+        pathsHtml += `<path d="M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-opacity="${opacity}" stroke-linecap="round" />`;
+      }
+    });
+    svg.innerHTML = pathsHtml;
+
+    if (!allDone) {
+      animFrameId = requestAnimationFrame(renderFrame);
+    } else {
+      prevPositions = { ...targetPositions };
+    }
+  }
+
+  animFrameId = requestAnimationFrame(renderFrame);
+
+  if (autoCenter && targetPositions[activeNodeId]) {
+    centerOnNode(activeNodeId, 760);
+  }
+}
+
+// ================= RIGHT EXPLANATION PANEL =================
+function renderDetailPanel() {
+  const node = nodeById[activeNodeId];
+  document.getElementById("detailSeq").textContent = `${node.code} / 27`;
+  document.getElementById("detailBreadcrumb").textContent = node.breadcrumb.join("  ›  ");
+  document.getElementById("detailTitle").textContent = `${node.icon} ${node.shortTitle}`;
+
+  document.getElementById("detailSummary").innerHTML = node.summary.map(s => `<li>${s}</li>`).join("");
+  document.getElementById("detailExample").innerHTML = node.example;
+  document.getElementById("detailExam").innerHTML = node.examTip;
+  document.getElementById("scriptPreview").textContent = "🎙️ บทพูดอาจารย์ติว: " + node.speech;
+
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+
+  if (node.id <= 1) {
+    btnPrev.disabled = true;
+    btnPrev.textContent = "⬅️ จุดเริ่มต้น";
+  } else {
+    btnPrev.disabled = false;
+    const prevNode = nodeById[node.id - 1];
+    btnPrev.textContent = `⬅️ ก่อนหน้า (${prevNode.code})`;
+  }
+
+  if (node.id >= IPB_NODES.length) {
+    btnNext.disabled = true;
+    btnNext.textContent = "🎉 จบบทที่ 6 (27/27)";
+  } else {
+    btnNext.disabled = false;
+    const nextNode = nodeById[node.id + 1];
+    btnNext.textContent = `ถัดไป (${nextNode.code}) ➡️`;
+  }
+}
+
+function goStep(delta) {
+  const nextId = activeNodeId + delta;
+  if (nextId >= 1 && nextId <= IPB_NODES.length) {
+    selectNode(nextId, { autoCenter: true, speakIfAuto: true });
+  }
+}
+
+// Keyboard navigation (Left / Right arrows + ESC exits fullscreen/modal)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (document.getElementById("indexModal").classList.contains("open")) {
+      closeIndexModal();
+      return;
+    }
+    if (isMapFullscreen) {
+      toggleMapFullscreen();
+      return;
+    }
+  }
+  if (document.getElementById("indexModal").classList.contains("open")) return;
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    goStep(1);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    goStep(-1);
+  }
+});
+
+// ================= PRO PAN & ZOOM (BUTTONS + TRACKPAD PINCH + 2-FINGER TOUCH PINCH) =================
+function setZoomAtPoint(targetZoom, focalX, focalY, animate = false) {
+  const vp = document.getElementById("mapViewport");
+  const clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, targetZoom));
+  const oldZoom = currentZoom;
+  if (Math.abs(clamped - oldZoom) < 0.0005) return;
+
+  cancelSmoothScroll();
+  const fx = (typeof focalX === "number") ? focalX : vp.clientWidth / 2;
+  const fy = (typeof focalY === "number") ? focalY : vp.clientHeight / 2;
+
+  const contentX = (vp.scrollLeft + fx) / oldZoom;
+  const contentY = (vp.scrollTop + fy) / oldZoom;
+
+  currentZoom = clamped;
+  syncStageScale(animate);
+
+  vp.scrollLeft = Math.max(0, contentX * currentZoom - fx);
+  vp.scrollTop = Math.max(0, contentY * currentZoom - fy);
+}
+
+function changeZoom(delta) {
+  const vp = document.getElementById("mapViewport");
+  setZoomAtPoint(+(currentZoom + delta).toFixed(2), vp.clientWidth / 2, vp.clientHeight / 2, false);
+}
+
+function resetView() {
+  currentZoom = getDefaultZoom();
+  syncStageScale(true);
+  centerOnNode(activeNodeId, 600);
+}
+
+function toggleMapFullscreen() {
+  const panel = document.getElementById("mapPanel");
+  const btn = document.getElementById("btnFullscreen");
+  isMapFullscreen = !isMapFullscreen;
+  panel.classList.toggle("is-fullscreen", isMapFullscreen);
+  document.body.classList.toggle("map-fs-lock", isMapFullscreen);
+  btn.classList.toggle("fs-active", isMapFullscreen);
+  btn.innerHTML = isMapFullscreen
+    ? '✕<span class="z-label"> ย่อกลับ</span>'
+    : '⛶<span class="z-label"> ขยายจอ</span>';
+  setTimeout(() => centerOnNode(activeNodeId, 450), 60);
+}
+
+// 1) Mouse Drag-to-Pan + Laptop Trackpad Pinch (Ctrl/Meta + Wheel) + Mobile/iPad 2-Finger Pinch-to-Zoom
+(function enableProPanAndZoom() {
+  const vp = document.getElementById("mapViewport");
+
+  // --- Mouse Drag-to-Pan (Desktop) ---
+  let isDown = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+  vp.addEventListener("mousedown", (e) => {
+    if (e.target.closest(".mm-node") || e.target.closest(".zoom-controls")) return;
+    cancelSmoothScroll();
+    isDown = true;
+    startX = e.pageX - vp.offsetLeft;
+    startY = e.pageY - vp.offsetTop;
+    scrollL = vp.scrollLeft;
+    scrollT = vp.scrollTop;
+  });
+  window.addEventListener("mouseup", () => { isDown = false; });
+  vp.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - vp.offsetLeft;
+    const y = e.pageY - vp.offsetTop;
+    vp.scrollLeft = scrollL - (x - startX);
+    vp.scrollTop = scrollT - (y - startY);
+  });
+
+  // --- Laptop Trackpad Pinch-to-Zoom & Ctrl/Cmd + Mouse Wheel ---
+  // Note: macOS/Windows precision trackpads emit wheel events with ctrlKey = true on 2-finger pinch!
+  vp.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const rect = vp.getBoundingClientRect();
+      const fx = e.clientX - rect.left;
+      const fy = e.clientY - rect.top;
+      // Smooth sensitivity: finer for trackpad deltas, comfortable for stepped mouse wheels
+      const sens = Math.abs(e.deltaY) >= 40 ? 0.0028 : 0.0095;
+      const factor = Math.exp(-e.deltaY * sens);
+      setZoomAtPoint(currentZoom * factor, fx, fy, false);
+    }
+  }, { passive: false });
+
+  // --- Mobile / iPad 2-Finger Pinch-to-Zoom (+ Simultaneous Pan) ---
+  let isPinching = false;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let pinchContentX = 0;
+  let pinchContentY = 0;
+
+  function getTouchDistance(t1, t2) {
+    const dx = t1.clientX - t2.clientX;
+    const dy = t1.clientY - t2.clientY;
+    return Math.hypot(dx, dy);
+  }
+  function getTouchMidpoint(t1, t2, rect) {
+    return {
+      x: ((t1.clientX + t2.clientX) / 2) - rect.left,
+      y: ((t1.clientY + t2.clientY) / 2) - rect.top
+    };
+  }
+
+  vp.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      cancelSmoothScroll();
+      isPinching = true;
+      const rect = vp.getBoundingClientRect();
+      pinchStartDist = Math.max(1, getTouchDistance(e.touches[0], e.touches[1]));
+      pinchStartZoom = currentZoom;
+      const mid = getTouchMidpoint(e.touches[0], e.touches[1], rect);
+      pinchContentX = (vp.scrollLeft + mid.x) / currentZoom;
+      pinchContentY = (vp.scrollTop + mid.y) / currentZoom;
+    } else {
+      isPinching = false;
+    }
+  }, { passive: true });
+
+  vp.addEventListener("touchmove", (e) => {
+    if (isPinching && e.touches.length === 2) {
+      e.preventDefault();
+      const rect = vp.getBoundingClientRect();
+      const currDist = getTouchDistance(e.touches[0], e.touches[1]);
+      const mid = getTouchMidpoint(e.touches[0], e.touches[1], rect);
+      const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, pinchStartZoom * (currDist / pinchStartDist)));
+
+      currentZoom = nextZoom;
+      syncStageScale(false);
+
+      vp.scrollLeft = Math.max(0, pinchContentX * currentZoom - mid.x);
+      vp.scrollTop = Math.max(0, pinchContentY * currentZoom - mid.y);
+    }
+  }, { passive: false });
+
+  vp.addEventListener("touchend", (e) => {
+    if (e.touches.length < 2) {
+      isPinching = false;
+    }
+  }, { passive: true });
+  vp.addEventListener("touchcancel", () => { isPinching = false; }, { passive: true });
+
+  // Prevent iOS Safari / macOS Safari native page-pinch when pinching inside the Mind Map board
+  let safariGestureStartZoom = 1;
+  vp.addEventListener("gesturestart", (e) => {
+    e.preventDefault();
+    safariGestureStartZoom = currentZoom;
+  }, { passive: false });
+  vp.addEventListener("gesturechange", (e) => {
+    e.preventDefault();
+    if (!isPinching && typeof e.scale === "number") {
+      const rect = vp.getBoundingClientRect();
+      const fx = (typeof e.clientX === "number" && e.clientX > 0) ? (e.clientX - rect.left) : vp.clientWidth / 2;
+      const fy = (typeof e.clientY === "number" && e.clientY > 0) ? (e.clientY - rect.top) : vp.clientHeight / 2;
+      setZoomAtPoint(safariGestureStartZoom * e.scale, fx, fy, false);
+    }
+  }, { passive: false });
+  vp.addEventListener("gestureend", (e) => {
+    e.preventDefault();
+  }, { passive: false });
+})();
+
+// ================= COMPACT HOW-TO & INDEX MODAL =================
+function toggleHowto() {
+  const steps = document.getElementById("howtoSteps");
+  const btn = document.getElementById("howtoToggleBtn");
+  const hidden = steps.style.display === "none";
+  steps.style.display = hidden ? "flex" : "none";
+  btn.textContent = hidden ? "ซ่อน" : "แสดง";
+}
+
+function initResponsiveChrome() {
+  // On mobile portrait, collapse the how-to pill steps by default so the green board sits cleanly at the top like desktop
+  if (window.innerWidth < 768) {
+    const steps = document.getElementById("howtoSteps");
+    const btn = document.getElementById("howtoToggleBtn");
+    if (steps && btn) {
+      steps.style.display = "none";
+      btn.textContent = "แสดง";
+    }
+  }
+}
+
+function openIndexModal() {
+  const grid = document.getElementById("indexGrid");
+  grid.innerHTML = IPB_NODES.map(n => `
+    <div class="idx-item ${n.id === activeNodeId ? "current" : ""}" onclick="selectNode(${n.id}); closeIndexModal();">
+      <span class="idx-code">${n.code}</span>
+      <span>${n.icon} ${n.shortTitle}</span>
+    </div>
+  `).join("");
+  document.getElementById("indexModal").classList.add("open");
+}
+function closeIndexModal() {
+  document.getElementById("indexModal").classList.remove("open");
+}
+
+// ================= NATURAL CROSS-BROWSER THAI TTS ENGINE (MASTER V3) =================
+// Works seamlessly on ALL browsers: Edge, Chrome, Firefox, Safari, Brave, Android, iOS
+// Features:
+//  - Smart Voice Picker: lists ALL available Thai voices in the browser/OS + Universal Online Thai voice
+//  - Smart Separate Default Speeds: Online Cloud defaults to 1.4x; Native browser voices default to 1.12x
+//  - Zero artificial pitch distortion (always pitch = 1.0 & preservesPitch = true)
+//  - Thai Military Pronunciation Dictionary (fixes สธ.2, ฝอ.2, IPB, OCOKA, MCOO, HVT, HPT, NAI, TAI, DST...)
+
+const DEFAULT_CLOUD_RATE = 1.4;
+const DEFAULT_NATIVE_RATE = 1.12;
+
+let availableThaiVoices = [];
+let selectedVoiceKey = localStorage.getItem("w1_selected_voice_v3") || "auto";
+let cloudSpeechRate = parseFloat(localStorage.getItem("w1_rate_cloud_v3") || String(DEFAULT_CLOUD_RATE));
+let nativeSpeechRate = parseFloat(localStorage.getItem("w1_rate_native_v3") || String(DEFAULT_NATIVE_RATE));
+
+if (isNaN(cloudSpeechRate) || cloudSpeechRate < 0.8 || cloudSpeechRate > 2.0) cloudSpeechRate = DEFAULT_CLOUD_RATE;
+if (isNaN(nativeSpeechRate) || nativeSpeechRate < 0.8 || nativeSpeechRate > 2.0) nativeSpeechRate = DEFAULT_NATIVE_RATE;
+
+let autoSpeakEnabled = false;
+let isSpeakingNow = false;
+let speechSessionId = 0;
+let activeCloudAudio = null;
+let preloadedCloudAudio = null;
+
+// Reusable Thai Military Pronunciation Dictionary (Master Template Standard)
+// Prevents TTS from misreading military abbreviations (e.g. สธ.2 -> สาธารณสุข)
+function normalizeMilitaryThaiSpeech(rawText) {
+  if (!rawText) return "";
+  const thaiDigits = { "1": "หนึ่ง", "2": "สอง", "3": "สาม", "4": "สี่", "5": "ห้า", "6": "หก", "7": "เจ็ด", "8": "แปด", "9": "เก้า", "0": "ศูนย์" };
+  let t = rawText;
+
+  // 1. Military staff & unit abbreviations (CRITICAL: fix สธ. -> สอ ทอ, NOT สาธารณสุข!)
+  t = t.replace(/สธ\.\s*([1-9])/g, (_, d) => `สอ ทอ ${thaiDigits[d] || d}`);
+  t = t.replace(/สธ\.\s*(หนึ่ง|สอง|สาม|สี่|ห้า)/g, "สอ ทอ $1");
+  t = t.replace(/สธ\./g, "สอ ทอ ");
+
+  t = t.replace(/ฝอ\.\s*([1-9])/g, (_, d) => `ฝอ ออ ${thaiDigits[d] || d}`);
+  t = t.replace(/ฝอ\.\s*(หนึ่ง|สอง|สาม|สี่|ห้า)/g, "ฝอ ออ $1");
+  t = t.replace(/ฝอ\./g, "ฝ่ายอำนวยการ ");
+
+  t = t.replace(/ผบ\.หน่วย/g, "ผู้บังคับหน่วย");
+  t = t.replace(/ผบ\.พัน\.?/g, "ผู้บังคับกองพัน");
+  t = t.replace(/ผบ\.ร้อย\.?/g, "ผู้บังคับกองร้อย");
+  t = t.replace(/ผบ\.กรม\.?/g, "ผู้บังคับการกรม");
+  t = t.replace(/ผบ\.พล\.?/g, "ผู้บัญชาการกองพล");
+  t = t.replace(/ผบ\./g, "ผู้บังคับหน่วย ");
+
+  t = t.replace(/หป\./g, "หนทางปฏิบัติ ");
+  t = t.replace(/นส\.\s*100-9/g, "นอ สอ หนึ่งร้อย ขีด เก้า");
+  t = t.replace(/น\.ป\./g, "นายทหารปืนใหญ่");
+  t = t.replace(/ปตอ\./g, "ปอ ตอ ออ ");
+  t = t.replace(/กรม\s*ร\./g, "กรมทหารราบ");
+  t = t.replace(/พัน\.\s*ร\./g, "กองพันทหารราบ");
+  t = t.replace(/พัน\.\s*ม\./g, "กองพันทหารม้า");
+  t = t.replace(/พัน\.\s*ป\./g, "กองพันทหารปืนใหญ่");
+  t = t.replace(/พัน\.\s*ช\./g, "กองพันทหารช่าง");
+  t = t.replace(/กพ\./g, "กำลังพล");
+  t = t.replace(/ขว\./g, "ข่าวกรอง");
+  t = t.replace(/ยก\./g, "ยุทธการ");
+  t = t.replace(/กบ\./g, "ส่งกำลังบำรุง");
+  t = t.replace(/กร\./g, "กิจการพลเรือน");
+
+  // 2. English & Thai-transliterated military acronyms (clear spacing for natural articulation)
+  const termMap = [
+    [/\bIPB\b|ไอพีบี/g, " ไอ พี บี "],
+    [/\bMDMP\b/g, " เอ็ม ดี เอ็ม พี "],
+    [/\bOCOKA\b|โอโคค่า/g, " โอ โค ค่า "],
+    [/\bOAKOC\b/g, " โอ เอ เค โอ ซี "],
+    [/\bMCOO\b|เอ็มซีโอโอ/g, " เอ็ม ซี โอ โอ "],
+    [/\bMLCOA\b/g, " เอ็ม แอล โค เอ "],
+    [/\bMDCOA\b/g, " เอ็ม ดี โค เอ "],
+    [/\bHVT\b|เอชวีที/g, " เอช วี ที "],
+    [/\bHPT\b|เอชพีที/g, " เอช พี ที "],
+    [/\bNAI\b|เอ็นเอไอ/g, " เอ็น เอ ไอ "],
+    [/\bTAI\b|ทีเอไอ/g, " ที เอ ไอ "],
+    [/\bDST\b|ดีเอสที/g, " ดี เอส ที "],
+    [/\bPIR\b/g, " พี ไอ อาร์ "],
+    [/\bROE\b/g, " อาร์ โอ อี "],
+    [/\bBMNT\b/g, " บี เอ็ม เอ็น ที "],
+    [/\bEENT\b/g, " อี อี เอ็น ที "],
+    [/\bAO\b|เอโอ/g, " เอ โอ "],
+    [/\bAI\b|เอไอ/g, " เอ ไอ "],
+    [/ซิทเทมป์/g, "ซิท เท็ม"],
+    [/ดีไซซีฟเทอร์เรน/g, "ดีไซซีฟ เทอร์เรน"],
+    [/คีย์เทอร์เรน/g, "คีย์ เทอร์เรน"]
+  ];
+  termMap.forEach(([regex, rep]) => {
+    t = t.replace(regex, rep);
+  });
+
+  return t.replace(/\s+/g, " ").trim();
+}
+
+function getVoiceKey(v) {
+  return `native::${v.voiceURI || v.name}`;
+}
+
+function rankThaiVoice(v) {
+  const n = (v.name || "").toLowerCase();
+  if (/niwat/.test(n) && /natural|online/.test(n)) return 1;
+  if (/premwadee/.test(n) && /natural|online/.test(n)) return 2;
+  if (/natural|online/.test(n)) return 3;
+  if (/google/.test(n)) return 4;
+  if (/pattara|somsak|kanya|narisa/.test(n)) return 5;
+  return 6;
+}
+
+function formatThaiVoiceLabel(v) {
+  const name = v.name || "Thai Voice";
+  const lower = name.toLowerCase();
+  const isNatural = /natural|online/.test(lower);
+
+  if (/niwat/.test(lower)) {
+    return isNatural ? "👨 Niwat (ชาย • เสียงธรรมชาติ Edge)" : "👨 Microsoft Niwat (ชาย)";
+  }
+  if (/premwadee/.test(lower)) {
+    return isNatural ? "👩 Premwadee (หญิง • เสียงธรรมชาติ Edge)" : "👩 Microsoft Premwadee (หญิง)";
+  }
+  if (/pattara/.test(lower)) {
+    return "👨 Microsoft Pattara (ชาย • ในเครื่อง)";
+  }
+  if (/kanya/.test(lower)) {
+    return "👩 Kanya (หญิง • ในเครื่อง)";
+  }
+  if (/narisa/.test(lower)) {
+    return "👩 Narisa (หญิง • ในเครื่อง)";
+  }
+  if (/google/.test(lower)) {
+    return `🎙️ ${name} (Google)`;
+  }
+
+  // Generic cleanup for other OS / mobile Thai voices
+  const cleaned = name
+    .replace(/\s*-\s*Thai\s*\(Thailand\)/i, "")
+    .replace(/\s*\(Thailand\)/i, "")
+    .trim();
+  const icon = /male|man|somsak|somchai/i.test(lower)
+    ? "👨"
+    : (/female|woman/i.test(lower) ? "👩" : "🎙️");
+  return `${icon} ${cleaned || name}`;
+}
+
+function resolveActiveEngine() {
+  // Explicit Online Cloud selection
+  if (selectedVoiceKey === "cloud") {
+    return { type: "cloud", voice: null, label: "เสียงออนไลน์ไทย" };
+  }
+
+  // Explicit Native voice selection
+  if (selectedVoiceKey.startsWith("native::")) {
+    const matched = availableThaiVoices.find(v => getVoiceKey(v) === selectedVoiceKey);
+    if (matched) {
+      return { type: "native", voice: matched, label: formatThaiVoiceLabel(matched) };
+    }
+  }
+
+  // Auto mode (or fallback if saved native voice is unavailable on this browser)
+  if (availableThaiVoices.length > 0) {
+    const best = availableThaiVoices[0];
+    return { type: "native", voice: best, label: formatThaiVoiceLabel(best) };
+  }
+
+  return { type: "cloud", voice: null, label: "เสียงออนไลน์ไทย" };
+}
+
+function getActiveSpeechRate(engineType) {
+  const type = engineType || resolveActiveEngine().type;
+  return type === "cloud" ? cloudSpeechRate : nativeSpeechRate;
+}
+
+function syncRateSelectUI(engineType) {
+  const rateSel = document.getElementById("speechRateSelect");
+  if (!rateSel) return;
+  const activeRate = getActiveSpeechRate(engineType);
+  const targetVal = String(activeRate);
+  const exists = Array.from(rateSel.options).some(opt => parseFloat(opt.value) === activeRate);
+  if (exists) {
+    const matchOpt = Array.from(rateSel.options).find(opt => parseFloat(opt.value) === activeRate);
+    rateSel.value = matchOpt.value;
+  } else {
+    rateSel.value = targetVal;
+  }
+}
+
+function populateVoiceSelectUI() {
+  const voiceSel = document.getElementById("voiceSelect");
+  if (!voiceSel) return;
+
+  const opts = [];
+  if (availableThaiVoices.length > 0) {
+    opts.push({
+      value: "auto",
+      label: `✨ อัตโนมัติ (${formatThaiVoiceLabel(availableThaiVoices[0])})`
+    });
+    availableThaiVoices.forEach(v => {
+      opts.push({
+        value: getVoiceKey(v),
+        label: formatThaiVoiceLabel(v)
+      });
+    });
+  } else {
+    opts.push({
+      value: "auto",
+      label: "✨ อัตโนมัติ (ออนไลน์ 1.4x)"
+    });
+  }
+
+  opts.push({
+    value: "cloud",
+    label: "🌐 เสียงออนไลน์ไทย (สปีดตั้งต้น 1.4x)"
+  });
+
+  voiceSel.innerHTML = opts
+    .map(o => `<option value="${o.value.replace(/"/g, '&quot;')}">${o.label}</option>`)
+    .join("");
+
+  const hasSaved = opts.some(o => o.value === selectedVoiceKey);
+  voiceSel.value = hasSaved ? selectedVoiceKey : "auto";
+}
+
+function detectVoiceEnvironment() {
+  availableThaiVoices = [];
+
+  if ("speechSynthesis" in window) {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const seen = new Set();
+    availableThaiVoices = voices
+      .filter(v =>
+        (v.lang && v.lang.toLowerCase().startsWith("th")) ||
+        /thai|niwat|premwadee|pattara|somsak|kanya|narisa/i.test(v.name || "")
+      )
+      .filter(v => {
+        const key = getVoiceKey(v);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .sort((a, b) => rankThaiVoice(a) - rankThaiVoice(b));
+  }
+
+  populateVoiceSelectUI();
+  const active = resolveActiveEngine();
+  syncRateSelectUI(active.type);
+  updateVoiceStatusUI();
+}
+
+function updateVoiceStatusUI() {
+  const statusEl = document.getElementById("voiceStatus");
+  if (!statusEl) return;
+
+  const active = resolveActiveEngine();
+  const rate = getActiveSpeechRate(active.type);
+
+  statusEl.className = "voice-status ok";
+  if (active.type === "native") {
+    statusEl.innerHTML = `🎙️ กำลังใช้เสียง: <b>${active.label}</b> • ความเร็ว <b>${rate}x</b> <span style="opacity:0.8;">(สลับเสียงได้จากเมนูด้านบน)</span>`;
+  } else if (availableThaiVoices.length > 0) {
+    statusEl.innerHTML = `🌐 กำลังใช้เสียง: <b>เสียงออนไลน์ไทย</b> • ความเร็ว <b>${rate}x</b> <span style="opacity:0.8;">(มีเสียงในเบราว์เซอร์ให้เลือกเพิ่มอีก ${availableThaiVoices.length} เสียง)</span>`;
+  } else {
+    statusEl.innerHTML = `🌐 กำลังใช้เสียง: <b>เสียงออนไลน์ไทย</b> • ความเร็ว <b>${rate}x</b> <span style="opacity:0.82;">(เปิดด้วย <b>Microsoft Edge</b> จะเลือกเสียงชาย Niwat / หญิง Premwadee เพิ่มได้)</span>`;
+  }
+}
+
+function onVoiceSelectChange() {
+  const voiceSel = document.getElementById("voiceSelect");
+  selectedVoiceKey = voiceSel ? voiceSel.value : "auto";
+  localStorage.setItem("w1_selected_voice_v3", selectedVoiceKey);
+
+  const active = resolveActiveEngine();
+  syncRateSelectUI(active.type);
+  updateVoiceStatusUI();
+
+  if (isSpeakingNow) {
+    speakCurrentNode();
+  }
+}
+
+function onSpeechRateChange() {
+  const sel = document.getElementById("speechRateSelect");
+  const active = resolveActiveEngine();
+  const newRate = parseFloat(sel ? sel.value : String(getActiveSpeechRate(active.type))) || getActiveSpeechRate(active.type);
+
+  if (active.type === "cloud") {
+    cloudSpeechRate = newRate;
+    localStorage.setItem("w1_rate_cloud_v3", String(cloudSpeechRate));
+  } else {
+    nativeSpeechRate = newRate;
+    localStorage.setItem("w1_rate_native_v3", String(nativeSpeechRate));
+  }
+
+  updateVoiceStatusUI();
+
+  // Apply speed immediately if currently speaking
+  if (activeCloudAudio && isSpeakingNow) {
+    activeCloudAudio.preservesPitch = true;
+    activeCloudAudio.mozPreservesPitch = true;
+    activeCloudAudio.webkitPreservesPitch = true;
+    activeCloudAudio.playbackRate = newRate;
+    if (preloadedCloudAudio) {
+      preloadedCloudAudio.playbackRate = newRate;
+    }
+  } else if (isSpeakingNow) {
+    speakCurrentNode();
+  }
+}
+
+if ("speechSynthesis" in window) {
+  detectVoiceEnvironment();
+  window.speechSynthesis.onvoiceschanged = detectVoiceEnvironment;
+  setTimeout(detectVoiceEnvironment, 350);
+  setTimeout(detectVoiceEnvironment, 1200);
+} else {
+  populateVoiceSelectUI();
+  syncRateSelectUI("cloud");
+  updateVoiceStatusUI();
+}
+
+function splitSpeechChunks(text, firstMax = 75, restMax = 155) {
+  // Keep chunk 0 concise for instant start, then group naturally so speech flows smoothly
+  const sentences = text
+    .split(/(?<=[.!?])|(?<=ครับ)|(?<=ค่ะ)|(?<=,)|(?<=—)|(?<=;)/g)
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const chunks = [];
+  sentences.forEach(part => {
+    const limit = chunks.length === 0 ? firstMax : restMax;
+    if (part.length <= limit) {
+      chunks.push(part);
+    } else {
+      const words = part.split(" ");
+      let buf = "";
+      words.forEach(w => {
+        const curLimit = chunks.length === 0 ? firstMax : restMax;
+        if ((buf + " " + w).trim().length > curLimit && buf) {
+          chunks.push(buf.trim());
+          buf = w;
+        } else {
+          buf = (buf + " " + w).trim();
+        }
+      });
+      if (buf) chunks.push(buf);
+    }
+  });
+  return chunks.length ? chunks : [text];
+}
+
+function buildCloudTtsUrl(chunkText, mirrorIdx = 0) {
+  const client = mirrorIdx === 0 ? "tw-ob" : "gtx";
+  return `https://translate.google.com/translate_tts?ie=UTF-8&client=${client}&tl=th&q=${encodeURIComponent(chunkText)}`;
+}
+
+function applyNaturalAudioSettings(audioEl) {
+  // ALWAYS preserve natural pitch — zero distortion, crisp speed (1.4x default for online!)
+  audioEl.preservesPitch = true;
+  audioEl.mozPreservesPitch = true;
+  audioEl.webkitPreservesPitch = true;
+  audioEl.playbackRate = cloudSpeechRate;
+}
+
+function stopSpeaking() {
+  speechSessionId++;
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  if (activeCloudAudio) {
+    try {
+      activeCloudAudio.onended = null;
+      activeCloudAudio.onerror = null;
+      activeCloudAudio.pause();
+      activeCloudAudio.src = "";
+    } catch (e) {}
+    activeCloudAudio = null;
+  }
+  if (preloadedCloudAudio) {
+    try { preloadedCloudAudio.src = ""; } catch (e) {}
+    preloadedCloudAudio = null;
+  }
+  isSpeakingNow = false;
+  const btn = document.getElementById("btnSpeakOnce");
+  if (btn) {
+    btn.classList.remove("speaking");
+    btn.textContent = "▶️ ฟังอธิบายจุดนี้";
+  }
+}
+
+function toggleSpeakCurrentNode() {
+  if (isSpeakingNow) {
+    stopSpeaking();
+  } else {
+    speakCurrentNode();
+  }
+}
+
+function speakViaNativeSpeech(text, voiceObj, mySession) {
+  const chunks = splitSpeechChunks(text, 75, 130);
+  let idx = 0;
+
+  function nextNativeChunk() {
+    if (mySession !== speechSessionId || !isSpeakingNow || idx >= chunks.length) {
+      if (mySession === speechSessionId) stopSpeaking();
+      return;
+    }
+    const utt = new SpeechSynthesisUtterance(chunks[idx]);
+    utt.voice = voiceObj;
+    utt.lang = "th-TH";
+    utt.pitch = 1.0; // Natural pitch (no distortion)
+    utt.rate = nativeSpeechRate;
+
+    utt.onend = () => {
+      idx++;
+      nextNativeChunk();
+    };
+    utt.onerror = () => {
+      // Seamless automatic failover to Natural Cloud Audio (at cloudSpeechRate 1.4x) if native speech fails
+      if (mySession === speechSessionId) {
+        syncRateSelectUI("cloud");
+        speakViaCloudAudio(text, mySession);
+      }
+    };
+    window.speechSynthesis.speak(utt);
+  }
+  nextNativeChunk();
+}
+
+function speakViaCloudAudio(text, mySession) {
+  const chunks = splitSpeechChunks(text, 72, 155);
+  let idx = 0;
+
+  function createChunkAudio(chunkIdx, mirrorIdx = 0) {
+    const a = new Audio(buildCloudTtsUrl(chunks[chunkIdx], mirrorIdx));
+    a.preload = "auto";
+    applyNaturalAudioSettings(a);
+    return a;
+  }
+
+  function playChunk(chunkIdx, mirrorIdx = 0) {
+    if (mySession !== speechSessionId || !isSpeakingNow || chunkIdx >= chunks.length) {
+      if (mySession === speechSessionId) stopSpeaking();
+      return;
+    }
+
+    let audio;
+    if (mirrorIdx === 0 && preloadedCloudAudio && preloadedCloudAudio._chunkIdx === chunkIdx) {
+      audio = preloadedCloudAudio;
+      preloadedCloudAudio = null;
+    } else {
+      audio = createChunkAudio(chunkIdx, mirrorIdx);
+    }
+    activeCloudAudio = audio;
+    applyNaturalAudioSettings(audio);
+
+    // Preload next chunk in background so transition between phrases has zero gap
+    if (chunkIdx + 1 < chunks.length) {
+      preloadedCloudAudio = createChunkAudio(chunkIdx + 1, 0);
+      preloadedCloudAudio._chunkIdx = chunkIdx + 1;
+      try { preloadedCloudAudio.load(); } catch (e) {}
+    }
+
+    audio.onended = () => {
+      if (mySession !== speechSessionId) return;
+      playChunk(chunkIdx + 1, 0);
+    };
+    audio.onerror = () => {
+      if (mySession !== speechSessionId) return;
+      if (mirrorIdx === 0) {
+        playChunk(chunkIdx, 1);
+      } else {
+        stopSpeaking();
+        const statusEl = document.getElementById("voiceStatus");
+        if (statusEl) {
+          statusEl.className = "voice-status warn";
+          statusEl.innerHTML = "⚠️ ไม่สามารถเชื่อมต่อเสียงออนไลน์ได้ (กรุณาตรวจสอบอินเทอร์เน็ต หรืออ่านคำบรรยายด้านล่างครับ)";
+        }
+        document.getElementById("scriptPreview").classList.add("show");
+      }
+    };
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        if (mySession !== speechSessionId) return;
+        if (mirrorIdx === 0) {
+          playChunk(chunkIdx, 1);
+        } else {
+          stopSpeaking();
+          document.getElementById("scriptPreview").classList.add("show");
+        }
+      });
+    }
+  }
+
+  playChunk(idx, 0);
+}
+
+function speakCurrentNode() {
+  stopSpeaking();
+  speechSessionId++;
+  const mySession = speechSessionId;
+
+  const node = nodeById[activeNodeId];
+  const normalizedSpeech = normalizeMilitaryThaiSpeech(node.speech);
+
+  isSpeakingNow = true;
+  const btn = document.getElementById("btnSpeakOnce");
+  btn.classList.add("speaking");
+  btn.textContent = "⏹️ หยุดเสียงพูด";
+
+  if (availableThaiVoices.length === 0 && "speechSynthesis" in window) {
+    detectVoiceEnvironment();
+  }
+
+  const active = resolveActiveEngine();
+  syncRateSelectUI(active.type);
+  updateVoiceStatusUI();
+
+  if (active.type === "native" && active.voice) {
+    speakViaNativeSpeech(normalizedSpeech, active.voice, mySession);
+  } else {
+    speakViaCloudAudio(normalizedSpeech, mySession);
+  }
+}
+
+function toggleAutoSpeak() {
+  autoSpeakEnabled = !autoSpeakEnabled;
+  const btn = document.getElementById("btnAutoSpeak");
+  if (autoSpeakEnabled) {
+    btn.classList.add("active");
+    btn.textContent = "🔊 คลิกปุ๊บพูดปั๊บ: เปิด";
+    speakCurrentNode();
+  } else {
+    btn.classList.remove("active");
+    btn.textContent = "🔇 คลิกปุ๊บพูดปั๊บ: ปิด";
+    stopSpeaking();
+  }
+}
+
+function toggleScriptPreview() {
+  document.getElementById("scriptPreview").classList.toggle("show");
+}
+
+// ================= INITIALIZE =================
+initResponsiveChrome();
+renderMindMap(false);
+renderDetailPanel();
+// Ensure the Root + 4 Main Steps frame cleanly on initial load across Mobile/iPad/PC
+setTimeout(() => {
+  syncStageScale(false);
+  const vp = document.getElementById("mapViewport");
+  if (vp) {
+    vp.scrollLeft = 0;
+    vp.scrollTop = Math.max(0, (baseStageH * currentZoom - vp.clientHeight) / 2);
+  }
+}, 40);
+</script>
+
+  <!-- Shared Staff OS Integrations (Search + AI Bar & Smart Glossary Drawer) -->
+  <script src="search-index.js" defer></script>
+  <script src="staff-search.js" defer></script>
+  <script src="glossary-drawer.js" defer></script>
+
+<!-- Staff OS v4.2.1 Final: Theme Sync (Default B: Sand) + Manuals Dropdown + Cavalry Popover + Sticky Sync -->
+<div id="staffV4Toast" class="staff-v4-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  const THEME_KEY = "staffOsThemeV4";
+  const VALID_THEMES = ["theme-sage", "theme-sand", "theme-slate"];
+  let toastTimer = null;
+
+  function showV4Toast(msg) {
+    const el = document.getElementById("staffV4Toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function applyTheme(themeClass, silent) {
+    const target = VALID_THEMES.includes(themeClass) ? themeClass : "theme-sand";
+    document.body.classList.remove("theme-sage", "theme-sand", "theme-slate");
+    document.body.classList.add(target);
+    document.querySelectorAll(".theme-swatch-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.theme === target);
+    });
+    try { localStorage.setItem(THEME_KEY, target); } catch (e) {}
+    if (!silent) {
+      const names = {
+        "theme-sage": "A. เขียวหม่นยุทธวิธี",
+        "theme-sand": "B. ทรายทองทหารม้า",
+        "theme-slate": "C. สเลตฟ้าอำนวยการ"
+      };
+      showV4Toast("🎨 เปลี่ยนพื้นหลังเป็นโทน " + (names[target] || target));
+    }
+  }
+
+  window.setStaffOsTheme = function (themeClass, label) {
+    applyTheme(themeClass, false);
+  };
+
+  window.toggleManualsDropdown = function (e) {
+    if (e) e.stopPropagation();
+    const dd = document.getElementById("manualsDropdown");
+    if (dd) dd.classList.toggle("open");
+  };
+
+  window.toggleCavalryPopover = function (e) {
+    if (e) e.stopPropagation();
+    const anchor = document.getElementById("cavalryCreditAnchor");
+    const trigger = document.getElementById("cavalry-credit-trigger");
+    if (!anchor) return;
+    const isOpen = anchor.classList.toggle("open");
+    if (trigger) trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  };
+
+  document.addEventListener("click", function (e) {
+    const dd = document.getElementById("manualsDropdown");
+    if (dd && !dd.contains(e.target)) dd.classList.remove("open");
+
+    const anchor = document.getElementById("cavalryCreditAnchor");
+    const trigger = document.getElementById("cavalry-credit-trigger");
+    if (anchor && !anchor.contains(e.target)) {
+      anchor.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const dd = document.getElementById("manualsDropdown");
+      if (dd) dd.classList.remove("open");
+      const anchor = document.getElementById("cavalryCreditAnchor");
+      const trigger = document.getElementById("cavalry-credit-trigger");
+      if (anchor) anchor.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Sync sticky header height variable & compact scroll state
+  function syncHeaderMetrics() {
+    const hdr = document.getElementById("mainTopbar");
+    if (!hdr) return;
+    hdr.classList.toggle("is-scrolled", window.scrollY > 70);
+    const h = Math.ceil(hdr.getBoundingClientRect().height);
+    if (h > 40) document.documentElement.style.setProperty("--staff-hdr-h", h + "px");
+  }
+  window.addEventListener("scroll", syncHeaderMetrics, { passive: true });
+  window.addEventListener("resize", syncHeaderMetrics, { passive: true });
+  window.addEventListener("load", syncHeaderMetrics);
+  if (typeof ResizeObserver !== "undefined") {
+    const hdr = document.getElementById("mainTopbar");
+    if (hdr) new ResizeObserver(syncHeaderMetrics).observe(hdr);
+  }
+  syncHeaderMetrics();
+
+  // Restore persisted theme immediately (defaults to B: theme-sand)
+  let saved = "theme-sand";
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    if (v && VALID_THEMES.includes(v)) saved = v;
+  } catch (e) {}
+  applyTheme(saved, true);
+})();
+</script>
+
+<script>
+/* Staff OS v4.2.1 — Dynamic Footer Avoidance for Floating Glossary FAB */
+(function () {
+  let rafId = null;
+
+  function findGlossaryFabs() {
+    const found = new Set();
+    document.querySelectorAll('.sos-gl-fab, #sosGlFab, .glossary-fab, [class*="gl-fab"], [id*="glFab" i]').forEach(el => found.add(el));
+    if (found.size === 0 && document.body) {
+      Array.from(document.body.children).forEach(el => {
+        if (el.tagName !== "BUTTON" || el.classList.contains("staff-v4-toast")) return;
+        const st = window.getComputedStyle(el);
+        if (st.position !== "fixed") return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.width < 280 && rect.height > 0 && rect.height < 96) {
+          const nearBottomRight = (window.innerHeight - rect.bottom) < 120 && (window.innerWidth - rect.right) < 120;
+          const hasGlossaryText = /คำศัพท์|ศัพท์|คลังศัพท์|glossary/i.test(el.textContent || "");
+          if (nearBottomRight && hasGlossaryText) found.add(el);
+        }
+      });
+    }
+    return Array.from(found);
+  }
+
+  function syncFabOffset() {
+    rafId = null;
+    const footer = document.querySelector(".staff-footer");
+    if (!footer) return;
+    const fabs = findGlossaryFabs();
+    if (!fabs.length) return;
+
+    const fRect = footer.getBoundingClientRect();
+    const visibleFooterPx = Math.max(0, window.innerHeight - fRect.top);
+
+    fabs.forEach(fab => {
+      if (!fab.dataset.staffBaseBottom) {
+        const parsed = parseFloat(window.getComputedStyle(fab).bottom);
+        fab.dataset.staffBaseBottom = String(Number.isFinite(parsed) && parsed >= 0 ? parsed : 18);
+        fab.setAttribute("data-staff-fab-lifted", "1");
+      }
+      const baseBottom = parseFloat(fab.dataset.staffBaseBottom) || 18;
+      const targetBottom = visibleFooterPx > 0 ? Math.max(baseBottom, Math.ceil(visibleFooterPx) + 14) : baseBottom;
+      fab.style.setProperty("bottom", targetBottom + "px", "important");
+    });
+  }
+
+  function scheduleSync() {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(syncFabOffset);
+  }
+
+  window.addEventListener("scroll", scheduleSync, { passive: true });
+  window.addEventListener("resize", scheduleSync, { passive: true });
+  window.addEventListener("load", scheduleSync);
+  document.addEventListener("DOMContentLoaded", scheduleSync);
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    const mo = new MutationObserver(scheduleSync);
+    mo.observe(document.body, { childList: true });
+  }
+  setTimeout(scheduleSync, 150);
+  setTimeout(scheduleSync, 600);
+})();
+</script>
+
+</body>
+</html>
