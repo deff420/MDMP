@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
-<meta name="theme-color" content="#132a22">
+<meta name="theme-color" content="#0b1c15">
 <title>🧭 Staff OS — สายพาน MDMP Step 1–7 (เคส พล.ร.21) | DEFF THANAWAT</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a22'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Master Staff OS v2 Palette (Synced with index.html) */
@@ -1282,58 +1282,902 @@
     .stage-section { display: block !important; box-shadow: none; break-inside: avoid; }
     body { background: #fff; }
   }
+
+
+/* ==========================================================================
+   STAFF OS — LUXURY CAVALRY MILITARY EDITION (v4.1 FINAL MASTER STANDARD)
+   Locked Header + Modern Glass STAFF OS + Mini Compact Cavalry Popover
+   + 3 Switchable Themes (Default: B Sand) + Universal Borderless-Credit Footer
+   ========================================================================== */
+:root {
+  --font-brand: 'Montserrat', 'Prompt', sans-serif;
+  --font-ui: 'Prompt', sans-serif;
+  --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Default Theme B: ทรายทองทหารม้า (theme-sand) */
+  --bg: #e6dfd1;
+  --bg-pattern: rgba(58, 42, 18, 0.06);
+  --surface: #fffefb;
+  --surface-soft: #f6f1e4;
+  --border: #d3c5aa;
+  --card-bg: #fffefb;
+  --card-border: #d3c5aa;
+  --card-shadow: 0 6px 20px rgba(58, 42, 18, 0.08), 0 1px 3px rgba(58, 42, 18, 0.06);
+  --gold-main: #d4af37;
+  --gold-champagne: #f3d98b;
+  --emerald-950: #0b1c15;
+  --emerald-900: #132d22;
+  --emerald-800: #1a3d2e;
+}
+
+/* Theme A: เขียวหม่นยุทธวิธี (theme-sage) */
+body.theme-sage {
+  --bg: #d6e0da;
+  --bg-pattern: rgba(12, 34, 24, 0.055);
+  --surface: #ffffff;
+  --surface-soft: #eef4f1;
+  --border: #bccbc2;
+  --card-bg: #ffffff;
+  --card-border: #bccbc2;
+  --card-shadow: 0 6px 20px rgba(12, 34, 24, 0.08), 0 1px 3px rgba(12, 34, 24, 0.06);
+}
+
+/* Theme B: ทรายทองทหารม้า (theme-sand — Default) */
+body.theme-sand {
+  --bg: #e6dfd1;
+  --bg-pattern: rgba(58, 42, 18, 0.06);
+  --surface: #fffefb;
+  --surface-soft: #f6f1e4;
+  --border: #d3c5aa;
+  --card-bg: #fffefb;
+  --card-border: #d3c5aa;
+  --card-shadow: 0 6px 20px rgba(58, 42, 18, 0.08), 0 1px 3px rgba(58, 42, 18, 0.06);
+}
+
+/* Theme C: สเลตฟ้าอำนวยการ (theme-slate) */
+body.theme-slate {
+  --bg: #d8e1eb;
+  --bg-pattern: rgba(15, 29, 52, 0.055);
+  --surface: #ffffff;
+  --surface-soft: #eef3f9;
+  --border: #bac8d8;
+  --card-bg: #ffffff;
+  --card-border: #bac8d8;
+  --card-shadow: 0 6px 20px rgba(15, 29, 52, 0.08), 0 1px 3px rgba(15, 29, 52, 0.06);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(var(--bg-pattern) 1.15px, transparent 1.15px) !important;
+  background-size: 20px 20px !important;
+  transition: background-color 0.25s ease;
+}
+
+/* ================= LOCKED UNIFIED MASTER HEADER (v4.1 FINAL) ================= */
+.topbar.staff-v4-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  width: 100%;
+  padding: 0 !important;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.03) 0px,
+      rgba(212, 175, 55, 0.03) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, #0b1c15 0%, #132d22 50%, #1a3d2e 100%) !important;
+  border-bottom: 1px solid rgba(158, 119, 27, 0.65) !important;
+  box-shadow:
+    0 3px 0 0 #d4af37,
+    0 8px 26px rgba(7, 17, 13, 0.34) !important;
+  color: #ffffff;
+}
+
+.staff-v4-header .staff-header-inner {
+  max-width: 1540px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 112px;
+  padding: 10px 20px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.topbar.staff-v4-header.is-scrolled .staff-header-inner {
+  min-height: 98px;
+  padding: 7px 20px 8px;
+}
+
+.staff-hdr-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.staff-hdr-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Modern Frosted Glass STAFF OS Brand Badge (No text gradient, crisp solid colors) */
+.staff-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 11px;
+  border-radius: 6px 10px 10px 6px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid #d4af37;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+  flex-shrink: 0;
+  user-select: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.staff-brand-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(212, 175, 55, 0.45);
+  border-left-color: #f3d98b;
+}
+
+.staff-brand-text {
+  font-family: var(--font-brand);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.staff-brand-text .brand-staff {
+  color: #ffffff;
+}
+
+.staff-brand-text .brand-os {
+  color: #f3d98b;
+}
+
+.hdr-v-divider {
+  width: 1.5px;
+  height: 24px;
+  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.55), transparent);
+  flex-shrink: 0;
+}
+
+.hdr-page-title {
+  font-family: var(--font-ui) !important;
+  font-size: clamp(1.08rem, 1.7vw, 1.3rem) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 !important;
+}
+
+/* Main Navigation Bar (Bottom-Left) */
+.hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hdr-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(238, 246, 241, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.hdr-nav-btn:hover {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #fff6d6;
+}
+
+.hdr-nav-btn.active {
+  background: linear-gradient(135deg, #ebd07a 0%, #d4af37 55%, #b6891f 100%) !important;
+  color: #0b1c15 !important;
+  font-weight: 700 !important;
+  border-color: #f6df96 !important;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+}
+
+.hdr-nav-btn.ops-link {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.48);
+  color: #f6d88b;
+  font-weight: 600;
+}
+
+.hdr-nav-btn.ops-link:hover {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: #f3d98b;
+  color: #ffffff;
+}
+
+/* Unified Textbook Dropdown (Compatible with #manualsDropdown.open) */
+.staff-v4-header .nav-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.staff-v4-header .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  min-width: 272px;
+  background: linear-gradient(155deg, #0d2018 0%, #143225 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+  border-radius: 11px !important;
+  padding: 6px !important;
+  box-shadow: 0 16px 36px rgba(4, 12, 9, 0.5) !important;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1600;
+}
+
+.staff-v4-header .nav-dropdown.open .dropdown-menu {
+  display: flex !important;
+}
+
+.staff-v4-header .dropdown-item {
+  width: 100%;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px !important;
+  border-radius: 8px !important;
+  color: #eaf3ee !important;
+  text-decoration: none !important;
+  font-family: var(--font-ui);
+  font-size: 0.81rem !important;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.staff-v4-header .dropdown-item:hover {
+  background: rgba(212, 175, 55, 0.18) !important;
+  color: #fce7a8 !important;
+}
+
+.staff-v4-header .dropdown-sub {
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  color: #f3d783 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  white-space: nowrap;
+}
+
+/* Right Column (2 Stacked Rows, Strictly Right-Aligned) */
+.staff-hdr-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.staff-hdr-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.staff-v4-header .topbar-search-mount {
+  display: inline-flex;
+  align-items: center;
+}
+
+.staff-v4-header .topbar-search-mount:empty {
+  display: none;
+}
+
+.hdr-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #d3f2e1;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  white-space: nowrap;
+}
+
+.hdr-ivory-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: #0e2219;
+  background: linear-gradient(135deg, #fbf4df 0%, #ebd28f 55%, #d4af37 100%);
+  border: 1px solid #fff3c7;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.hdr-ivory-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.hdr-ivory-btn.edit-mode-btn.on {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%) !important;
+  color: #0b1c15 !important;
+  border-color: #fef08a !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+}
+
+/* Compact Mini 3-Theme Switcher Pill */
+.theme-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  flex-shrink: 0;
+}
+
+.theme-swatch-btn {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-swatch-btn:hover {
+  transform: scale(1.16);
+}
+
+.theme-swatch-btn.active {
+  box-shadow: 0 0 0 2px #0b1c15, 0 0 0 3.5px #f5d36c;
+  transform: scale(1.12);
+}
+
+/* ================= MINI COMPACT CAVALRY CREDIT GIMMICK (v4.1 FINAL) ================= */
+.cavalry-credit-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+#cavalry-credit-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 1px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+#cavalry-credit-trigger:hover,
+.cavalry-credit-anchor.open #cavalry-credit-trigger {
+  background: rgba(212, 175, 55, 0.11);
+  border-color: rgba(212, 175, 55, 0.34);
+}
+
+#cavalry-credit-trigger .cav-word {
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(240, 212, 146, 0.82);
+  transition: color 0.2s ease;
+}
+
+#cavalry-credit-trigger:hover .cav-word,
+.cavalry-credit-anchor.open #cavalry-credit-trigger .cav-word {
+  color: #f8dfa0;
+}
+
+/* Ultra-Compact Centered 3-Line Popover (v4.1 Final) */
+.cavalry-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2200;
+  width: max-content;
+  min-width: 0;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #0b1c15 0%, #143225 100%);
+  border: 1px solid rgba(212, 175, 55, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  pointer-events: none;
+  text-align: center;
+}
+
+.cavalry-popover::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  background: #0e241b;
+  border-top: 1px solid rgba(212, 175, 55, 0.85);
+  border-left: 1px solid rgba(212, 175, 55, 0.85);
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+  .cavalry-credit-anchor:hover .cavalry-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.cavalry-credit-anchor.open .cavalry-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cav-pop-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #f6d88b;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cav-pop-line2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cav-pop-divider {
+  width: 56%;
+  height: 1px;
+  margin: 5px auto 4px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+}
+
+.cav-pop-line3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.60rem;
+  font-weight: 500;
+  color: rgba(232, 243, 237, 0.82);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cav-pop-author {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f6d88b;
+}
+
+/* ================= UNIVERSAL LUXURY FOOTER (v4.1 FINAL) ================= */
+.staff-footer {
+  width: 100%;
+  margin-top: auto;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.025) 0px,
+      rgba(212, 175, 55, 0.025) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, #0b1c15 0%, #132d22 50%, #1a3d2e 100%);
+  border-top: 2px solid #d4af37;
+  color: #e2f1ea;
+  box-shadow: 0 -4px 20px rgba(7, 17, 13, 0.18);
+}
+
+.staff-footer-inner {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 13px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.staff-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.staff-footer-brand {
+  font-family: var(--font-brand);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.staff-footer-brand .brand-staff { color: #ffffff; }
+.staff-footer-brand .brand-os { color: #f3d98b; }
+
+.staff-footer-sep {
+  color: rgba(212, 175, 55, 0.45);
+  font-size: 0.78rem;
+}
+
+.staff-footer-sub {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: rgba(209, 250, 229, 0.76);
+}
+
+.staff-footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+
+.staff-footer-motto {
+  color: rgba(209, 250, 229, 0.74);
+  font-weight: 500;
+}
+
+/* v4.1 Final: Borderless & Faded Author Credit */
+.staff-footer-credit {
+  color: rgba(209, 250, 229, 0.40);
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.staff-footer-author {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(243, 217, 139, 0.48);
+  margin-left: 2px;
+}
+
+/* Non-Intrusive Theme Switch Toast */
+.staff-v4-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 3000;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #0b1c15, #153528);
+  border: 1px solid rgba(212, 175, 55, 0.72);
+  color: #f8fafc;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.staff-v4-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Header Adjustments */
+@media (max-width: 1020px) {
+  .staff-v4-header .staff-header-inner {
+    flex-direction: column;
+    min-height: auto;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .staff-hdr-right {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .staff-hdr-controls {
+    justify-content: flex-start;
+  }
+  .cavalry-credit-anchor {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .hdr-v-divider {
+    display: none;
+  }
+  .hdr-page-title {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .staff-brand-pill {
+    padding: 4px 10px 4px 8px;
+    gap: 6px;
+  }
+  .staff-brand-text {
+    font-size: 1.02rem;
+  }
+  .hdr-nav-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+  .staff-footer-inner {
+    padding: 12px 14px;
+  }
+}
+
 </style>
 </head>
-<body>
+<body class="theme-sand">
+
+<svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="cavGoldBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff3b8" />
+        <stop offset="35%" stop-color="#e5bd56" />
+        <stop offset="72%" stop-color="#b68628" />
+        <stop offset="100%" stop-color="#7a5310" />
+      </linearGradient>
+      <linearGradient id="cavGoldHilt" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff0ad" />
+        <stop offset="50%" stop-color="#d4a63b" />
+        <stop offset="100%" stop-color="#7d5611" />
+      </linearGradient>
+      <linearGradient id="cavEmeraldInlay" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1c6947" />
+        <stop offset="100%" stop-color="#0b2e1e" />
+      </linearGradient>
+    </defs>
+
+    <!-- Custom Metallic Gold Crossed Cavalry Sabers (Tips Pointing UPWARD) -->
+    <symbol id="cavalry-sabers-icon" viewBox="0 0 160 104">
+      <!-- BACK SABER: Bottom-Right Hilt -> Top-Left Upward-Sweeping Tip -->
+      <g id="saber-left-pointing">
+        <!-- Curved Blade (sweeping upward to top-left tip) -->
+        <path d="M 118 70 Q 74 44 18 10 Q 13 8 15 14 Q 65 55 112 78 Z"
+              fill="url(#cavGoldBlade)" stroke="#4c3208" stroke-width="1.8" stroke-linejoin="round" />
+        <!-- Fuller Groove -->
+        <path d="M 108 69 Q 68 46 27 19" fill="none" stroke="#6c490d" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+        <!-- Guard & Emerald Enamel Inlay (Bottom-Right) -->
+        <path d="M 115 65 C 127 59, 146 72, 143 86 C 141 94, 130 96, 122 90"
+              fill="none" stroke="url(#cavGoldHilt)" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M 115 65 C 127 59, 146 72, 143 86 C 141 94, 130 96, 122 90"
+              fill="none" stroke="#4c3208" stroke-width="1.1" stroke-linecap="round" />
+        <!-- Inner Emerald Guard Panel -->
+        <path d="M 116 68 C 125 65, 137 74, 135 83 C 134 88, 127 89, 121 85 Z"
+              fill="url(#cavEmeraldInlay)" stroke="#4c3208" stroke-width="1.2" />
+        <!-- Ridged Grip & Pommel -->
+        <path d="M 114 75 L 136 89 L 131 96 L 109 81 Z"
+              fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.5" stroke-linejoin="round" />
+        <line x1="118" y1="78" x2="114" y2="84" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="124" y1="82" x2="120" y2="88" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="130" y1="86" x2="126" y2="92" stroke="#4c3208" stroke-width="1.2" />
+        <circle cx="137" cy="94" r="4" fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.4" />
+      </g>
+
+      <!-- FRONT SABER: Bottom-Left Hilt -> Top-Right Upward-Sweeping Tip (Crossing Cleanly Over) -->
+      <g id="saber-right-pointing">
+        <!-- Curved Blade (sweeping upward to top-right tip) -->
+        <path d="M 42 70 Q 86 44 142 10 Q 147 8 145 14 Q 95 55 48 78 Z"
+              fill="url(#cavGoldBlade)" stroke="#4c3208" stroke-width="1.8" stroke-linejoin="round" />
+        <!-- Fuller Groove -->
+        <path d="M 52 69 Q 92 46 133 19" fill="none" stroke="#fff6cc" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+        <!-- Guard & Emerald Enamel Inlay (Bottom-Left) -->
+        <path d="M 45 65 C 33 59, 14 72, 17 86 C 19 94, 30 96, 38 90"
+              fill="none" stroke="url(#cavGoldHilt)" stroke-width="4.2" stroke-linecap="round" />
+        <path d="M 45 65 C 33 59, 14 72, 17 86 C 19 94, 30 96, 38 90"
+              fill="none" stroke="#4c3208" stroke-width="1.1" stroke-linecap="round" />
+        <!-- Inner Emerald Guard Panel -->
+        <path d="M 44 68 C 35 65, 23 74, 25 83 C 26 88, 33 89, 39 85 Z"
+              fill="url(#cavEmeraldInlay)" stroke="#4c3208" stroke-width="1.2" />
+        <!-- Ridged Grip & Pommel -->
+        <path d="M 46 75 L 24 89 L 29 96 L 51 81 Z"
+              fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.5" stroke-linejoin="round" />
+        <line x1="42" y1="78" x2="46" y2="84" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="36" y1="82" x2="40" y2="88" stroke="#4c3208" stroke-width="1.2" />
+        <line x1="30" y1="86" x2="34" y2="92" stroke="#4c3208" stroke-width="1.2" />
+        <circle cx="23" cy="94" r="4" fill="url(#cavGoldHilt)" stroke="#4c3208" stroke-width="1.4" />
+      </g>
+    </symbol>
+  </svg>
+
 
 <!-- ================= MASTER GREEN HEADER + INTEGRATED 2 SLIM STICKY BARS ================= -->
-<header class="topbar" id="mainTopbar">
-  <div class="topbar-inner">
-    <div class="brand-left">
-      <a href="index.html" class="brand-title-wrap">
-        <span class="page-badge">STAFF OS</span>
-        <h1 class="topbar-title">🧭 สายพาน MDMP : Pre-MDMP → Step 1–7 → RDSP</h1>
-      </a>
+<header class="topbar staff-v4-header" id="mainTopbar">
+  <div class="staff-header-inner">
+    <!-- LEFT COLUMN (2 Stacked Rows) -->
+    <div class="staff-hdr-left">
+      <div class="staff-hdr-brand-row">
+        <a href="index.html" class="staff-brand-pill" title="Staff OS — Luxury Cavalry Military Edition (v4.1 Final)">
+          <svg width="34" height="22" viewBox="0 0 160 104" aria-hidden="true">
+            <use href="#cavalry-sabers-icon"></use>
+          </svg>
+          <span class="staff-brand-text"><span class="brand-staff">STAFF</span><span class="brand-os">OS</span></span>
+        </a>
+        <span class="hdr-v-divider" aria-hidden="true"></span>
+        <h1 class="hdr-page-title">สายพาน MDMP : Pre-MDMP → Step 1–7 → RDSP</h1>
+      </div>
 
-      <nav class="main-nav" aria-label="เมนูหลัก">
-        <a href="index.html" class="nav-pill">🏠 มายแมพ</a>
-        <a href="mdmp-flow.html" class="nav-pill active">🧭 สายพาน Step 1–7</a>
-        <a href="ops-hub.html" class="nav-pill ops-link">⚔️ ห้องฝึก ฝอ.</a>
-
-        <div class="nav-dropdown" id="manualsDropdown">
-          <button type="button" class="nav-pill" onclick="toggleManualsDropdown(event)">📚 คลังตำรา ▾</button>
-          <div class="dropdown-menu">
-            <a href="ns100-9.html" class="dropdown-item">
-              <span>🟢 นส. 100-9</span>
-              <span class="dropdown-sub">ประมาณสถานการณ์</span>
-            </a>
-            <a href="rs101-5.html" class="dropdown-item">
-              <span>🔵 รส. 101-5</span>
-              <span class="dropdown-sub">การจัด &amp; งาน ฝอ.</span>
-            </a>
-            <a href="mdmp-7steps.html" class="dropdown-item">
-              <span>🟣 ร่าง รส. 7 ขั้นตอน</span>
-              <span class="dropdown-sub">4 กลุ่มงาน MDMP</span>
-            </a>
-            <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener" class="dropdown-item">
-              <span>🗺️ บทที่ 6 : IPB</span>
-              <span class="dropdown-sub">Mind Map 27 จุด ↗</span>
-            </a>
+      <nav class="hdr-nav" aria-label="เมนูหลัก Staff OS">
+          <a href="index.html" class="hdr-nav-btn">🏠 มายแมพ</a>
+          <a href="mdmp-flow.html" class="hdr-nav-btn active">🧭 สายพาน Step 1–7</a>
+          <a href="ops-hub.html" class="hdr-nav-btn ops-link">⚔️ ห้องฝึก ฝอ.</a>
+          <div class="nav-dropdown" id="manualsDropdown">
+            <button type="button" class="hdr-nav-btn" onclick="toggleManualsDropdown(event)">📚 คลังตำรา <span style="font-size:0.65rem;opacity:0.85;">▾</span></button>
+            <div class="dropdown-menu">
+              <a href="ns100-9.html" class="dropdown-item">
+                <span>📘 นส. 100-9</span>
+                <span class="dropdown-sub">ประมาณสถานการณ์</span>
+              </a>
+              <a href="rs101-5.html" class="dropdown-item">
+                <span>📗 รส. 101-5</span>
+                <span class="dropdown-sub">การจัด &amp; งาน ฝอ.</span>
+              </a>
+              <a href="mdmp-7steps.html" class="dropdown-item">
+                <span>📙 ร่าง รส. 7 ขั้นตอน</span>
+                <span class="dropdown-sub">4 กลุ่มงาน MDMP</span>
+              </a>
+              <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener" class="dropdown-item">
+                <span>🗺️ บทที่ 6 : IPB</span>
+                <span class="dropdown-sub">Mind Map 27 จุด ↗</span>
+              </a>
+            </div>
           </div>
-        </div>
-
-        <a href="glossary.html" class="nav-pill">📖 สมุดคำศัพท์</a>
+          <a href="glossary.html" class="hdr-nav-btn">📖 สมุดคำศัพท์</a>
       </nav>
     </div>
 
-    <div class="topbar-right">
-      <div class="topbar-right-row">
-        <span class="creator-credit">DEFF THANAWAT</span>
+    <!-- RIGHT COLUMN (2 Stacked Rows, Strictly Right-Aligned) -->
+    <div class="staff-hdr-right">
+      <div class="staff-hdr-controls">
         <div id="staff-search-mount" class="topbar-search-mount"></div>
+        <span class="hdr-progress-pill" id="headerStageChip">📌 กำลังแสดง: ADM + Step 1</span>
+        <button type="button" class="hdr-ivory-btn" onclick="openWarnordModal('overview')">📢 สรุป WARNORD 1–3</button>
+        <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
+          <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
+          <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
+          <button type="button" class="theme-swatch-btn" data-theme="theme-slate" style="background:#7e98b5;" title="C. สเลตฟ้าอำนวยการ" onclick="setStaffOsTheme('theme-slate', 'C. สเลตฟ้าอำนวยการ')"></button>
+        </div>
       </div>
-      <div class="topbar-right-row">
-        <span class="progress-chip" id="headerStageChip">📌 กำลังแสดง: ADM + Step 1</span>
-        <button type="button" class="btn-index" onclick="openWarnordModal('overview')">📢 สรุป WARNORD 1–3</button>
+
+      <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.1 Final) -->
+      <div id="cavalryCreditAnchor" class="cavalry-credit-anchor">
+        <div id="cavalry-credit-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="cavalryPopover" onclick="toggleCavalryPopover(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCavalryPopover(event);}">
+          <svg width="42" height="27" viewBox="0 0 160 104" aria-hidden="true">
+            <use href="#cavalry-sabers-icon"></use>
+          </svg>
+          <span class="cav-word">CAVALRY</span>
+        </div>
+
+        <div id="cavalryPopover" class="cavalry-popover" role="dialog" aria-label="ข้อมูลผู้จัดทำทหารม้า">
+          <div class="cav-pop-line1">🐎 ⚔️ - รวดเร็ว รุนแรง เด็ดขาด</div>
+          <div class="cav-pop-line2">
+            <svg width="14" height="11" viewBox="0 0 24 18" fill="none" aria-hidden="true" style="flex-shrink:0;">
+              <rect x="13.5" y="4.2" width="9.5" height="2" rx="1" fill="#d9bd73" stroke="#3b3112" stroke-width="0.6" />
+              <path d="M7 7.5 L9.2 3.2 L15 3.2 L16.2 7.5 Z" fill="#6f7d45" stroke="#e5c773" stroke-width="0.9" stroke-linejoin="round" />
+              <path d="M2.5 11.2 L5.2 7.5 L18.8 7.5 L21.5 11.2 Z" fill="#525f32" stroke="#d4af37" stroke-width="0.9" stroke-linejoin="round" />
+              <rect x="2" y="11" width="20" height="5" rx="2.5" fill="#1e2418" stroke="#c8a84e" stroke-width="1" />
+              <circle cx="5.5" cy="13.5" r="1.15" fill="#d9bd73" />
+              <circle cx="9.8" cy="13.5" r="1.15" fill="#d9bd73" />
+              <circle cx="14.2" cy="13.5" r="1.15" fill="#d9bd73" />
+              <circle cx="18.5" cy="13.5" r="1.15" fill="#d9bd73" />
+            </svg>
+            <span>ทหารม้า ชักปืนช้า แก้ผ้าไว</span>
+          </div>
+          <div class="cav-pop-divider"></div>
+          <div class="cav-pop-line3">
+            <span>จัดทำโดย</span>
+            <span class="cav-pop-author">DEFF THANAWAT</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1463,8 +2307,22 @@
 
 </main>
 
-<footer class="page-footer">
-  <strong>Staff OS v2 — สายพาน MDMP 7 ขั้นตอน (เคส พล.ร.21 แผนพิทักษ์บูรพา)</strong> • พัฒนาโดย DEFF THANAWAT • อ้างอิง (ร่าง) รส. 7 ขั้นตอน, นส. 100-9 และ รส. 101-5
+<footer class="staff-footer">
+  <div class="staff-footer-inner">
+    <div class="staff-footer-left">
+      <svg width="30" height="19" viewBox="0 0 160 104" aria-hidden="true" style="flex-shrink:0;">
+        <use href="#cavalry-sabers-icon"></use>
+      </svg>
+      <span class="staff-footer-brand"><span class="brand-staff">STAFF</span><span class="brand-os">OS</span></span>
+      <span class="staff-footer-sep" aria-hidden="true">|</span>
+      <span class="staff-footer-sub">สายพาน MDMP 7 ขั้นตอน (เคส พล.ร.21 แผนพิทักษ์บูรพา) • อ้างอิง (ร่าง) รส. 7 ขั้นตอน, นส. 100-9 และ รส. 101-5</span>
+    </div>
+    <div class="staff-footer-right">
+      <span class="staff-footer-motto">🐎 ⚔️ ทหารม้า • รวดเร็ว รุนแรง เด็ดขาด</span>
+      <span class="staff-footer-sep" aria-hidden="true">•</span>
+      <span class="staff-footer-credit">จัดทำโดย <strong class="staff-footer-author">DEFF THANAWAT</strong></span>
+    </div>
+  </div>
 </footer>
 
 <!-- ================= WARNORD MODAL ================= -->
@@ -2467,7 +3325,86 @@ initPage();
 </script>
 
 <!-- Optional shared Staff OS scripts (load safely when hosted together on GitHub Pages) -->
+<script src="search-index.js" defer></script>
 <script src="staff-search.js" defer></script>
 <script src="glossary-drawer.js" defer></script>
+
+<!-- Staff OS v4.1 Final: Theme Sync (Default B: Sand) + Cavalry Popover Controller -->
+<div id="staffV4Toast" class="staff-v4-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  const THEME_KEY = "staffOsThemeV4";
+  const VALID_THEMES = ["theme-sage", "theme-sand", "theme-slate"];
+  let toastTimer = null;
+
+  function showV4Toast(msg) {
+    const el = document.getElementById("staffV4Toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function applyTheme(themeClass, silent) {
+    const target = VALID_THEMES.includes(themeClass) ? themeClass : "theme-sand";
+    document.body.classList.remove("theme-sage", "theme-sand", "theme-slate");
+    document.body.classList.add(target);
+    document.querySelectorAll(".theme-swatch-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.theme === target);
+    });
+    try { localStorage.setItem(THEME_KEY, target); } catch (e) {}
+    if (!silent) {
+      const names = {
+        "theme-sage": "A. เขียวหม่นยุทธวิธี",
+        "theme-sand": "B. ทรายทองทหารม้า",
+        "theme-slate": "C. สเลตฟ้าอำนวยการ"
+      };
+      showV4Toast("🎨 เปลี่ยนพื้นหลังเป็นโทน " + (names[target] || target));
+    }
+  }
+
+  window.setStaffOsTheme = function (themeClass, label) {
+    applyTheme(themeClass, false);
+  };
+
+  window.toggleCavalryPopover = function (e) {
+    if (e) e.stopPropagation();
+    const anchor = document.getElementById("cavalryCreditAnchor");
+    const trigger = document.getElementById("cavalry-credit-trigger");
+    if (!anchor) return;
+    const isOpen = anchor.classList.toggle("open");
+    if (trigger) trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  };
+
+  document.addEventListener("click", function (e) {
+    const anchor = document.getElementById("cavalryCreditAnchor");
+    const trigger = document.getElementById("cavalry-credit-trigger");
+    if (anchor && !anchor.contains(e.target)) {
+      anchor.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const anchor = document.getElementById("cavalryCreditAnchor");
+      const trigger = document.getElementById("cavalry-credit-trigger");
+      if (anchor) anchor.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Restore persisted theme immediately (defaults to B: theme-sand)
+  let saved = "theme-sand";
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    if (v && VALID_THEMES.includes(v)) saved = v;
+  } catch (e) {}
+  applyTheme(saved, true);
+})();
+</script>
+
 </body>
 </html>
