@@ -2162,6 +2162,44 @@ button[data-staff-fab-lifted="1"] {
   color: #132a22 !important;
 }
 
+
+/* ================= v4.2.1 HEADER FIX: SEARCH + AI NEXT TO CAVALRY GIMMICK ================= */
+.staff-hdr-bottom-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.staff-hdr-bottom-right .topbar-search-mount {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.staff-hdr-bottom-right .cavalry-credit-anchor {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  flex-shrink: 0;
+}
+@media (max-width: 1180px) {
+  .staff-hdr-bottom-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .staff-hdr-bottom-right {
+    margin-left: auto;
+  }
+}
+@media (max-width: 960px) {
+  .staff-hdr-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+}
+
 </style>
 </head>
 <body class="theme-sand">
@@ -2251,10 +2289,9 @@ button[data-staff-fab-lifted="1"] {
           <span class="staff-brand-text"><span class="brand-staff">STAFF</span><span class="brand-os">OS</span></span>
         </a>
         <span class="hdr-v-divider" aria-hidden="true"></span>
-        <h1 class="hdr-page-title">สายพาน MDMP : Pre-MDMP → Step 1–7 → RDSP</h1>
+        <h1 class="hdr-page-title">สายพาน MDMP 7 STEPS</h1>
       </div>
       <div class="staff-hdr-controls">
-        <div id="staff-search-mount" class="topbar-search-mount"></div>
         <span class="hdr-progress-pill" id="headerStageChip">📌 กำลังแสดง: ADM + Step 1</span>
         <button type="button" class="hdr-ivory-btn" onclick="openWarnordModal('overview')">📢 สรุป WARNORD 1–3</button>
         <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
@@ -2294,34 +2331,37 @@ button[data-staff-fab-lifted="1"] {
           </div>
           <a href="glossary.html" class="hdr-nav-btn">📖 สมุดคำศัพท์</a>
       </nav>
-      <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.2 Final) -->
-      <div id="cavalryCreditAnchor" class="cavalry-credit-anchor">
-        <div id="cavalry-credit-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="cavalryPopover" onclick="toggleCavalryPopover(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCavalryPopover(event);}">
-          <svg width="42" height="27" viewBox="0 0 160 104" aria-hidden="true">
-            <use href="#cavalry-sabers-icon"></use>
-          </svg>
-          <span class="cav-word">CAVALRY</span>
-        </div>
-
-        <div id="cavalryPopover" class="cavalry-popover" role="dialog" aria-label="ข้อมูลผู้จัดทำทหารม้า">
-          <div class="cav-pop-line1">🐎 ⚔️ - รวดเร็ว รุนแรง เด็ดขาด</div>
-          <div class="cav-pop-line2">
-            <svg width="14" height="11" viewBox="0 0 24 18" fill="none" aria-hidden="true" style="flex-shrink:0;">
-              <rect x="13.5" y="4.2" width="9.5" height="2" rx="1" fill="#d9bd73" stroke="#3b3112" stroke-width="0.6" />
-              <path d="M7 7.5 L9.2 3.2 L15 3.2 L16.2 7.5 Z" fill="#6f7d45" stroke="#e5c773" stroke-width="0.9" stroke-linejoin="round" />
-              <path d="M2.5 11.2 L5.2 7.5 L18.8 7.5 L21.5 11.2 Z" fill="#525f32" stroke="#d4af37" stroke-width="0.9" stroke-linejoin="round" />
-              <rect x="2" y="11" width="20" height="5" rx="2.5" fill="#1e2418" stroke="#c8a84e" stroke-width="1" />
-              <circle cx="5.5" cy="13.5" r="1.15" fill="#d9bd73" />
-              <circle cx="9.8" cy="13.5" r="1.15" fill="#d9bd73" />
-              <circle cx="14.2" cy="13.5" r="1.15" fill="#d9bd73" />
-              <circle cx="18.5" cy="13.5" r="1.15" fill="#d9bd73" />
+      <div class="staff-hdr-bottom-right">
+        <div id="staff-search-mount" class="topbar-search-mount"></div>
+        <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.2 Final) -->
+        <div id="cavalryCreditAnchor" class="cavalry-credit-anchor">
+          <div id="cavalry-credit-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="cavalryPopover" onclick="toggleCavalryPopover(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCavalryPopover(event);}">
+            <svg width="42" height="27" viewBox="0 0 160 104" aria-hidden="true">
+              <use href="#cavalry-sabers-icon"></use>
             </svg>
-            <span>ทหารม้า ชักปืนช้า แก้ผ้าไว</span>
+            <span class="cav-word">CAVALRY</span>
           </div>
-          <div class="cav-pop-divider"></div>
-          <div class="cav-pop-line3">
-            <span>จัดทำโดย</span>
-            <span class="cav-pop-author">DEFF THANAWAT</span>
+
+          <div id="cavalryPopover" class="cavalry-popover" role="dialog" aria-label="ข้อมูลผู้จัดทำทหารม้า">
+            <div class="cav-pop-line1">🐎 ⚔️ - รวดเร็ว รุนแรง เด็ดขาด</div>
+            <div class="cav-pop-line2">
+              <svg width="14" height="11" viewBox="0 0 24 18" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                <rect x="13.5" y="4.2" width="9.5" height="2" rx="1" fill="#d9bd73" stroke="#3b3112" stroke-width="0.6" />
+                <path d="M7 7.5 L9.2 3.2 L15 3.2 L16.2 7.5 Z" fill="#6f7d45" stroke="#e5c773" stroke-width="0.9" stroke-linejoin="round" />
+                <path d="M2.5 11.2 L5.2 7.5 L18.8 7.5 L21.5 11.2 Z" fill="#525f32" stroke="#d4af37" stroke-width="0.9" stroke-linejoin="round" />
+                <rect x="2" y="11" width="20" height="5" rx="2.5" fill="#1e2418" stroke="#c8a84e" stroke-width="1" />
+                <circle cx="5.5" cy="13.5" r="1.15" fill="#d9bd73" />
+                <circle cx="9.8" cy="13.5" r="1.15" fill="#d9bd73" />
+                <circle cx="14.2" cy="13.5" r="1.15" fill="#d9bd73" />
+                <circle cx="18.5" cy="13.5" r="1.15" fill="#d9bd73" />
+              </svg>
+              <span>ทหารม้า ชักปืนช้า แก้ผ้าไว</span>
+            </div>
+            <div class="cav-pop-divider"></div>
+            <div class="cav-pop-line3">
+              <span>จัดทำโดย</span>
+              <span class="cav-pop-author">DEFF THANAWAT</span>
+            </div>
           </div>
         </div>
       </div>
