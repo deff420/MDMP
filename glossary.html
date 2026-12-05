@@ -1110,6 +1110,156 @@ body {
   }
 }
 
+
+
+/* ================= v4.2 MASTER HEADER 2-ROW FULL-WIDTH & SINGLE-ROW NAV ================= */
+.staff-v4-header .staff-header-inner {
+  min-height: 102px !important;
+  padding: 9px 20px 10px !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+
+.topbar.staff-v4-header.is-scrolled .staff-header-inner {
+  min-height: 90px !important;
+  padding: 6px 20px 7px !important;
+  gap: 6px !important;
+}
+
+.staff-hdr-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.staff-hdr-top-row .staff-hdr-brand-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.staff-hdr-top-row .staff-hdr-controls {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.staff-hdr-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.staff-hdr-bottom-row .hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+
+.staff-hdr-bottom-row .hdr-nav-btn {
+  height: 33px;
+  padding: 0 11px;
+  font-size: 0.81rem;
+  flex-shrink: 0;
+}
+
+.staff-hdr-bottom-row .cavalry-credit-anchor {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Smooth Dynamic Lift transition for Floating Glossary Button (glossary-drawer.js) */
+.sos-gl-fab,
+button[data-staff-fab-lifted="1"] {
+  transition: bottom 0.12s ease-out, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+@media (max-width: 1200px) {
+  .staff-hdr-top-row {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .staff-hdr-top-row .staff-hdr-controls {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 960px) {
+  .staff-v4-header .staff-header-inner {
+    padding: 9px 14px 10px !important;
+    gap: 8px !important;
+  }
+  .staff-hdr-bottom-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .staff-hdr-bottom-row .hdr-nav {
+    flex-wrap: wrap !important;
+  }
+  .staff-hdr-top-row .staff-hdr-controls {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+}
+
+
+/* ================= v4.2 GLOSSARY: LUXURY CAVALRY DARK EMERALD FLASHCARD BACK ================= */
+.fc-face.fc-back {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.035) 0px,
+      rgba(212, 175, 55, 0.035) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, #0b1c15 0%, #132d22 50%, #1a3d2e 100%) !important;
+  border: 2px solid #d4af37 !important;
+  box-shadow: 0 12px 32px rgba(7, 17, 13, 0.34), inset 0 1px 0 rgba(243, 217, 139, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+
+.fc-back .badge {
+  background: rgba(212, 175, 55, 0.20) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(212, 175, 55, 0.55) !important;
+}
+
+.fc-back .fc-back-title,
+.fc-back .fc-front-title {
+  color: #f3d98b !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.fc-back .fc-back-def,
+.fc-back .fc-front-sub {
+  color: #f1f5f9 !important;
+}
+
+.fc-back .exam-box {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(212, 175, 55, 0.48) !important;
+  border-left: 4px solid #d4af37 !important;
+  color: #fef3c7 !important;
+}
+
+.fc-back .fc-svg {
+  background: #ffffff !important;
+  border: 2px solid rgba(212, 175, 55, 0.65) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
 </style>
 </head>
 <body class="theme-sand">
@@ -1189,10 +1339,10 @@ body {
   <!-- ================= MASTER HEADER ================= -->
   <header class="topbar staff-v4-header">
   <div class="staff-header-inner">
-    <!-- LEFT COLUMN (2 Stacked Rows) -->
-    <div class="staff-hdr-left">
+    <!-- ROW 1: Brand + Page Title (Left) | Controls (Right) -->
+    <div class="staff-hdr-top-row">
       <div class="staff-hdr-brand-row">
-        <a href="index.html" class="staff-brand-pill" title="Staff OS — Luxury Cavalry Military Edition (v4.1 Final)">
+        <a href="index.html" class="staff-brand-pill" title="Staff OS — Luxury Cavalry Military Edition (v4.2 Final)">
           <svg width="34" height="22" viewBox="0 0 160 104" aria-hidden="true">
             <use href="#cavalry-sabers-icon"></use>
           </svg>
@@ -1201,11 +1351,24 @@ body {
         <span class="hdr-v-divider" aria-hidden="true"></span>
         <h1 class="hdr-page-title">สมุดคำศัพท์ กิจยุทธวิธี &amp; เครื่องหมายทางทหาร</h1>
       </div>
+      <div class="staff-hdr-controls">
+        <div id="staff-search-mount" class="topbar-search-mount"></div>
+        <span class="hdr-progress-pill" id="topFcStat">🎴 จำได้แล้ว 0 / 223</span>
+        <button type="button" class="hdr-ivory-btn edit-mode-btn" id="toggleEditModeBtn">🛠️ โหมดตรวจแก้ภาพ</button>
+        <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
+          <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
+          <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
+          <button type="button" class="theme-swatch-btn" data-theme="theme-slate" style="background:#7e98b5;" title="C. สเลตฟ้าอำนวยการ" onclick="setStaffOsTheme('theme-slate', 'C. สเลตฟ้าอำนวยการ')"></button>
+        </div>
+      </div>
+    </div>
 
+    <!-- ROW 2: Single-Row Navigation (Left) | Cavalry Credit (Right) -->
+    <div class="staff-hdr-bottom-row">
       <nav class="hdr-nav" aria-label="เมนูหลัก Staff OS">
           <a href="index.html" class="hdr-nav-btn">🏠 มายแมพ</a>
           <a href="mdmp-flow.html" class="hdr-nav-btn">🧭 สายพาน Step 1–7</a>
-          <a href="ops-hub.html" class="hdr-nav-btn ops-link">⚔️ ห้องฝึก ฝอ.</a>
+          <a href="ops-hub.html" class="hdr-nav-btn ops-link">⚔️ WAR ROOM ห้องฝึก ฝอ.</a>
           <div class="nav-dropdown" id="manualsDropdown">
             <button type="button" class="hdr-nav-btn" id="manualsBtn">📚 คลังตำรา <span style="font-size:0.65rem;opacity:0.85;">▾</span></button>
             <div class="dropdown-menu">
@@ -1229,22 +1392,7 @@ body {
           </div>
           <a href="glossary.html" class="hdr-nav-btn active">📖 สมุดคำศัพท์</a>
       </nav>
-    </div>
-
-    <!-- RIGHT COLUMN (2 Stacked Rows, Strictly Right-Aligned) -->
-    <div class="staff-hdr-right">
-      <div class="staff-hdr-controls">
-        <div id="staff-search-mount" class="topbar-search-mount"></div>
-        <span class="hdr-progress-pill" id="topFcStat">🎴 จำได้แล้ว 0 / 223</span>
-        <button type="button" class="hdr-ivory-btn edit-mode-btn" id="toggleEditModeBtn">🛠️ โหมดตรวจแก้ภาพ</button>
-        <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
-          <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
-          <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
-          <button type="button" class="theme-swatch-btn" data-theme="theme-slate" style="background:#7e98b5;" title="C. สเลตฟ้าอำนวยการ" onclick="setStaffOsTheme('theme-slate', 'C. สเลตฟ้าอำนวยการ')"></button>
-        </div>
-      </div>
-
-      <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.1 Final) -->
+      <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.2 Final) -->
       <div id="cavalryCreditAnchor" class="cavalry-credit-anchor">
         <div id="cavalry-credit-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="cavalryPopover" onclick="toggleCavalryPopover(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCavalryPopover(event);}">
           <svg width="42" height="27" viewBox="0 0 160 104" aria-hidden="true">
@@ -2073,6 +2221,72 @@ body {
     if (v && VALID_THEMES.includes(v)) saved = v;
   } catch (e) {}
   applyTheme(saved, true);
+})();
+</script>
+
+
+<script>
+/* Staff OS v4.2 — Dynamic Footer Avoidance for Floating Glossary FAB */
+(function () {
+  let rafId = null;
+
+  function findGlossaryFabs() {
+    const found = new Set();
+    document.querySelectorAll('.sos-gl-fab, #sosGlFab, .glossary-fab, [class*="gl-fab"], [id*="glFab" i]').forEach(el => found.add(el));
+    if (found.size === 0 && document.body) {
+      Array.from(document.body.children).forEach(el => {
+        if (el.tagName !== "BUTTON" || el.classList.contains("staff-v4-toast")) return;
+        const st = window.getComputedStyle(el);
+        if (st.position !== "fixed") return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.width < 280 && rect.height > 0 && rect.height < 96) {
+          const nearBottomRight = (window.innerHeight - rect.bottom) < 120 && (window.innerWidth - rect.right) < 120;
+          const hasGlossaryText = /คำศัพท์|ศัพท์|คลังศัพท์|glossary/i.test(el.textContent || "");
+          if (nearBottomRight && hasGlossaryText) found.add(el);
+        }
+      });
+    }
+    return Array.from(found);
+  }
+
+  function syncFabOffset() {
+    rafId = null;
+    const footer = document.querySelector(".staff-footer");
+    if (!footer) return;
+    const fabs = findGlossaryFabs();
+    if (!fabs.length) return;
+
+    const fRect = footer.getBoundingClientRect();
+    const visibleFooterPx = Math.max(0, window.innerHeight - fRect.top);
+
+    fabs.forEach(fab => {
+      if (!fab.dataset.staffBaseBottom) {
+        const parsed = parseFloat(window.getComputedStyle(fab).bottom);
+        fab.dataset.staffBaseBottom = String(Number.isFinite(parsed) && parsed >= 0 ? parsed : 18);
+        fab.setAttribute("data-staff-fab-lifted", "1");
+      }
+      const baseBottom = parseFloat(fab.dataset.staffBaseBottom) || 18;
+      const targetBottom = visibleFooterPx > 0 ? Math.max(baseBottom, Math.ceil(visibleFooterPx) + 14) : baseBottom;
+      fab.style.setProperty("bottom", targetBottom + "px", "important");
+    });
+  }
+
+  function scheduleSync() {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(syncFabOffset);
+  }
+
+  window.addEventListener("scroll", scheduleSync, { passive: true });
+  window.addEventListener("resize", scheduleSync, { passive: true });
+  window.addEventListener("load", scheduleSync);
+  document.addEventListener("DOMContentLoaded", scheduleSync);
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    const mo = new MutationObserver(scheduleSync);
+    mo.observe(document.body, { childList: true });
+  }
+  setTimeout(scheduleSync, 150);
+  setTimeout(scheduleSync, 600);
 })();
 </script>
 

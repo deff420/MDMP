@@ -2300,6 +2300,108 @@ body {
   }
 }
 
+
+
+/* ================= v4.2 MASTER HEADER 2-ROW FULL-WIDTH & SINGLE-ROW NAV ================= */
+.staff-v4-header .staff-header-inner {
+  min-height: 102px !important;
+  padding: 9px 20px 10px !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+
+.topbar.staff-v4-header.is-scrolled .staff-header-inner {
+  min-height: 90px !important;
+  padding: 6px 20px 7px !important;
+  gap: 6px !important;
+}
+
+.staff-hdr-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.staff-hdr-top-row .staff-hdr-brand-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.staff-hdr-top-row .staff-hdr-controls {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.staff-hdr-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.staff-hdr-bottom-row .hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+
+.staff-hdr-bottom-row .hdr-nav-btn {
+  height: 33px;
+  padding: 0 11px;
+  font-size: 0.81rem;
+  flex-shrink: 0;
+}
+
+.staff-hdr-bottom-row .cavalry-credit-anchor {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Smooth Dynamic Lift transition for Floating Glossary Button (glossary-drawer.js) */
+.sos-gl-fab,
+button[data-staff-fab-lifted="1"] {
+  transition: bottom 0.12s ease-out, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+@media (max-width: 1200px) {
+  .staff-hdr-top-row {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .staff-hdr-top-row .staff-hdr-controls {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 960px) {
+  .staff-v4-header .staff-header-inner {
+    padding: 9px 14px 10px !important;
+    gap: 8px !important;
+  }
+  .staff-hdr-bottom-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .staff-hdr-bottom-row .hdr-nav {
+    flex-wrap: wrap !important;
+  }
+  .staff-hdr-top-row .staff-hdr-controls {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+}
+
 </style>
 </head>
 <body class="theme-sand">
@@ -2379,10 +2481,10 @@ body {
 <!-- TOP NAVIGATION BAR (IPB ARMY DARK + STAFF OS STANDARD) -->
 <header class="topbar staff-v4-header">
   <div class="staff-header-inner">
-    <!-- LEFT COLUMN (2 Stacked Rows) -->
-    <div class="staff-hdr-left">
+    <!-- ROW 1: Brand + Page Title (Left) | Controls (Right) -->
+    <div class="staff-hdr-top-row">
       <div class="staff-hdr-brand-row">
-        <a href="index.html" class="staff-brand-pill" title="Staff OS — Luxury Cavalry Military Edition (v4.1 Final)">
+        <a href="index.html" class="staff-brand-pill" title="Staff OS — Luxury Cavalry Military Edition (v4.2 Final)">
           <svg width="34" height="22" viewBox="0 0 160 104" aria-hidden="true">
             <use href="#cavalry-sabers-icon"></use>
           </svg>
@@ -2391,11 +2493,24 @@ body {
         <span class="hdr-v-divider" aria-hidden="true"></span>
         <h1 class="hdr-page-title">มายแมพ MDMP : 4 กลุ่มงาน 7 ขั้นตอน</h1>
       </div>
+      <div class="staff-hdr-controls">
+        <div id="staff-search-mount" class="topbar-search-mount"></div>
+        <span class="hdr-progress-pill" id="progressChip">✅ ศึกษาแล้ว 1 / 47 จุด</span>
+        <button type="button" class="hdr-ivory-btn" onclick="openIndexModal()">🗺️ สารบัญ 47 จุด</button>
+        <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
+          <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
+          <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
+          <button type="button" class="theme-swatch-btn" data-theme="theme-slate" style="background:#7e98b5;" title="C. สเลตฟ้าอำนวยการ" onclick="setStaffOsTheme('theme-slate', 'C. สเลตฟ้าอำนวยการ')"></button>
+        </div>
+      </div>
+    </div>
 
+    <!-- ROW 2: Single-Row Navigation (Left) | Cavalry Credit (Right) -->
+    <div class="staff-hdr-bottom-row">
       <nav class="hdr-nav" aria-label="เมนูหลัก Staff OS">
           <a href="index.html" class="hdr-nav-btn active">🏠 มายแมพ</a>
           <a href="mdmp-flow.html" class="hdr-nav-btn">🧭 สายพาน Step 1–7</a>
-          <a href="ops-hub.html" class="hdr-nav-btn ops-link">⚔️ ห้องฝึก ฝอ.</a>
+          <a href="ops-hub.html" class="hdr-nav-btn ops-link">⚔️ WAR ROOM ห้องฝึก ฝอ.</a>
           <div class="nav-dropdown" id="manualsDropdown">
             <button type="button" class="hdr-nav-btn" onclick="toggleManualsDropdown(event)">📚 คลังตำรา <span style="font-size:0.65rem;opacity:0.85;">▾</span></button>
             <div class="dropdown-menu">
@@ -2419,22 +2534,7 @@ body {
           </div>
           <a href="glossary.html" class="hdr-nav-btn">📖 สมุดคำศัพท์</a>
       </nav>
-    </div>
-
-    <!-- RIGHT COLUMN (2 Stacked Rows, Strictly Right-Aligned) -->
-    <div class="staff-hdr-right">
-      <div class="staff-hdr-controls">
-        <div id="staff-search-mount" class="topbar-search-mount"></div>
-        <span class="hdr-progress-pill" id="progressChip">✅ ศึกษาแล้ว 1 / 47 จุด</span>
-        <button type="button" class="hdr-ivory-btn" onclick="openIndexModal()">🗺️ สารบัญ 47 จุด</button>
-        <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
-          <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
-          <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
-          <button type="button" class="theme-swatch-btn" data-theme="theme-slate" style="background:#7e98b5;" title="C. สเลตฟ้าอำนวยการ" onclick="setStaffOsTheme('theme-slate', 'C. สเลตฟ้าอำนวยการ')"></button>
-        </div>
-      </div>
-
-      <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.1 Final) -->
+      <!-- Bottom-Right Mini Compact Cavalry Credit Gimmick (v4.2 Final) -->
       <div id="cavalryCreditAnchor" class="cavalry-credit-anchor">
         <div id="cavalry-credit-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="cavalryPopover" onclick="toggleCavalryPopover(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCavalryPopover(event);}">
           <svg width="42" height="27" viewBox="0 0 160 104" aria-hidden="true">
@@ -2477,7 +2577,7 @@ body {
       <span class="j-arrow">➜</span>
       <a href="mdmp-flow.html" class="j-step">2️⃣ สายพาน Step 1–7 (Input → Output)</a>
       <span class="j-arrow">➜</span>
-      <a href="ops-hub.html" class="j-step">3️⃣ ลงสนามฝึกใน ห้องฝึก ฝอ.</a>
+      <a href="ops-hub.html" class="j-step">3️⃣ ลงสนามฝึกใน WAR ROOM ห้องฝึก ฝอ.</a>
     </div>
     <span class="journey-note">💡 คลิกแตกกิ่งซ้าย (กลุ่ม 1–2) และขวา (กลุ่ม 3–4) ได้ลึกถึงระดับ 4</span>
   </div>
@@ -2571,7 +2671,7 @@ body {
     <!-- CONTEXTUAL JUMP LINKS -->
     <div class="detail-actions">
       <a href="mdmp-flow.html" class="detail-action-link flow" id="detailFlowLink">🧭 ดูสายพานขั้นนี้</a>
-      <a href="ops-hub.html" class="detail-action-link ops">⚔️ เข้า ห้องฝึก ฝอ.</a>
+      <a href="ops-hub.html" class="detail-action-link ops">⚔️ เข้า WAR ROOM ห้องฝึก ฝอ.</a>
     </div>
 
     <!-- AUDIO / TEACHER SCRIPT SECTION (ULTRA-COMPACT 1-ROW BAR) -->
@@ -2683,11 +2783,11 @@ body {
       <div class="launch-left">
         <div class="launch-icon">⚔️</div>
         <div>
-          <h3>ห้องฝึก ฝอ. (ศูนย์ปฏิบัติการฝึก บก.)</h3>
+          <h3>WAR ROOM ห้องฝึก ฝอ. (ศูนย์ปฏิบัติการฝึก บก.)</h3>
           <p>แบ่งห้องทำงาน ผบ./เสธ., ADM, ฝอ.1–5 และ ฝอ.พิเศษ เชื่อมข้อมูลและไฟล์กันทีละ Step พร้อมเช็คลิสต์และ Export คำสั่งยุทธการ (OPORD)</p>
         </div>
       </div>
-      <span class="launch-cta">เข้า ห้องฝึก ฝอ. ➜</span>
+      <span class="launch-cta">เข้า WAR ROOM ห้องฝึก ฝอ. ➜</span>
     </a>
   </div>
 
@@ -2753,7 +2853,7 @@ body {
       </svg>
       <span class="staff-footer-brand"><span class="brand-staff">STAFF</span><span class="brand-os">OS</span></span>
       <span class="staff-footer-sep" aria-hidden="true">|</span>
-      <span class="staff-footer-sub">มายแมพ MDMP 4 กลุ่มงาน 7 ขั้นตอน • เชื่อมต่อสายพาน Step 1–7, คลังตำรา 3 เล่ม, IPB และห้องฝึก ฝอ.</span>
+      <span class="staff-footer-sub">มายแมพ MDMP 4 กลุ่มงาน 7 ขั้นตอน • เชื่อมต่อสายพาน Step 1–7, คลังตำรา 3 เล่ม, IPB และ WAR ROOM ห้องฝึก ฝอ.</span>
     </div>
     <div class="staff-footer-right">
       <span class="staff-footer-motto">🐎 ⚔️ ทหารม้า • รวดเร็ว รุนแรง เด็ดขาด</span>
@@ -2805,7 +2905,7 @@ const MDMP_NODES = [
       "<strong>โครงสร้างหลัก:</strong> แบ่งออกเป็น <strong>4 กลุ่มงาน 7 ขั้นตอน</strong> (คลิกกิ่งฝั่งซ้ายดูกลุ่มงาน 1–2 และกิ่งฝั่งขวาดูกลุ่มงาน 3–4)",
       "<strong>จุดออกคำสั่งเตือน (WARNORD):</strong> ออกควบคู่ระหว่างกระบวนการอย่างน้อย 3 ครั้ง คือ ท้ายขั้นที่ 1, ท้ายขั้นที่ 2 และท้ายขั้นที่ 6"
     ],
-    "workflow": "<strong>เจ้าภาพหลัก:</strong> ผบ.หน่วย (กำกับ/ตกลงใจ) + เสธ. (อำนวยการประสาน) + ฝอ. ทุกสายงานร่วมกันผลิตข้อมูลแบบขนาน และเชื่อมส่งผลผลิตเข้าสู่ <strong>ห้องฝึก ฝอ.</strong> ได้ทีละขั้น",
+    "workflow": "<strong>เจ้าภาพหลัก:</strong> ผบ.หน่วย (กำกับ/ตกลงใจ) + เสธ. (อำนวยการประสาน) + ฝอ. ทุกสายงานร่วมกันผลิตข้อมูลแบบขนาน และเชื่อมส่งผลผลิตเข้าสู่ <strong>WAR ROOM ห้องฝึก ฝอ.</strong> ได้ทีละขั้น",
     "examTip": "จำคู่โครงสร้างให้แม่น: <strong>กลุ่ม 1</strong> (ขั้น 1–2) → <strong>กลุ่ม 2</strong> (ขั้น 3) → <strong>กลุ่ม 3</strong> (ขั้น 4) → <strong>กลุ่ม 4</strong> (ขั้น 5–7) และเมื่อเข้าสู่การปฏิบัติจริงในห้วงเวลาจำกัด จะเปลี่ยนผ่านสู่ <strong>RDSP</strong> (กระบวนการตกลงใจและประสานสอดคล้องแบบเร่งด่วน)",
     "speech": "สวัสดีครับ ยินดีต้อนรับสู่มายแมพกระบวนการแสวงข้อตกลงใจทางทหาร หรือ เอ็มดีเอ็มพี แบบสี่กลุ่มงาน เจ็ดขั้นตอน ฝั่งซ้ายคือกลุ่มงานที่หนึ่งและสอง เริ่มจากรับมอบภารกิจ วิเคราะห์ภารกิจ และพัฒนาหนทางปฏิบัติ ส่วนฝั่งขวาคือกลุ่มงานที่สามและสี่ คือการวาดภาพการรบ เปรียบเทียบ ตกลงใจ และจัดทำแผนหรือคำสั่งครับ"
   },
@@ -3309,7 +3409,7 @@ const MDMP_NODES = [
       "<strong>เชิงปริมาณ (Quantitative):</strong> เปรียบเทียบจำนวนหน่วยดำเนินกลยุทธ์และระบบอาวุธหลักกับข้าศึกตาม <strong>อัตราส่วนทางประวัติศาสตร์</strong> (เช่น เข้าตีเร่งด่วน <strong>3:1</strong>, เข้าตีประณีต <strong>3:1+</strong>, ตั้งรับเร่งด่วน <strong>1:2.5</strong>, ตั้งรับประณีต <strong>1:3</strong>, หน่วงเวลา <strong>1:6</strong>)",
       "<strong>เชิงคุณภาพ (Qualitative):</strong> ประเมินขวัญกำลังใจ การฝึก ภูมิประเทศ การยิงสนับสนุน สงครามอิเล็กทรอนิกส์ และการส่งกำลังบำรุง เพื่อหาจุดอ่อน-จุดแข็ง"
     ],
-    "workflow": "<strong>ฝอ.3 + ฝอ.2:</strong> จัดทำตารางเปรียบเทียบอำนาจกำลังรบ (ใช้เครื่องมือคำนวณใน <strong>ห้องฝึก ฝอ.</strong> ได้ทันที) เพื่อกำหนดว่าพื้นที่ใดควรรุกและพื้นที่ใดควรออมกำลัง",
+    "workflow": "<strong>ฝอ.3 + ฝอ.2:</strong> จัดทำตารางเปรียบเทียบอำนาจกำลังรบ (ใช้เครื่องมือคำนวณใน <strong>WAR ROOM ห้องฝึก ฝอ.</strong> ได้ทันที) เพื่อกำหนดว่าพื้นที่ใดควรรุกและพื้นที่ใดควรออมกำลัง",
     "examTip": "ท่องอัตราส่วนกำลังรบวางแผนขั้นต่ำให้แม่น: <strong>เข้าตี 3:1 | ตั้งรับประณีต 1:3 | ตั้งรับเร่งด่วน 1:2.5 | เข้าตีโต้ตอบ/เจาะ 3:1 | หน่วงเวลา 1:6</strong>!",
     "speech": "กิจแรกของขั้นที่สามคือการวิเคราะห์อำนาจกำลังรบเปรียบเทียบ ทั้งเชิงปริมาณตามอัตราส่วนทางประวัติศาสตร์ เช่น เข้าตีสามต่อหนึ่ง ตั้งรับประณีตหนึ่งต่อสาม และเชิงคุณภาพเช่นขวัญกำลังใจและการยิงสนับสนุนครับ"
   },
@@ -3715,7 +3815,7 @@ const MDMP_NODES = [
       "<strong>ประกอบด้วย 3 ขั้นตอน:</strong> ขั้นที่ 5 เปรียบเทียบ หป., ขั้นที่ 6 ตกลงใจเลือก หป. และขั้นที่ 7 จัดทำแผน/คำสั่ง & เปลี่ยนผ่าน"
     ],
     "workflow": "<strong>Input:</strong> ผลวาดภาพการรบ + เกณฑ์ประเมิน หป. → <strong>Process:</strong> Decision Matrix → Decision Briefing → เขียน OPORD 5 ข้อ + ผนวก → <strong>Output:</strong> OPORD สมบูรณ์พร้อมปฏิบัติ!",
-    "examTip": "กลุ่มงานที่ 4 ปิดจ๊อบครบวงจร MDMP และเชื่อมต่อไปยัง <strong>ห้องฝึก ฝอ. Step 7 (Auto-Compile OPORD)</strong> เพื่อออกคำสั่งยุทธการฉบับสมบูรณ์!",
+    "examTip": "กลุ่มงานที่ 4 ปิดจ๊อบครบวงจร MDMP และเชื่อมต่อไปยัง <strong>WAR ROOM ห้องฝึก ฝอ. Step 7 (Auto-Compile OPORD)</strong> เพื่อออกคำสั่งยุทธการฉบับสมบูรณ์!",
     "speech": "กลุ่มงานสุดท้าย กลุ่มงานที่สี่ การตกลงใจและปฏิบัติ รวมสามขั้นตอนปิดจบครับ คือ ขั้นห้าเปรียบเทียบหนทางปฏิบัติ ขั้นหกตกลงใจเลือกหนทางปฏิบัติ และขั้นเจ็ดจัดทำแผนคำสั่งและเปลี่ยนผ่านสู่การปฏิบัติครับ"
   },
   {
@@ -3789,7 +3889,7 @@ const MDMP_NODES = [
       "<strong>2. ตารางข้อดี–ข้อเสีย (Plus/Minus หรือ Advantages/Disadvantages):</strong> ชัดเจน รวดเร็ว แสดงจุดเด่นจุดด้อยเทียบกันเป็นตาราง",
       "<strong>3. การเปรียบเทียบแบบบรรยายความ (Broad Categories / Narrative):</strong> อธิบายเชิงคุณภาพเปรียบเทียบภาพรวม เหมาะเมื่อเวลาจำกัด"
     ],
-    "workflow": "<strong>ฝอ.3:</strong> ใช้เครื่องมือ <strong>Decision Matrix</strong> ในห้องฝึก ฝอ. คำนวณคะแนนถ่วงน้ำหนักอัตโนมัติพร้อมกราฟเทียบชัดเจน",
+    "workflow": "<strong>ฝอ.3:</strong> ใช้เครื่องมือ <strong>Decision Matrix</strong> ใน WAR ROOM ห้องฝึก ฝอ. คำนวณคะแนนถ่วงน้ำหนักอัตโนมัติพร้อมกราฟเทียบชัดเจน",
     "examTip": "ข้อควรระวังออกสอบ: ตารางตัวเลข Decision Matrix <strong>เป็นเพียงเครื่องมือช่วยคิด (Tool)</strong> ไม่ใช่คำตอบตายตัว หาก หป. ที่คะแนนรวมสูงสุดมีความเสี่ยงร้ายแรงบางข้อ ฝอ. ต้องแจ้ง ผบ. เสมอ!",
     "speech": "การเปรียบเทียบหนทางปฏิบัติทำได้สามวิธีครับ คือ ตารางคะแนนถ่วงน้ำหนัก ตารางข้อดีข้อเสีย และแบบบรรยายความ โดยตารางคะแนนถ่วงน้ำหนักนิยมมากที่สุด แต่จำไว้ว่าเป็นเพียงเครื่องมือช่วยคิดไม่ใช่คำตอบตายตัวครับ"
   },
@@ -3913,7 +4013,7 @@ const MDMP_NODES = [
       "<strong>การเปลี่ยนผ่าน (Transition):</strong> ส่งไม้ต่อจากฝ่ายวางแผนสู่ฝ่ายปฏิบัติการ/ศปย. และเปลี่ยนผ่านสู่ <strong>RDSP</strong> เมื่อเริ่มปฏิบัติการจริง"
     ],
     "workflow": "<strong>เจ้าภาพ:</strong> ฝอ.3 เขียนตัวคำสั่งหลัก 5 ข้อ, ทุก ฝอ. เขียนผนวกสายงานตน → <strong>เสธ. + ฝอ.2 + ฝอ.3</strong> ตรวจสอดคล้องร่วมกัน → ผบ. ลงนามเผยแพร่",
-    "examTip": "ใน <strong>ห้องฝึก ฝอ.</strong> ขั้นที่ 7 มีระบบรวมร่าง OPORD 5 ข้อ + ผนวก จากทุกห้องสายงาน และส่งออกเป็นไฟล์ Word (.doc ฟอนต์ TH SarabunPSK) ได้ทันที!",
+    "examTip": "ใน <strong>WAR ROOM ห้องฝึก ฝอ.</strong> ขั้นที่ 7 มีระบบรวมร่าง OPORD 5 ข้อ + ผนวก จากทุกห้องสายงาน และส่งออกเป็นไฟล์ Word (.doc ฟอนต์ TH SarabunPSK) ได้ทันที!",
     "speech": "ขั้นตอนสุดท้าย ขั้นที่เจ็ด การจัดทำแผนหรือคำสั่งและการเปลี่ยนผ่าน คือการเขียนคำสั่งยุทธการห้าข้อพร้อมผนวก ตรวจความสอดคล้อง แจกจ่าย ซักซ้อม และส่งมอบเข้าสู่การปฏิบัติจริงครับ"
   },
   {
@@ -3963,7 +4063,7 @@ const MDMP_NODES = [
       "<strong>การซักซ้อม (Rehearsal):</strong> ซักซ้อมตามเวลาที่มี (เช่น ภูมิประเทศจำลอง/โต๊ะทราย, แผนที่, โครงข่ายสื่อสาร หรือซักซ้อมเต็มรูป) เพื่อแก้จุดติดขัดก่อนออกตี",
       "<strong>เปลี่ยนผ่านสู่ RDSP:</strong> เมื่อเริ่มปฏิบัติการจริง หากสถานการณ์เปลี่ยนกะทันหัน จะใช้ <strong>RDSP</strong> (กระบวนการตกลงใจและประสานสอดคล้องแบบเร่งด่วน) ปรับแผนทันท่วงที!"
     ],
-    "workflow": "<strong>จุดเชื่อมต่อ:</strong> ศึกษาสายพานครบทุก ฝอ. ต่อได้ที่ <strong>หน้า 2 (สายพาน Step 1–7)</strong> หรือเข้าลงมือปฏิบัติจริงกับเพื่อนใน <strong>ห้องฝึก ฝอ.</strong>!",
+    "workflow": "<strong>จุดเชื่อมต่อ:</strong> ศึกษาสายพานครบทุก ฝอ. ต่อได้ที่ <strong>หน้า 2 (สายพาน Step 1–7)</strong> หรือเข้าลงมือปฏิบัติจริงกับเพื่อนใน <strong>WAR ROOM ห้องฝึก ฝอ.</strong>!",
     "examTip": "ลำดับปิดท้ายที่ข้อสอบชอบถาม: <strong>เผยแพร่ OPORD → Confirmation Brief (ยืนยันความเข้าใจทันที) → Backbrief (หน่วยรองกลับมาแถลงแผนตน) → Rehearsal (ซักซ้อมร่วมกัน) → ปฏิบัติจริง/RDSP</strong>!",
     "speech": "จุดสุดท้ายของเอ็มดีเอ็มพีครับ เมื่อผู้บังคับหน่วยอนุมัติและเผยแพร่คำสั่งยุทธการแล้ว จะมีการยืนยันความเข้าใจ การแถลงย้อนกลับ และการซักซ้อมร่วมกัน ก่อนเข้าสู่การรบจริงและใช้ อาร์ดีเอสพี ในการปรับแผนเร่งด่วน ครบทั้งสี่สิบเจ็ดจุดแล้วครับ"
   }
@@ -5207,6 +5307,72 @@ renderDetailPanel();
     if (v && VALID_THEMES.includes(v)) saved = v;
   } catch (e) {}
   applyTheme(saved, true);
+})();
+</script>
+
+
+<script>
+/* Staff OS v4.2 — Dynamic Footer Avoidance for Floating Glossary FAB */
+(function () {
+  let rafId = null;
+
+  function findGlossaryFabs() {
+    const found = new Set();
+    document.querySelectorAll('.sos-gl-fab, #sosGlFab, .glossary-fab, [class*="gl-fab"], [id*="glFab" i]').forEach(el => found.add(el));
+    if (found.size === 0 && document.body) {
+      Array.from(document.body.children).forEach(el => {
+        if (el.tagName !== "BUTTON" || el.classList.contains("staff-v4-toast")) return;
+        const st = window.getComputedStyle(el);
+        if (st.position !== "fixed") return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.width < 280 && rect.height > 0 && rect.height < 96) {
+          const nearBottomRight = (window.innerHeight - rect.bottom) < 120 && (window.innerWidth - rect.right) < 120;
+          const hasGlossaryText = /คำศัพท์|ศัพท์|คลังศัพท์|glossary/i.test(el.textContent || "");
+          if (nearBottomRight && hasGlossaryText) found.add(el);
+        }
+      });
+    }
+    return Array.from(found);
+  }
+
+  function syncFabOffset() {
+    rafId = null;
+    const footer = document.querySelector(".staff-footer");
+    if (!footer) return;
+    const fabs = findGlossaryFabs();
+    if (!fabs.length) return;
+
+    const fRect = footer.getBoundingClientRect();
+    const visibleFooterPx = Math.max(0, window.innerHeight - fRect.top);
+
+    fabs.forEach(fab => {
+      if (!fab.dataset.staffBaseBottom) {
+        const parsed = parseFloat(window.getComputedStyle(fab).bottom);
+        fab.dataset.staffBaseBottom = String(Number.isFinite(parsed) && parsed >= 0 ? parsed : 18);
+        fab.setAttribute("data-staff-fab-lifted", "1");
+      }
+      const baseBottom = parseFloat(fab.dataset.staffBaseBottom) || 18;
+      const targetBottom = visibleFooterPx > 0 ? Math.max(baseBottom, Math.ceil(visibleFooterPx) + 14) : baseBottom;
+      fab.style.setProperty("bottom", targetBottom + "px", "important");
+    });
+  }
+
+  function scheduleSync() {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(syncFabOffset);
+  }
+
+  window.addEventListener("scroll", scheduleSync, { passive: true });
+  window.addEventListener("resize", scheduleSync, { passive: true });
+  window.addEventListener("load", scheduleSync);
+  document.addEventListener("DOMContentLoaded", scheduleSync);
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    const mo = new MutationObserver(scheduleSync);
+    mo.observe(document.body, { childList: true });
+  }
+  setTimeout(scheduleSync, 150);
+  setTimeout(scheduleSync, 600);
 })();
 </script>
 
