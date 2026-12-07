@@ -1820,6 +1820,157 @@
       .board-grid, .hub-grid-4, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .hdr-v-divider, .staff-footer-sep, .warroom-live-tag { display: none; }
     }
+
+    /* === W1 SAMPLE SLIDE GALLERY IN MENTOR SIDEBAR === */
+    .mentor-img-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mentor-img-card {
+      background: #fff;
+      border: 1px solid var(--border-card);
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .mentor-img-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-500);
+      box-shadow: 0 4px 12px rgba(10, 16, 23, 0.12);
+    }
+    .mentor-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #eef3f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .mentor-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mentor-img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      gap: 3px;
+    }
+    .mentor-img-cap {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--text-main);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .mentor-img-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.16);
+      color: #8a6410;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* === WAR ROOM REAL-TIME SYNC CONTROLS & MODAL === */
+    .sync-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sync-pill-btn:hover {
+      border-color: var(--gold-500);
+      background: #fffbeb;
+    }
+    .sync-pill-btn.is-cloud {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .sync-pill-btn.is-err {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-pill-btn.is-cloud .sync-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
+    .sync-pill-btn.is-err .sync-dot { background: #ef4444; }
+    .sync-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-card);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .sync-tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-soft);
+      font-family: var(--font-head);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .sync-tab-btn.active {
+      background: #132a22;
+      color: #f3d98b;
+      border-color: #132a22;
+    }
+    .sync-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .sync-member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid var(--border-card);
+      font-size: 12px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body class="theme-sand">
@@ -2014,7 +2165,11 @@
               🏛️ ศูนย์บัญชาการฝึก บก. (Command Post Hub)
             </span>
           </div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btn-hub-sync" class="sync-pill-btn" onclick="openSyncModal('room')">
+              <span class="sync-dot"></span>
+              <span id="hub-sync-label">☁️ ซิงก์ห้องออนไลน์</span>
+            </button>
             <a href="mdmp-flow.html" class="btn" style="text-decoration:none;">🧭 ดูสายพาน W1</a>
             <button type="button" id="btn-hub-demo" class="btn-gold" onclick="toggleDemoMode()">🎮 ดูตัวอย่าง: พล.ร.21 (ไม่ทับงานจริง)</button>
             <button type="button" class="btn" onclick="resetWarRoom()">🔄 รีเซ็ตห้อง</button>
@@ -2132,6 +2287,7 @@
           <div class="room-topbar-sub" id="room-desc">ภารกิจหลักประจำตำแหน่ง</div>
         </div>
         <div class="room-topbar-actions">
+          <button type="button" class="room-action-pill" id="btn-room-sync" onclick="openSyncModal('room')">☁️ ซิงก์ห้อง</button>
           <button type="button" class="room-action-pill" id="btn-room-demo" onclick="toggleDemoMode()">🎮 ดูตัวอย่าง พล.ร.21</button>
           <button type="button" class="room-action-pill" onclick="openBriefingModal()">🎤 โพยแถลงเต็มจอ</button>
           <button type="button" class="room-action-pill" onclick="exportRoomBinderDoc()">📥 Export (.doc)</button>
@@ -2263,6 +2419,7 @@
   <script src="search-index.js" defer></script>
   <script src="staff-search.js" defer></script>
   <script src="glossary-drawer.js" defer></script>
+  <script src="warroom-sync.js"></script>
 
   <!-- =========================================================================
        JAVASCRIPT ENGINE — FULL END-TO-END MDMP WAR ROOM (W1 SYNCED)
@@ -2631,6 +2788,9 @@
         if (hoursEl) liveState.hours = parseFloat(hoursEl.value) || 18;
         const snapshot = { ...liveState, baseMapImg: null, mcooDataUrl: null, coaDataUrl: null };
         localStorage.setItem(STATE_KEY, JSON.stringify(snapshot));
+        if (!isApplyingRemoteSync && window.WarRoomSync) {
+          window.WarRoomSync.pushState(snapshot);
+        }
       } catch (e) {}
     }
 
@@ -3213,6 +3373,7 @@
               <span>ใช้ข้อมูลจาก MCOO (ทล.33 / เนิน K1 / NAI 1) เชื่อมโยงกับภารกิจตั้งรับของ พล.ร.21 และแนวทางสุดท้าย ผบ.</span>
             </div>
           `}
+          ${buildMentorW1SlidesHTML(roomId, step)}
           <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <span style="font-size:11px;color:var(--text-muted);">ดูเฉพาะตัวอย่าง ไม่ทับช่องกรอกจริง</span>
             <button type="button" class="btn" style="padding:3px 9px;font-size:11px;" onclick="toggleDemoMode()">
@@ -3525,6 +3686,9 @@
       saveWarRoomState();
       const stEl = document.getElementById('zone-c-status');
       if (stEl) { stEl.className = 'status-badge st-done'; stEl.textContent = 'ส่งงานแล้ว ✓'; }
+      if (!demoMode && window.WarRoomSync) {
+        window.WarRoomSync.logActivity(`${ROOMS[roomId].short} ส่งงาน ${getStepMeta(step).full}`);
+      }
       showToast(`📤 ${ROOMS[roomId].short} ส่งงาน ${getStepMeta(step).full} เข้า War Room เรียบร้อย!`);
     }
 
@@ -4443,6 +4607,461 @@ ${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล 
       applyW1HashRouting();
     });
 
+    /* -------------------------------------------------------------------------
+       16B. W1 SAMPLE IMAGES LIBRARY (ALL 30 SLIDES — ROOM / BRANCH / STEP AWARE)
+       ------------------------------------------------------------------------- */
+    const W1_STEP_IMAGES = {
+      0: [
+        { src: 'images/w1/w1-00-overview-7steps.png', title: 'ผังเชื่อมโยง ADM → MDMP 7 ขั้น → RDSP' },
+        { src: 'images/w1/w1-00-48-substeps.png', title: 'ภาพรวม 48 ขั้นย่อย MDMP 7 ขั้นตอน' },
+        { src: 'images/w1/w1-00-cdr-vs-staff.png', title: 'บทบาท ผบ. vs ฝ่ายอำนวยการใน MDMP' }
+      ],
+      1: [
+        { src: 'images/w1/w1-s1-time-allocation.png', title: 'ตารางแบ่งสัดส่วนเวลา (5%-30%-20%-25%-20%)' },
+        { src: 'images/w1/w1-s1-time-plan.png', title: 'แผนการใช้เวลา 44 วัน พล.ร.21 (1/3–2/3)' }
+      ],
+      2: [
+        { src: 'images/w1/w1-s2-ipb-ocoka.png', title: 'IPB: AO/AI & วิเคราะห์ภูมิประเทศ OCOKA' },
+        { src: 'images/w1/w1-s2-ipb-doctemp.png', title: 'IPB: แผ่นภาพหลักนิยมข้าศึก (DOCTEMP)' },
+        { src: 'images/w1/w1-s2-ipb-sitemp.png', title: 'IPB: แผ่นภาพสถานการณ์ SITEMP & Event Matrix' },
+        { src: 'images/w1/w1-s2-problem-eval.png', title: 'ข้อความปัญหา & ปัจจัยประเมินค่า หป.' }
+      ],
+      3: [
+        { src: 'images/w1/w1-s3-combat-power.png', title: 'ตารางเปรียบเทียบอำนาจกำลังรบ (เรา 5 : 3 ขศ.)' },
+        { src: 'images/w1/w1-s3-taskorg-diff.png', title: 'การจัดเฉพาะกิจ & 3 จุดต่าง หป.1 vs หป.2' },
+        { src: 'images/w1/w1-s3-sketchmap-coa1.png', title: 'แผนภาพสังเขป (Sketch Map) หป.1 พล.ร.21' },
+        { src: 'images/w1/w1-s3-sketchmap-coa2.png', title: 'แผนภาพสังเขป (Sketch Map) หป.2 พล.ร.21' }
+      ],
+      4: [
+        { src: 'images/w1/w1-s4-wargame-board.png', title: 'กระดานจำลองยุทธ์ (War-Game Board) พวก 9' },
+        { src: 'images/w1/w1-s4-sync-matrix.png', title: 'ตารางประสานสอดคล้อง (Sync Matrix)' },
+        { src: 'images/w1/w1-s4-wargame-result.png', title: 'สรุปผล War Game & ยอดสูญเสีย หป.1 vs หป.2' }
+      ],
+      5: [
+        { src: 'images/w1/w1-s5-decision-matrix.png', title: 'ตาราง Decision Matrix สธ.3 (8/15 vs 7/12)' }
+      ],
+      6: [
+        { src: 'images/w1/w1-s6-coa-decision.png', title: 'มติ ฝสธ. 8 ต่อ 1 → ผบ.พล.ร.21 อนุมัติ หป.1' }
+      ],
+      7: [
+        { src: 'images/w1/w1-s7-opord-taskorg.png', title: 'ผังการจัดเฉพาะกิจ ฉบับคำสั่งยุทธการที่ 1' },
+        { src: 'images/w1/w1-s7-dst-matrix.png', title: 'ตารางสนับสนุนการตกลงใจ (DST: DP#1–DP#4)' }
+      ]
+    };
+
+    const W1_ROLE_IMAGES = {
+      s1: {
+        2: [{ src: 'images/w1/w1-s2-s1-personnel.png', title: 'สธ.1: วิเคราะห์ภารกิจกำลังพล & ยอดกำลัง พล.ร.21' }],
+        5: [{ src: 'images/w1/w1-s5-s1-compare.png', title: 'สธ.1: ตารางเปรียบเทียบ หป. ด้านกำลังพล & สูญเสีย' }]
+      },
+      s4: {
+        2: [{ src: 'images/w1/w1-s2-s4-log-msr.png', title: 'สธ.4: วิเคราะห์ภารกิจส่งกำลังบำรุง & เส้นทาง MSR' }],
+        3: [{ src: 'images/w1/w1-s3-s4-support-map.png', title: 'สธ.4: แผนผังพื้นที่ช่วยรบ (DSA/BSA) & จุดจ่าย สป.' }],
+        7: [{ src: 'images/w1/w1-s3-s4-support-map.png', title: 'สธ.4: ผนวกการช่วยรบและเส้นทางส่งกำลังบำรุง' }]
+      },
+      s5: {
+        2: [{ src: 'images/w1/w1-s2-s5-ascope.png', title: 'สธ.5: วิเคราะห์ปัจจัยพลเรือน ASCOPE จ.สระแก้ว' }],
+        3: [{ src: 'images/w1/w1-s3-s5-evac-map.png', title: 'สธ.5: แผนผังเส้นทางอพยพประชาชน & กิจการพลเรือน' }],
+        7: [{ src: 'images/w1/w1-s3-s5-evac-map.png', title: 'สธ.5: ผนวกกิจการพลเรือนและเส้นทางอพยพ' }]
+      },
+      special_arty: {
+        2: [{ src: 'images/w1/w1-sp-arty-fscoord.png', title: 'ป./ผปยส.: แผนการยิงสนับสนุน & FSCOORD' }],
+        3: [{ src: 'images/w1/w1-sp-arty-fscoord.png', title: 'ป./ผปยส.: แผนการยิงสนับสนุน & FSCOORD' }],
+        7: [{ src: 'images/w1/w1-sp-arty-fscoord.png', title: 'ป./ผปยส.: ผนวกการยิงสนับสนุน ป.21' }]
+      },
+      special_ada: {
+        2: [{ src: 'images/w1/w1-sp-ada-airipb.png', title: 'ปภอ.: การวิเคราะห์ภัยคุกคามทางอากาศ (Air IPB)' }],
+        3: [{ src: 'images/w1/w1-sp-ada-airipb.png', title: 'ปภอ.: แผนป้องกันภัยทางอากาศและจุดคุ้มครอง' }]
+      },
+      special_eng: {
+        2: [{ src: 'images/w1/w1-sp-eng-obstacles.png', title: 'ช.: แผนเครื่องกีดขวาง & ดัดแปลงภูมิประเทศ' }],
+        3: [{ src: 'images/w1/w1-sp-eng-obstacles.png', title: 'ช.: แผนเครื่องกีดขวาง & ดัดแปลงภูมิประเทศ' }]
+      },
+      special_sig: {
+        2: [{ src: 'images/w1/w1-sp-sig-pace.png', title: 'ส.: แผนการสื่อสาร & PACE Plan (ส.พัน.21)' }],
+        3: [{ src: 'images/w1/w1-sp-sig-pace.png', title: 'ส.: แผนการสื่อสาร & PACE Plan (ส.พัน.21)' }],
+        5: [{ src: 'images/w1/w1-sp-sig-pace.png', title: 'ส.: แผนสื่อสาร PACE Plan ประกอบเปรียบเทียบ หป.' }]
+      }
+    };
+
+    function getW1SlidesForContext(roomId, step) {
+      const roleKey = roomId === 'special' ? ('special_' + (state.specialBranch || 'arty')) : roomId;
+      const specific = (W1_ROLE_IMAGES[roleKey] && W1_ROLE_IMAGES[roleKey][step]) || [];
+      const common = W1_STEP_IMAGES[step] || [];
+      const merged = [];
+      const seen = new Set();
+      [...specific.map(x => ({ ...x, tag: 'เฉพาะสายงาน' })), ...common.map(x => ({ ...x, tag: 'ภาพรวม W1' }))].forEach(it => {
+        if (!seen.has(it.src)) {
+          seen.add(it.src);
+          merged.push(it);
+        }
+      });
+      return merged;
+    }
+
+    function buildMentorW1SlidesHTML(roomId, step) {
+      const list = getW1SlidesForContext(roomId, step);
+      if (!list.length) return '';
+      return `
+        <div style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--border-card);">
+          <div style="font-family:var(--font-head);font-size:11.5px;font-weight:700;color:var(--r-dark);margin-bottom:6px;">
+            🖼️ สไลด์ผลผลิตจริง พล.ร.21 (${list.length} ภาพ • แตะซูมเต็มจอ)
+          </div>
+          <div class="mentor-img-grid">
+            ${list.map(img => {
+              const safeTitle = img.title.replace(/'/g, "\'").replace(/"/g, '&quot;');
+              return `
+                <div class="mentor-img-card" onclick="openImagePreview('${img.src}','${safeTitle}')">
+                  <div class="mentor-img-wrap">
+                    <img src="${img.src}" alt="${safeTitle}" loading="lazy"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="mentor-img-fallback">
+                      <span>🖼️ ภาพสายพาน W1</span>
+                      <code style="font-size:10px;">${img.src.split('/').pop()}</code>
+                    </div>
+                  </div>
+                  <div class="mentor-img-cap">
+                    <span>${img.title}</span>
+                    <span class="mentor-img-badge">${img.tag}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       16C. WAR ROOM REAL-TIME SYNC BRIDGE (warroom-sync.js — HYBRID CLOUD/LOCAL)
+       ------------------------------------------------------------------------- */
+    let isApplyingRemoteSync = false;
+    let activeSyncModalTab = 'room';
+
+    function updateSyncButtonsUI() {
+      if (!window.WarRoomSync) return;
+      const st = window.WarRoomSync.getStatus();
+      const hubBtn = document.getElementById('btn-hub-sync');
+      const hubLbl = document.getElementById('hub-sync-label');
+      const roomBtn = document.getElementById('btn-room-sync');
+
+      const labelTxt = st.mode === 'cloud'
+        ? `🟢 Cloud (${st.onlineCount}) • ${st.roomCode}`
+        : st.mode === 'connecting'
+          ? `⏳ กำลังเชื่อมต่อ ${st.roomCode}...`
+          : st.mode === 'error'
+            ? `🔴 ซิงก์ขัดข้อง (Local)`
+            : `🟡 Local (${st.onlineCount}) • ${st.roomCode}`;
+
+      if (hubBtn) {
+        hubBtn.classList.toggle('is-cloud', st.mode === 'cloud');
+        hubBtn.classList.toggle('is-err', st.mode === 'error');
+      }
+      if (hubLbl) hubLbl.textContent = labelTxt;
+      if (roomBtn) roomBtn.textContent = st.mode === 'cloud' ? `🟢 Cloud (${st.onlineCount})` : `☁️ ซิงก์ (${st.roomCode})`;
+    }
+
+    function applyRemoteStateSnapshot(remoteSnapshot) {
+      if (!remoteSnapshot || !remoteSnapshot.data || !remoteSnapshot.published) return;
+      isApplyingRemoteSync = true;
+      try {
+        const keepView = liveState.currentView;
+        const keepStep = liveState.currentStep;
+        const keepBranch = liveState.specialBranch;
+        const keepMentorTab = liveState.mentorTab;
+        const base = createInitialState();
+        liveState = {
+          ...base,
+          ...remoteSnapshot,
+          specialBranches: { ...createEmptySpecialBranches(), ...(remoteSnapshot.specialBranches || {}) },
+          crossCheck: { ...createDefaultCrossCheck(false), ...(remoteSnapshot.crossCheck || {}) },
+          checklists: remoteSnapshot.checklists || {},
+          currentView: keepView,
+          currentStep: keepStep,
+          specialBranch: keepBranch,
+          mentorTab: keepMentorTab,
+          baseMapImg: liveState.baseMapImg || null
+        };
+        rebuildMcooSnapshotOn(liveState);
+        if (!demoMode) {
+          state = liveState;
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+          syncDemoUI();
+          renderSubNav();
+          if (!isTyping) {
+            if (state.currentView === 'hub') renderHubBoard();
+            else {
+              renderStepBar(state.currentView);
+              renderRoomStepContent(state.currentView, state.currentStep);
+              renderMentorSidebar(state.currentView, state.currentStep);
+            }
+          }
+        }
+      } finally {
+        isApplyingRemoteSync = false;
+      }
+    }
+
+    function initWarRoomSync() {
+      if (!window.WarRoomSync) return;
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get('room');
+      const isViewName = urlRoom && (urlRoom.toLowerCase() === 'hub' || STAFF_ROOM_IDS.includes(urlRoom.toLowerCase()));
+      const profile = window.WarRoomSync.getProfile();
+      const targetCode = (!isViewName && urlRoom) ? window.WarRoomSync.sanitizeRoomCode(urlRoom) : (liveState.roomCode || profile.roomCode || '21ID-SYN9');
+
+      liveState.roomCode = targetCode;
+      const rcEl = document.getElementById('hub-room-code');
+      if (rcEl && !demoMode) rcEl.value = targetCode;
+
+      window.WarRoomSync.on('status', () => {
+        updateSyncButtonsUI();
+        if (!document.getElementById('app-modal').classList.contains('hidden') && document.getElementById('sync-modal-body')) {
+          renderSyncModalContent();
+        }
+      });
+      window.WarRoomSync.on('presence', () => {
+        updateSyncButtonsUI();
+        if (document.getElementById('sync-modal-body')) renderSyncModalContent();
+      });
+      window.WarRoomSync.on('activity', () => {
+        if (document.getElementById('sync-modal-body') && activeSyncModalTab === 'room') renderSyncModalContent();
+      });
+      window.WarRoomSync.on('archives', () => {
+        if (document.getElementById('sync-modal-body') && activeSyncModalTab === 'archive') renderSyncModalContent();
+      });
+      window.WarRoomSync.on('remoteState', (payload) => {
+        if (payload && payload.state) applyRemoteStateSnapshot(payload.state);
+      });
+
+      window.WarRoomSync.connectRoom(targetCode);
+      updateSyncButtonsUI();
+    }
+
+    function openSyncModal(tab = 'room') {
+      if (!window.WarRoomSync) {
+        showToast('⚠️ ไม่พบโมดูล warroom-sync.js');
+        return;
+      }
+      activeSyncModalTab = tab || 'room';
+      document.getElementById('modal-title').textContent = '☁️ ศูนย์ซิงก์ห้องฝึกออนไลน์ (WAR ROOM Phase 2B)';
+      document.getElementById('modal-content').innerHTML = `<div id="sync-modal-body"></div>`;
+      renderSyncModalContent();
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function syncSwitchTab(tab) {
+      activeSyncModalTab = tab;
+      renderSyncModalContent();
+    }
+
+    function renderSyncModalContent() {
+      const box = document.getElementById('sync-modal-body');
+      if (!box || !window.WarRoomSync) return;
+      const st = window.WarRoomSync.getStatus();
+      const prof = window.WarRoomSync.getProfile();
+      const online = window.WarRoomSync.getOnlineList();
+      const logs = window.WarRoomSync.getActivityLog().slice(0, 8);
+      const archives = window.WarRoomSync.getArchives();
+      const cfg = window.WarRoomSync.getActiveFirebaseConfig();
+
+      const tabsHtml = `
+        <div class="sync-tabs">
+          <button type="button" class="sync-tab-btn ${activeSyncModalTab==='room'?'active':''}" onclick="syncSwitchTab('room')">🔗 ห้องฝึก & ผู้ออนไลน์ (${online.length || 1})</button>
+          <button type="button" class="sync-tab-btn ${activeSyncModalTab==='firebase'?'active':''}" onclick="syncSwitchTab('firebase')">☁️ ตั้งค่า Firebase (ฟรี)</button>
+          <button type="button" class="sync-tab-btn ${activeSyncModalTab==='archive'?'active':''}" onclick="syncSwitchTab('archive')">🗂️ Archive & PIN ผบ. (${archives.length})</button>
+        </div>
+      `;
+
+      let bodyHtml = '';
+      if (activeSyncModalTab === 'room') {
+        bodyHtml = `
+          <div class="sync-card">
+            <div class="flex-between mb-2">
+              <b>สถานะปัจจุบัน:</b>
+              <span style="font-weight:700;color:${st.mode==='cloud'?'#059669':st.mode==='error'?'#dc2626':'#b45309'};">${st.detail}</span>
+            </div>
+            ${st.error ? `<div style="font-size:12px;color:#b91c1c;margin-bottom:8px;">⚠️ ${st.error}</div>` : ''}
+            <div class="grid-2" style="gap:8px;margin-top:8px;">
+              <div>
+                <label class="field-label">👤 ชื่อผู้ฝึก / ตำแหน่ง</label>
+                <input id="sync-user-name" class="input-ctrl" value="${prof.name.replace(/"/g,'&quot;')}" />
+              </div>
+              <div>
+                <label class="field-label">🔑 รหัสห้องฝึก (Room Code)</label>
+                <input id="sync-room-code" class="input-ctrl" value="${st.roomCode}" style="text-transform:uppercase;font-weight:700;" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn-gold" onclick="syncJoinRoom()">🔗 เชื่อมต่อ / เปลี่ยนห้องฝึก</button>
+              <button type="button" class="btn" onclick="syncCopyInvite()">📋 คัดลอกลิงก์เชิญเพื่อน</button>
+            </div>
+          </div>
+
+          <div class="sync-card">
+            <b style="display:block;margin-bottom:6px;">👥 ผู้ฝึกที่กำลังออนไลน์ในห้อง ${st.roomCode} (${online.length || 1} คน)</b>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${(online.length ? online : [{ name: prof.name, role: state.currentView, step: state.currentStep }]).map(m => `
+                <span class="sync-member-chip">🟢 ${m.name} <small style="color:var(--text-muted);">(${m.role || 'hub'} • S${m.step ?? 1})</small></span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sync-card">
+            <b style="display:block;margin-bottom:6px;">📜 กิจกรรมล่าสุดในห้องฝึก</b>
+            ${logs.length ? logs.map(l => `
+              <div style="font-size:12px;padding:4px 0;border-bottom:1px dashed var(--border-card);">
+                <b>${l.by || 'ฝอ.'}</b>: ${l.text || ''}
+              </div>
+            `).join('') : '<div style="font-size:12px;color:var(--text-muted);">ยังไม่มีบันทึกกิจกรรมในรอบนี้</div>'}
+          </div>
+        `;
+      } else if (activeSyncModalTab === 'firebase') {
+        const hasCfg = window.WarRoomSync.isConfigValid(cfg);
+        bodyHtml = `
+          <div class="sync-card">
+            <b>☁️ เชื่อมต่อ Firebase Realtime Database (Spark Plan ฟรีตลอดชีพ)</b>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 8px;">
+              วางโค้ด <code>firebaseConfig</code> (JSON หรือ JS จาก Firebase Console) เพื่อให้เพื่อนทุกเครื่องซิงก์ข้อมูลสดข้ามอินเทอร์เน็ตได้ทันที — หากยังไม่ตั้งค่า ระบบจะทำงานแบบ Local Multi-Tab ให้อัตโนมัติ
+            </p>
+            <textarea id="sync-fb-input" class="textarea-ctrl" style="min-height:130px;font-family:monospace;font-size:12px;" placeholder='{
+  "apiKey": "...",
+  "databaseURL": "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "projectId": "..."
+}'>${hasCfg ? JSON.stringify(cfg, null, 2) : ''}</textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;">
+              <button type="button" class="btn-gold" onclick="syncSaveFirebase()">💾 บันทึก & เชื่อมต่อ Cloud</button>
+              <button type="button" class="btn" onclick="syncClearFirebase()">🗑️ ล้างค่า (กลับใช้ Local)</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const unlocked = window.WarRoomSync.isCommandUnlocked();
+        bodyHtml = `
+          <div class="sync-card">
+            <div class="flex-between mb-2">
+              <b>🛡️ สิทธิ์ผู้บังคับบัญชา / เสธ. (Commander PIN)</b>
+              <span style="font-size:12px;font-weight:700;color:${unlocked?'#059669':'#b45309'};">${unlocked ? '🔓 ปลดล็อกแล้ว' : '🔒 ล็อกอยู่ (ค่าเริ่มต้น: 2121)'}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="sync-pin-input" type="password" maxlength="8" class="input-ctrl" style="width:140px;" placeholder="รหัส PIN 4 หลัก" />
+              <button type="button" class="btn-gold" onclick="syncVerifyPin()">🔓 ยืนยัน PIN</button>
+              ${unlocked ? `<button type="button" class="btn" onclick="syncChangePin()">🔑 ตั้งเป็น PIN ห้องใหม่</button>` : ''}
+            </div>
+          </div>
+
+          <div class="sync-card">
+            <b>🗂️ บันทึกรอบฝึกปัจจุบันเข้าคลัง Archive</b>
+            <div style="display:flex;gap:8px;margin-top:7px;">
+              <input id="sync-arch-label" class="input-ctrl" placeholder="เช่น รอบฝึกพวก 9 — แผนพิทักษ์บูรพา (Step 7)" />
+              <button type="button" class="btn-gold" style="white-space:nowrap;" onclick="syncSaveArchiveNow()">💾 เก็บเข้าคลัง</button>
+            </div>
+          </div>
+
+          <div class="sync-card">
+            <b style="display:block;margin-bottom:6px;">📚 รายการรอบฝึกที่จัดเก็บไว้ (${archives.length})</b>
+            ${archives.length ? archives.map(a => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border-card);font-size:12.5px;">
+                <div>
+                  <b>${a.label}</b><br>
+                  <span style="font-size:11px;color:var(--text-muted);">ห้อง ${a.roomCode} • โดย ${a.archivedBy}</span>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn" style="padding:3px 8px;font-size:11px;" onclick="syncLoadArchive('${a.id}')">📂 โหลด</button>
+                  <button type="button" class="btn" style="padding:3px 8px;font-size:11px;color:#b91c1c;" onclick="syncDeleteArchive('${a.id}')">ลบ</button>
+                </div>
+              </div>
+            `).join('') : '<div style="font-size:12px;color:var(--text-muted);">ยังไม่มีรอบฝึกในคลัง Archive</div>'}
+          </div>
+        `;
+      }
+      box.innerHTML = tabsHtml + bodyHtml;
+    }
+
+    function syncJoinRoom() {
+      const name = (document.getElementById('sync-user-name')?.value || '').trim();
+      const code = window.WarRoomSync.sanitizeRoomCode(document.getElementById('sync-room-code')?.value || '21ID-SYN9');
+      window.WarRoomSync.saveProfile({ name, roomCode: code, role: state.currentView, joined: true });
+      liveState.roomCode = code;
+      const rcEl = document.getElementById('hub-room-code');
+      if (rcEl && !demoMode) rcEl.value = code;
+      window.WarRoomSync.connectRoom(code);
+      updateSyncButtonsUI();
+      renderSyncModalContent();
+      showToast(`🔗 เชื่อมต่อห้องฝึก ${code} เรียบร้อย!`);
+    }
+
+    function syncCopyInvite() {
+      const url = window.WarRoomSync.getInviteUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showToast('📋 คัดลอกลิงก์เชิญเพื่อนเข้าห้องฝึกแล้ว!');
+    }
+
+    function syncSaveFirebase() {
+      const raw = document.getElementById('sync-fb-input')?.value || '';
+      const parsed = window.WarRoomSync.parseFirebaseConfigInput(raw);
+      if (!parsed || !window.WarRoomSync.isConfigValid(parsed)) {
+        showToast('⚠️ รูปแบบ Firebase Config ไม่ครบถ้วน (ต้องมี apiKey, databaseURL, projectId)');
+        return;
+      }
+      window.WarRoomSync.saveFirebaseConfig(parsed);
+      window.WarRoomSync.connectRoom(window.WarRoomSync.getProfile().roomCode);
+      updateSyncButtonsUI();
+      renderSyncModalContent();
+      showToast('☁️ บันทึก Firebase Config และเริ่มเชื่อมต่อ Cloud แล้ว!');
+    }
+
+    function syncClearFirebase() {
+      window.WarRoomSync.clearFirebaseConfig();
+      window.WarRoomSync.connectRoom(window.WarRoomSync.getProfile().roomCode);
+      updateSyncButtonsUI();
+      renderSyncModalContent();
+      showToast('🟡 ล้างค่า Firebase แล้ว — กลับสู่โหมด Local Multi-Tab');
+    }
+
+    function syncVerifyPin() {
+      const pin = document.getElementById('sync-pin-input')?.value || '';
+      if (window.WarRoomSync.verifyPin(pin)) {
+        showToast('🔓 ปลดล็อกสิทธิ์ ผบ./เสธ. เรียบร้อย!');
+      } else {
+        showToast('❌ รหัส PIN ไม่ถูกต้อง (ค่าเริ่มต้น: 2121)');
+      }
+      renderSyncModalContent();
+    }
+
+    function syncChangePin() {
+      const pin = (document.getElementById('sync-pin-input')?.value || '').trim();
+      if (pin.length < 4) { showToast('⚠️ กรุณาใส่ PIN อย่างน้อย 4 ตัวอักษร'); return; }
+      window.WarRoomSync.setRoomPin(pin);
+      showToast('🔑 อัปเดต PIN ห้องฝึกใหม่เรียบร้อย!');
+      renderSyncModalContent();
+    }
+
+    function syncSaveArchiveNow() {
+      const label = (document.getElementById('sync-arch-label')?.value || '').trim() || `รอบฝึก ${liveState.roomCode}`;
+      const snap = { ...liveState, baseMapImg: null, mcooDataUrl: null, coaDataUrl: null };
+      window.WarRoomSync.saveArchive(label, snap);
+      showToast(`🗂️ จัดเก็บ "${label}" เข้าคลัง Archive แล้ว!`);
+      renderSyncModalContent();
+    }
+
+    function syncLoadArchive(id) {
+      const found = window.WarRoomSync.getArchives().find(a => a.id === id);
+      if (!found || !found.snapshot) return;
+      if (demoMode) toggleDemoMode(false);
+      applyRemoteStateSnapshot(found.snapshot);
+      saveWarRoomState();
+      closeModal();
+      showToast(`📂 โหลดรอบฝึก "${found.label}" กลับเข้าสู่หน้าจอแล้ว!`);
+    }
+
+    function syncDeleteArchive(id) {
+      window.WarRoomSync.deleteArchive(id);
+      renderSyncModalContent();
+      showToast('🗑️ ลบรายการออกจากคลัง Archive แล้ว');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       // 1. Sync Theme with W1 (staffOsThemeV4)
       let savedTheme = 'theme-sand';
@@ -4456,6 +5075,7 @@ ${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล 
       // 2. Restore saved Live War Room progress (Demo Sandbox stays completely separate)
       restoreWarRoomState();
       syncDemoUI();
+      initWarRoomSync();
 
       // 3. Apply W1 deep-link hash or open saved view
       if (!applyW1HashRouting()) {
