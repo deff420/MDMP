@@ -3148,8 +3148,7 @@
         d = (state.specialBranches[br.id] && state.specialBranches[br.id][step]) || d;
         prefix = `${r.short} (${br.short})`;
       }
-      const vals = Object.values(d).filter(v => typeof v === 'string' && v.trim()).join('
-• ');
+      const vals = Object.values(d).filter(v => typeof v === 'string' && v.trim()).join('\n• ');
       return `เรียน ผบ.หน่วย และฝ่ายอำนวยการทุกท่าน
 กระผม ${prefix} ขอแถลงสรุปในขั้น ${getStepMeta(step).full} ของแผน "${state.mission}" ดังนี้:
 
@@ -4319,11 +4318,9 @@
         const vals = Object.values(state.data[roomId][s.id]).filter(v => typeof v === 'string' && v.trim());
         lines.push(`
 [${s.full}]
-${vals.length ? vals.join('
-') : '- ยังไม่มีข้อมูล -'}`);
+${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล -'}`);
       });
-      exportWordDoc(`Binder_${roomId}_21ID.doc`, lines.join('
-'));
+      exportWordDoc(`Binder_${roomId}_21ID.doc`, lines.join('\n'));
     }
 
     /* -------------------------------------------------------------------------

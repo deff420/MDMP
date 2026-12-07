@@ -2091,7 +2091,117 @@ a.hdr-ivory-btn {
           th, td { border: 1pt solid #000; padding: 5pt 7pt; vertical-align: top; }
           th { background-color: #f0f0f0; font-weight: bold; text-align: center; }
         </style></head>
-        <body>${htmlBody}
+        <body>${htmlBody}</body></html>`;
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
+    }
+
+    
+    function loadS2Preset(mode) {
+      if (mode === 'conventional') {
+        document.getElementById('s2_ao').value = 'พื้นที่ปฏิบัติการ กรม ร.15 (แนวคลองท่าแซะ – เนิน 245) พื้นที่สนใจขยายลึก 15 กม. ถึงแนวลำน้ำสายหลัก';
+        document.getElementById('s2_ocoka').value = 'O: เนิน 245 ตรวจการณ์และยิงคลุมเส้นทางหมายเลข 4 ได้ไกล 3 กม. | C: ป่าโปร่งสลับสวนปาล์มกำบังการตรวจการณ์ทางอากาศได้ปานกลาง | O: ลำคลองกว้าง 25 ม. เป็นเครื่องกีดขวางยานเกราะ | K: เนิน 245 และสะพานข้ามคลอง | A: แนวทางเคลื่อนที่ที่ 1 (ถนนสาย 4 เหมาะกับยานยนต์) และแนวที่ 2 (สันเนินตะวันตกเหมาะกับทหารราบ)';
+        document.getElementById('s2_mlcoa').value = 'MLCOA: ข้าศึกกำลัง 1 พัน.ร.ยานเกราะ ตั้งรับเร่งด่วนยึดเนิน 245 เป็นที่มั่นหลัก วางกำลัง 2 ร้อย. หน้า 1 ร้อย. หนุน พร้อมวางเครื่องกีดขวางบริเวณสะพานข้ามคลองเพื่อหน่วงเวลาฝ่ายเรา';
+        document.getElementById('s2_mdcoa').value = 'MDCOA: ข้าศึกเสริมกำลังรถถัง 1 ร้อย. เข้าตีโต้ตอบทางปีกซ้ายผ่านแนวทางเคลื่อนที่ที่ 2 ขณะฝ่ายเรากำลังข้ามลำน้ำ พร้อมระดมยิง ป. สนับสนุนหนาแน่น';
+        document.getElementById('s2_nai').value = 'NAI 1 (สะพานข้ามคลอง): ตัวบ่งชี้ = การวางทุ่นระเบิด/ทำลายสะพาน (ห้วง น.-4 ถึง น.) | NAI 2 (พื้นที่รวมพลหลังเนิน 245): ตัวบ่งชี้ = การเคลื่อนย้ายรถถัง 1 ร้อย. เข้าพื้นที่เตรียมตีโต้ตอบ (ห้วง น. ถึง น.+2)';
+        document.getElementById('s2_pir').value = 'PIR 1: ข้าศึกวางกำลังหลักอยู่ที่เนิน 245 หรือแนวคลองก่อนเวลา น.-2 หรือไม่? | PIR 2: กำลังรถถังหนุนของข้าศึกเคลื่อนที่ผ่าน NAI 2 เข้าตีโต้ตอบทางปีกซ้ายหรือไม่?';
+        showToast('📥 โหลดตัวอย่าง: การรบตามแบบ (กรม ร.) เรียบร้อย');
+      } else {
+        document.getElementById('s2_ao').value = 'ต.ลำใหม่ อ.เมือง จว.ยะลา (พื้นที่สวนยางพาราและหมู่บ้านรอบเชิงเขา) AI ครอบคลุมเส้นทางเชื่อมต่อตำบลข้างเคียง';
+        document.getElementById('s2_ocoka').value = 'O: สวนยางพาราทึบจำกัดระยะตรวจการณ์เหลือ 30–50 ม. | C: พุ่มไม้และร่องน้ำเอื้อต่อการซ่อนพรางและหลบหนีของ ผกร. | O: เส้นทางดินลูกรังคดเคี้ยว ล่อแหลมต่อการลอบวางระเบิดแสวงเครื่อง (IED) | K: สามแยกทางเข้าหมู่บ้านและเนินชายป่าหลังมัสยิด | A: เส้นทางลัดเลาะตามแนวสวนยางเชื่อม 3 หมู่บ้าน';
+        document.getElementById('s2_mlcoa').value = 'MLCOA: กลุ่ม หน.อร่าม (8–12 คน) แบ่งชุดย่อย 3–4 คน ลอบวางระเบิดแสวงเครื่อง (IED) บนเส้นทางลาดตระเวนประจำ แล้วซุ่มยิงซ้ำก่อนถอนตัวเข้าป่าสวนยาง';
+        document.getElementById('s2_mdcoa').value = 'MDCOA: กลุ่ม หน.อร่าม สนธิกำลังกับแนวร่วมในพื้นที่ ปิดล้อมโจมตีฐานปฏิบัติการย่อยหรือชุดคุ้มครองตำบล (ชคต.) ในเวลากลางคืน พร้อมวางตะปูเรือใบและลอบวางระเบิดสกัดกั้นกำลังหนุน';
+        document.getElementById('s2_nai').value = 'NAI 1 (สามแยกทางเข้าหมู่บ้าน): ตัวบ่งชี้ = บุคคลต้องสงสัยขุดผิวถนน/วางวัตถุต้องสงสัยช่วงเช้ามืด | NAI 2 (ชายป่าสวนยางทิศตะวันตก): ตัวบ่งชี้ = การรวมกลุ่มและส่งเสบียงอาหารผิดปกติ';
+        document.getElementById('s2_pir').value = 'PIR 1: กลุ่ม หน.อร่าม เข้ามาพักพิงหรือเตรียมก่อเหตุ IED บริเวณ NAI 1 ก่อนเวลา 0600 หรือไม่? | PIR 2: มีการรวมกลุ่มกำลังติดอาวุธเกิน 10 คนบริเวณชายป่า NAI 2 เพื่อเตรียมโจมตีฐานหรือไม่?';
+        showToast('📥 โหลดตัวอย่าง: พื้นที่ จชต. (กรณี หน.อร่าม) เรียบร้อย');
+      }
+      generateS2Brief();
+    }
+
+    function generateS2Brief() {
+      const ao = document.getElementById('s2_ao').value || '(ยังไม่ระบุ AO/AI)';
+      const ocoka = document.getElementById('s2_ocoka').value || '(ยังไม่ระบุ OCOKA)';
+      const ml = document.getElementById('s2_mlcoa').value || '(ยังไม่ระบุ MLCOA)';
+      const md = document.getElementById('s2_mdcoa').value || '(ยังไม่ระบุ MDCOA)';
+      const nai = document.getElementById('s2_nai').value || '(ยังไม่ระบุ NAI)';
+      const pir = document.getElementById('s2_pir').value || '(ยังไม่ระบุ PIR)';
+
+      const txt = `【สรุปผลการเตรียมการข่าวกรองในสนามรบ (IPB SUMMARY) — ฝอ.2】
+1. ขอบเขตพื้นที่ปฏิบัติการและพื้นที่สนใจ (AO / AI):
+   ${ao}
+
+2. ผลกระทบจากภูมิประเทศและสภาพแวดล้อม (OCOKA → MCOO):
+   ${ocoka}
+
+3. หนทางปฏิบัติของข้าศึก (Threat COAs):
+   • หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA): ${ml}
+   • หนทางที่เป็นอันตรายต่อฝ่ายเรามากที่สุด (MDCOA): ${md}
+
+4. พื้นที่สนใจที่มีความสำคัญทางข่าวกรอง (NAI & ตัวบ่งชี้):
+   ${nai}
+
+5. ข้อเสนอข่าวสารสำคัญยิ่งที่ ผบ. ต้องการ (Proposed PIR):
+   ${pir}`;
+      document.getElementById('s2_output').textContent = txt;
+    }
+
+    function downloadS2DraftDoc() {
+      const txt = document.getElementById('s2_output').innerText.replace(/\n/g, '<br>');
+      exportDocFile('S2-IPB-Summary.doc', 'สรุปผล IPB ฝอ.2', `<h1>สรุปผลการเตรียมการข่าวกรองในสนามรบ (IPB)</h1><p>${txt}</p>`);
+    }
+
+    function dlS2Template(code) {
+      const templates = {
+        'S2-01': `<h1>แบบฟอร์ม S2-01 : แบบวิเคราะห์ภูมิประเทศ (OCOKA) และลมฟ้าอากาศ</h1>
+          <table><tr><th width="25%">ปัจจัยวิเคราะห์</th><th>รายละเอียดลักษณะพื้นที่</th><th>ผลกระทบต่อฝ่ายเราและข้าศึก</th></tr>
+          <tr><td>1. การตรวจการณ์และพื้นการยิง (O)</td><td><br><br></td><td></td></tr>
+          <tr><td>2. การกำบังและการซ่อนพราง (C)</td><td><br><br></td><td></td></tr>
+          <tr><td>3. เครื่องกีดขวาง (O)</td><td><br><br></td><td></td></tr>
+          <tr><td>4. ภูมิประเทศสำคัญ (K)</td><td><br><br></td><td></td></tr>
+          <tr><td>5. แนวทางเคลื่อนที่ (A)</td><td><br><br></td><td></td></tr>
+          <tr><td>6. ลมฟ้าอากาศ (ทัศนวิสัย/ลม/ฝน/อุณหภูมิ/ข้างขึ้นแรม)</td><td><br><br></td><td></td></tr></table>`,
+        'S2-02': `<h1>แบบฟอร์ม S2-02 : การพัฒนาหนทางปฏิบัติของข้าศึก (MLCOA / MDCOA)</h1>
+          <table><tr><th width="25%">รายการ</th><th>หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA)</th><th>หนทางที่เป็นอันตรายมากที่สุด (MDCOA)</th></tr>
+          <tr><td>แนวความคิดและกำลังที่ใช้</td><td><br><br><br></td><td></td></tr>
+          <tr><td>จุดแตกหัก / พื้นที่เพ่งเล็งหลัก</td><td><br><br></td><td></td></tr>
+          <tr><td>จุดอ่อนของข้าศึกที่ฝ่ายเราฉวยโอกาสได้</td><td><br><br></td><td></td></tr></table>`,
+        'S2-03': `<h1>แบบฟอร์ม S2-03 : ตารางเหตุการณ์ (Event Matrix)</h1>
+          <table><tr><th>NAI ที่</th><th>พิกัด / สถานที่</th><th>ห้วงเวลาคาดการณ์</th><th>ตัวบ่งชี้ (Indicators)</th><th>ยืนยัน หป. ข้าศึก</th></tr>
+          <tr><td>NAI 1</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>NAI 2</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>NAI 3</td><td><br><br></td><td></td><td></td><td></td></tr></table>`,
+        'S2-04': `<h1>แบบฟอร์ม S2-04 : แผนการรวบรวมข่าวสาร (R&S Plan) และบัญชีเป้าหมายสำคัญยิ่ง (HPTL)</h1>
+          <table><tr><th>PIR / ข้อซักถาม</th><th>ตัวบ่งชี้</th><th>NAI</th><th>หน่วย/เครื่องมือรวบรวม</th><th>เวลาส่งรายงาน</th></tr>
+          <tr><td>PIR 1</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>PIR 2</td><td><br><br></td><td></td><td></td><td></td></tr></table>
+          <h2>บัญชีเป้าหมายสำคัญยิ่ง (HPTL)</h2>
+          <table><tr><th>ลำดับ</th><th>ประเภทเป้าหมาย (HPT)</th><th>ห้วงเวลา</th><th>การปฏิบัติต่อเป้าหมาย (ค้นหา-ตรึง-ทำลาย)</th></tr>
+          <tr><td>1</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>2</td><td><br><br></td><td></td><td></td></tr></table>`,
+        'S2-05': `<h1>แบบฟอร์ม S2-05 : ประมาณการข่าวกรอง (5 ข้อ ตาม รส. 101-5)</h1>
+          <p><strong>1. ภารกิจ :</strong> ....................................................................................................</p>
+          <p><strong>2. ลักษณะพื้นที่ปฏิบัติการ :</strong> ก. ลมฟ้าอากาศ ข. ภูมิประเทศ (OCOKA) ค. ลักษณะอื่นๆ</p>
+          <p><strong>3. สถานการณ์ข้าศึก :</strong> ก. กำลังพล ข. การวางกำลัง ค. กำลังเพิ่มเติม ง. กิจกรรมที่เพิ่งปรากฏ จ. ลักษณะพิเศษ</p>
+          <p><strong>4. ขีดความสามารถของข้าศึก :</strong> ก. การปฏิบัติ ข. การวิเคราะห์ (MLCOA / MDCOA) ค. จุดอ่อน</p>
+          <p><strong>5. สรุป :</strong> ก. ผลกระทบพื้นที่ ข. หป. ข้าศึกเรียงตามลำดับความน่าจะเป็น ค. จุดอ่อนที่ฉวยโอกาสได้</p>`,
+        'S2-06': `<h1>แบบฟอร์ม S2-06 : แผ่นจดบันทึกข่าวสาร (Intelligence Journal)</h1>
+          <table><tr><th>ลำดับ</th><th>วัน-เวลา รับ/ส่ง</th><th>ผู้รับ/ผู้ส่ง</th><th>สรุปใจความข่าวสาร</th><th>การดำเนินการ / ประเมินค่า</th></tr>
+          <tr><td>1</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td><br><br></td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td><br><br></td><td></td><td></td><td></td></tr></table>`
+      };
+      exportDocFile(code + '-Template.doc', code, templates[code]);
+    }
+    
+  </script>
   <!-- Shared Staff OS Integrations (Search + AI Bar & Smart Glossary Drawer) -->
   <script src="search-index.js" defer></script>
   <script src="staff-search.js" defer></script>
@@ -2265,116 +2375,6 @@ a.hdr-ivory-btn {
   setTimeout(scheduleSync, 600);
 })();
 </script>
-</body></html>`;
-      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
-    }
 
-    
-    function loadS2Preset(mode) {
-      if (mode === 'conventional') {
-        document.getElementById('s2_ao').value = 'พื้นที่ปฏิบัติการ กรม ร.15 (แนวคลองท่าแซะ – เนิน 245) พื้นที่สนใจขยายลึก 15 กม. ถึงแนวลำน้ำสายหลัก';
-        document.getElementById('s2_ocoka').value = 'O: เนิน 245 ตรวจการณ์และยิงคลุมเส้นทางหมายเลข 4 ได้ไกล 3 กม. | C: ป่าโปร่งสลับสวนปาล์มกำบังการตรวจการณ์ทางอากาศได้ปานกลาง | O: ลำคลองกว้าง 25 ม. เป็นเครื่องกีดขวางยานเกราะ | K: เนิน 245 และสะพานข้ามคลอง | A: แนวทางเคลื่อนที่ที่ 1 (ถนนสาย 4 เหมาะกับยานยนต์) และแนวที่ 2 (สันเนินตะวันตกเหมาะกับทหารราบ)';
-        document.getElementById('s2_mlcoa').value = 'MLCOA: ข้าศึกกำลัง 1 พัน.ร.ยานเกราะ ตั้งรับเร่งด่วนยึดเนิน 245 เป็นที่มั่นหลัก วางกำลัง 2 ร้อย. หน้า 1 ร้อย. หนุน พร้อมวางเครื่องกีดขวางบริเวณสะพานข้ามคลองเพื่อหน่วงเวลาฝ่ายเรา';
-        document.getElementById('s2_mdcoa').value = 'MDCOA: ข้าศึกเสริมกำลังรถถัง 1 ร้อย. เข้าตีโต้ตอบทางปีกซ้ายผ่านแนวทางเคลื่อนที่ที่ 2 ขณะฝ่ายเรากำลังข้ามลำน้ำ พร้อมระดมยิง ป. สนับสนุนหนาแน่น';
-        document.getElementById('s2_nai').value = 'NAI 1 (สะพานข้ามคลอง): ตัวบ่งชี้ = การวางทุ่นระเบิด/ทำลายสะพาน (ห้วง น.-4 ถึง น.) | NAI 2 (พื้นที่รวมพลหลังเนิน 245): ตัวบ่งชี้ = การเคลื่อนย้ายรถถัง 1 ร้อย. เข้าพื้นที่เตรียมตีโต้ตอบ (ห้วง น. ถึง น.+2)';
-        document.getElementById('s2_pir').value = 'PIR 1: ข้าศึกวางกำลังหลักอยู่ที่เนิน 245 หรือแนวคลองก่อนเวลา น.-2 หรือไม่? | PIR 2: กำลังรถถังหนุนของข้าศึกเคลื่อนที่ผ่าน NAI 2 เข้าตีโต้ตอบทางปีกซ้ายหรือไม่?';
-        showToast('📥 โหลดตัวอย่าง: การรบตามแบบ (กรม ร.) เรียบร้อย');
-      } else {
-        document.getElementById('s2_ao').value = 'ต.ลำใหม่ อ.เมือง จว.ยะลา (พื้นที่สวนยางพาราและหมู่บ้านรอบเชิงเขา) AI ครอบคลุมเส้นทางเชื่อมต่อตำบลข้างเคียง';
-        document.getElementById('s2_ocoka').value = 'O: สวนยางพาราทึบจำกัดระยะตรวจการณ์เหลือ 30–50 ม. | C: พุ่มไม้และร่องน้ำเอื้อต่อการซ่อนพรางและหลบหนีของ ผกร. | O: เส้นทางดินลูกรังคดเคี้ยว ล่อแหลมต่อการลอบวางระเบิดแสวงเครื่อง (IED) | K: สามแยกทางเข้าหมู่บ้านและเนินชายป่าหลังมัสยิด | A: เส้นทางลัดเลาะตามแนวสวนยางเชื่อม 3 หมู่บ้าน';
-        document.getElementById('s2_mlcoa').value = 'MLCOA: กลุ่ม หน.อร่าม (8–12 คน) แบ่งชุดย่อย 3–4 คน ลอบวางระเบิดแสวงเครื่อง (IED) บนเส้นทางลาดตระเวนประจำ แล้วซุ่มยิงซ้ำก่อนถอนตัวเข้าป่าสวนยาง';
-        document.getElementById('s2_mdcoa').value = 'MDCOA: กลุ่ม หน.อร่าม สนธิกำลังกับแนวร่วมในพื้นที่ ปิดล้อมโจมตีฐานปฏิบัติการย่อยหรือชุดคุ้มครองตำบล (ชคต.) ในเวลากลางคืน พร้อมวางตะปูเรือใบและลอบวางระเบิดสกัดกั้นกำลังหนุน';
-        document.getElementById('s2_nai').value = 'NAI 1 (สามแยกทางเข้าหมู่บ้าน): ตัวบ่งชี้ = บุคคลต้องสงสัยขุดผิวถนน/วางวัตถุต้องสงสัยช่วงเช้ามืด | NAI 2 (ชายป่าสวนยางทิศตะวันตก): ตัวบ่งชี้ = การรวมกลุ่มและส่งเสบียงอาหารผิดปกติ';
-        document.getElementById('s2_pir').value = 'PIR 1: กลุ่ม หน.อร่าม เข้ามาพักพิงหรือเตรียมก่อเหตุ IED บริเวณ NAI 1 ก่อนเวลา 0600 หรือไม่? | PIR 2: มีการรวมกลุ่มกำลังติดอาวุธเกิน 10 คนบริเวณชายป่า NAI 2 เพื่อเตรียมโจมตีฐานหรือไม่?';
-        showToast('📥 โหลดตัวอย่าง: พื้นที่ จชต. (กรณี หน.อร่าม) เรียบร้อย');
-      }
-      generateS2Brief();
-    }
-
-    function generateS2Brief() {
-      const ao = document.getElementById('s2_ao').value || '(ยังไม่ระบุ AO/AI)';
-      const ocoka = document.getElementById('s2_ocoka').value || '(ยังไม่ระบุ OCOKA)';
-      const ml = document.getElementById('s2_mlcoa').value || '(ยังไม่ระบุ MLCOA)';
-      const md = document.getElementById('s2_mdcoa').value || '(ยังไม่ระบุ MDCOA)';
-      const nai = document.getElementById('s2_nai').value || '(ยังไม่ระบุ NAI)';
-      const pir = document.getElementById('s2_pir').value || '(ยังไม่ระบุ PIR)';
-
-      const txt = `【สรุปผลการเตรียมการข่าวกรองในสนามรบ (IPB SUMMARY) — ฝอ.2】
-1. ขอบเขตพื้นที่ปฏิบัติการและพื้นที่สนใจ (AO / AI):
-   ${ao}
-
-2. ผลกระทบจากภูมิประเทศและสภาพแวดล้อม (OCOKA → MCOO):
-   ${ocoka}
-
-3. หนทางปฏิบัติของข้าศึก (Threat COAs):
-   • หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA): ${ml}
-   • หนทางที่เป็นอันตรายต่อฝ่ายเรามากที่สุด (MDCOA): ${md}
-
-4. พื้นที่สนใจที่มีความสำคัญทางข่าวกรอง (NAI & ตัวบ่งชี้):
-   ${nai}
-
-5. ข้อเสนอข่าวสารสำคัญยิ่งที่ ผบ. ต้องการ (Proposed PIR):
-   ${pir}`;
-      document.getElementById('s2_output').textContent = txt;
-    }
-
-    function downloadS2DraftDoc() {
-      const txt = document.getElementById('s2_output').innerText.replace(/\n/g, '<br>');
-      exportDocFile('S2-IPB-Summary.doc', 'สรุปผล IPB ฝอ.2', `<h1>สรุปผลการเตรียมการข่าวกรองในสนามรบ (IPB)</h1><p>${txt}</p>`);
-    }
-
-    function dlS2Template(code) {
-      const templates = {
-        'S2-01': `<h1>แบบฟอร์ม S2-01 : แบบวิเคราะห์ภูมิประเทศ (OCOKA) และลมฟ้าอากาศ</h1>
-          <table><tr><th width="25%">ปัจจัยวิเคราะห์</th><th>รายละเอียดลักษณะพื้นที่</th><th>ผลกระทบต่อฝ่ายเราและข้าศึก</th></tr>
-          <tr><td>1. การตรวจการณ์และพื้นการยิง (O)</td><td><br><br></td><td></td></tr>
-          <tr><td>2. การกำบังและการซ่อนพราง (C)</td><td><br><br></td><td></td></tr>
-          <tr><td>3. เครื่องกีดขวาง (O)</td><td><br><br></td><td></td></tr>
-          <tr><td>4. ภูมิประเทศสำคัญ (K)</td><td><br><br></td><td></td></tr>
-          <tr><td>5. แนวทางเคลื่อนที่ (A)</td><td><br><br></td><td></td></tr>
-          <tr><td>6. ลมฟ้าอากาศ (ทัศนวิสัย/ลม/ฝน/อุณหภูมิ/ข้างขึ้นแรม)</td><td><br><br></td><td></td></tr></table>`,
-        'S2-02': `<h1>แบบฟอร์ม S2-02 : การพัฒนาหนทางปฏิบัติของข้าศึก (MLCOA / MDCOA)</h1>
-          <table><tr><th width="25%">รายการ</th><th>หนทางที่ข้าศึกน่าจะปฏิบัติมากที่สุด (MLCOA)</th><th>หนทางที่เป็นอันตรายมากที่สุด (MDCOA)</th></tr>
-          <tr><td>แนวความคิดและกำลังที่ใช้</td><td><br><br><br></td><td></td></tr>
-          <tr><td>จุดแตกหัก / พื้นที่เพ่งเล็งหลัก</td><td><br><br></td><td></td></tr>
-          <tr><td>จุดอ่อนของข้าศึกที่ฝ่ายเราฉวยโอกาสได้</td><td><br><br></td><td></td></tr></table>`,
-        'S2-03': `<h1>แบบฟอร์ม S2-03 : ตารางเหตุการณ์ (Event Matrix)</h1>
-          <table><tr><th>NAI ที่</th><th>พิกัด / สถานที่</th><th>ห้วงเวลาคาดการณ์</th><th>ตัวบ่งชี้ (Indicators)</th><th>ยืนยัน หป. ข้าศึก</th></tr>
-          <tr><td>NAI 1</td><td><br><br></td><td></td><td></td><td></td></tr>
-          <tr><td>NAI 2</td><td><br><br></td><td></td><td></td><td></td></tr>
-          <tr><td>NAI 3</td><td><br><br></td><td></td><td></td><td></td></tr></table>`,
-        'S2-04': `<h1>แบบฟอร์ม S2-04 : แผนการรวบรวมข่าวสาร (R&S Plan) และบัญชีเป้าหมายสำคัญยิ่ง (HPTL)</h1>
-          <table><tr><th>PIR / ข้อซักถาม</th><th>ตัวบ่งชี้</th><th>NAI</th><th>หน่วย/เครื่องมือรวบรวม</th><th>เวลาส่งรายงาน</th></tr>
-          <tr><td>PIR 1</td><td><br><br></td><td></td><td></td><td></td></tr>
-          <tr><td>PIR 2</td><td><br><br></td><td></td><td></td><td></td></tr></table>
-          <h2>บัญชีเป้าหมายสำคัญยิ่ง (HPTL)</h2>
-          <table><tr><th>ลำดับ</th><th>ประเภทเป้าหมาย (HPT)</th><th>ห้วงเวลา</th><th>การปฏิบัติต่อเป้าหมาย (ค้นหา-ตรึง-ทำลาย)</th></tr>
-          <tr><td>1</td><td><br><br></td><td></td><td></td></tr>
-          <tr><td>2</td><td><br><br></td><td></td><td></td></tr></table>`,
-        'S2-05': `<h1>แบบฟอร์ม S2-05 : ประมาณการข่าวกรอง (5 ข้อ ตาม รส. 101-5)</h1>
-          <p><strong>1. ภารกิจ :</strong> ....................................................................................................</p>
-          <p><strong>2. ลักษณะพื้นที่ปฏิบัติการ :</strong> ก. ลมฟ้าอากาศ ข. ภูมิประเทศ (OCOKA) ค. ลักษณะอื่นๆ</p>
-          <p><strong>3. สถานการณ์ข้าศึก :</strong> ก. กำลังพล ข. การวางกำลัง ค. กำลังเพิ่มเติม ง. กิจกรรมที่เพิ่งปรากฏ จ. ลักษณะพิเศษ</p>
-          <p><strong>4. ขีดความสามารถของข้าศึก :</strong> ก. การปฏิบัติ ข. การวิเคราะห์ (MLCOA / MDCOA) ค. จุดอ่อน</p>
-          <p><strong>5. สรุป :</strong> ก. ผลกระทบพื้นที่ ข. หป. ข้าศึกเรียงตามลำดับความน่าจะเป็น ค. จุดอ่อนที่ฉวยโอกาสได้</p>`,
-        'S2-06': `<h1>แบบฟอร์ม S2-06 : แผ่นจดบันทึกข่าวสาร (Intelligence Journal)</h1>
-          <table><tr><th>ลำดับ</th><th>วัน-เวลา รับ/ส่ง</th><th>ผู้รับ/ผู้ส่ง</th><th>สรุปใจความข่าวสาร</th><th>การดำเนินการ / ประเมินค่า</th></tr>
-          <tr><td>1</td><td><br><br></td><td></td><td></td><td></td></tr>
-          <tr><td>2</td><td><br><br></td><td></td><td></td><td></td></tr>
-          <tr><td>3</td><td><br><br></td><td></td><td></td><td></td></tr></table>`
-      };
-      exportDocFile(code + '-Template.doc', code, templates[code]);
-    }
-    
-  </script>
 </body>
 </html>

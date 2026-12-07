@@ -2099,7 +2099,84 @@ a.hdr-ivory-btn {
           th, td { border: 1pt solid #000; padding: 5pt 7pt; vertical-align: top; }
           th { background-color: #f0f0f0; font-weight: bold; text-align: center; }
         </style></head>
-        <body>${htmlBody}
+        <body>${htmlBody}</body></html>`;
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
+    }
+
+    
+    function generateAdmDraft() {
+      const unit = document.getElementById('adm_unit').value || 'ฉก.ทพ. / พัน.ร.';
+      const cur = document.getElementById('adm_cur').value || 'กลุ่มผู้ก่อเหตุรุนแรงใช้พื้นที่ป่าภูเขาและมวลชนแนวร่วมเป็นฐานพักพิง ก่อเหตุซุ่มโจมตีและวางระเบิดบนเส้นทางหลัก';
+      const des = document.getElementById('adm_des').value || 'เครือข่ายแกนนำถูกทำลาย พื้นที่ปฏิบัติการปลอดภัย ประชาชนให้ความร่วมมือกับภาครัฐ และสามารถส่งมอบพื้นที่ให้ฝ่ายปกครองดูแลได้';
+      const obs = document.getElementById('adm_obs').value || 'ความหวาดระแวงของประชาชนต่อเจ้าหน้าที่รัฐ ภูมิประเทศป่าทึบเอื้อต่อการซ่อนพราง และข้อจำกัดด้านการพิสูจน์ทราบตัวบุคคล';
+      const loe = document.getElementById('adm_loe').value || 'LOE 1: การข่าวและควบคุมพื้นที่ | LOE 2: ปฏิบัติการเชิงรุกกดดันเครือข่าย | LOE 3: กิจการพลเรือนและการพัฒนา';
+
+      const result = `【ร่างคำแถลงปัญหา (PROBLEM STATEMENT) & แนวทางปฏิบัติการ — ${unit}】
+1. สภาพแวดล้อมปัจจุบัน (Current OE):
+   ${cur}
+
+2. สภาพแวดล้อมที่พึงประสงค์ (Desired OE):
+   ${des}
+
+3. คำแถลงปัญหา (Problem Statement):
+   "หน่วย ${unit} จะต้องเอาชนะอุปสรรคด้าน ${obs} อย่างไร เพื่อเปลี่ยนผ่านสภาพแวดล้อมจากการที่ ${cur} ไปสู่สภาพที่ ${des} ภายในห้วงเวลาที่กำหนด"
+
+4. แนวทางปฏิบัติการที่เสนอ (Operational Approach):
+   - ${loe}
+   - ส่งมอบผลผลิตเข้าสู่ขั้นที่ 1–2 ของ MDMP เพื่อกำหนดเจตนารมณ์ ผบ. ขั้นต้น และกรอบการวางแผนต่อไป`;
+      document.getElementById('adm_output').textContent = result;
+      showToast('⚡ สังเคราะห์ Problem Statement เรียบร้อย');
+    }
+
+    function downloadAdmDraftDoc() {
+      const txt = document.getElementById('adm_output').innerText.replace(/\n/g, '<br>');
+      exportDocFile('ADM-Draft-ProblemStatement.doc', 'ร่าง ADM Problem Statement', `<h1>แบบร่างคำแถลงปัญหาและแนวทางปฏิบัติการ (ADM)</h1><p>${txt}</p>`);
+    }
+
+    function dlAdmTemplate(code) {
+      const templates = {
+        'ADM-01': `<h1>แบบฟอร์ม ADM-01 : การจัดกรอบสภาพแวดล้อมการปฏิบัติการ (Framing the OE)</h1>
+          <table><tr><th>มิติวิเคราะห์ (PMESII-PT)</th><th>สภาพแวดล้อมปัจจุบัน (Current OE)</th><th>สภาพแวดล้อมที่พึงประสงค์ (Desired OE)</th><th>ความตึงเครียด / ช่องว่าง (Tensions)</th></tr>
+          <tr><td>การเมือง / การปกครอง (P)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>การทหาร / ความมั่นคง (M)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>เศรษฐกิจ (E)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>สังคม / วัฒนธรรม (S)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>สารสนเทศ / ข่าวสาร (I)</td><td><br><br></td><td></td><td></td></tr>
+          <tr><td>โครงสร้างพื้นฐาน / ภูมิประเทศ / เวลา (I-PT)</td><td><br><br></td><td></td><td></td></tr></table>`,
+        'ADM-02': `<h1>แบบฟอร์ม ADM-02 : การจัดกรอบปัญหาและคำแถลงปัญหา (Framing the Problem)</h1>
+          <table><tr><th width="30%">หัวข้อ</th><th>รายละเอียดการวิเคราะห์</th></tr>
+          <tr><td>1. สาเหตุรากเหง้าของปัญหา (Root Causes)</td><td><br><br><br></td></tr>
+          <tr><td>2. ปัจจัยเกื้อกูลและอุปสรรคสำคัญ</td><td><br><br><br></td></tr>
+          <tr><td>3. คำแถลงปัญหา (Problem Statement)</td><td>"หน่วยจะต้อง... อย่างไร เพื่อเปลี่ยนผ่านจาก... ไปสู่... ภายใต้เงื่อนไข..."<br><br><br></td></tr></table>`,
+        'ADM-03': `<h1>แบบฟอร์ม ADM-03 : แนวทางปฏิบัติการ (Operational Approach & COG)</h1>
+          <table><tr><th>องค์ประกอบ</th><th>ฝ่ายข้าศึก / ภัยคุกคาม</th><th>ฝ่ายเรา</th></tr>
+          <tr><td>จุดศูนย์ดุล (COG)</td><td><br><br></td><td></td></tr>
+          <tr><td>ขีดความสามารถวิกฤต (CC)</td><td><br><br></td><td></td></tr>
+          <tr><td>ความต้องการวิกฤต (CR)</td><td><br><br></td><td></td></tr>
+          <tr><td>จุดอ่อนวิกฤต (CV)</td><td><br><br></td><td></td></tr></table>
+          <h2>เส้นปฏิบัติการ / เส้นความพยายาม (LOO / LOE) และการจัดห้วง (Phasing)</h2>
+          <table><tr><th>ห้วงที่ 1 (เตรียมการ/ช่วงชิง)</th><th>ห้วงที่ 2 (แตกหัก/สถาปนา)</th><th>ห้วงที่ 3 (รักษาเสถียรภาพ/ส่งมอบ)</th></tr>
+          <tr><td><br><br><br><br></td><td></td><td></td></tr></table>`,
+        'ADM-04': `<h1>แบบฟอร์ม ADM-04 : บันทึกส่งมอบผลผลิต ADM สู่กระบวนการ MDMP</h1>
+          <table><tr><th width="32%">รายการส่งมอบสู่ MDMP</th><th>สาระสำคัญสำหรับฝ่ายอำนวยการ</th></tr>
+          <tr><td>1. เจตนารมณ์ ผบ. ขั้นต้น (Initial Intent)</td><td>ความมุ่งหมาย:<br>กิจสำคัญ:<br>ผลลัพธ์สุดท้าย:<br><br></td></tr>
+          <tr><td>2. แนวทางการวางแผน (Planning Guidance)</td><td><br><br><br></td></tr>
+          <tr><td>3. สมมติฐานสำคัญ (Key Assumptions)</td><td><br><br></td></tr>
+          <tr><td>4. ข่าวสารสำคัญยิ่งที่ ผบ. ต้องการขั้นต้น (Initial CCIR)</td><td>PIR:<br>FFIR:<br><br></td></tr></table>`
+      };
+      exportDocFile(code + '-Template.doc', code, templates[code]);
+    }
+    
+  </script>
   <!-- Shared Staff OS Integrations (Search + AI Bar & Smart Glossary Drawer) -->
   <script src="search-index.js" defer></script>
   <script src="staff-search.js" defer></script>
@@ -2273,83 +2350,6 @@ a.hdr-ivory-btn {
   setTimeout(scheduleSync, 600);
 })();
 </script>
-</body></html>`;
-      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('📥 ดาวน์โหลดไฟล์ ' + filename + ' เรียบร้อยแล้ว');
-    }
 
-    
-    function generateAdmDraft() {
-      const unit = document.getElementById('adm_unit').value || 'ฉก.ทพ. / พัน.ร.';
-      const cur = document.getElementById('adm_cur').value || 'กลุ่มผู้ก่อเหตุรุนแรงใช้พื้นที่ป่าภูเขาและมวลชนแนวร่วมเป็นฐานพักพิง ก่อเหตุซุ่มโจมตีและวางระเบิดบนเส้นทางหลัก';
-      const des = document.getElementById('adm_des').value || 'เครือข่ายแกนนำถูกทำลาย พื้นที่ปฏิบัติการปลอดภัย ประชาชนให้ความร่วมมือกับภาครัฐ และสามารถส่งมอบพื้นที่ให้ฝ่ายปกครองดูแลได้';
-      const obs = document.getElementById('adm_obs').value || 'ความหวาดระแวงของประชาชนต่อเจ้าหน้าที่รัฐ ภูมิประเทศป่าทึบเอื้อต่อการซ่อนพราง และข้อจำกัดด้านการพิสูจน์ทราบตัวบุคคล';
-      const loe = document.getElementById('adm_loe').value || 'LOE 1: การข่าวและควบคุมพื้นที่ | LOE 2: ปฏิบัติการเชิงรุกกดดันเครือข่าย | LOE 3: กิจการพลเรือนและการพัฒนา';
-
-      const result = `【ร่างคำแถลงปัญหา (PROBLEM STATEMENT) & แนวทางปฏิบัติการ — ${unit}】
-1. สภาพแวดล้อมปัจจุบัน (Current OE):
-   ${cur}
-
-2. สภาพแวดล้อมที่พึงประสงค์ (Desired OE):
-   ${des}
-
-3. คำแถลงปัญหา (Problem Statement):
-   "หน่วย ${unit} จะต้องเอาชนะอุปสรรคด้าน ${obs} อย่างไร เพื่อเปลี่ยนผ่านสภาพแวดล้อมจากการที่ ${cur} ไปสู่สภาพที่ ${des} ภายในห้วงเวลาที่กำหนด"
-
-4. แนวทางปฏิบัติการที่เสนอ (Operational Approach):
-   - ${loe}
-   - ส่งมอบผลผลิตเข้าสู่ขั้นที่ 1–2 ของ MDMP เพื่อกำหนดเจตนารมณ์ ผบ. ขั้นต้น และกรอบการวางแผนต่อไป`;
-      document.getElementById('adm_output').textContent = result;
-      showToast('⚡ สังเคราะห์ Problem Statement เรียบร้อย');
-    }
-
-    function downloadAdmDraftDoc() {
-      const txt = document.getElementById('adm_output').innerText.replace(/\n/g, '<br>');
-      exportDocFile('ADM-Draft-ProblemStatement.doc', 'ร่าง ADM Problem Statement', `<h1>แบบร่างคำแถลงปัญหาและแนวทางปฏิบัติการ (ADM)</h1><p>${txt}</p>`);
-    }
-
-    function dlAdmTemplate(code) {
-      const templates = {
-        'ADM-01': `<h1>แบบฟอร์ม ADM-01 : การจัดกรอบสภาพแวดล้อมการปฏิบัติการ (Framing the OE)</h1>
-          <table><tr><th>มิติวิเคราะห์ (PMESII-PT)</th><th>สภาพแวดล้อมปัจจุบัน (Current OE)</th><th>สภาพแวดล้อมที่พึงประสงค์ (Desired OE)</th><th>ความตึงเครียด / ช่องว่าง (Tensions)</th></tr>
-          <tr><td>การเมือง / การปกครอง (P)</td><td><br><br></td><td></td><td></td></tr>
-          <tr><td>การทหาร / ความมั่นคง (M)</td><td><br><br></td><td></td><td></td></tr>
-          <tr><td>เศรษฐกิจ (E)</td><td><br><br></td><td></td><td></td></tr>
-          <tr><td>สังคม / วัฒนธรรม (S)</td><td><br><br></td><td></td><td></td></tr>
-          <tr><td>สารสนเทศ / ข่าวสาร (I)</td><td><br><br></td><td></td><td></td></tr>
-          <tr><td>โครงสร้างพื้นฐาน / ภูมิประเทศ / เวลา (I-PT)</td><td><br><br></td><td></td><td></td></tr></table>`,
-        'ADM-02': `<h1>แบบฟอร์ม ADM-02 : การจัดกรอบปัญหาและคำแถลงปัญหา (Framing the Problem)</h1>
-          <table><tr><th width="30%">หัวข้อ</th><th>รายละเอียดการวิเคราะห์</th></tr>
-          <tr><td>1. สาเหตุรากเหง้าของปัญหา (Root Causes)</td><td><br><br><br></td></tr>
-          <tr><td>2. ปัจจัยเกื้อกูลและอุปสรรคสำคัญ</td><td><br><br><br></td></tr>
-          <tr><td>3. คำแถลงปัญหา (Problem Statement)</td><td>"หน่วยจะต้อง... อย่างไร เพื่อเปลี่ยนผ่านจาก... ไปสู่... ภายใต้เงื่อนไข..."<br><br><br></td></tr></table>`,
-        'ADM-03': `<h1>แบบฟอร์ม ADM-03 : แนวทางปฏิบัติการ (Operational Approach & COG)</h1>
-          <table><tr><th>องค์ประกอบ</th><th>ฝ่ายข้าศึก / ภัยคุกคาม</th><th>ฝ่ายเรา</th></tr>
-          <tr><td>จุดศูนย์ดุล (COG)</td><td><br><br></td><td></td></tr>
-          <tr><td>ขีดความสามารถวิกฤต (CC)</td><td><br><br></td><td></td></tr>
-          <tr><td>ความต้องการวิกฤต (CR)</td><td><br><br></td><td></td></tr>
-          <tr><td>จุดอ่อนวิกฤต (CV)</td><td><br><br></td><td></td></tr></table>
-          <h2>เส้นปฏิบัติการ / เส้นความพยายาม (LOO / LOE) และการจัดห้วง (Phasing)</h2>
-          <table><tr><th>ห้วงที่ 1 (เตรียมการ/ช่วงชิง)</th><th>ห้วงที่ 2 (แตกหัก/สถาปนา)</th><th>ห้วงที่ 3 (รักษาเสถียรภาพ/ส่งมอบ)</th></tr>
-          <tr><td><br><br><br><br></td><td></td><td></td></tr></table>`,
-        'ADM-04': `<h1>แบบฟอร์ม ADM-04 : บันทึกส่งมอบผลผลิต ADM สู่กระบวนการ MDMP</h1>
-          <table><tr><th width="32%">รายการส่งมอบสู่ MDMP</th><th>สาระสำคัญสำหรับฝ่ายอำนวยการ</th></tr>
-          <tr><td>1. เจตนารมณ์ ผบ. ขั้นต้น (Initial Intent)</td><td>ความมุ่งหมาย:<br>กิจสำคัญ:<br>ผลลัพธ์สุดท้าย:<br><br></td></tr>
-          <tr><td>2. แนวทางการวางแผน (Planning Guidance)</td><td><br><br><br></td></tr>
-          <tr><td>3. สมมติฐานสำคัญ (Key Assumptions)</td><td><br><br></td></tr>
-          <tr><td>4. ข่าวสารสำคัญยิ่งที่ ผบ. ต้องการขั้นต้น (Initial CCIR)</td><td>PIR:<br>FFIR:<br><br></td></tr></table>`
-      };
-      exportDocFile(code + '-Template.doc', code, templates[code]);
-    }
-    
-  </script>
 </body>
 </html>

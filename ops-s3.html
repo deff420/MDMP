@@ -2233,181 +2233,7 @@ a.hdr-ivory-btn {
           th, td { border: 1pt solid #000; padding: 5pt 7pt; vertical-align: top; }
           th { background-color: #f0f0f0; font-weight: bold; text-align: center; }
         </style></head>
-        <body>${htmlBody}
-  <!-- Shared Staff OS Integrations (Search + AI Bar & Smart Glossary Drawer) -->
-  <script src="search-index.js" defer></script>
-  <script src="staff-search.js" defer></script>
-  <script src="glossary-drawer.js" defer></script>
-
-<div id="staffV4Toast" class="staff-v4-toast" role="status" aria-live="polite"></div>
-<script>
-(function () {
-  "use strict";
-  const THEME_KEY = "staffOsThemeV4";
-  const VALID_THEMES = ["theme-sage", "theme-sand", "theme-slate"];
-  let toastTimer = null;
-
-  function showV4Toast(msg) {
-    const el = document.getElementById("staffV4Toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-  }
-
-  function applyTheme(themeClass, silent) {
-    const target = VALID_THEMES.includes(themeClass) ? themeClass : "theme-sand";
-    document.body.classList.remove("theme-sage", "theme-sand", "theme-slate");
-    document.body.classList.add(target);
-    document.querySelectorAll(".theme-swatch-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.theme === target);
-    });
-    try { localStorage.setItem(THEME_KEY, target); } catch (e) {}
-    if (!silent) {
-      const names = {
-        "theme-sage": "A. เขียวหม่นยุทธวิธี",
-        "theme-sand": "B. ทรายทองทหารม้า",
-        "theme-slate": "C. สเลตฟ้าอำนวยการ"
-      };
-      showV4Toast("🎨 เปลี่ยนพื้นหลังเป็นโทน " + (names[target] || target));
-    }
-  }
-
-  window.setStaffOsTheme = function (themeClass, label) {
-    applyTheme(themeClass, false);
-  };
-
-  window.toggleManualsDropdown = function (e) {
-    if (e) e.stopPropagation();
-    const dd = document.getElementById("manualsDropdown");
-    if (dd) dd.classList.toggle("open");
-  };
-
-  window.toggleCavalryPopover = function (e) {
-    if (e) e.stopPropagation();
-    const anchor = document.getElementById("cavalryCreditAnchor");
-    const trigger = document.getElementById("cavalry-credit-trigger");
-    if (!anchor) return;
-    const isOpen = anchor.classList.toggle("open");
-    if (trigger) trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-  };
-
-  document.addEventListener("click", function (e) {
-    const dd = document.getElementById("manualsDropdown");
-    if (dd && !dd.contains(e.target)) dd.classList.remove("open");
-
-    const anchor = document.getElementById("cavalryCreditAnchor");
-    const trigger = document.getElementById("cavalry-credit-trigger");
-    if (anchor && !anchor.contains(e.target)) {
-      anchor.classList.remove("open");
-      if (trigger) trigger.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      const dd = document.getElementById("manualsDropdown");
-      if (dd) dd.classList.remove("open");
-      const anchor = document.getElementById("cavalryCreditAnchor");
-      const trigger = document.getElementById("cavalry-credit-trigger");
-      if (anchor) anchor.classList.remove("open");
-      if (trigger) trigger.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  // Sync sticky header height variable & compact scroll state
-  function syncHeaderMetrics() {
-    const hdr = document.getElementById("mainTopbar");
-    if (!hdr) return;
-    hdr.classList.toggle("is-scrolled", window.scrollY > 70);
-    const h = Math.ceil(hdr.getBoundingClientRect().height);
-    if (h > 40) document.documentElement.style.setProperty("--staff-hdr-h", h + "px");
-  }
-  window.addEventListener("scroll", syncHeaderMetrics, { passive: true });
-  window.addEventListener("resize", syncHeaderMetrics, { passive: true });
-  window.addEventListener("load", syncHeaderMetrics);
-  if (typeof ResizeObserver !== "undefined") {
-    const hdr = document.getElementById("mainTopbar");
-    if (hdr) new ResizeObserver(syncHeaderMetrics).observe(hdr);
-  }
-  syncHeaderMetrics();
-
-  // Restore persisted theme immediately (defaults to B: theme-sand)
-  let saved = "theme-sand";
-  try {
-    const v = localStorage.getItem(THEME_KEY);
-    if (v && VALID_THEMES.includes(v)) saved = v;
-  } catch (e) {}
-  applyTheme(saved, true);
-})();
-</script>
-
-<script>
-/* Staff OS v4.2.1 — Dynamic Footer Avoidance for Floating Glossary FAB */
-(function () {
-  let rafId = null;
-
-  function findGlossaryFabs() {
-    const found = new Set();
-    document.querySelectorAll('.sos-gl-fab, #sosGlFab, .glossary-fab, [class*="gl-fab"], [id*="glFab" i]').forEach(el => found.add(el));
-    if (found.size === 0 && document.body) {
-      Array.from(document.body.children).forEach(el => {
-        if (el.tagName !== "BUTTON" || el.classList.contains("staff-v4-toast")) return;
-        const st = window.getComputedStyle(el);
-        if (st.position !== "fixed") return;
-        const rect = el.getBoundingClientRect();
-        if (rect.width > 0 && rect.width < 280 && rect.height > 0 && rect.height < 96) {
-          const nearBottomRight = (window.innerHeight - rect.bottom) < 120 && (window.innerWidth - rect.right) < 120;
-          const hasGlossaryText = /คำศัพท์|ศัพท์|คลังศัพท์|glossary/i.test(el.textContent || "");
-          if (nearBottomRight && hasGlossaryText) found.add(el);
-        }
-      });
-    }
-    return Array.from(found);
-  }
-
-  function syncFabOffset() {
-    rafId = null;
-    const footer = document.querySelector(".staff-footer");
-    if (!footer) return;
-    const fabs = findGlossaryFabs();
-    if (!fabs.length) return;
-
-    const fRect = footer.getBoundingClientRect();
-    const visibleFooterPx = Math.max(0, window.innerHeight - fRect.top);
-
-    fabs.forEach(fab => {
-      if (!fab.dataset.staffBaseBottom) {
-        const parsed = parseFloat(window.getComputedStyle(fab).bottom);
-        fab.dataset.staffBaseBottom = String(Number.isFinite(parsed) && parsed >= 0 ? parsed : 18);
-        fab.setAttribute("data-staff-fab-lifted", "1");
-      }
-      const baseBottom = parseFloat(fab.dataset.staffBaseBottom) || 18;
-      const targetBottom = visibleFooterPx > 0 ? Math.max(baseBottom, Math.ceil(visibleFooterPx) + 14) : baseBottom;
-      fab.style.setProperty("bottom", targetBottom + "px", "important");
-    });
-  }
-
-  function scheduleSync() {
-    if (rafId !== null) return;
-    rafId = window.requestAnimationFrame(syncFabOffset);
-  }
-
-  window.addEventListener("scroll", scheduleSync, { passive: true });
-  window.addEventListener("resize", scheduleSync, { passive: true });
-  window.addEventListener("load", scheduleSync);
-  document.addEventListener("DOMContentLoaded", scheduleSync);
-
-  if (typeof MutationObserver !== "undefined" && document.body) {
-    const mo = new MutationObserver(scheduleSync);
-    mo.observe(document.body, { childList: true });
-  }
-  setTimeout(scheduleSync, 150);
-  setTimeout(scheduleSync, 600);
-})();
-</script>
-</body></html>`;
+        <body>${htmlBody}</body></html>`;
       const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2625,5 +2451,179 @@ a.hdr-ivory-btn {
     }
     
   </script>
+  <!-- Shared Staff OS Integrations (Search + AI Bar & Smart Glossary Drawer) -->
+  <script src="search-index.js" defer></script>
+  <script src="staff-search.js" defer></script>
+  <script src="glossary-drawer.js" defer></script>
+
+<div id="staffV4Toast" class="staff-v4-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  const THEME_KEY = "staffOsThemeV4";
+  const VALID_THEMES = ["theme-sage", "theme-sand", "theme-slate"];
+  let toastTimer = null;
+
+  function showV4Toast(msg) {
+    const el = document.getElementById("staffV4Toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function applyTheme(themeClass, silent) {
+    const target = VALID_THEMES.includes(themeClass) ? themeClass : "theme-sand";
+    document.body.classList.remove("theme-sage", "theme-sand", "theme-slate");
+    document.body.classList.add(target);
+    document.querySelectorAll(".theme-swatch-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.theme === target);
+    });
+    try { localStorage.setItem(THEME_KEY, target); } catch (e) {}
+    if (!silent) {
+      const names = {
+        "theme-sage": "A. เขียวหม่นยุทธวิธี",
+        "theme-sand": "B. ทรายทองทหารม้า",
+        "theme-slate": "C. สเลตฟ้าอำนวยการ"
+      };
+      showV4Toast("🎨 เปลี่ยนพื้นหลังเป็นโทน " + (names[target] || target));
+    }
+  }
+
+  window.setStaffOsTheme = function (themeClass, label) {
+    applyTheme(themeClass, false);
+  };
+
+  window.toggleManualsDropdown = function (e) {
+    if (e) e.stopPropagation();
+    const dd = document.getElementById("manualsDropdown");
+    if (dd) dd.classList.toggle("open");
+  };
+
+  window.toggleCavalryPopover = function (e) {
+    if (e) e.stopPropagation();
+    const anchor = document.getElementById("cavalryCreditAnchor");
+    const trigger = document.getElementById("cavalry-credit-trigger");
+    if (!anchor) return;
+    const isOpen = anchor.classList.toggle("open");
+    if (trigger) trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  };
+
+  document.addEventListener("click", function (e) {
+    const dd = document.getElementById("manualsDropdown");
+    if (dd && !dd.contains(e.target)) dd.classList.remove("open");
+
+    const anchor = document.getElementById("cavalryCreditAnchor");
+    const trigger = document.getElementById("cavalry-credit-trigger");
+    if (anchor && !anchor.contains(e.target)) {
+      anchor.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const dd = document.getElementById("manualsDropdown");
+      if (dd) dd.classList.remove("open");
+      const anchor = document.getElementById("cavalryCreditAnchor");
+      const trigger = document.getElementById("cavalry-credit-trigger");
+      if (anchor) anchor.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Sync sticky header height variable & compact scroll state
+  function syncHeaderMetrics() {
+    const hdr = document.getElementById("mainTopbar");
+    if (!hdr) return;
+    hdr.classList.toggle("is-scrolled", window.scrollY > 70);
+    const h = Math.ceil(hdr.getBoundingClientRect().height);
+    if (h > 40) document.documentElement.style.setProperty("--staff-hdr-h", h + "px");
+  }
+  window.addEventListener("scroll", syncHeaderMetrics, { passive: true });
+  window.addEventListener("resize", syncHeaderMetrics, { passive: true });
+  window.addEventListener("load", syncHeaderMetrics);
+  if (typeof ResizeObserver !== "undefined") {
+    const hdr = document.getElementById("mainTopbar");
+    if (hdr) new ResizeObserver(syncHeaderMetrics).observe(hdr);
+  }
+  syncHeaderMetrics();
+
+  // Restore persisted theme immediately (defaults to B: theme-sand)
+  let saved = "theme-sand";
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    if (v && VALID_THEMES.includes(v)) saved = v;
+  } catch (e) {}
+  applyTheme(saved, true);
+})();
+</script>
+
+<script>
+/* Staff OS v4.2.1 — Dynamic Footer Avoidance for Floating Glossary FAB */
+(function () {
+  let rafId = null;
+
+  function findGlossaryFabs() {
+    const found = new Set();
+    document.querySelectorAll('.sos-gl-fab, #sosGlFab, .glossary-fab, [class*="gl-fab"], [id*="glFab" i]').forEach(el => found.add(el));
+    if (found.size === 0 && document.body) {
+      Array.from(document.body.children).forEach(el => {
+        if (el.tagName !== "BUTTON" || el.classList.contains("staff-v4-toast")) return;
+        const st = window.getComputedStyle(el);
+        if (st.position !== "fixed") return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.width < 280 && rect.height > 0 && rect.height < 96) {
+          const nearBottomRight = (window.innerHeight - rect.bottom) < 120 && (window.innerWidth - rect.right) < 120;
+          const hasGlossaryText = /คำศัพท์|ศัพท์|คลังศัพท์|glossary/i.test(el.textContent || "");
+          if (nearBottomRight && hasGlossaryText) found.add(el);
+        }
+      });
+    }
+    return Array.from(found);
+  }
+
+  function syncFabOffset() {
+    rafId = null;
+    const footer = document.querySelector(".staff-footer");
+    if (!footer) return;
+    const fabs = findGlossaryFabs();
+    if (!fabs.length) return;
+
+    const fRect = footer.getBoundingClientRect();
+    const visibleFooterPx = Math.max(0, window.innerHeight - fRect.top);
+
+    fabs.forEach(fab => {
+      if (!fab.dataset.staffBaseBottom) {
+        const parsed = parseFloat(window.getComputedStyle(fab).bottom);
+        fab.dataset.staffBaseBottom = String(Number.isFinite(parsed) && parsed >= 0 ? parsed : 18);
+        fab.setAttribute("data-staff-fab-lifted", "1");
+      }
+      const baseBottom = parseFloat(fab.dataset.staffBaseBottom) || 18;
+      const targetBottom = visibleFooterPx > 0 ? Math.max(baseBottom, Math.ceil(visibleFooterPx) + 14) : baseBottom;
+      fab.style.setProperty("bottom", targetBottom + "px", "important");
+    });
+  }
+
+  function scheduleSync() {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(syncFabOffset);
+  }
+
+  window.addEventListener("scroll", scheduleSync, { passive: true });
+  window.addEventListener("resize", scheduleSync, { passive: true });
+  window.addEventListener("load", scheduleSync);
+  document.addEventListener("DOMContentLoaded", scheduleSync);
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    const mo = new MutationObserver(scheduleSync);
+    mo.observe(document.body, { childList: true });
+  }
+  setTimeout(scheduleSync, 150);
+  setTimeout(scheduleSync, 600);
+})();
+</script>
+
 </body>
 </html>
