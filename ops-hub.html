@@ -1264,6 +1264,388 @@
       background: var(--bg-soft);
     }
 
+
+    /* =========================================================================
+       6B. UPGRADE v2.0 — DEMO BANNER, PERMANENT MENTOR SIDEBAR, AGGREGATOR,
+           CROSS-CHECK MATRIX & SPECIAL STAFF BRANCH TABS
+       ========================================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 62%) minmax(330px, 38%);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Demo Sandbox Mode Banner (100% Isolated from Live Work) */
+    .demo-mode-banner {
+      background: linear-gradient(95deg, #451a03 0%, #92400e 52%, #b45309 100%);
+      color: #fffbeb;
+      border-bottom: 2px solid #f59e0b;
+      padding: 9px 18px;
+      font-size: 13px;
+      box-shadow: 0 4px 14px rgba(146, 64, 14, 0.28);
+      position: relative;
+      z-index: 45;
+    }
+    .demo-mode-banner-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(254, 243, 199, 0.18);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fef08a;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-family: var(--font-head);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-exit-demo {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-family: var(--font-head);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-exit-demo:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+    .hdr-ivory-btn.demo-active,
+    .btn-gold.demo-active,
+    .room-action-pill.demo-active {
+      background: #f59e0b !important;
+      color: #1c1917 !important;
+      border-color: #fde68a !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+    }
+
+    /* Permanent Sticky Mentor Sidebar (Right 38%) */
+    .mentor-sidebar {
+      position: sticky;
+      top: 148px;
+      background: var(--bg-card);
+      border: 1px solid var(--r-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(10, 16, 23, 0.07);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 166px);
+    }
+    .mentor-head {
+      background: linear-gradient(135deg, var(--cmd-900) 0%, var(--r-dark) 100%);
+      color: #fff;
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--r-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .mentor-head-title {
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mentor-scroll {
+      padding: 11px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .mentor-tip-box {
+      background: var(--r-tint);
+      border: 1px solid var(--r-border);
+      border-left: 4px solid var(--r-primary);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-main);
+    }
+    .mentor-tip-label {
+      font-family: var(--font-head);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--r-dark);
+      margin-bottom: 2px;
+    }
+    .checklist-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--r-dark);
+      margin-bottom: 6px;
+    }
+    .checklist-pill {
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid var(--r-border);
+      color: var(--r-dark);
+      font-weight: 700;
+    }
+    .checklist-pill.all-done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      line-height: 1.4;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      transition: background 0.14s ease;
+    }
+    .chk-item:hover { background: var(--r-tint); }
+    .chk-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--r-primary);
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .chk-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Mentor Tabs inside Right Sidebar */
+    .mentor-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border-card);
+    }
+    .mentor-tab-btn {
+      padding: 5px 4px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .mentor-tab-btn:hover { color: var(--r-dark); background: rgba(255,255,255,0.7); }
+    .mentor-tab-btn.active {
+      background: var(--r-primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .mentor-tab-pane {
+      background: #fff;
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+    .demo-preview-field {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3px solid #d97706;
+      border-radius: 7px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .demo-preview-field b {
+      display: block;
+      font-size: 11px;
+      color: #92400e;
+      margin-bottom: 2px;
+    }
+
+    /* Special Staff Branch Sub-Tabs (ป. / ช. / ส. / ปตอ.) */
+    .branch-subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--r-border);
+      border-radius: 10px;
+    }
+    .branch-tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background: #fff;
+      color: var(--r-dark);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .branch-tab-btn:hover { background: var(--r-tint); }
+    .branch-tab-btn.active {
+      background: var(--r-primary);
+      color: #fff;
+      border-color: var(--r-dark);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+
+    /* Command Aggregator Panel (Room ผบ./เสธ.) */
+    .cmd-agg-panel {
+      background: linear-gradient(180deg, #fffdf7 0%, #f8fafc 100%);
+      border: 1.5px solid var(--gold-500);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .cmd-agg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed rgba(180, 83, 9, 0.35);
+    }
+    .cmd-agg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cmd-agg-card {
+      background: #fff;
+      border: 1px solid var(--border-card);
+      border-left: 4px solid var(--r-primary);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cmd-agg-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .cmd-agg-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .cmd-agg-snippet {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      line-height: 1.42;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Step 7 Cross-Check Matrix (เสธ. + ฝอ.2 + ฝอ.3) */
+    .crosscheck-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--r-border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+    .crosscheck-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .crosscheck-table th {
+      background: var(--cmd-900);
+      color: #fff;
+      padding: 7px 8px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      text-align: center;
+    }
+    .crosscheck-table th:first-child { text-align: left; }
+    .crosscheck-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border-card);
+      vertical-align: middle;
+    }
+    .crosscheck-table td.cc-center {
+      text-align: center;
+      width: 64px;
+    }
+    .crosscheck-table input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .mentor-sidebar { position: static; max-height: none; }
+      .cmd-agg-grid { grid-template-columns: 1fr; }
+    }
+
     /* =========================================================================
        7. UNIVERSAL LUXURY FOOTER (MATCHING W1 v4.2.1 + WAR ROOM OBSIDIAN TONE)
        ========================================================================= */
@@ -1514,7 +1896,7 @@
 
         <div class="staff-hdr-controls">
           <span id="hdrProgressPill" class="hdr-progress-pill">✅ ส่งงานแล้ว 0 / 7 ห้อง</span>
-          <button type="button" class="hdr-ivory-btn" onclick="loadDemoData()">🎮 โหลด Demo: พล.ร.21</button>
+          <button type="button" id="btn-hdr-demo" class="hdr-ivory-btn" onclick="toggleDemoMode()">🎮 ตัวอย่าง: พล.ร.21</button>
           <div class="theme-mini-pill" role="group" aria-label="สลับโทนพื้นหลัง 3 แบบ">
             <button type="button" class="theme-swatch-btn" data-theme="theme-sage" style="background:#789888;" title="A. เขียวหม่นยุทธวิธี" onclick="setStaffOsTheme('theme-sage', 'A. เขียวหม่นยุทธวิธี')"></button>
             <button type="button" class="theme-swatch-btn active" data-theme="theme-sand" style="background:#cbb37c;" title="B. ทรายทองทหารม้า (ค่าเริ่มต้น)" onclick="setStaffOsTheme('theme-sand', 'B. ทรายทองทหารม้า')"></button>
@@ -1603,7 +1985,18 @@
   <!-- =========================================================================
        MAIN WORKSPACE CONTAINER
        ========================================================================= -->
-  <main class="main-container">
+    <!-- ISOLATED DEMO SANDBOX BANNER (Shown ONLY in Demo Mode — Live work stays 100% untouched) -->
+  <div id="demo-mode-banner" class="demo-mode-banner hidden" role="status" aria-live="polite">
+    <div class="demo-mode-banner-inner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="demo-pill-badge">🎮 DEMO SANDBOX</span>
+        <span><b>กำลังดูโหมดตัวอย่าง: พล.ร.21 (แผนพิทักษ์บูรพา)</b> — แยกชั้นข้อมูล 100% <i>ไม่ทับงานฝึกจริงของคุณ</i> (ทดลองคลิกดูได้ทุกห้อง ฝอ. และ Step 0–7)</span>
+      </div>
+      <button type="button" class="btn-exit-demo" onclick="toggleDemoMode(false)">✏️ กลับสู่งานฝึกจริงของคุณ</button>
+    </div>
+  </div>
+
+<main class="main-container">
 
     <!-- =======================================================================
          VIEW 1: COMMAND HUB (ศูนย์บัญชาการฝึก บก.)
@@ -1623,7 +2016,7 @@
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
             <a href="mdmp-flow.html" class="btn" style="text-decoration:none;">🧭 ดูสายพาน W1</a>
-            <button type="button" class="btn-gold" onclick="loadDemoData()">🎮 โหลด Demo: พล.ร.21</button>
+            <button type="button" id="btn-hub-demo" class="btn-gold" onclick="toggleDemoMode()">🎮 ดูตัวอย่าง: พล.ร.21 (ไม่ทับงานจริง)</button>
             <button type="button" class="btn" onclick="resetWarRoom()">🔄 รีเซ็ตห้อง</button>
           </div>
         </div>
@@ -1739,46 +2132,23 @@
           <div class="room-topbar-sub" id="room-desc">ภารกิจหลักประจำตำแหน่ง</div>
         </div>
         <div class="room-topbar-actions">
-          <button type="button" class="room-action-pill" id="btn-toggle-tip" onclick="toggleRoomTip()">💡 เทคนิคสายงาน</button>
-          <button type="button" class="room-action-pill" id="btn-toggle-coach" onclick="toggleCoach()">🎓 คู่มือ &amp; ตัวอย่าง</button>
-          <button type="button" class="room-action-pill" onclick="openBriefingModal()">🎤 โพยแถลง</button>
+          <button type="button" class="room-action-pill" id="btn-room-demo" onclick="toggleDemoMode()">🎮 ดูตัวอย่าง พล.ร.21</button>
+          <button type="button" class="room-action-pill" onclick="openBriefingModal()">🎤 โพยแถลงเต็มจอ</button>
+          <button type="button" class="room-action-pill" onclick="exportRoomBinderDoc()">📥 Export (.doc)</button>
         </div>
-      </div>
-
-      <!-- Optional Dismissible Technique Drawer (Collapsed by default for clean header) -->
-      <div id="room-tip-drawer" class="room-tip-drawer hidden">
-        <div>
-          <b style="font-family:var(--font-head);color:var(--r-dark);">💡 เทคนิคและหลักนิยมประจำตำแหน่ง:</b>
-          <span id="room-tip" style="margin-left:6px;"></span>
-        </div>
-        <button type="button" class="btn" style="padding:2px 8px;font-size:11px;flex-shrink:0;" onclick="toggleRoomTip()">✕ ปิด</button>
       </div>
 
       <!-- 2. Clean Segmented Step Selector Bar -->
       <div class="step-bar" id="room-step-bar"></div>
 
-      <!-- 3. 2-Column Workspace Layout (Action-First!) -->
+      <!-- 3. Permanent 2-Column Mentor Layout (Left 62% Action Workspace | Right 38% Sticky Mentor Sidebar) -->
       <div class="workspace-grid">
-        <!-- Main Left Column -->
+        <!-- Main Left Column (62%) -->
         <div>
           <!-- Slim Incoming Input Strip (Zone A) -->
           <div class="incoming-strip" id="zone-a-body"></div>
 
-          <!-- Collapsible Guided Coach Drawer (Zone B — Collapsed by default so workspace is front & center) -->
-          <div id="zone-b-panel" class="coach-panel hidden">
-            <div class="flex-between mb-2">
-              <span style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--r-dark);">🎓 โค้ชสอนทำ &amp; ตัวอย่างผลผลิตที่ถูกต้อง</span>
-              <button type="button" class="btn" style="padding:2px 8px;font-size:11px;" onclick="toggleCoach()">▲ พับเก็บ</button>
-            </div>
-            <div class="mini-tabs">
-              <button type="button" class="mini-tab-btn active" id="ct-steps" onclick="switchCoachTab('steps')">📖 วิธีทำทีละขั้น</button>
-              <button type="button" class="mini-tab-btn" id="ct-sample" onclick="switchCoachTab('sample')">🖼️ ตัวอย่างผลผลิต</button>
-              <button type="button" class="mini-tab-btn" id="ct-check" onclick="switchCoachTab('check')">☑️ เช็กลิสต์ตรวจงาน</button>
-            </div>
-            <div id="coach-content"></div>
-          </div>
-
-          <!-- Primary Active Workspace Card (Zone C) -->
+          <!-- Primary Active Workspace Card (Zone C — Front & Center) -->
           <div class="zone-card">
             <div class="zone-header">
               <span class="zone-title" id="zone-c-title">พื้นที่ปฏิบัติการ</span>
@@ -1790,20 +2160,59 @@
           </div>
         </div>
 
-        <!-- Right Sticky Sidebar: Live Output Binder -->
-        <aside class="binder-sidebar">
-          <div class="binder-head flex-between">
-            <span>📂 แฟ้มผลผลิตสะสม</span>
-            <span id="binder-count" style="font-size:11px;background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:99px;">0/7 Step</span>
+        <!-- Right Sticky Sidebar (38%): ALWAYS-OPEN MENTOR, CHECKLISTS & BINDER -->
+        <aside class="mentor-sidebar" id="mentor-sidebar">
+          <div class="mentor-head">
+            <span class="mentor-head-title">🎓 พี่เลี้ยงประจำห้อง &amp; เช็กลิสต์</span>
+            <span id="binder-count" style="font-size:11px;background:rgba(255,255,255,0.18);padding:2px 9px;border-radius:99px;font-weight:700;">0/7 Step</span>
           </div>
-          <div class="binder-body" id="binder-list"></div>
+
+          <div class="mentor-scroll">
+            <!-- Always-visible Role Tip -->
+            <div class="mentor-tip-box">
+              <div class="mentor-tip-label">💡 หลักนิยมและจุดเน้นประจำตำแหน่ง</div>
+              <div id="room-tip"></div>
+            </div>
+
+            <!-- Interactive Tools Checklist (Before starting) -->
+            <div class="checklist-card">
+              <div class="checklist-head">
+                <span>🧰 เครื่องมือที่ต้องหยิบ (ก่อนเริ่ม)</span>
+                <span class="checklist-pill" id="tools-progress-pill">0/0</span>
+              </div>
+              <div class="chk-list" id="mentor-tools-list"></div>
+            </div>
+
+            <!-- Interactive Outputs Checklist (Before publishing) -->
+            <div class="checklist-card">
+              <div class="checklist-head">
+                <span>✅ ผลผลิตที่ต้องได้ (ก่อนกดส่งงาน)</span>
+                <span class="checklist-pill" id="outputs-progress-pill">0/0</span>
+              </div>
+              <div class="chk-list" id="mentor-outputs-list"></div>
+            </div>
+
+            <!-- 4 Quick-Switch Mentor Tabs -->
+            <div class="mentor-tabs" role="tablist">
+              <button type="button" class="mentor-tab-btn active" id="mt-steps" onclick="switchMentorTab('steps')">📖 วิธีทำ</button>
+              <button type="button" class="mentor-tab-btn" id="mt-sample" onclick="switchMentorTab('sample')">🖼️ ตัวอย่าง</button>
+              <button type="button" class="mentor-tab-btn" id="mt-brief" onclick="switchMentorTab('brief')">🎤 โพยแถลง</button>
+              <button type="button" class="mentor-tab-btn" id="mt-binder" onclick="switchMentorTab('binder')">📂 แฟ้มสะสม</button>
+            </div>
+
+            <!-- Active Mentor Tab Body -->
+            <div class="mentor-tab-pane" id="mentor-tab-content"></div>
+          </div>
+
           <div class="binder-footer">
-            <button type="button" class="btn-room" style="width:100%;justify-content:center;" onclick="openBriefingModal()">
-              🎤 โพยแถลงสรุป Step นี้
-            </button>
-            <button type="button" class="btn" style="width:100%;justify-content:center;" onclick="exportRoomBinderDoc()">
-              📥 ส่งออกแฟ้มผลผลิต (.doc)
-            </button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button type="button" class="btn-room" style="width:100%;justify-content:center;font-size:12px;" onclick="openBriefingModal()">
+                🎤 โพยแถลงเต็มจอ
+              </button>
+              <button type="button" class="btn" style="width:100%;justify-content:center;font-size:12px;" onclick="exportRoomBinderDoc()">
+                📥 แฟ้ม (.doc)
+              </button>
+            </div>
           </div>
         </aside>
       </div>
@@ -1863,7 +2272,7 @@
        1. CONSTANTS, THEME SYNC & ROOM DEFINITIONS
        ------------------------------------------------------------------------- */
     const THEME_KEY = 'staffOsThemeV4';
-    const STATE_KEY = 'staff_os_warroom_2b_state_v1';
+    const STATE_KEY = 'staff_os_warroom_2b_live_v2';
     const VALID_THEMES = ['theme-sage', 'theme-sand', 'theme-slate'];
 
     const STEP_0_ADM = { id: 0, label: 'Step 0', name: 'ADM ออกแบบ ทบ.', full: 'Step 0 ADM (ออกแบบ ทบ.)' };
@@ -1948,8 +2357,74 @@
     const STAFF_ROOM_IDS = ['cmd', 's1', 's2', 's3', 's4', 's5', 'special'];
 
     /* -------------------------------------------------------------------------
-       2. GLOBAL APPLICATION STATE + LOCALSTORAGE PERSISTENCE
+       2. ISOLATED DUAL-STATE ENGINE (liveState vs demoSandbox — 100% SEPARATED)
        ------------------------------------------------------------------------- */
+    const SPECIAL_BRANCHES = {
+      arty: { id: 'arty', short: '💥 ป./ผปยส.', name: 'ปืนใหญ่ & การยิงสนับสนุน (FSCOORD)', hint: 'วางแผนยิงปิดกั้น NAI/TAI, ลำดับความเร่งด่วนการยิง (POF) และกระสุน ป. อัตรามูลฐาน' },
+      eng:  { id: 'eng',  short: '🌉 ช. (ช่าง)', name: 'ทหารช่างสนาม (Engineer)', hint: 'ประเมินจุดข้ามลำน้ำ/สะพาน แผนวางเครื่องกีดขวางเชิงยุทธวิธี (Obstacle Plan) และงานปรับปรุงเส้นทาง MSR' },
+      sig:  { id: 'sig',  short: '📡 ส. (สื่อสาร)', name: 'ทหารสื่อสาร & นปส. (Signal / EW)', hint: 'จัดตั้งข่ายวิทยุหลัก/สำรอง (นปส.), จุดถ่ายทอดสัญญาณ และมาตรการต่อต้านสงครามอิเล็กทรอนิกส์' },
+      ada:  { id: 'ada',  short: '🛡️ ปตอ.', name: 'ป้องกันภัยทางอากาศ (Air Defense)', hint: 'คุ้มครอง บก.พล. เนิน K1 และเส้นทาง MSR จากอากาศยานและโดรนตรวจการณ์/โจมตีข้าศึก' }
+    };
+
+    const CROSS_CHECK_ITEMS = [
+      { id: 'cc1', label: '1. วัน–เวลาปฏิบัติการ (D-Day, H-Hour, เวลาเคลื่อนย้าย) ตรงกันทุกข้อและทุกผนวก' },
+      { id: 'cc2', label: '2. ชื่อหน่วยและการจัดเฉพาะกิจ (Task Org) ตรงกันระหว่างตัวคำสั่งและผนวก ก' },
+      { id: 'cc3', label: '3. พิกัด แนวขั้น (PL แดง), เนิน K1, NAI/TAI และพื้นที่สังหาร (EA) ตรงกับ MCOO และ COA Sketch' },
+      { id: 'cc4', label: '4. กิจหน่วยรบ (ข้อ 3) สอดคล้องกับแผนยิง ป. / เครื่องกีดขวาง ช. / สป.3–5 (ฝอ.4) / เส้นทางอพยพ (ฝอ.5)' },
+      { id: 'cc5', label: '5. ข้อ 5 การบังคับบัญชา นามเรียกขาน ความถี่ นปส. และแผนซักซ้อม (Rehearsal) ครบถ้วน' }
+    ];
+
+    const STEP_CHECKLISTS = {
+      0: {
+        tools: ['คำสั่ง/เจตนารมณ์หน่วยเหนือ (ทภ.2)', 'ข้อมูลสภาพแวดล้อม PMESII-PT', 'แผนที่พื้นที่ปฏิบัติการ 1:50,000'],
+        outputs: ['กรอบสภาพแวดล้อม (OE ปัจจุบัน vs พึงประสงค์)', 'แถลงการณ์ปัญหา (Problem Statement)', 'แนวทางปฏิบัติการ (COG/LOO) & แนวทางขั้นต้น ผบ.']
+      },
+      1: {
+        tools: ['คำสั่งยุทธการ / WARNORD หน่วยเหนือ', 'แผนที่ 1:50,000 & เครื่องมือเขียนแผ่นใส', 'ประมาณการต่อเนื่อง (Running Estimate) เดิมของสายงาน'],
+        outputs: ['ปรับประมาณการต่อเนื่องล่าสุดในสายงาน', 'ตารางแบ่งเวลา 1/3–2/3 & แนวทางขั้นต้น ผบ.', 'ข้อมูลออกคำสั่งเตือนฉบับที่ 1 (WARNORD 1)']
+      },
+      2: {
+        tools: ['แผนที่ 1:50,000 + แผ่นใส MCOO / OCOKA', 'คำสั่งหน่วยเหนือ 2 ระดับ & รปจ. หน่วย', 'ตารางแยกกิจ (เฉพาะ/แฝง/สำคัญยิ่ง) & กรอบ ASCOPE'],
+        outputs: ['แผ่นบริวาร MCOO + SITEMP (MLCOA/MDCOA) + NAI/PIR', 'ภารกิจแถลงใหม่ 5W & ข้อจำกัดสายงาน', 'รายการ CCIR/EEFI, เกณฑ์ประเมิน หป. & WARNORD 2']
+      },
+      3: {
+        tools: ['ตารางคำนวณอัตราส่วนกำลังรบ (Combat Ratio)', 'แผ่นบริวาร MCOO & SITEMP จาก ฝอ.2', 'ผังจัดหน่วย 2 ระดับรอง & อัตราสิ้นเปลือง สป.3/สป.5'],
+        outputs: ['ตารางเปรียบเทียบอำนาจกำลังรบฝ่ายเรา–ข้าศึก', 'คำแถลง หป.1–2 (COA Statement) & ภาพสังเขป COA Sketch', 'ร่าง Task Org และแนวคิดสนับสนุนครบทุก ฝอ.']
+      },
+      4: {
+        tools: ['กระดานจำลองยุทธกลาง + หมากแดง/น้ำเงิน', 'ตาราง Sync Matrix BOS 7', 'แผ่นบริวาร MCOO + COA & รายการ NAI/TAI'],
+        outputs: ['บันทึกผลรอบ Action → Reaction → Counteraction', 'กรอกช่อง Sync Matrix BOS 7 ครบทุกสายงาน', 'ระบุจุดตกลงใจ (DP/DST) และข้อปรับแก้ หป.']
+      },
+      5: {
+        tools: ['เกณฑ์ประเมินและค่าน้ำหนักจาก Step 2', 'ผลวาดภาพการรบและข้อดี–ข้อเสียจาก Step 4'],
+        outputs: ['ให้คะแนนตาราง Decision Matrix ครบทุกเกณฑ์', 'สรุปข้อดี–ข้อเสียและข้อเสนอ หป. ที่ดีที่สุดของสายงาน']
+      },
+      6: {
+        tools: ['ผลคะแนน Decision Matrix จาก Step 5', 'ร่างคำสั่งเตือนฉบับที่ 3 (WARNORD 3)', 'รายการความเสี่ยงที่ต้องกำกับดูแล'],
+        outputs: ['บันทึก หป. ที่ ผบ. อนุมัติ & แนวทางสุดท้าย ผบ.', 'ปรับปรุงประมาณการสายงานและแจกจ่าย WARNORD 3']
+      },
+      7: {
+        tools: ['ผลผลิตสะสม Step 1–6 ทุกห้อง ฝอ.', 'ตารางตรวจความสอดคล้อง (Cross-Check Matrix)', 'แม่แบบคำสั่งยุทธการ (OPORD 5 ข้อ)'],
+        outputs: ['ผ่านการตรวจ Cross-Check Matrix (เสธ. + ฝอ.2 + ฝอ.3)', 'ร่าง OPORD 5 ข้อ / ผนวกสายงานสมบูรณ์พร้อมส่งออก (.doc)']
+      }
+    };
+
+    function createEmptySpecialBranches() {
+      const b = {};
+      Object.keys(SPECIAL_BRANCHES).forEach(k => {
+        b[k] = { 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}, 7: {} };
+      });
+      return b;
+    }
+
+    function createDefaultCrossCheck(allChecked = false) {
+      const cc = {};
+      CROSS_CHECK_ITEMS.forEach(it => {
+        cc[it.id] = { cos: allChecked, s2: allChecked, s3: allChecked };
+      });
+      return cc;
+    }
+
     function createInitialState() {
       const data = {};
       const published = {};
@@ -1965,9 +2440,8 @@
         currentView: 'hub',
         currentStep: 2,
         hqStep: 2,
-        coachOpen: false, // Collapsed by default for clean, uncluttered staff workspace
-        tipOpen: false,
-        coachTab: 'steps',
+        mentorTab: 'steps',
+        specialBranch: 'arty',
         roomCode: '21ID-SYN9',
         hours: 18,
         mission: 'แผนพิทักษ์บูรพา — พล.ร.21 ตั้งรับพื้นที่ จ.สระแก้ว',
@@ -1979,7 +2453,10 @@
         mcooTool: 'aa',
         coaTool: 'main-effort',
         data,
+        specialBranches: createEmptySpecialBranches(),
         published,
+        checklists: {},
+        crossCheck: createDefaultCrossCheck(false),
         wgTurn: 1,
         wgTurns: {
           1: { action: '', reaction: '', counter: '' },
@@ -2009,15 +2486,150 @@
       };
     }
 
-    let state = createInitialState();
+    function buildDemoSandboxState() {
+      const d = createInitialState();
+      d.hqStep = 3;
+      d.roomCode = '21ID-DEMO';
+      d.data.cmd[0] = {
+        oe: 'พื้นที่ชายแดน จ.สระแก้ว มีชุมชนหนาแน่นตามแนว ทล.33 (อรัญประเทศ–วัฒนานคร) ข้าศึก กกล.ทส.31 เสริมกำลังยานเกราะประชิดชายแดน',
+        problem: 'จะยับยั้งและทำลายกำลังยานเกราะ ทส.31 มิให้ยึดภูมิประเทศสำคัญ K1 และทะลุผ่านแนว PL แดง โดยลดความสูญเสียต่อประชาชนในพื้นที่ได้อย่างไร',
+        approach: 'COG ข้าศึก: กรม ร.ยานเกราะหลัก • แนวทางปฏิบัติการ: ใช้ภูมิประเทศและเครื่องกีดขวางตรึงกำลังหน้าแนว PL แดง ระดมยิง ป. ตัดรอน แล้วใช้ ม.พัน.21 ตีโต้ตอบแตกหัก'
+      };
+      d.data.cmd[1].order = 'คำสั่งยุทธการ ทภ.2: พล.ร.21 ตั้งรับในพื้นที่ อรัญประเทศ–จ.สระแก้ว มิให้ กกล.ทส.31 ผ่านแนวขั้น PL แดง';
+      d.data.cmd[1].f1 = d.data.cmd[1].order;
+      d.data.cmd[1].f2 = 'แบ่งเวลา 1/3 บก.พล. (6 ชม.) : 2/3 หน่วยรอง (12 ชม.) • ออก WARNORD 1 ทันทีหลังรับคำสั่ง';
+      d.data.cmd[2].f1 = 'เจตนารมณ์ ผบ.พล.ร.21: รักษาภูมิประเทศสำคัญ K1 และเตรียม ม.พัน.21 ตีโต้ตอบทำลายข้าศึก ณ ลำน้ำ';
+      d.data.cmd[2].f2 = 'CCIR: แจ้งเตือนทันทีเมื่อตรวจพบขบวนรถถัง ทส.31 ข้ามคลองพรหมโหด ณ NAI 1';
+      d.published.cmd[0] = true; d.published.cmd[1] = true; d.published.cmd[2] = true;
+
+      d.data.s2[1].f1 = 'รวบรวมข่าวกรองภาพถ่ายดาวเทียมและลาดตระเวนชายแดน พบ ทส.31 รวมพล 2 พัน.รถถัง';
+      d.data.s2[1].f2 = 'จัดทำตารางเวลา IPB ให้แล้วเสร็จก่อนการแถลงวิเคราะห์ภารกิจ 1 ชม.';
+      d.data.s2[2] = {
+        oakoc: 'O: เนิน K1 ตรวจการณ์ไกล 4 กม. | A: AA1 ทล.33 เหมาะกับยานเกราะ | K: เนิน K1 และสะพานคลองพรหมโหด | O/C: ป่าทึบด้านเหนือจำกัดการเคลื่อนที่',
+        pir: 'PIR 1: กกล.ทส.31 จะส่งหน่วยยานเกราะข้ามลำน้ำ ณ NAI 1 เมื่อใด?',
+        mlcoa: 'ทส.31 ใช้ ร.ยานเกราะ 2 พัน. เข้าตีหลักตามแนว AA1 (ทล.33) เพื่อยึดเนิน K1 และส่ง ร.เบา โอบปีกใต้',
+        mdcoa: 'ทส.31 ทุ่มกำลังรถถังเจาะแนว PL แดง ในเวลากลางคืนร่วมกับการยิง ป. หนาแน่น'
+      };
+      d.data.s2[3].f1 = 'วิเคราะห์ความเสี่ยง MLCOA ต่อ หป.1: เนิน K1 ถูกปืนใหญ่ข้าศึกยิงกดดันสูง ต้องมีที่กำบังแข็งแรง';
+      d.data.s2[3].f2 = 'วิเคราะห์ความเสี่ยง MLCOA ต่อ หป.2: หากล่อเข้า EA ลึกเกินไปอาจกระทบเส้นทางอพยพพลเรือน';
+      d.published.s2[1] = true; d.published.s2[2] = true; d.published.s2[3] = true; d.published.s2[4] = true;
+
+      d.data.s3[1].f1 = 'รับคำสั่ง ทภ.2 วิเคราะห์กิจเฉพาะ: ตั้งรับในพื้นที่ รักษา K1 และเตรียมตีโต้ตอบ';
+      d.data.s3[1].f2 = 'ออกคำสั่งเตือนที่ 1 (WARNORD 1) แจ้งหน่วยรองเตรียมการเคลื่อนย้ายและลาดตระเวนพื้นที่';
+      d.data.s3[2].f1 = 'ภารกิจแถลงใหม่: พล.ร.21 ตั้งรับในพื้นที่ อรัญประเทศ–สระแก้ว ตั้งแต่ 100600 ธ.ค.69 เพื่อยับยั้งและทำลาย ทส.31 มิให้ผ่าน PL แดง';
+      d.data.s3[2].f2 = 'เกณฑ์เปรียบเทียบ หป.: การรักษา K1 (น้ำหนัก 3), อำนาจยิง & เครื่องกีดขวาง (3), ส่งกำลัง (2), พลเรือน (2)';
+      d.data.s3[3] = {
+        cpBlue: 5, cpRed: 3,
+        coa1: 'จัด ร.211 และ ร.212 ตั้งรับเป็นเขตหน้าแนว PL แดง ยึดเนิน K1 เป็นจุดต้านทานหลัก เตรียม ม.พัน.21 เป็นกองหนุนตีโต้ตอบ',
+        coa2: 'จัดกำลังส่วนหน้าหน่วงเวลา ล่อข้าศึกเข้าพื้นที่สังหาร (EA) ด้านหลังเนิน K1 แล้วระดมยิง ป. ร่วมกับตีโต้ตอบ'
+      };
+      d.published.s3[1] = true; d.published.s3[2] = true; d.published.s3[3] = true;
+
+      d.data.s1[1].f1 = 'ยอดกำลังพลพร้อมรบปัจจุบัน 94% เพียงพอต่อภารกิจตั้งรับ';
+      d.data.s1[2].f1 = 'กำหนดจุดรวบรวมผู้บาดเจ็บ (CCP) ระดับกรม และจุดส่งกลับสายแพทย์หลักหลังแนว PL แดง';
+      d.data.s1[3].f1 = 'ประเมินสูญเสีย 8% ใน 48 ชม.แรก เตรียมจุดส่งกลับสายแพทย์และกำลังทดแทน ณ บก.ส่วนหลัง';
+      d.data.s1[3].f2 = 'หป.2 มีอัตราสูญเสียระหว่างถอนตัวสูงกว่า หป.1 ประมาณ 3% ต้องเพิ่มรถพยาบาล';
+      d.published.s1[1] = true; d.published.s1[2] = true; d.published.s1[3] = true;
+
+      d.data.s4[1].f1 = 'ตรวจสอบสถานภาพ สป.3 และ สป.5 คงคลังมีสำรอง 5 วันรบ';
+      d.data.s4[2].f1 = 'กำหนดเส้นทางหลักการส่งกำลังบำรุง (MSR) ตาม ทล.33 และเส้นทางสำรอง ASR ด้านทิศใต้';
+      d.data.s4[3].f1 = 'จัดตั้งจุดจ่าย สป.3 และ สป.5 ส่วนหน้าตามเส้นทาง MSR (ทล.33) สำรองกระสุน ป. 3 อัตรามูลฐาน';
+      d.data.s4[3].f2 = 'หป.1 ส่งกำลังได้ต่อเนื่องกว่าเพราะแนวตั้งรับอยู่ใกล้คลังส่วนหน้า';
+      d.published.s4[1] = true; d.published.s4[2] = true; d.published.s4[3] = true;
+
+      d.data.s5[1].f1 = 'สำรวจประชากรในเขต อ.อรัญประเทศ ประมาณ 45,000 คน และโรงพยาบาลชุมชน 2 แห่ง';
+      d.data.s5[2].f1 = 'ห้ามใช้อาคารโรงเรียนและวัดเป็นจุดตรวจการณ์ เพื่อคุ้มครองพลเรือนตามกฎหมายมนุษยธรรม';
+      d.data.s5[3].f1 = 'ประสานฝ่ายปกครอง จ.สระแก้ว แยกเส้นทางอพยพประชาชนไปทางทิศใต้ ไม่ทับซ้อนเส้นทาง MSR';
+      d.data.s5[3].f2 = 'หป.1 อพยพพลเรือนพ้นเขตการรบได้รวดเร็วและปลอดภัยกว่า หป.2';
+      d.published.s5[1] = true; d.published.s5[2] = true; d.published.s5[3] = true;
+
+      // Special Staff 4 Branches Demo Data
+      d.specialBranches.arty[2].f1 = 'กำหนดเป้าหมายยิงปิดกั้น (FPF) หน้าเนิน K1 และจุดข้ามคลองพรหมโหด (NAI 1)';
+      d.specialBranches.arty[3].f1 = 'ป.พล.ร.21 จัด 2 พัน.ป.เบา สนับสนุนโดยตรง ร.211–212 และ 1 พัน.ป.กลาง ยิงทำลายณ NAI 1';
+      d.specialBranches.arty[3].f2 = 'หป.2 ต้องเคลื่อนย้ายฐานยิงบ่อยครั้ง เสี่ยงขาดการยิงต่อเนื่องขณะข้าศึกข้ามลำน้ำ';
+
+      d.specialBranches.eng[2].f1 = 'สำรวจสะพานข้ามคลองพรหมโหด 3 แห่ง เตรียมชุดทำลายสะพานและวางทุ่นระเบิดดักรถถัง';
+      d.specialBranches.eng[3].f1 = 'ช.พัน.21 วางเครื่องกีดขวางแนวลวดหนามและสนามทุ่นระเบิดหน้า K1 บังคับให้ข้าศึกชะลอตัวเข้า EA';
+      d.specialBranches.eng[3].f2 = 'จัดชุดซ่อมบำรุงเส้นทาง MSR (ทล.33) และเตรียมเส้นทางเคลื่อนที่กองหนุน ม.พัน.21';
+
+      d.specialBranches.sig[2].f1 = 'กำหนดความถี่หลัก/สำรองตาม นปส. และจุดถ่ายทอดวิทยุบนเนิน K1';
+      d.specialBranches.sig[3].f1 = 'ส.พัน.21 ตั้งข่ายสื่อสารดาวเทียมและวิทยุกระโดดความถี่ ป้องกันการรบกวนสัญญาณ (EW) ของข้าศึก';
+      d.specialBranches.sig[3].f2 = 'จัดชุดซ่อมเคลื่อนที่และเตรียมแผนใช้พลนำสารหากถูกตัดสัญญาณวิทยุ';
+
+      d.specialBranches.ada[2].f1 = 'วิเคราะห์แนวทางบินต่ำของ ฮ.โจมตี และโดรนตรวจการณ์ข้าศึกตามแนว ทล.33';
+      d.specialBranches.ada[3].f1 = 'จัดชุด ปตอ. และอาวุธต่อต้านโดรนคุ้มครอง ทก.พล. เนิน K1 และขบวนกองหนุน ม.พัน.21';
+      d.specialBranches.ada[3].f2 = 'กำหนดมาตรการควบคุมการยิงป้องกันภัยทางอากาศ (WCS: Weapons Hold/Tight)';
+
+      d.data.special[2].f1 = 'ป. กำหนดเป้าหมาย NAI 1 | ช. เตรียมระเบิดสะพานคลองพรหมโหด | ส. วางข่าย นปส. | ปตอ. คุ้มครอง K1 & MSR';
+      d.data.special[3].f1 = 'ป.พล.ร.21 ยิงปิดกั้น NAI 1 ร่วมกับ ช. วางเครื่องกีดขวางสะพาน ส. ตั้งข่ายสำรอง และ ปตอ. คุ้มครอง บก./K1';
+      d.data.special[3].f2 = 'สนับสนุน หป.1 ได้เต็มประสิทธิภาพ เพราะตำแหน่งยิงและเครื่องกีดขวางเตรียมล่วงหน้าได้สมบูรณ์';
+      d.published.special[2] = true; d.published.special[3] = true;
+
+      d.wgTurns[1] = { action: 'กำลังส่วนหน้าตรวจจับและหน่วงเวลา ณ คลองพรหมโหด', reaction: 'ทส.31 ส่งยานเกราะเร่งเปิดช่องทางตาม ทล.33', counter: 'ป.พล.ร.21 ระดมยิงทำลาย ณ NAI 1' };
+      d.wgTurns[2] = { action: 'ร.211–212 ยิงต้านทานจากแนว K1 ร่วมกับเครื่องกีดขวาง ช.', reaction: 'ทส.31 พยายามโอบปีกใต้ผ่านช่องว่างระหว่าง ร.212–213', counter: 'ผบ.พล. อนุมัติ DP 1 สั่ง ม.พัน.21 เข้าตีโต้ตอบ' };
+      d.syncMatrix = {
+        s2: 'ยืนยันขบวนยานเกราะ ทส.31 ผ่าน NAI 1 (ตรงตาม MLCOA)',
+        s3: 'ร.211–212 ยิงต้านทานจาก K1 และเตรียมสั่ง ม.พัน.21 ตีโต้ตอบ',
+        s1: 'เปิดจุดรวมผู้บาดเจ็บและรายงานยอดสูญเสียทุก 4 ชม.',
+        s4: 'ส่งกำลัง สป.5 เพิ่มเติมให้ ป.พล.ร.21 และ ร.211',
+        s5: 'ควบคุมการจราจรพลเรือนพ้นพื้นที่การรบ',
+        special: 'ป. ยิงปิดกั้น NAI 1 • ช. ระเบิดสะพาน • ส. รักษาข่าย นปส. • ปตอ. สกัดโดรนศัตรู',
+        cmd: 'อนุมัติจุดตกลงใจ DP 1 สั่งกองหนุนตีโต้ตอบ'
+      };
+      d.approvedCoa = 'หป.1 (ตั้งรับเป็นเขต ยึด K1 + ตีโต้ตอบ)';
+      d.cmdFinalGuidance = 'เน้นการประสานการยิง ป. ร่วมกับเครื่องกีดขวาง ช. หน้าเนิน K1 และรักษาความพร้อมของ ม.พัน.21';
+      d.crossCheck = createDefaultCrossCheck(true);
+
+      d.mcooItems = [
+        { type: 'restricted', x1: 0.06, y1: 0.07, x2: 0.38, y2: 0.28 },
+        { type: 'key', x1: 0.44, y1: 0.46 },
+        { type: 'aa', x1: 0.88, y1: 0.44, x2: 0.49, y2: 0.46 },
+        { type: 'aa', x1: 0.86, y1: 0.72, x2: 0.56, y2: 0.68 },
+        { type: 'nai', x1: 0.58, y1: 0.46 },
+        { type: 'red-unit', x1: 0.84, y1: 0.44 },
+        { type: 'red-unit', x1: 0.83, y1: 0.72 }
+      ];
+      d.coaItems = [
+        { type: 'pl', x1: 0.36, y1: 0.05, x2: 0.36, y2: 0.95 },
+        { type: 'blue-unit', x1: 0.28, y1: 0.35 },
+        { type: 'blue-unit', x1: 0.28, y1: 0.65 },
+        { type: 'main-effort', x1: 0.14, y1: 0.50, x2: 0.42, y2: 0.46 },
+        { type: 'support-effort', x1: 0.28, y1: 0.65, x2: 0.50, y2: 0.68 }
+      ];
+      rebuildMcooSnapshotOn(d);
+      return d;
+    }
+
+    function rebuildMcooSnapshotOn(targetState) {
+      if (!targetState || !targetState.mcooItems || !targetState.mcooItems.length) return;
+      try {
+        const off = document.createElement('canvas');
+        off.width = 640; off.height = 330;
+        const octx = off.getContext('2d');
+        drawVectorMap(octx, 640, 330);
+        drawOverlayItems(octx, 640, 330, targetState.mcooItems);
+        targetState.mcooDataUrl = off.toDataURL('image/png');
+      } catch (e) {}
+    }
+
+    function rebuildMcooSnapshot() {
+      rebuildMcooSnapshotOn(state);
+    }
+
+    let liveState = createInitialState();
+    let demoState = null;
+    let demoMode = false;
+    let state = liveState; // Active pointer: points strictly to liveState OR demoState
 
     function saveWarRoomState() {
+      // STRICT ISOLATION: Never save demoState into live localStorage!
+      if (demoMode) return;
       try {
         const roomCodeEl = document.getElementById('hub-room-code');
         const hoursEl = document.getElementById('hub-hours');
-        if (roomCodeEl) state.roomCode = roomCodeEl.value;
-        if (hoursEl) state.hours = parseFloat(hoursEl.value) || 18;
-        const snapshot = { ...state, baseMapImg: null, mcooDataUrl: null, coaDataUrl: null };
+        if (roomCodeEl) liveState.roomCode = roomCodeEl.value;
+        if (hoursEl) liveState.hours = parseFloat(hoursEl.value) || 18;
+        const snapshot = { ...liveState, baseMapImg: null, mcooDataUrl: null, coaDataUrl: null };
         localStorage.setItem(STATE_KEY, JSON.stringify(snapshot));
       } catch (e) {}
     }
@@ -2028,37 +2640,171 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && parsed.data && parsed.published) {
-          state = { ...createInitialState(), ...parsed, baseMapImg: null, coachOpen: false, tipOpen: false };
+          const base = createInitialState();
+          liveState = {
+            ...base,
+            ...parsed,
+            specialBranches: { ...createEmptySpecialBranches(), ...(parsed.specialBranches || {}) },
+            crossCheck: { ...createDefaultCrossCheck(false), ...(parsed.crossCheck || {}) },
+            checklists: parsed.checklists || {},
+            baseMapImg: null
+          };
+          state = liveState;
           rebuildMcooSnapshot();
         }
       } catch (e) {}
     }
 
-    function rebuildMcooSnapshot() {
-      if (!state.mcooItems || !state.mcooItems.length) return;
-      const off = document.createElement('canvas');
-      off.width = 640; off.height = 330;
-      const octx = off.getContext('2d');
-      drawVectorMap(octx, 640, 330);
-      drawOverlayItems(octx, 640, 330, state.mcooItems);
-      state.mcooDataUrl = off.toDataURL('image/png');
+    function syncDemoUI() {
+      const banner = document.getElementById('demo-mode-banner');
+      if (banner) banner.classList.toggle('hidden', !demoMode);
+
+      const hdrBtn = document.getElementById('btn-hdr-demo');
+      if (hdrBtn) {
+        hdrBtn.classList.toggle('demo-active', demoMode);
+        hdrBtn.textContent = demoMode ? '✏️ กลับงานฝึกจริง' : '🎮 ตัวอย่าง: พล.ร.21';
+      }
+      const hubBtn = document.getElementById('btn-hub-demo');
+      if (hubBtn) {
+        hubBtn.classList.toggle('demo-active', demoMode);
+        hubBtn.textContent = demoMode ? '✏️ ออกจาก Demo กลับสู่งานจริง' : '🎮 ดูตัวอย่าง: พล.ร.21 (ไม่ทับงานจริง)';
+      }
+      const roomBtn = document.getElementById('btn-room-demo');
+      if (roomBtn) {
+        roomBtn.classList.toggle('demo-active', demoMode);
+        roomBtn.textContent = demoMode ? '✏️ กลับงานจริง' : '🎮 ดูตัวอย่าง พล.ร.21';
+      }
+
+      const rc = document.getElementById('hub-room-code');
+      const ms = document.getElementById('hub-mission');
+      const hq = document.getElementById('hub-hq-step');
+      const hr = document.getElementById('hub-hours');
+      if (rc) rc.value = state.roomCode || '21ID-SYN9';
+      if (ms) ms.value = state.mission;
+      if (hq) hq.value = String(state.hqStep);
+      if (hr) hr.value = String(state.hours || 18);
+      calcTimeRule();
+    }
+
+    function toggleDemoMode(forceVal = null) {
+      const next = forceVal !== null ? Boolean(forceVal) : !demoMode;
+      const keepView = state.currentView;
+      const keepStep = state.currentStep;
+      const keepBranch = state.specialBranch || 'arty';
+      const keepMentorTab = state.mentorTab || 'steps';
+
+      if (next) {
+        if (!demoState) demoState = buildDemoSandboxState();
+        demoMode = true;
+        state = demoState;
+      } else {
+        demoMode = false;
+        state = liveState;
+      }
+
+      state.currentView = keepView;
+      state.currentStep = keepStep;
+      state.specialBranch = keepBranch;
+      state.mentorTab = keepMentorTab;
+
+      syncDemoUI();
+      renderSubNav();
+      if (state.currentView === 'hub') {
+        renderHubBoard();
+      } else {
+        applyRoomTheme(state.currentView);
+        renderRoomHeader(state.currentView);
+        renderStepBar(state.currentView);
+        renderRoomStepContent(state.currentView, state.currentStep);
+        renderMentorSidebar(state.currentView, state.currentStep);
+      }
+
+      showToast(demoMode
+        ? '🎮 เปิดโหมดตัวอย่าง พล.ร.21 (Sandbox แยกชั้นข้อมูล — งานจริงของคุณปลอดภัย 100%)'
+        : '✏️ กลับสู่งานฝึกจริงของคุณเรียบร้อย!');
+    }
+
+    function loadDemoData() {
+      toggleDemoMode(true);
     }
 
     /* -------------------------------------------------------------------------
-       3. GLOSSARY FALLBACK DATA
+       3. NAVIGATION & VIEW CONTROLLER
        ------------------------------------------------------------------------- */
-    const GLOSSARY = [
-      { term: 'OAKOC', desc: 'หลักวิเคราะห์ภูมิประเทศ 5 ประการ: Observation (ตรวจการณ์), Avenues of Approach (แนวทางเคลื่อนที่), Key Terrain (ภูมิประเทศสำคัญ), Obstacles (เครื่องกีดขวาง), Cover & Concealment (การกำบังซ่อนพราง)' },
-      { term: 'MCOO', desc: 'Modified Combined Obstacle Overlay — แผ่นบริวารเครื่องกีดขวางรวมดัดแปลงของ ฝอ.2 แสดงพื้นที่จำกัดการเคลื่อนที่, K1 และเส้น AA' },
-      { term: 'DOCTEMP', desc: 'Doctrinal Template — แม่แบบหลักนิยม แสดงรูปขบวนข้าศึกตามตำราโดยยังไม่คำนึงถึงภูมิประเทศ' },
-      { term: 'SITEMP', desc: 'Situation Template — แม่แบบสถานการณ์ นำ DOCTEMP มาซ้อนลงบน MCOO เพื่อคาดการณ์การวางกำลังจริงของข้าศึก' },
-      { term: 'HVT / HPT', desc: 'High-Value Target (เป้าหมายมีค่าสูงของข้าศึก) / High-Payoff Target (เป้าหมายคุ้มค่าสูงที่ฝ่ายเราต้องทำลาย)' },
-      { term: 'CCIR', desc: 'Commander’s Critical Information Requirement — ข่าวสารสำคัญยิ่งของ ผบ. ประกอบด้วย PIR (ข่าวข้าศึก) + FFIR (ข่าวฝ่ายเรา)' },
-      { term: 'ASCOPE', desc: 'หลักวิเคราะห์ลักษณะพลเรือน 6 ประการของ ฝอ.5: Areas, Structures, Capabilities, Organizations, People, Events' },
-      { term: 'BOS 7', desc: 'Battlefield Operating Systems — ระบบปฏิบัติการในสนามรบ 7 ระบบ (ข่าวกรอง, ดำเนินกลยุทธ์, ยิงสนับสนุน, ปตอ., ช่าง/ความคล่องตัว, ช่วยรบ, บังคับบัญชา)' },
-      { term: 'DST', desc: 'Decision Support Template — แผ่นบริวารสนับสนุนการตกลงใจ เชื่อมโยง NAI → TAI → DP' },
-      { term: 'RDSP', desc: 'Rapid Decision-Making and Synchronization Process — กระบวนการตกลงใจและประสานสอดคล้องแบบเร่งด่วนขณะรบ' }
-    ];
+    function updateHeaderProgress() {
+      let total = 0, done = 0;
+      STAFF_ROOM_IDS.forEach(r => {
+        const vals = Object.values(state.published[r]);
+        total += vals.length;
+        done += vals.filter(Boolean).length;
+      });
+      const el = document.getElementById('hdr-progress');
+      if (el) el.textContent = `${done}/${total} Step`;
+    }
+
+    function renderSubNav() {
+      updateHeaderProgress();
+      const bar = document.getElementById('room-subnav-bar');
+      if (!bar) return;
+      bar.innerHTML = '';
+      Object.keys(ROOMS).forEach(id => {
+        const r = ROOMS[id];
+        const active = state.currentView === id;
+        const color = r.theme ? r.theme.primary : '#0a1017';
+        const pubCount = id === 'hub' ? 0 : Object.values(state.published[id]).filter(Boolean).length;
+        const totalSteps = id === 'hub' ? 0 : getRoomSteps(id).length;
+        const dotCls = pubCount >= 3 ? 'done' : pubCount > 0 ? 'draft' : '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'room-pill' + (active ? ' active' : '');
+        if (active) btn.style.background = color;
+        btn.onclick = () => openRoom(id);
+        btn.innerHTML = `
+          <span class="pill-swatch" style="background:${color};"></span>
+          <span>${r.short}</span>
+          ${id !== 'hub' ? `<span class="status-dot ${dotCls}" title="ส่งแล้ว ${pubCount}/${totalSteps} Step"></span>` : ''}
+        `;
+        bar.appendChild(btn);
+      });
+    }
+
+    function openRoom(id, targetStep = null) {
+      state.currentView = id;
+      if (targetStep !== null && targetStep !== undefined) {
+        state.currentStep = targetStep;
+      }
+      if (id !== 'hub' && id !== 'cmd' && state.currentStep === 0) {
+        state.currentStep = 1;
+      }
+      renderSubNav();
+      if (id === 'hub') {
+        document.getElementById('view-hub').classList.remove('hidden');
+        document.getElementById('view-room').classList.add('hidden');
+        renderHubBoard();
+      } else {
+        document.getElementById('view-hub').classList.add('hidden');
+        document.getElementById('view-room').classList.remove('hidden');
+        applyRoomTheme(id);
+        renderRoomHeader(id);
+        renderStepBar(id);
+        renderRoomStepContent(id, state.currentStep);
+        renderMentorSidebar(id, state.currentStep);
+      }
+      saveWarRoomState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyRoomTheme(id) {
+      const t = ROOMS[id].theme;
+      const root = document.documentElement;
+      root.style.setProperty('--r-dark', t.dark);
+      root.style.setProperty('--r-primary', t.primary);
+      root.style.setProperty('--r-mid', t.mid);
+      root.style.setProperty('--r-accent', t.accent);
+      root.style.setProperty('--r-tint', t.tint);
+      root.style.setProperty('--r-border', t.border);
+    }
 
     /* -------------------------------------------------------------------------
        4. W1 THEME SYNC & HEADER INTERACTIONS
@@ -2264,7 +3010,7 @@
     }
 
     /* -------------------------------------------------------------------------
-       6. VIEWS 2–8: DECLUTTERED ROOM HEADER, STEP BAR & COACH DRAWER
+       6. VIEWS 2–8: ROOM HEADER, STEP BAR & PERMANENT MENTOR SIDEBAR
        ------------------------------------------------------------------------- */
     function renderRoomHeader(id) {
       const r = ROOMS[id];
@@ -2272,22 +3018,6 @@
       document.getElementById('room-title').textContent = r.title;
       document.getElementById('room-desc').textContent = r.desc;
       document.getElementById('room-tip').textContent = r.tip;
-      document.getElementById('room-tip-drawer').classList.toggle('hidden', !state.tipOpen);
-      document.getElementById('btn-toggle-tip').classList.toggle('active', state.tipOpen);
-      document.getElementById('zone-b-panel').classList.toggle('hidden', !state.coachOpen);
-      document.getElementById('btn-toggle-coach').classList.toggle('active', state.coachOpen);
-    }
-
-    function toggleRoomTip() {
-      state.tipOpen = !state.tipOpen;
-      document.getElementById('room-tip-drawer').classList.toggle('hidden', !state.tipOpen);
-      document.getElementById('btn-toggle-tip').classList.toggle('active', state.tipOpen);
-    }
-
-    function toggleCoach() {
-      state.coachOpen = !state.coachOpen;
-      document.getElementById('zone-b-panel').classList.toggle('hidden', !state.coachOpen);
-      document.getElementById('btn-toggle-coach').classList.toggle('active', state.coachOpen);
     }
 
     function renderStepBar(id) {
@@ -2307,7 +3037,7 @@
           state.currentStep = s.id;
           renderStepBar(id);
           renderRoomStepContent(id, s.id);
-          renderBinder(id);
+          renderMentorSidebar(id, s.id);
         };
         btn.innerHTML = `
           <span class="step-btn-num">
@@ -2320,66 +3050,245 @@
       });
     }
 
-    function switchCoachTab(tab) {
-      state.coachTab = tab;
-      ['steps', 'sample', 'check'].forEach(t => {
-        document.getElementById('ct-' + t).classList.toggle('active', t === tab);
-      });
-      renderCoachContent(state.currentView, state.currentStep);
+    function getChecklistKey(roomId, step) {
+      return roomId === 'special' ? `special_${state.specialBranch || 'arty'}_${step}` : `${roomId}_${step}`;
     }
 
-    function renderCoachContent(roomId, step) {
-      const box = document.getElementById('coach-content');
+    function getChecklistsForContext(roomId, step) {
+      const base = STEP_CHECKLISTS[step] || STEP_CHECKLISTS[1];
+      const tools = [...base.tools];
+      const outputs = [...base.outputs];
+
+      if (roomId === 's2' && step === 2) {
+        tools[0] = 'แผนที่ 1:50,000 + เครื่องมือวาดแผ่นบริวาร MCOO (AA / K1 / NAI)';
+        outputs[0] = 'วาดแผ่นบริวาร MCOO ครบ + กรอก OAKOC, PIR, MLCOA, MDCOA';
+      } else if (roomId === 's3' && step === 3) {
+        tools[0] = 'ตารางอัตราส่วนกำลังรบ & แผ่นบริวาร MCOO จาก ฝอ.2';
+        outputs[1] = 'วาด COA Sketch ซ้อน MCOO + เขียนคำแถลง หป.1 และ หป.2';
+      } else if (roomId === 'special') {
+        const br = SPECIAL_BRANCHES[state.specialBranch || 'arty'];
+        tools[2] = `ข้อมูลเฉพาะเหล่า ${br.short}: ${br.hint.split(',')[0]}`;
+        outputs[1] = `บันทึกแผนสนับสนุนของเหล่า ${br.short} ครบถ้วน`;
+      } else if (roomId === 'cmd' && step === 7) {
+        tools[1] = 'ตารางตรวจความสอดคล้องร่วม (Cross-Check Matrix: เสธ. + ฝอ.2 + ฝอ.3)';
+        outputs[0] = 'ติ๊กตรวจผ่าน Cross-Check Matrix ครบทุกข้อก่อนออก OPORD';
+      }
+      return { tools, outputs };
+    }
+
+    function toggleChecklistItem(roomId, step, kind, idx, checked) {
+      const key = getChecklistKey(roomId, step);
+      if (!state.checklists[key]) state.checklists[key] = { tools: {}, outputs: {} };
+      state.checklists[key][kind][idx] = checked;
+      saveWarRoomState();
+      renderMentorChecklists(roomId, step);
+    }
+
+    function renderMentorChecklists(roomId, step) {
+      const key = getChecklistKey(roomId, step);
+      const saved = state.checklists[key] || { tools: {}, outputs: {} };
+      const { tools, outputs } = getChecklistsForContext(roomId, step);
+
+      const toolsDone = tools.filter((_, i) => saved.tools && saved.tools[i]).length;
+      const outDone = outputs.filter((_, i) => saved.outputs && saved.outputs[i]).length;
+
+      const tPill = document.getElementById('tools-progress-pill');
+      if (tPill) {
+        tPill.textContent = `${toolsDone}/${tools.length}`;
+        tPill.classList.toggle('all-done', toolsDone === tools.length && tools.length > 0);
+      }
+      const oPill = document.getElementById('outputs-progress-pill');
+      if (oPill) {
+        oPill.textContent = `${outDone}/${outputs.length}`;
+        oPill.classList.toggle('all-done', outDone === outputs.length && outputs.length > 0);
+      }
+
+      const tList = document.getElementById('mentor-tools-list');
+      if (tList) {
+        tList.innerHTML = tools.map((txt, idx) => {
+          const isChk = Boolean(saved.tools && saved.tools[idx]);
+          return `
+            <label class="chk-item ${isChk ? 'checked' : ''}">
+              <input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleChecklistItem('${roomId}',${step},'tools',${idx},this.checked)"/>
+              <span>${txt}</span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      const oList = document.getElementById('mentor-outputs-list');
+      if (oList) {
+        oList.innerHTML = outputs.map((txt, idx) => {
+          const isChk = Boolean(saved.outputs && saved.outputs[idx]);
+          return `
+            <label class="chk-item ${isChk ? 'checked' : ''}">
+              <input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleChecklistItem('${roomId}',${step},'outputs',${idx},this.checked)"/>
+              <span>${txt}</span>
+            </label>
+          `;
+        }).join('');
+      }
+    }
+
+    function switchMentorTab(tab) {
+      state.mentorTab = tab;
+      ['steps', 'sample', 'brief', 'binder'].forEach(t => {
+        const el = document.getElementById('mt-' + t);
+        if (el) el.classList.toggle('active', t === tab);
+      });
+      renderMentorTabPane(state.currentView, state.currentStep);
+    }
+
+    function buildStepBriefingScript(roomId, step) {
       const r = ROOMS[roomId];
-      if (state.coachTab === 'steps') {
+      let d = state.data[roomId][step] || {};
+      let prefix = r.short;
+      if (roomId === 'special' && ![4, 5].includes(step)) {
+        const br = SPECIAL_BRANCHES[state.specialBranch || 'arty'];
+        d = (state.specialBranches[br.id] && state.specialBranches[br.id][step]) || d;
+        prefix = `${r.short} (${br.short})`;
+      }
+      const vals = Object.values(d).filter(v => typeof v === 'string' && v.trim()).join('
+• ');
+      return `เรียน ผบ.หน่วย และฝ่ายอำนวยการทุกท่าน
+กระผม ${prefix} ขอแถลงสรุปในขั้น ${getStepMeta(step).full} ของแผน "${state.mission}" ดังนี้:
+
+• ${vals || 'ขณะนี้อยู่ระหว่างรวบรวมข้อมูลและประมาณการในสายงาน'}
+
+จบการแถลงครับ ขอบคุณครับ`;
+    }
+
+    function renderMentorTabPane(roomId, step) {
+      const box = document.getElementById('mentor-tab-content');
+      if (!box) return;
+      const r = ROOMS[roomId];
+      const tab = state.mentorTab || 'steps';
+
+      if (tab === 'steps') {
+        const brNote = roomId === 'special'
+          ? ` (${SPECIAL_BRANCHES[state.specialBranch || 'arty'].short}: ${SPECIAL_BRANCHES[state.specialBranch || 'arty'].hint})`
+          : '';
         const guidance = {
-          0: ['กรอบที่ 1 (OE): วิเคราะห์สภาพแวดล้อมปฏิบัติการด้วย PMESII-PT เพื่อเข้าใจสถานภาพปัจจุบันและที่พึงประสงค์', 'กรอบที่ 2 (Problem Frame): เขียนข้อความปัญหา (Problem Statement) ให้ชัดว่าอุปสรรคใดขวางไม่ให้บรรลุเป้าหมาย', 'กรอบที่ 3 (Operational Approach): กำหนดจุดศูนย์ดุล (COG) และแนวทางปฏิบัติการ พร้อมแนวทางวางแผนขั้นต้นของ ผบ. ส่งเข้า Step 1'],
-          1: ['รับคำสั่งยุทธการ/คำสั่งเตือนจากหน่วยเหนือและประเมินเวลา 1/3–2/3', 'เตรียมเครื่องมือ แผนที่ 1:50,000 และประมาณการขั้นต้นของสายงาน', 'ข้อควรระวัง: อย่าเพิ่งข้ามไปคิด หป. ก่อนจบการวิเคราะห์ภารกิจ'],
-          2: ['วิเคราะห์ข้อมูลต้นทางและแยกแยะกิจเฉพาะ/กิจแฝงในสายงาน', roomId === 's2' ? 'สร้างแผ่นบริวาร MCOO ลงพื้นที่จำกัด, K1, แนวทางเคลื่อนที่ AA และจุด NAI' : 'สรุปข้อจำกัดและความต้องการข่าวสารสำคัญ (CCIR/PIR)', 'ข้อควรระวัง: ตรวจความสอดคล้องกับเจตนารมณ์หน่วยเหนือเสมอ'],
-          3: ['รับผลผลิต IPB/MCOO จาก ฝอ.2 และภารกิจแถลงใหม่', roomId === 's3' ? 'คำนวณอัตราส่วนกำลังรบแล้ววาด COA Sketch ซ้อนบน MCOO ของ ฝอ.2' : 'วางแนวทางการสนับสนุน หป.1 และ หป.2 ในสายงานของตน', 'ข้อควรระวัง: หป.1 และ หป.2 ต้องมีความแตกต่างกันชัดเจน'],
+          0: ['กรอบที่ 1 (OE): วิเคราะห์สภาพแวดล้อมปฏิบัติการด้วย PMESII-PT เพื่อเทียบสถานภาพปัจจุบันกับที่พึงประสงค์', 'กรอบที่ 2 (Problem Frame): เขียนข้อความปัญหา (Problem Statement) ให้ชัดว่าอุปสรรคใดขวางไม่ให้บรรลุเป้าหมาย', 'กรอบที่ 3 (Operational Approach): กำหนดจุดศูนย์ดุล (COG) และแนวทางปฏิบัติการ พร้อมแนวทางขั้นต้น ผบ. ส่งเข้า Step 1'],
+          1: ['รับคำสั่งยุทธการ/คำสั่งเตือนจากหน่วยเหนือและประเมินเวลา 1/3–2/3', 'เตรียมเครื่องมือ แผนที่ 1:50,000 และปรับปรุงประมาณการต่อเนื่องของสายงาน' + brNote, 'ข้อควรระวัง: อย่าเพิ่งข้ามไปคิด หป. ก่อนจบการวิเคราะห์ภารกิจ'],
+          2: ['วิเคราะห์ข้อมูลต้นทางและแยกแยะกิจเฉพาะ/กิจแฝงในสายงาน' + brNote, roomId === 's2' ? 'วาดแผ่นบริวาร MCOO ลงพื้นที่จำกัด, K1, แนวทางเคลื่อนที่ AA และจุด NAI' : 'สรุปข้อจำกัดและความต้องการข่าวสารสำคัญ (CCIR/PIR)', 'ข้อควรระวัง: ตรวจความสอดคล้องกับเจตนารมณ์หน่วยเหนือเสมอ'],
+          3: ['รับผลผลิต IPB/MCOO จาก ฝอ.2 และภารกิจแถลงใหม่', roomId === 's3' ? 'คำนวณอัตราส่วนกำลังรบแล้ววาด COA Sketch ซ้อนบน MCOO ของ ฝอ.2' : 'วางแนวทางการสนับสนุน หป.1 และ หป.2 ในสายงานของตน' + brNote, 'ข้อควรระวัง: หป.1 และ หป.2 ต้องมีความแตกต่างกันชัดเจน'],
           4: ['ร่วมจำลองยุทธบนกระดานกลางตามรอบ Action → Reaction → Counteraction', `บันทึกผลกระทบและแนวทางแก้ไขลงในแถว "${r.bosName}" ของตาราง Sync Matrix`, 'ข้อควรระวัง: อย่าลืมระบุจุดตกลงใจ (DP) และยอดสูญเสีย/สิ้นเปลือง'],
           5: ['ให้คะแนนเปรียบเทียบ หป.1 และ หป.2 ตามเกณฑ์และน้ำหนักที่ ผบ. กำหนด', 'ชี้แจงข้อดี–ข้อเสียของแต่ละ หป. ในมุมมองของสายงานตน', 'ข้อควรระวัง: ใช้ข้อมูลเชิงประจักษ์จากการจำลองยุทธ ไม่ใช่ความรู้สึก'],
           6: ['รับทราบการตกลงใจอนุมัติ หป. จาก ผบ.หน่วย', 'ปรับปรุงประมาณการสายงานและเตรียมข้อมูลออกคำสั่งเตือนที่ 3 (WARNORD 3)', 'ข้อควรระวัง: ตรวจจุดเสี่ยงที่ต้องแก้ไขตามแนวทางสุดท้ายของ ผบ.'],
-          7: ['ตรวจสอบความสมบูรณ์ของผลผลิตสะสมตั้งแต่ Step 1–6', roomId === 's3' || roomId === 'cmd' ? 'กดรวมร่าง OPORD 5 ข้อจากทุกห้องและตรวจความสอดคล้องก่อน Export Word (.doc)' : 'จัดทำผนวกสายงานและกดส่งเข้า OPORD กลางของ บก.', 'ข้อควรระวัง: ตรวจวัน-เวลา-พิกัด และนามเรียกขานให้ตรงกันทุกผนวก']
-        }[step];
-        box.innerHTML = `<ul style="padding-left:18px;font-size:13px;display:grid;gap:5px;">${guidance.map(g => `<li>${g}</li>`).join('')}</ul>`;
-      } else if (state.coachTab === 'sample') {
+          7: ['ตรวจสอบความสมบูรณ์ของผลผลิตสะสมตั้งแต่ Step 1–6', roomId === 's3' || roomId === 'cmd' ? 'ตรวจตาราง Cross-Check Matrix (เสธ.+ฝอ.2+ฝอ.3) ให้ครบก่อน Export OPORD (.doc)' : 'จัดทำผนวกสายงานและกดส่งเข้า OPORD กลางของ บก.', 'ข้อควรระวัง: ตรวจวัน-เวลา-พิกัด และนามเรียกขานให้ตรงกันทุกผนวก']
+        }[step] || [];
+
         box.innerHTML = `
-          <div style="background:var(--bg-soft);border:1px dashed var(--r-primary);border-radius:9px;padding:10px;font-size:12.5px;">
-            <div class="flex-between mb-2">
-              <b>🖼️ ตัวอย่างผลผลิตที่ถูกต้อง (${r.short} • Step ${step})</b>
-              <a href="mdmp-flow.html" style="font-size:11px;color:var(--r-primary);font-weight:700;text-decoration:none;">ดูหลักนิยม W1 ↗</a>
+          <div style="font-family:var(--font-head);font-weight:700;font-size:12px;color:var(--r-dark);margin-bottom:6px;">
+            📖 ขั้นตอนปฏิบัติ (${r.short} • ${getStepMeta(step).label})
+          </div>
+          <ul style="padding-left:17px;font-size:12px;line-height:1.5;display:grid;gap:5px;margin:0;">
+            ${guidance.map(g => `<li>${g}</li>`).join('')}
+          </ul>
+        `;
+      } else if (tab === 'sample') {
+        const sampleDemo = demoState || buildDemoSandboxState();
+        let sampleData = sampleDemo.data[roomId][step] || {};
+        let subTitle = `${r.short} • ${getStepMeta(step).full}`;
+        if (roomId === 'special' && ![4, 5].includes(step)) {
+          const br = SPECIAL_BRANCHES[state.specialBranch || 'arty'];
+          sampleData = (sampleDemo.specialBranches[br.id] && sampleDemo.specialBranches[br.id][step]) || sampleData;
+          subTitle = `${r.short} (${br.short}) • ${getStepMeta(step).label}`;
+        }
+        const entries = Object.entries(sampleData).filter(([_, v]) => typeof v === 'string' && v.trim());
+
+        box.innerHTML = `
+          <div class="flex-between mb-2">
+            <b style="font-size:12px;color:#92400e;">🖼️ ตัวอย่าง พล.ร.21 (${subTitle})</b>
+            <a href="mdmp-flow.html" style="font-size:11px;color:var(--r-primary);font-weight:700;text-decoration:none;">หลักนิยม W1 ↗</a>
+          </div>
+          ${entries.length ? entries.map(([k, v]) => `
+            <div class="demo-preview-field">
+              <b>หัวข้อ ${k.toUpperCase()}:</b>
+              <span>${v}</span>
             </div>
-            <svg viewBox="0 0 320 90" style="width:100%;max-height:95px;background:#f4f0e4;border-radius:8px;border:1px solid #d6ccb8;">
-              <rect x="12" y="10" width="75" height="30" rx="5" fill="rgba(22,163,74,0.22)" stroke="#15803d" stroke-dasharray="3,2"/>
-              <text x="18" y="28" font-size="9" fill="#14532d" font-weight="bold">พื้นที่จำกัด</text>
-              <line x1="125" y1="5" x2="125" y2="85" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,4"/>
-              <text x="129" y="16" font-size="8" fill="#1e3a8a" font-weight="bold">PL แดง</text>
-              <path d="M 290 46 L 155 46" stroke="#dc2626" stroke-width="3"/>
-              <text x="200" y="39" font-size="9" fill="#991b1b" font-weight="bold">AA1 (ข้าศึก)</text>
-              <circle cx="145" cy="46" r="11" fill="rgba(212,175,55,0.35)" stroke="#b45309" stroke-width="2"/>
-              <text x="139" y="49" font-size="8" fill="#78350f" font-weight="bold">K1</text>
-              <rect x="75" y="40" width="28" height="16" fill="#1d4ed8" stroke="#fff"/>
-              <text x="79" y="51" font-size="8" fill="#fff" font-weight="bold">ร.21</text>
-            </svg>
+          `).join('') : `
+            <div class="demo-preview-field">
+              <b>แนวทางตัวอย่าง พล.ร.21:</b>
+              <span>ใช้ข้อมูลจาก MCOO (ทล.33 / เนิน K1 / NAI 1) เชื่อมโยงกับภารกิจตั้งรับของ พล.ร.21 และแนวทางสุดท้าย ผบ.</span>
+            </div>
+          `}
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:var(--text-muted);">ดูเฉพาะตัวอย่าง ไม่ทับช่องกรอกจริง</span>
+            <button type="button" class="btn" style="padding:3px 9px;font-size:11px;" onclick="toggleDemoMode()">
+              ${demoMode ? '✏️ กลับงานจริง' : '🎮 เปิด Sandbox เต็ม'}
+            </button>
           </div>
         `;
-      } else {
+      } else if (tab === 'brief') {
+        const script = buildStepBriefingScript(roomId, step);
         box.innerHTML = `
-          <div style="display:grid;gap:6px;font-size:12.5px;">
-            <label style="display:flex;gap:7px;align-items:center;"><input type="checkbox" checked/> เชื่อมโยงข้อมูลจาก Input ต้นทางครบถ้วนแล้ว</label>
-            <label style="display:flex;gap:7px;align-items:center;"><input type="checkbox" checked/> ใช้คำศัพท์ย่อและสัญลักษณ์ทางทหารตรงตาม รส. 101-5</label>
-            <label style="display:flex;gap:7px;align-items:center;"><input type="checkbox"/> ตรวจสอบความสอดคล้องกับเจตนารมณ์ ผบ. และกรอบเวลาแล้ว</label>
+          <div class="flex-between mb-2">
+            <b style="font-size:12px;color:var(--r-dark);">🎤 โพยแถลงสรุป (${getStepMeta(step).label})</b>
+            <button type="button" class="btn-gold" style="padding:3px 9px;font-size:11px;" onclick="copySidebarBriefScript()">📋 คัดลอก</button>
+          </div>
+          <textarea id="sidebar-brief-ta" class="textarea-ctrl" style="min-height:135px;font-size:12px;line-height:1.45;">${script}</textarea>
+        `;
+      } else {
+        const roomSteps = getRoomSteps(roomId);
+        box.innerHTML = `
+          <div style="font-family:var(--font-head);font-weight:700;font-size:12px;color:var(--r-dark);margin-bottom:6px;">
+            📂 แฟ้มผลผลิตสะสม (${r.short})
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${roomSteps.map(s => {
+              const d = state.data[roomId][s.id] || {};
+              const isPub = state.published[roomId][s.id];
+              const isCur = state.currentStep === s.id;
+              const vals = Object.values(d).filter(v => typeof v === 'string' && v.trim());
+              const preview = vals.length ? vals[0].slice(0, 68) + (vals[0].length > 68 ? '...' : '') : 'ยังไม่ได้บันทึกข้อมูล';
+              return `
+                <div class="binder-item ${isCur ? 'current' : ''}" style="cursor:pointer;" onclick="state.currentStep=${s.id};renderStepBar('${roomId}');renderRoomStepContent('${roomId}',${s.id});renderMentorSidebar('${roomId}',${s.id});">
+                  <div class="binder-item-head">
+                    <span>${s.label} ${s.name}</span>
+                    <span>${isPub ? '✅' : '✏️'}</span>
+                  </div>
+                  <div style="color:var(--text-muted);font-size:11.5px;">${preview}</div>
+                </div>
+              `;
+            }).join('')}
           </div>
         `;
       }
     }
 
+    function copySidebarBriefScript() {
+      const ta = document.getElementById('sidebar-brief-ta');
+      if (!ta) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(() => {});
+      else { ta.select(); document.execCommand('copy'); }
+      showToast('📋 คัดลอกสคริปต์แถลงสรุปเรียบร้อย!');
+    }
+
+    function renderMentorSidebar(roomId, step) {
+      const roomSteps = getRoomSteps(roomId);
+      const pubCount = Object.values(state.published[roomId]).filter(Boolean).length;
+      const cntEl = document.getElementById('binder-count');
+      if (cntEl) cntEl.textContent = `${pubCount}/${roomSteps.length} Step`;
+
+      renderMentorChecklists(roomId, step);
+      ['steps', 'sample', 'brief', 'binder'].forEach(t => {
+        const el = document.getElementById('mt-' + t);
+        if (el) el.classList.toggle('active', t === (state.mentorTab || 'steps'));
+      });
+      renderMentorTabPane(roomId, step);
+    }
+
+    // Compatibility alias for existing callers (e.g. Step 4 / Step 6 inline handlers)
+    function renderBinder(roomId) {
+      renderMentorSidebar(roomId, state.currentStep);
+    }
+
     /* -------------------------------------------------------------------------
-       7. RENDER ROOM STEP CONTENT (SLIM ZONE A + ACTION-FIRST ZONE C)
+       7. RENDER ROOM STEP CONTENT (SLIM ZONE A + ACTION-FIRST ZONE C + AGGREGATOR)
        ------------------------------------------------------------------------- */
     function renderRoomStepContent(roomId, step) {
-      renderCoachContent(roomId, step);
       renderZoneA(roomId, step);
       renderZoneC(roomId, step);
     }
@@ -2411,7 +3320,7 @@
             ${state.mcooDataUrl ? `<img src="${state.mcooDataUrl}" alt="MCOO Preview" onclick="openImagePreview(this.src,'แผ่นบริวาร MCOO จาก ฝอ.2')" title="คลิกเพื่อขยาย" style="height:64px;border-radius:7px;border:1.5px solid #fecaca;cursor:zoom-in;"/>` : ''}
           </div>` : `
           <div class="flex-between">
-            <span>⏳ <b>ข้อมูลเข้า:</b> รอรับผลผลิต <b>IPB &amp; MCOO</b> จาก <b>🔍 ฝอ.2</b> (กดโหลด Demo หรือส่งงานที่ ฝอ.2 Step 2)</span>
+            <span>⏳ <b>ข้อมูลเข้า:</b> รอรับผลผลิต <b>IPB &amp; MCOO</b> จาก <b>🔍 ฝอ.2</b> (ส่งงานที่ ฝอ.2 Step 2 หรือเปิดโหมดตัวอย่าง)</span>
             <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;" onclick="openRoom('s2', 2)">ไป ฝอ.2 ➜</button>
           </div>`;
       } else if (['s1', 's4', 's5', 'special'].includes(roomId) && step >= 3) {
@@ -2434,14 +3343,86 @@
     }
 
     function getCleanStepWorkTitle(roomId, step) {
-      if (roomId === 'cmd' && step === 0) return 'Step 0 : กรอบการออกแบบของ ทบ. (ADM 3 กรอบ)';
+      if (roomId === 'cmd' && step === 0) return 'Step 0 : กรอบการออกแบบของ ทบ. (ADM 3 กรอบ) & กระดานรวมร่างกลาง';
       if (roomId === 's2' && step === 2) return 'Step 2 : แผ่นบริวาร MCOO & การข่าว IPB';
       if (roomId === 's3' && step === 3) return 'Step 3 : คำนวณกำลังรบ & สเก็ตช์ หป. (COA Sketch)';
       if (step === 4) return 'Step 4 : กระดานจำลองยุทธกลาง (Wargaming) & Sync Matrix BOS 7';
       if (step === 5) return 'Step 5 : ตารางเปรียบเทียบ หป. (Decision Matrix)';
       if (step === 6) return roomId === 'cmd' ? 'Step 6 : ผบ. ตกลงใจอนุมัติ หป. & แนวทางสุดท้าย' : 'Step 6 : รับคำสั่งตกลงใจ & ปรับแผนสายงาน';
-      if (step === 7) return (roomId === 's3' || roomId === 'cmd') ? 'Step 7 : รวมร่างคำสั่งยุทธการ (OPORD 5 ข้อ)' : 'Step 7 : ประมาณการ 5 ข้อ / ผนวกสายงาน';
+      if (step === 7) return (roomId === 's3' || roomId === 'cmd') ? 'Step 7 : ตรวจความสอดคล้อง & รวมร่าง OPORD 5 ข้อ' : 'Step 7 : ประมาณการ 5 ข้อ / ผนวกสายงาน';
       return `${getStepMeta(step).full} — บันทึกผลผลิตสายงาน`;
+    }
+
+    /* Command Aggregator Panel for Room ผบ./เสธ. (cmd) */
+    function renderCmdAggregatorPanel(step) {
+      const staffIds = ['s1', 's2', 's3', 's4', 's5', 'special'];
+      const targetStep = step === 0 ? 1 : step;
+      const doneCount = staffIds.filter(sid => state.published[sid][targetStep]).length;
+
+      const cardsHtml = staffIds.map(sid => {
+        const sr = ROOMS[sid];
+        const isPub = state.published[sid][targetStep];
+        const dObj = state.data[sid][targetStep] || {};
+        let texts = Object.values(dObj).filter(v => typeof v === 'string' && v.trim());
+        if (targetStep === 4 && state.syncMatrix[sid]) {
+          texts = [state.syncMatrix[sid], ...texts];
+        }
+        const snippet = texts.length ? texts.join(' • ') : 'ยังไม่มีบันทึกข้อมูลในขั้นตอนนี้';
+        return `
+          <div class="cmd-agg-card" style="border-left-color:${sr.theme.primary};" onclick="openRoom('${sid}', ${targetStep})" title="คลิกเพื่อเปิดห้อง ${sr.short} Step ${targetStep}">
+            <div class="cmd-agg-card-top">
+              <span style="color:${sr.theme.dark};">${sr.short}</span>
+              <span class="status-badge ${isPub ? 'st-done' : (texts.length ? 'st-draft' : 'st-wait')}" style="font-size:10.5px;padding:1px 7px;">
+                ${isPub ? 'ส่งแล้ว ✓' : (texts.length ? 'กำลังร่าง' : 'รอข้อมูล')}
+              </span>
+            </div>
+            <div class="cmd-agg-snippet">${snippet}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="cmd-agg-panel">
+          <div class="cmd-agg-head">
+            <div>
+              <b style="font-family:var(--font-head);font-size:13px;color:#78350f;">📡 กระดานรวมร่างผลผลิตฝ่ายอำนวยการ (${getStepMeta(targetStep).full})</b>
+              <span style="font-size:11.5px;color:var(--text-muted);margin-left:6px;">ส่งงานแล้ว <b>${doneCount}/6</b> ฝ่าย (คลิกการ์ดเพื่อเจาะดูห้อง ฝอ.)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;">
+              <span>🧭 จังหวะ บก.:</span>
+              <select class="select-ctrl" style="padding:3px 7px;font-size:11.5px;width:auto;" onchange="setHqStep(parseInt(this.value,10))">
+                ${[0,1,2,3,4,5,6,7].map(s => `<option value="${s}" ${state.hqStep===s?'selected':''}>Step ${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="cmd-agg-grid">${cardsHtml}</div>
+        </div>
+      `;
+    }
+
+    function setSpecialBranch(branchId) {
+      state.specialBranch = branchId;
+      saveWarRoomState();
+      renderRoomStepContent('special', state.currentStep);
+      renderMentorSidebar('special', state.currentStep);
+    }
+
+    function updateSpecialBranchField(branchId, step, key, val) {
+      if (!state.specialBranches[branchId]) state.specialBranches[branchId] = { 1:{},2:{},3:{},4:{},5:{},6:{},7:{} };
+      state.specialBranches[branchId][step][key] = val;
+
+      // Auto-aggregate all 4 branches into state.data.special[step] so OPORD & Aggregator stay live!
+      const summaryParts = [];
+      Object.keys(SPECIAL_BRANCHES).forEach(bk => {
+        const bObj = state.specialBranches[bk][step] || {};
+        const bTxt = [bObj.f1, bObj.f2].filter(v => v && v.trim()).join(' / ');
+        if (bTxt) summaryParts.push(`${SPECIAL_BRANCHES[bk].short}: ${bTxt}`);
+      });
+      if (summaryParts.length) {
+        state.data.special[step].f1 = summaryParts.join(' | ');
+      }
+      renderMentorSidebar('special', step);
+      saveWarRoomState();
     }
 
     function renderZoneC(roomId, step) {
@@ -2460,9 +3441,48 @@
       if (step === 6) { renderStep6Approval(box, roomId); return; }
       if (step === 7) { renderStep7Opord(box, roomId); return; }
 
+      const aggPrefix = roomId === 'cmd' ? renderCmdAggregatorPanel(step) : '';
+
+      // Special Staff 4-Branch Sub-Tabs (ป. / ช. / ส. / ปตอ.)
+      if (roomId === 'special') {
+        const activeBr = state.specialBranch || 'arty';
+        const brMeta = SPECIAL_BRANCHES[activeBr];
+        const bd = (state.specialBranches[activeBr] && state.specialBranches[activeBr][step]) || {};
+        const labels = getStepFieldLabels('special', step, activeBr);
+
+        box.innerHTML = `
+          <div class="branch-subtabs" role="tablist">
+            ${Object.values(SPECIAL_BRANCHES).map(b => `
+              <button type="button" class="branch-tab-btn ${b.id === activeBr ? 'active' : ''}" onclick="setSpecialBranch('${b.id}')">
+                ${b.short}
+              </button>
+            `).join('')}
+          </div>
+          <div style="background:var(--r-tint);border:1px solid var(--r-border);border-radius:9px;padding:7px 11px;font-size:12px;color:var(--r-dark);margin-bottom:10px;">
+            <b>${brMeta.name}:</b> ${brMeta.hint}
+          </div>
+          <div style="display:grid;gap:11px;">
+            <div>
+              <label class="field-label">${labels.f1}</label>
+              <textarea class="textarea-ctrl" oninput="updateSpecialBranchField('${activeBr}',${step},'f1',this.value)" placeholder="พิมพ์รายละเอียดของเหล่า ${brMeta.short}...">${bd.f1 || ''}</textarea>
+            </div>
+            <div>
+              <label class="field-label">${labels.f2}</label>
+              <textarea class="textarea-ctrl" oninput="updateSpecialBranchField('${activeBr}',${step},'f2',this.value)" placeholder="พิมพ์ข้อจำกัด / การประสานสอดคล้อง...">${bd.f2 || ''}</textarea>
+            </div>
+            <div class="flex-between mt-2">
+              <span style="font-size:12px;color:var(--text-muted);">💾 รวมร่างทั้ง 4 เหล่า (ป./ช./ส./ปตอ.) เข้าผลผลิต ฝอ.พิเศษ อัตโนมัติ</span>
+              <button type="button" class="btn-room" onclick="publishStep('special',${step})">📤 ส่งงาน ฝอ.พิเศษ Step ${step} เข้า War Room</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       const d = state.data[roomId][step];
       const labels = getStepFieldLabels(roomId, step);
       box.innerHTML = `
+        ${aggPrefix}
         <div style="display:grid;gap:11px;">
           <div>
             <label class="field-label">${labels.f1}</label>
@@ -2480,7 +3500,13 @@
       `;
     }
 
-    function getStepFieldLabels(roomId, step) {
+    function getStepFieldLabels(roomId, step, branchId = null) {
+      if (roomId === 'special' && branchId) {
+        const bName = SPECIAL_BRANCHES[branchId].short;
+        if (step === 1) return { f1: `📥 สถานภาพและขีดความสามารถขั้นต้น (${bName})`, f2: `⏱️ การเตรียมเครื่องมือ / แผนสำรวจพื้นที่ (${bName})` };
+        if (step === 2) return { f1: `🔎 ผลวิเคราะห์ภูมิประเทศและข้อจำกัดเฉพาะเหล่า (${bName})`, f2: `🎯 ความต้องการข่าวสาร / เป้าหมายสำคัญ (${bName})` };
+        return { f1: `⚔️ แผนสนับสนุน หป.1 — ตั้งรับเป็นเขต ยึด K1 (${bName})`, f2: `🔷 แผนสนับสนุน หป.2 — ตั้งรับคล่องตัว (${bName})` };
+      }
       if (step === 1) return { f1: '📥 สรุปคำสั่งหน่วยเหนือ & กิจเฉพาะขั้นต้นในสายงาน', f2: '⏱️ การเตรียมเครื่องมือ / แผนแบ่งเวลา 1/3–2/3 & WARNORD 1' };
       if (step === 2) return { f1: '🔎 ผลการวิเคราะห์ภารกิจ ข้อจำกัด และข้อเท็จจริงในสายงาน', f2: '🎯 ข้อเสนอความต้องการข่าวสารสำคัญ (CCIR / PIR / FFIR)' };
       return { f1: '⚔️ แนวทางการสนับสนุน หป.1 (ตั้งรับเป็นเขต ยึด K1)', f2: '🔷 แนวทางการสนับสนุน หป.2 (ตั้งรับคล่องตัว ล่อเข้า EA)' };
@@ -2488,7 +3514,7 @@
 
     function updateField(roomId, step, key, val) {
       state.data[roomId][step][key] = val;
-      renderBinder(roomId);
+      renderMentorSidebar(roomId, step);
       saveWarRoomState();
     }
 
@@ -2496,7 +3522,7 @@
       state.published[roomId][step] = true;
       renderSubNav();
       renderStepBar(roomId);
-      renderBinder(roomId);
+      renderMentorSidebar(roomId, step);
       saveWarRoomState();
       const stEl = document.getElementById('zone-c-status');
       if (stEl) { stEl.className = 'status-badge st-done'; stEl.textContent = 'ส่งงานแล้ว ✓'; }
@@ -2504,11 +3530,12 @@
     }
 
     /* -------------------------------------------------------------------------
-       7B. ⭐ ผบ./เสธ. (+ ADM) — STEP 0 ADM WORKSHEET
+       7B. ⭐ ผบ./เสธ. (+ ADM) — STEP 0 ADM WORKSHEET + AGGREGATOR
        ------------------------------------------------------------------------- */
     function renderCmdStep0AdmWorkspace(box) {
       const d = state.data.cmd[0];
       box.innerHTML = `
+        ${renderCmdAggregatorPanel(0)}
         <div style="display:grid;gap:11px;">
           <div>
             <label class="field-label">1. กรอบสภาพแวดล้อมปฏิบัติการ (OE / PMESII-PT — สถานภาพปัจจุบัน vs ที่พึงประสงค์)</label>
@@ -3040,6 +4067,7 @@
 
       if (roomId === 'cmd') {
         box.innerHTML = `
+          ${renderCmdAggregatorPanel(6)}
           ${approvedBanner}
           <div class="grid-2 mb-2">
             <button type="button" class="btn-room" style="justify-content:center;background:#1d4ed8;" onclick="approveCoa('หป.1 (ตั้งรับเป็นเขต ยึด K1 + ตีโต้ตอบ)')">✅ อนุมัติเลือก หป.1</button>
@@ -3074,12 +4102,73 @@
     }
 
     /* -------------------------------------------------------------------------
-       13. STEP 7: AUTO-COMPILE OPORD 5 ข้อ & EXPORT WORD (.doc)
+       13. STEP 7: CROSS-CHECK MATRIX (เสธ.+ฝอ.2+ฝอ.3), OPORD 5 ข้อ & EXPORT (.doc)
        ------------------------------------------------------------------------- */
+    function toggleCrossCheck(itemId, roleKey, checked) {
+      if (!state.crossCheck[itemId]) state.crossCheck[itemId] = { cos: false, s2: false, s3: false };
+      state.crossCheck[itemId][roleKey] = checked;
+      saveWarRoomState();
+      renderStep7Opord(document.getElementById('zone-c-body'), state.currentView);
+    }
+
+    function renderCrossCheckMatrixHtml(roomId) {
+      let checkedTotal = 0;
+      const totalCells = CROSS_CHECK_ITEMS.length * 3;
+      CROSS_CHECK_ITEMS.forEach(it => {
+        const row = state.crossCheck[it.id] || {};
+        if (row.cos) checkedTotal++;
+        if (row.s2) checkedTotal++;
+        if (row.s3) checkedTotal++;
+      });
+      const allReady = checkedTotal === totalCells;
+
+      return `
+        <div class="crosscheck-box">
+          <div class="flex-between mb-2">
+            <b style="font-family:var(--font-head);font-size:13px;color:var(--r-dark);">
+              🔍 ตารางตรวจความสอดคล้องร่วม (Cross-Check Matrix: เสธ. + ฝอ.2 + ฝอ.3)
+            </b>
+            <span class="status-badge ${allReady ? 'st-done' : 'st-draft'}">
+              ${allReady ? 'ตรวจผ่านครบ 15/15 ✓' : `ตรวจแล้ว ${checkedTotal}/${totalCells} ช่อง`}
+            </span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="crosscheck-table">
+              <thead>
+                <tr>
+                  <th>รายการตรวจเทียบความสอดคล้อง (OPORD 5 ข้อ ↔ ผนวกทุกสายงาน)</th>
+                  <th style="width:64px;">เสธ.</th>
+                  <th style="width:64px;">ฝอ.2</th>
+                  <th style="width:64px;">ฝอ.3</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${CROSS_CHECK_ITEMS.map(it => {
+                  const row = state.crossCheck[it.id] || {};
+                  return `
+                    <tr>
+                      <td>${it.label}</td>
+                      <td class="cc-center"><input type="checkbox" ${row.cos?'checked':''} onchange="toggleCrossCheck('${it.id}','cos',this.checked)"/></td>
+                      <td class="cc-center"><input type="checkbox" ${row.s2?'checked':''} onchange="toggleCrossCheck('${it.id}','s2',this.checked)"/></td>
+                      <td class="cc-center"><input type="checkbox" ${row.s3?'checked':''} onchange="toggleCrossCheck('${it.id}','s3',this.checked)"/></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function buildFullOpordText() {
       const s2 = state.data.s2[2];
       const s3 = state.data.s3[3];
-      const coaDesc = (state.approvedCoa || '').includes('หป.2') ? (s3.coa2 || 'ตั้งรับคล่องตัว') : (s3.coa1 || 'ตั้งรับเป็นเขต ยึด K1 และเตรียมกองหนุนตีโต้ตอบ');
+      const coaDesc = (state.approvedCoa || '').includes('หป.2')
+        ? (s3.coa2 || 'ตั้งรับคล่องตัว ล่อข้าศึกเข้าพื้นที่สังหาร (EA) ด้านหลังเนิน K1 แล้วตีโต้ตอบ')
+        : (s3.coa1 || 'ตั้งรับเป็นเขตหน้าแนว PL แดง ยึดเนิน K1 เป็นจุดต้านทานหลัก และเตรียม ม.พัน.21 ตีโต้ตอบ');
+      const specialSummary = state.data.special[3].f1 || state.syncMatrix.special || 'ป.พล.ร.21 ยิงปิดกั้น NAI 1 ร่วมกับ ช. วางเครื่องกีดขวางสะพาน ส. รักษาข่าย นปส. และ ปตอ. คุ้มครอง K1';
+
       return `คำสั่งยุทธการที่ 01/69 (${state.mission})
 หน่วยออกคำสั่ง: กองพลทหารราบที่ 21 (พล.ร.21)
 
@@ -3093,7 +4182,7 @@
 
 3. การปฏิบัติ
    ก. แนวความคิดในการปฏิบัติ (${state.approvedCoa || 'หป.1'}): ${coaDesc}
-   ข. การยิงสนับสนุน & ช่าง (จาก ฝอ.พิเศษ): ${state.syncMatrix.special || 'ป.พล.ร.21 เตรียมยิงปิดกั้น ณ NAI 1 และ ช. ปิดกั้นสะพาน'}
+   ข. การยิงสนับสนุน ช่าง สื่อสาร และ ปตอ. (จาก ฝอ.พิเศษ): ${specialSummary}
    ค. แนวทางสุดท้าย ผบ.: ${state.cmdFinalGuidance || 'รักษาความอ่อนตัวของกองหนุน ม.พัน.21'}
 
 4. การช่วยรบ
@@ -3109,20 +4198,61 @@
       if (roomId === 's3' || roomId === 'cmd') {
         const text = buildFullOpordText();
         state.data[roomId][7].opord = text;
+        const aggHtml = roomId === 'cmd' ? renderCmdAggregatorPanel(7) : '';
+        const ccHtml = renderCrossCheckMatrixHtml(roomId);
         box.innerHTML = `
+          ${aggHtml}
+          ${ccHtml}
           <div class="flex-between mb-2">
             <b style="font-size:13px;color:var(--r-dark);">📜 รวมร่างคำสั่งยุทธการ (OPORD 5 ข้อ อัตโนมัติจากทุกห้อง ฝอ.)</b>
             <button type="button" class="btn-gold" onclick="exportWordDoc('OPORD_21ID_WarRoom.doc', state.data['${roomId}'][7].opord || buildFullOpordText())">📥 Export OPORD (.doc)</button>
           </div>
-          <textarea class="textarea-ctrl" style="min-height:260px;font-size:13.5px;" oninput="state.data['${roomId}'][7].opord=this.value;saveWarRoomState();">${text}</textarea>
+          <textarea class="textarea-ctrl" style="min-height:250px;font-size:13.5px;" oninput="state.data['${roomId}'][7].opord=this.value;saveWarRoomState();">${text}</textarea>
           <div class="flex-between mt-3">
             <span style="font-size:12px;color:var(--text-muted);">ส่งออกเป็นไฟล์ Word ฟอนต์ TH SarabunPSK พร้อมพิมพ์</span>
             <button type="button" class="btn-room" onclick="publishStep('${roomId}',7)">📤 ประกาศใช้ OPORD (จบ Step 7)</button>
           </div>
         `;
+      } else if (roomId === 'special') {
+        const activeBr = state.specialBranch || 'arty';
+        const brMeta = SPECIAL_BRANCHES[activeBr];
+        const annexText = state.data.special[7].annex || `ผนวกการสนับสนุนการรบ: ฝ่ายอำนวยการพิเศษ (ป./ผปยส., ช., ส., ปตอ.)
+ภารกิจ: ${state.mission}
+
+1. ปืนใหญ่ & การยิงสนับสนุน: ${state.specialBranches.arty[3].f1 || 'ป.พล.ร.21 ยิงปิดกั้น NAI 1'}
+2. ทหารช่างสนาม: ${state.specialBranches.eng[3].f1 || 'ช.พัน.21 วางเครื่องกีดขวางหน้า K1 และเตรียมทำลายสะพาน'}
+3. ทหารสื่อสาร & นปส.: ${state.specialBranches.sig[3].f1 || 'ส.พัน.21 จัดตั้งข่ายวิทยุหลัก/สำรองตาม นปส.'}
+4. ป้องกันภัยทางอากาศ: ${state.specialBranches.ada[3].f1 || 'จัดชุด ปตอ. และต่อต้านโดรนคุ้มครอง บก.พล. และ K1'}`;
+        state.data.special[7].annex = annexText;
+        box.innerHTML = `
+          <div class="branch-subtabs" role="tablist">
+            ${Object.values(SPECIAL_BRANCHES).map(b => `
+              <button type="button" class="branch-tab-btn ${b.id === activeBr ? 'active' : ''}" onclick="setSpecialBranch('${b.id}')">
+                ${b.short}
+              </button>
+            `).join('')}
+          </div>
+          <div style="background:var(--r-tint);border:1px solid var(--r-border);border-radius:9px;padding:7px 11px;font-size:12px;color:var(--r-dark);margin-bottom:10px;">
+            <b>กำลังตรวจผนวกของเหล่า ${brMeta.name}:</b> ${brMeta.hint}
+          </div>
+          <div class="flex-between mb-2">
+            <b style="font-size:13px;color:var(--r-dark);">📑 ผนวกสายงานรวม 4 เหล่า (ฝอ.พิเศษ)</b>
+            <button type="button" class="btn" onclick="exportWordDoc('Annex_SpecialStaff_21ID.doc', state.data.special[7].annex)">📥 Export (.doc)</button>
+          </div>
+          <textarea class="textarea-ctrl" style="min-height:190px;" oninput="updateField('special',7,'annex',this.value)">${annexText}</textarea>
+          <div class="flex-between mt-3">
+            <span></span>
+            <button type="button" class="btn-room" onclick="publishStep('special',7)">📤 ส่งผนวก ฝอ.พิเศษ เข้า OPORD กลาง</button>
+          </div>
+        `;
       } else {
         const r = ROOMS[roomId];
-        const annexText = state.data[roomId][7].annex || `ผนวกสายงาน: ${r.title}\nภารกิจ: ${state.mission}\n\n1. สรุปการวิเคราะห์ (Step 2): ${state.data[roomId][2].f1 || state.data[roomId][2].oakoc || 'ตามประมาณการสายงาน'}\n2. แนวทางสนับสนุน หป. ที่อนุมัติ (${state.approvedCoa || 'หป.1'}): ${state.data[roomId][3].f1 || 'สนับสนุนเต็มขีดความสามารถ'}\n3. ผลประสานสอดคล้อง (Step 4): ${state.syncMatrix[roomId] || 'ประสานกับทุก ฝอ. เรียบร้อย'}`;
+        const annexText = state.data[roomId][7].annex || `ผนวกสายงาน: ${r.title}
+ภารกิจ: ${state.mission}
+
+1. สรุปการวิเคราะห์ (Step 2): ${state.data[roomId][2].f1 || state.data[roomId][2].oakoc || 'ตามประมาณการสายงาน'}
+2. แนวทางสนับสนุน หป. ที่อนุมัติ (${state.approvedCoa || 'หป.1'}): ${state.data[roomId][3].f1 || 'สนับสนุนเต็มขีดความสามารถ'}
+3. ผลประสานสอดคล้อง (Step 4): ${state.syncMatrix[roomId] || 'ประสานกับทุก ฝอ. เรียบร้อย'}`;
         state.data[roomId][7].annex = annexText;
         box.innerHTML = `
           <div class="flex-between mb-2">
@@ -3140,7 +4270,7 @@
 
     function exportWordDoc(filename, text) {
       const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'TH SarabunPSK',Sarabun,sans-serif;font-size:16pt;line-height:1.5;}</style></head><body><pre style="font-family:'TH SarabunPSK',Sarabun,sans-serif;white-space:pre-wrap;">${text}</pre></body></html>`;
-      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const blob = new Blob(['﻿', html], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = filename; a.click();
@@ -3149,43 +4279,17 @@
     }
 
     /* -------------------------------------------------------------------------
-       14. RIGHT SIDEBAR: LIVE OUTPUT BINDER & AUTO BRIEFING CUE CARD
+       14. BRIEFING CUE CARD MODAL, IMAGE PREVIEW & EXPORT BINDER
        ------------------------------------------------------------------------- */
-    function renderBinder(roomId) {
-      const list = document.getElementById('binder-list');
-      const roomSteps = getRoomSteps(roomId);
-      const pubCount = Object.values(state.published[roomId]).filter(Boolean).length;
-      document.getElementById('binder-count').textContent = `${pubCount}/${roomSteps.length} Step`;
-
-      list.innerHTML = roomSteps.map(s => {
-        const d = state.data[roomId][s.id];
-        const isPub = state.published[roomId][s.id];
-        const isCur = state.currentStep === s.id;
-        const vals = Object.values(d).filter(v => typeof v === 'string' && v.trim());
-        const preview = vals.length ? vals[0].slice(0, 72) + (vals[0].length > 72 ? '...' : '') : 'ยังไม่ได้บันทึกข้อมูล';
-        return `
-          <div class="binder-item ${isCur ? 'current' : ''}" style="cursor:pointer;" onclick="state.currentStep=${s.id};renderStepBar('${roomId}');renderRoomStepContent('${roomId}',${s.id});renderBinder('${roomId}');">
-            <div class="binder-item-head">
-              <span>${s.label} ${s.name}</span>
-              <span>${isPub ? '✅' : '✏️'}</span>
-            </div>
-            <div style="color:var(--text-muted);">${preview}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
     function openBriefingModal() {
       const roomId = state.currentView;
       const step = state.currentStep;
       const r = ROOMS[roomId];
-      const d = state.data[roomId][step];
-      const vals = Object.values(d).filter(v => typeof v === 'string' && v.trim()).join('\n• ');
-      const script = `เรียน ผบ.หน่วย และฝ่ายอำนวยการทุกท่าน\nกระผม ${r.short} ขอแถลงสรุปในขั้น ${getStepMeta(step).full} ของแผน "${state.mission}" ดังนี้:\n\n• ${vals || 'ขณะนี้อยู่ระหว่างรวบรวมข้อมูลและประมาณการในสายงาน'}\n\nจบการแถลงครับ ขอบคุณครับ`;
+      const script = buildStepBriefingScript(roomId, step);
 
       document.getElementById('modal-title').textContent = `🎤 โพยแถลงสรุปอัตโนมัติ — ${r.short} (${getStepMeta(step).full})`;
       document.getElementById('modal-content').innerHTML = `
-        <textarea id="brief-script-ta" class="textarea-ctrl" style="min-height:190px;font-size:14px;">${script}</textarea>
+        <textarea id="brief-script-ta" class="textarea-ctrl" style="min-height:200px;font-size:14px;">${script}</textarea>
         <div class="flex-between mt-3">
           <span style="font-size:12px;color:var(--text-muted);">ดึงข้อมูลสดจากที่คุณกรอกใน ${getStepMeta(step).label} อัตโนมัติ</span>
           <button type="button" class="btn-gold" onclick="copyBriefScript()">📋 คัดลอกสคริปต์แถลง</button>
@@ -3213,102 +4317,28 @@
       const lines = [`แฟ้มผลผลิตสะสม: ${r.title}`, `ภารกิจ: ${state.mission}`, '========================================'];
       getRoomSteps(roomId).forEach(s => {
         const vals = Object.values(state.data[roomId][s.id]).filter(v => typeof v === 'string' && v.trim());
-        lines.push(`\n[${s.full}]\n${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล -'}`);
+        lines.push(`
+[${s.full}]
+${vals.length ? vals.join('
+') : '- ยังไม่มีข้อมูล -'}`);
       });
-      exportWordDoc(`Binder_${roomId}_21ID.doc`, lines.join('\n'));
+      exportWordDoc(`Binder_${roomId}_21ID.doc`, lines.join('
+'));
     }
 
     /* -------------------------------------------------------------------------
-       15. DEMO MODE (พล.ร.21 — แผนพิทักษ์บูรพา) & RESET
+       15. RESET LIVE WORKSPACE (WITHOUT TOUCHING DEMO SANDBOX)
        ------------------------------------------------------------------------- */
-    function loadDemoData() {
-      state.hqStep = 3;
-      document.getElementById('hub-hq-step').value = '3';
-      state.data.cmd[0] = {
-        oe: 'พื้นที่ชายแดน จ.สระแก้ว มีชุมชนหนาแน่นตามแนว ทล.33 (อรัญประเทศ–วัฒนานคร) ข้าศึก กกล.ทส.31 เสริมกำลังยานเกราะประชิดชายแดน',
-        problem: 'จะยับยั้งและทำลายกำลังยานเกราะ ทส.31 มิให้ยึดภูมิประเทศสำคัญ K1 และทะลุผ่านแนว PL แดง โดยลดความสูญเสียต่อประชาชนในพื้นที่ได้อย่างไร',
-        approach: 'COG ข้าศึก: กรม ร.ยานเกราะหลัก • แนวทางปฏิบัติการ: ใช้ภูมิประเทศและเครื่องกีดขวางตรึงกำลังหน้าแนว PL แดง ระดมยิง ป. ตัดรอน แล้วใช้ ม.พัน.21 ตีโต้ตอบแตกหัก'
-      };
-      state.data.cmd[1].order = 'คำสั่งยุทธการ ทภ.2: พล.ร.21 ตั้งรับในพื้นที่ อรัญประเทศ–จ.สระแก้ว มิให้ กกล.ทส.31 ผ่านแนวขั้น PL แดง';
-      state.data.cmd[1].f1 = state.data.cmd[1].order;
-      state.data.cmd[2].f1 = 'เจตนารมณ์ ผบ.พล.ร.21: รักษาภูมิประเทศสำคัญ K1 และเตรียม ม.พัน.21 ตีโต้ตอบทำลายข้าศึก ณ ลำน้ำ';
-      state.published.cmd[0] = true; state.published.cmd[1] = true; state.published.cmd[2] = true;
-
-      state.data.s2[2] = {
-        oakoc: 'O: เนิน K1 ตรวจการณ์ไกล 4 กม. | A: AA1 ทล.33 เหมาะกับยานเกราะ | K: เนิน K1 และสะพานคลองพรหมโหด | O/C: ป่าทึบด้านเหนือจำกัดการเคลื่อนที่',
-        pir: 'PIR 1: กกล.ทส.31 จะส่งหน่วยยานเกราะข้ามลำน้ำ ณ NAI 1 เมื่อใด?',
-        mlcoa: 'ทส.31 ใช้ ร.ยานเกราะ 2 พัน. เข้าตีหลักตามแนว AA1 (ทล.33) เพื่อยึดเนิน K1 และส่ง ร.เบา โอบปีกใต้',
-        mdcoa: 'ทส.31 ทุ่มกำลังรถถังเจาะแนว PL แดง ในเวลากลางคืนร่วมกับการยิง ป. หนาแน่น'
-      };
-      state.published.s2[1] = true; state.published.s2[2] = true; state.published.s2[4] = true;
-
-      state.data.s3[3] = {
-        cpBlue: 5, cpRed: 3,
-        coa1: 'จัด ร.211 และ ร.212 ตั้งรับเป็นเขตหน้าแนว PL แดง ยึดเนิน K1 เป็นจุดต้านทานหลัก เตรียม ม.พัน.21 เป็นกองหนุนตีโต้ตอบ',
-        coa2: 'จัดกำลังส่วนหน้าหน่วงเวลา ล่อข้าศึกเข้าพื้นที่สังหาร (EA) ด้านหลังเนิน K1 แล้วระดมยิง ป. ร่วมกับตีโต้ตอบ'
-      };
-      state.published.s3[1] = true; state.published.s3[2] = true; state.published.s3[3] = true;
-
-      state.data.s1[3].f1 = 'ประเมินสูญเสีย 8% ใน 48 ชม.แรก เตรียมจุดส่งกลับสายแพทย์และกำลังทดแทน ณ บก.ส่วนหลัง';
-      state.published.s1[3] = true;
-      state.data.s4[3].f1 = 'จัดตั้งจุดจ่าย สป.3 และ สป.5 ส่วนหน้าตามเส้นทาง MSR (ทล.33) สำรองกระสุน ป. 3 อัตรามูลฐาน';
-      state.published.s4[3] = true;
-      state.data.s5[3].f1 = 'ประสานฝ่ายปกครอง จ.สระแก้ว แยกเส้นทางอพยพประชาชนไปทางทิศใต้ ไม่ทับซ้อนเส้นทาง MSR';
-      state.published.s5[3] = true;
-      state.data.special[3].f1 = 'ป.พล.ร.21 วางเป้าหมายยิงปิดกั้น ณ NAI 1 และจุดข้ามลำน้ำ ร่วมกับ ช. วางเครื่องกีดขวางสะพาน';
-      state.published.special[3] = true;
-
-      state.wgTurns[1] = { action: 'กำลังส่วนหน้าตรวจจับและหน่วงเวลา ณ คลองพรหมโหด', reaction: 'ทส.31 ส่งยานเกราะเร่งเปิดช่องทางตาม ทล.33', counter: 'ป.พล.ร.21 ระดมยิงทำลาย ณ NAI 1' };
-      state.syncMatrix = {
-        s2: 'ยืนยันขบวนยานเกราะ ทส.31 ผ่าน NAI 1 (ตรงตาม MLCOA)',
-        s3: 'ร.211–212 ยิงต้านทานจาก K1 และเตรียมสั่ง ม.พัน.21 ตีโต้ตอบ',
-        s1: 'เปิดจุดรวมผู้บาดเจ็บและรายงานยอดสูญเสียทุก 4 ชม.',
-        s4: 'ส่งกำลัง สป.5 เพิ่มเติมให้ ป.พล.ร.21 และ ร.211',
-        s5: 'ควบคุมการจราจรพลเรือนพ้นพื้นที่การรบ',
-        special: 'ป. ยิงปิดกั้นจุดข้ามลำน้ำ • ช. ระเบิดสะพานตามคำสั่ง',
-        cmd: 'อนุมัติจุดตกลงใจ DP 1 สั่งกองหนุนตีโต้ตอบ'
-      };
-      state.approvedCoa = 'หป.1 (ตั้งรับเป็นเขต ยึด K1 + ตีโต้ตอบ)';
-      state.cmdFinalGuidance = 'เน้นการประสานการยิง ป. ร่วมกับเครื่องกีดขวาง ช. หน้าเนิน K1 และรักษาความพร้อมของ ม.พัน.21';
-
-      state.mcooItems = [
-        { type: 'restricted', x1: 0.06, y1: 0.07, x2: 0.38, y2: 0.28 },
-        { type: 'key', x1: 0.44, y1: 0.46 },
-        { type: 'aa', x1: 0.88, y1: 0.44, x2: 0.49, y2: 0.46 },
-        { type: 'nai', x1: 0.58, y1: 0.46 },
-        { type: 'red-unit', x1: 0.84, y1: 0.44 }
-      ];
-      state.coaItems = [
-        { type: 'pl', x1: 0.36, y1: 0.05, x2: 0.36, y2: 0.95 },
-        { type: 'blue-unit', x1: 0.28, y1: 0.35 },
-        { type: 'blue-unit', x1: 0.28, y1: 0.65 },
-        { type: 'main-effort', x1: 0.14, y1: 0.50, x2: 0.42, y2: 0.46 }
-      ];
-
-      rebuildMcooSnapshot();
-      saveWarRoomState();
-      renderSubNav();
-      if (state.currentView === 'hub') renderHubBoard();
-      else {
-        renderStepBar(state.currentView);
-        renderRoomStepContent(state.currentView, state.currentStep);
-        renderBinder(state.currentView);
-      }
-      showToast('🎮 โหลดสถานการณ์ตัวอย่าง พล.ร.21 (แผนพิทักษ์บูรพา) ครบทั้ง 7 ห้อง + Step 0 ADM แล้ว!');
-    }
-
     function resetWarRoom() {
       const view = state.currentView;
-      state = createInitialState();
-      state.currentView = view;
+      demoMode = false;
+      liveState = createInitialState();
+      liveState.currentView = view;
+      state = liveState;
       try { localStorage.removeItem(STATE_KEY); } catch (e) {}
-      document.getElementById('hub-room-code').value = state.roomCode;
-      document.getElementById('hub-mission').value = state.mission;
-      document.getElementById('hub-hq-step').value = String(state.hqStep);
-      document.getElementById('hub-hours').value = String(state.hours);
-      calcTimeRule();
+      syncDemoUI();
       openRoom(view);
-      showToast('🔄 รีเซ็ตข้อมูลห้องฝึกทั้งหมดเรียบร้อย');
+      showToast('🔄 รีเซ็ตงานฝึกจริงของคุณเรียบร้อย (โหมดตัวอย่างยังพร้อมใช้งานเสมอ)');
     }
 
     /* -------------------------------------------------------------------------
@@ -3343,7 +4373,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
     }
 
     /* Support Deep-Links from W1 (index.html / mdmp-flow.html) e.g. #adm, #step-2, #s2, #s3 */
@@ -3426,13 +4456,9 @@
       } catch (e) {}
       setStaffOsTheme(savedTheme, '', true);
 
-      // 2. Restore saved War Room progress
+      // 2. Restore saved Live War Room progress (Demo Sandbox stays completely separate)
       restoreWarRoomState();
-      document.getElementById('hub-room-code').value = state.roomCode || '21ID-SYN9';
-      document.getElementById('hub-mission').value = state.mission;
-      document.getElementById('hub-hq-step').value = String(state.hqStep);
-      document.getElementById('hub-hours').value = String(state.hours || 18);
-      calcTimeRule();
+      syncDemoUI();
 
       // 3. Apply W1 deep-link hash or open saved view
       if (!applyW1HashRouting()) {
@@ -3450,7 +4476,6 @@
           btn.onclick = openGlossary;
           searchMount.appendChild(btn);
         }
-        // Hide fallback glossary FAB if W1 glossary-drawer.js mounted its own drawer button
         if (window.STAFF_GLOSSARY_DATA || document.querySelector('[class*="glossary-fab"], [id*="glossaryFab"], .gd-fab')) {
           const fab = document.getElementById('fallbackGlossaryFab');
           if (fab) fab.style.display = 'none';
