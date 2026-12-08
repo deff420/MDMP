@@ -16,13 +16,13 @@
    *    หรือตั้งค่าผ่านปุ่ม "☁️ ตั้งค่า Firebase" บนหน้าเว็บ ops-hub.html ก็ได้เช่นกัน
    * -------------------------------------------------------------------------- */
   const DEFAULT_FIREBASE_CONFIG = {
-    apiKey: "",
-    authDomain: "",
-    databaseURL: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyAujBPdDCUqSU5ZF_2cvYjYXtPkTRp_TZE",
+    authDomain: "staff-os-mdmp.firebaseapp.com",
+    databaseURL: "https://staff-os-mdmp-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "staff-os-mdmp",
+    storageBucket: "staff-os-mdmp.firebasestorage.app",
+    messagingSenderId: "580759585341",
+    appId: "1:580759585341:web:e5dc46b542a460d2ad6054"
   };
 
   const CFG_STORAGE_KEY = "staff_os_firebase_cfg_v2b";
@@ -437,7 +437,7 @@
     setStatus("connecting", "กำลังเชื่อมต่อ Firebase Realtime Database...");
     try {
       await ensureFirebaseReady(cfg);
-      const basePath = "warrooms/" + cleanCode;
+      const basePath = "warroom/" + cleanCode;
       stateRef = fbDb.ref(basePath + "/state");
       presenceRef = fbDb.ref(basePath + "/presence");
       myPresenceRef = presenceRef.child(profile.clientId);
@@ -752,7 +752,7 @@
   checkUrlRoomOverride();
 
   global.WarRoomSync = {
-    version: "2B-1.0",
+    version: "4.4-live",
     DEFAULT_CMD_PIN,
     on(eventName, fn) {
       if (!listeners[eventName]) listeners[eventName] = [];
