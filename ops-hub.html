@@ -544,10 +544,9 @@
     .room-subnav {
       position: relative;
       top: auto;
-      z-index: 40;
+      z-index: 10;
       background: #0f1723;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: 0 4px 14px rgba(5, 10, 18, 0.22);
+      border-top: 1px solid rgba(212, 175, 55, 0.32);
     }
 
     .subnav-inner {
@@ -1207,7 +1206,7 @@
     /* Right Sticky Sidebar: Live Output Binder */
     .binder-sidebar {
       position: sticky;
-      top: 118px;
+      top: 154px;
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: 13px;
@@ -1336,7 +1335,7 @@
     /* Permanent Sticky Mentor Sidebar (Right 38%) */
     .mentor-sidebar {
       position: sticky;
-      top: 118px;
+      top: 154px;
       background: var(--bg-card);
       border: 1px solid var(--r-border);
       border-radius: 14px;
@@ -1344,7 +1343,7 @@
       box-shadow: 0 6px 20px rgba(10, 16, 23, 0.07);
       display: flex;
       flex-direction: column;
-      max-height: calc(100vh - 134px);
+      max-height: calc(100vh - 170px);
     }
     .mentor-head {
       background: linear-gradient(135deg, var(--cmd-900) 0%, var(--r-dark) 100%);
@@ -2123,7 +2122,6 @@
         </div>
       </div>
     </div>
-  </header>
 
   <!-- =========================================================================
        2. TACTICAL DARK ROOM SUB-NAV RAIL (8 ROOMS — FLUSH UNDER MASTER HEADER)
@@ -2131,6 +2129,7 @@
   <div class="room-subnav">
     <div class="subnav-inner" id="subnav-bar"></div>
   </div>
+  </header>
 
   <!-- =========================================================================
        MAIN WORKSPACE CONTAINER
@@ -5181,12 +5180,19 @@ ${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล 
   window.addEventListener("load", scheduleSync);
   document.addEventListener("DOMContentLoaded", scheduleSync);
 
+  window.__staffSyncGlossaryFab = scheduleSync;
+
+  if (typeof ResizeObserver !== "undefined" && document.body) {
+    const ro = new ResizeObserver(scheduleSync);
+    ro.observe(document.body);
+  }
   if (typeof MutationObserver !== "undefined" && document.body) {
     const mo = new MutationObserver(scheduleSync);
-    mo.observe(document.body, { childList: true });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
   }
   setTimeout(scheduleSync, 150);
   setTimeout(scheduleSync, 600);
+  setTimeout(scheduleSync, 1200);
 })();
 </script>
 <script src="staff-analytics.js" defer></script>

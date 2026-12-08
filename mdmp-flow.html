@@ -59,6 +59,7 @@
     line-height: 1.62;
     font-size: 16px;
     overflow-x: hidden;
+    overflow-x: clip;
   }
   h1, h2, h3, h4, .font-head {
     font-family: "Prompt", "Sarabun", sans-serif;
@@ -86,9 +87,7 @@
     flex-wrap: nowrap;
     transition: padding 0.2s ease;
   }
-  .topbar.is-scrolled .topbar-inner {
-    padding: 6px 16px 6px;
-  }
+  /* .is-scrolled height-shrink disabled in v4.4.2 to keep 3-tier sticky header rock-steady */
   .brand-left {
     display: flex;
     flex-direction: column;
@@ -97,9 +96,7 @@
     min-width: 0;
     flex: 1 1 auto;
   }
-  .topbar.is-scrolled .brand-left {
-    gap: 5px;
-  }
+  /* .is-scrolled height-shrink disabled in v4.4.2 to keep 3-tier sticky header rock-steady */
   .brand-title-wrap {
     display: inline-flex;
     align-items: center;
@@ -121,10 +118,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     transition: all 0.2s ease;
   }
-  .topbar.is-scrolled .page-badge {
-    font-size: 0.84rem;
-    padding: 3px 10px;
-  }
+  /* .is-scrolled height-shrink disabled in v4.4.2 to keep 3-tier sticky header rock-steady */
   .topbar-title {
     margin: 0;
     font-size: 1.12rem;
@@ -136,9 +130,7 @@
     line-height: 1.25;
     transition: font-size 0.2s ease;
   }
-  .topbar.is-scrolled .topbar-title {
-    font-size: 1.0rem;
-  }
+  /* .is-scrolled height-shrink disabled in v4.4.2 to keep 3-tier sticky header rock-steady */
 
   /* Main Navigation Pills */
   .main-nav {
@@ -1378,6 +1370,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 1200;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   width: 100%;
   padding: 0 !important;
   background:
@@ -1408,10 +1403,7 @@ body {
   gap: 16px;
 }
 
-.topbar.staff-v4-header.is-scrolled .staff-header-inner {
-  min-height: 98px;
-  padding: 7px 20px 8px;
-}
+/* .is-scrolled height-shrink disabled in v4.4.2 to keep 3-tier sticky header rock-steady */
 
 .staff-hdr-left {
   display: flex;
@@ -1436,9 +1428,7 @@ body {
   gap: 9px;
   padding: 5px 14px 5px 11px;
   border-radius: 6px 10px 10px 6px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-left: 3px solid #d4af37;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
@@ -2043,11 +2033,7 @@ body {
   gap: 8px !important;
 }
 
-.topbar.staff-v4-header.is-scrolled .staff-header-inner {
-  min-height: 90px !important;
-  padding: 6px 20px 7px !important;
-  gap: 6px !important;
-}
+/* .is-scrolled height-shrink disabled in v4.4.2 to keep 3-tier sticky header rock-steady */
 
 .staff-hdr-top-row {
   display: flex;
@@ -3625,8 +3611,10 @@ function updateStageVisibility(shouldScroll = false) {
 
   // Ensure active step pill is visible in horizontal scroll on mobile
   const activePill = document.querySelector(`.step-pill[data-step="${viewMode === 'single' ? activeStepId : 'step-1'}"]`);
-  if (activePill && activePill.scrollIntoView) {
-    activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  const stepWrap = document.getElementById("stepBarWrap");
+  if (activePill && stepWrap) {
+    const targetLeft = activePill.offsetLeft - (stepWrap.clientWidth / 2) + (activePill.offsetWidth / 2);
+    stepWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }
 
   if (shouldScroll) {
@@ -3636,6 +3624,10 @@ function updateStageVisibility(shouldScroll = false) {
       const y = anchor.getBoundingClientRect().top + window.scrollY - topbarH - 10;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
+  }
+  if (typeof window.__staffSyncGlossaryFab === "function") {
+    window.__staffSyncGlossaryFab();
+    setTimeout(window.__staffSyncGlossaryFab, 260);
   }
 }
 
@@ -3974,12 +3966,19 @@ initPage();
   window.addEventListener("load", scheduleSync);
   document.addEventListener("DOMContentLoaded", scheduleSync);
 
+  window.__staffSyncGlossaryFab = scheduleSync;
+
+  if (typeof ResizeObserver !== "undefined" && document.body) {
+    const ro = new ResizeObserver(scheduleSync);
+    ro.observe(document.body);
+  }
   if (typeof MutationObserver !== "undefined" && document.body) {
     const mo = new MutationObserver(scheduleSync);
-    mo.observe(document.body, { childList: true });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
   }
   setTimeout(scheduleSync, 150);
   setTimeout(scheduleSync, 600);
+  setTimeout(scheduleSync, 1200);
 })();
 </script>
 
