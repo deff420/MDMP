@@ -580,7 +580,17 @@
       `;
     }).join("");
 
-    const sampleImgsHtml = (stepMeta.images || []).map((img) => `
+    const roomImgKey = activeRoom === "spec" ? ("spec_" + activeBranch) : activeRoom;
+    const roleSpecificImgs = (DATA.ROOM_IMAGES && DATA.ROOM_IMAGES[roomImgKey] && DATA.ROOM_IMAGES[roomImgKey][activeStep]) || [];
+    const mergedImgs = [];
+    const seenImgSrc = new Set();
+    [...roleSpecificImgs, ...(stepMeta.images || [])].forEach((img) => {
+      if (img && img.src && !seenImgSrc.has(img.src)) {
+        seenImgSrc.add(img.src);
+        mergedImgs.push(img);
+      }
+    });
+    const sampleImgsHtml = mergedImgs.map((img) => `
       <figure class="sample-thumb" data-lightbox-src="${escHtml(img.src)}" data-lightbox-cap="${escHtml(img.caption)}">
         <div class="thumb-img-wrap">
           <img src="${escHtml(img.src)}" alt="${escHtml(img.caption)}" loading="lazy"

@@ -4650,37 +4650,61 @@ ${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล 
     };
 
     const W1_ROLE_IMAGES = {
+      cmd: {
+        0: [{ src: 'images/w1/w1-s0-adm-framework.png', title: 'ผบ./เสธ.: 4 คำถามหลัก ADM & เส้นหลักปฏิบัติการ (LOO/LOE)' }]
+      },
       s1: {
+        1: [{ src: 'images/w1/w1-s1-s1-receive.png', title: 'สธ.1: รับมอบภารกิจ & แนวทางวางแผนด้านกำลังพล' }],
         2: [{ src: 'images/w1/w1-s2-s1-personnel.png', title: 'สธ.1: วิเคราะห์ภารกิจกำลังพล & ยอดกำลัง พล.ร.21' }],
-        5: [{ src: 'images/w1/w1-s5-s1-compare.png', title: 'สธ.1: ตารางเปรียบเทียบ หป. ด้านกำลังพล & สูญเสีย' }]
+        3: [{ src: 'images/w1/w1-s3-s1-coa.png', title: 'สธ.1: แนวความคิดสนับสนุนกำลังพล หป.1 vs หป.2' }],
+        5: [{ src: 'images/w1/w1-s5-s1-compare.png', title: 'สธ.1: ตารางเปรียบเทียบ หป. ด้านกำลังพล & สูญเสีย' }],
+        7: [{ src: 'images/w1/w1-s7-s1-opord.png', title: 'สธ.1: ผนวกการกำลังพล OPORD #1 & พิกัดที่ตั้งสำคัญ' }]
+      },
+      s2: {
+        1: [{ src: 'images/w1/w1-s1-s2-ipb-init.png', title: 'สธ.2: ผลผลิต IPB ขั้นต้น & สถานการณ์ฝ่ายตรงข้ามล่าสุด' }],
+        3: [{ src: 'images/w1/w1-s3-s2-ecoa.png', title: 'สธ.2: ปรับปรุง หป.ข้าศึก (MLCOA) & แผ่นภาพเหตุการณ์' }],
+        5: [{ src: 'images/w1/w1-s5-s2-compare.png', title: 'สธ.2: ตารางเปรียบเทียบ หป. ด้านการข่าวกรอง' }],
+        7: [{ src: 'images/w1/w1-s7-s2-annex-b.png', title: 'สธ.2: ผนวก ข การข่าวกรอง & Event Matrix' }]
+      },
+      s3: {
+        2: [{ src: 'images/w1/w1-s2-s3-mission.png', title: 'สธ.3: กิจเฉพาะ-กิจสำคัญยิ่ง & ภารกิจแถลงใหม่ 5W' }],
+        7: [{ src: 'images/w1/w1-s7-s3-concept.png', title: 'สธ.3: แนวความคิดปฏิบัติ 4 ขั้น & แผนภาพ OPORD #1' }]
       },
       s4: {
         2: [{ src: 'images/w1/w1-s2-s4-log-msr.png', title: 'สธ.4: วิเคราะห์ภารกิจส่งกำลังบำรุง & เส้นทาง MSR' }],
         3: [{ src: 'images/w1/w1-s3-s4-support-map.png', title: 'สธ.4: แผนผังพื้นที่ช่วยรบ (DSA/BSA) & จุดจ่าย สป.' }],
-        7: [{ src: 'images/w1/w1-s3-s4-support-map.png', title: 'สธ.4: ผนวกการช่วยรบและเส้นทางส่งกำลังบำรุง' }]
+        5: [{ src: 'images/w1/w1-s5-s4-compare.png', title: 'สธ.4: ตารางเปรียบเทียบ หป. ด้านส่งกำลังบำรุง' }],
+        7: [{ src: 'images/w1/w1-s7-s4-opord.png', title: 'สธ.4: ผนวกการช่วยรบ OPORD #1 & ที่ตั้งสำคัญด้าน สกบ.' }]
       },
       s5: {
         2: [{ src: 'images/w1/w1-s2-s5-ascope.png', title: 'สธ.5: วิเคราะห์ปัจจัยพลเรือน ASCOPE จ.สระแก้ว' }],
         3: [{ src: 'images/w1/w1-s3-s5-evac-map.png', title: 'สธ.5: แผนผังเส้นทางอพยพประชาชน & กิจการพลเรือน' }],
-        7: [{ src: 'images/w1/w1-s3-s5-evac-map.png', title: 'สธ.5: ผนวกกิจการพลเรือนและเส้นทางอพยพ' }]
+        5: [{ src: 'images/w1/w1-s5-s5-compare.png', title: 'สธ.5: ตารางเปรียบเทียบ หป. ด้านกิจการพลเรือน' }],
+        7: [{ src: 'images/w1/w1-s7-s5-opord.png', title: 'สธ.5: ผนวกกิจการพลเรือน OPORD #1 & ที่ตั้งสำคัญด้าน กจ.' }]
       },
       special_arty: {
         2: [{ src: 'images/w1/w1-sp-arty-fscoord.png', title: 'ป./ผปยส.: แผนการยิงสนับสนุน & FSCOORD' }],
-        3: [{ src: 'images/w1/w1-sp-arty-fscoord.png', title: 'ป./ผปยส.: แผนการยิงสนับสนุน & FSCOORD' }],
-        7: [{ src: 'images/w1/w1-sp-arty-fscoord.png', title: 'ป./ผปยส.: ผนวกการยิงสนับสนุน ป.21' }]
+        3: [{ src: 'images/w1/w1-s3-arty-fires.png', title: 'ป./ผปยส.: แผนการยิงสนับสนุน ป.21 ขั้นเตรียมการ & ตั้งรับ' }],
+        5: [{ src: 'images/w1/w1-s5-arty-compare.png', title: 'ป./ผปยส.: ตารางเปรียบเทียบ หป. ด้านการยิงสนับสนุน' }],
+        7: [{ src: 'images/w1/w1-s7-arty-opord.png', title: 'ป./ผปยส.: ผนวกการยิงสนับสนุน ป.21 & ตาราง TSM' }]
       },
       special_ada: {
         2: [{ src: 'images/w1/w1-sp-ada-airipb.png', title: 'ปภอ.: การวิเคราะห์ภัยคุกคามทางอากาศ (Air IPB)' }],
-        3: [{ src: 'images/w1/w1-sp-ada-airipb.png', title: 'ปภอ.: แผนป้องกันภัยทางอากาศและจุดคุ้มครอง' }]
+        3: [{ src: 'images/w1/w1-s3-ada-plan.png', title: 'ปภอ.: ระบบอาวุธ ปตอ.พัน.215 & แนวความคิด หป.1' }],
+        5: [{ src: 'images/w1/w1-s5-ada-compare.png', title: 'ปภอ.: ตารางเปรียบเทียบ หป. ด้านป้องกันภัยทางอากาศ' }],
+        7: [{ src: 'images/w1/w1-s7-ada-opord.png', title: 'ปภอ.: ผนวกการป้องกันภัยทางอากาศ OPORD #1' }]
       },
       special_eng: {
         2: [{ src: 'images/w1/w1-sp-eng-obstacles.png', title: 'ช.: แผนเครื่องกีดขวาง & ดัดแปลงภูมิประเทศ' }],
-        3: [{ src: 'images/w1/w1-sp-eng-obstacles.png', title: 'ช.: แผนเครื่องกีดขวาง & ดัดแปลงภูมิประเทศ' }]
+        3: [{ src: 'images/w1/w1-s3-eng-plan.png', title: 'ช.: การจัดเฉพาะกิจ ช.พัน.21 + ช.พัน.102 & เครื่องกีดขวาง' }],
+        5: [{ src: 'images/w1/w1-s5-eng-compare.png', title: 'ช.: ตารางเปรียบเทียบ หป. ด้านทหารช่าง' }],
+        7: [{ src: 'images/w1/w1-s7-eng-opord.png', title: 'ช.: ผนวก ช ทหารช่าง — แนวความคิดวางเครื่องกีดขวางขั้นที่ 2' }]
       },
       special_sig: {
         2: [{ src: 'images/w1/w1-sp-sig-pace.png', title: 'ส.: แผนการสื่อสาร & PACE Plan (ส.พัน.21)' }],
-        3: [{ src: 'images/w1/w1-sp-sig-pace.png', title: 'ส.: แผนการสื่อสาร & PACE Plan (ส.พัน.21)' }],
-        5: [{ src: 'images/w1/w1-sp-sig-pace.png', title: 'ส.: แผนสื่อสาร PACE Plan ประกอบเปรียบเทียบ หป.' }]
+        3: [{ src: 'images/w1/w1-s3-sig-network.png', title: 'ส.: โครงข่ายสื่อสาร หป.1 ทางสาย-วิทยุถ่ายทอด ส.พัน.21' }],
+        5: [{ src: 'images/w1/w1-s5-sig-compare.png', title: 'ส.: ตารางเปรียบเทียบ หป. ด้านการสื่อสาร' }],
+        7: [{ src: 'images/w1/w1-s7-sig-opord.png', title: 'ส.: ผนวกการสื่อสาร OPORD #1 โครงข่ายขั้นที่ 1–2' }]
       }
     };
 

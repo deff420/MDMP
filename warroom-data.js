@@ -1,12 +1,12 @@
 /* ============================================================================
  * Staff OS — WAR ROOM Phase 2A Data Module (warroom-data.js)
- * Standard: Luxury Cavalry Military Edition v4.2.1 Final • Command Dusk
+ * Standard: Luxury Cavalry Military Edition v4.3 Complete • Command Dusk
  * Architecture: 7 Staff Rooms (Commander/COS + Step 0 ADM, S1-S5, Special Staff)
  * Demo Case: พล.ร.21 — แผนพิทักษ์บูรพา (Continuity with mdmp-flow.html)
  * ============================================================================ */
 
 window.WARROOM_DATA = {
-  version: "2.2-prod-2a",
+  version: "4.3-prod-full",
   defaultExercise: {
     code: "RTA-21-01",
     title: "แผนพิทักษ์บูรพา — กองพลทหารราบที่ 21 (พล.ร.21)",
@@ -30,7 +30,9 @@ window.WARROOM_DATA = {
       cmdOnly: true,
       summary: "ทำความเข้าใจสภาพแวดล้อมปฏิบัติการ (Current OE → Desired OE) นิยามปัญหาที่แท้จริง และวางกรอบแนวทางปฏิบัติการเพื่อส่งต่อเข้าสู่ MDMP ขั้นที่ 1",
       images: [
-        { src: "images/w1/w1-00-overview-7steps.png", caption: "ผังเชื่อมโยง ADM (3 ขั้น) → MDMP (7 ขั้นตอน) → RDSP" }
+        { src: "images/w1/w1-00-overview-7steps.png", caption: "ผังเชื่อมโยง ADM (3 ขั้น) → MDMP (7 ขั้นตอน) → RDSP" },
+        { src: "images/w1/w1-00-48-substeps.png", caption: "ภาพรวม 48 ขั้นย่อยตลอดสายพาน MDMP 7 ขั้นตอน" },
+        { src: "images/w1/w1-00-cdr-vs-staff.png", caption: "บทบาทผู้บังคับบัญชา vs ฝ่ายอำนวยการในแต่ละขั้น" }
       ]
     },
     {
@@ -135,6 +137,65 @@ window.WARROOM_DATA = {
       ]
     }
   ],
+
+  ROOM_IMAGES: {
+    cmd: {
+      0: [{ src: "images/w1/w1-s0-adm-framework.png", caption: "ผบ./เสธ.: 4 คำถามหลัก ADM & การออกแบบเส้นหลักปฏิบัติการ (LOO/LOE)" }]
+    },
+    s1: {
+      1: [{ src: "images/w1/w1-s1-s1-receive.png", caption: "สธ.1: รับมอบภารกิจ — ข้อเท็จจริง/สมมติฐาน & แนวทางวางแผนกำลังพล" }],
+      2: [{ src: "images/w1/w1-s2-s1-personnel.png", caption: "สธ.1: วิเคราะห์ภารกิจกำลังพล & สถานภาพยอดกำลัง พล.ร.21" }],
+      3: [{ src: "images/w1/w1-s3-s1-coa.png", caption: "สธ.1: แนวความคิดสนับสนุนกำลังพล หป.1 vs หป.2 & พิกัดที่ตั้ง" }],
+      5: [{ src: "images/w1/w1-s5-s1-compare.png", caption: "สธ.1: ตารางเปรียบเทียบ หป.1 vs หป.2 ด้านกำลังพล & ยอดสูญเสีย" }],
+      7: [{ src: "images/w1/w1-s7-s1-opord.png", caption: "สธ.1: ผนวกการกำลังพล คำสั่งยุทธการที่ 1 & ที่ตั้งสำคัญด้านกำลังพล" }]
+    },
+    s2: {
+      1: [{ src: "images/w1/w1-s1-s2-ipb-init.png", caption: "สธ.2: ขอบเขตผลผลิต IPB ขั้นต้น & สถานการณ์ฝ่ายตรงข้ามล่าสุด" }],
+      3: [{ src: "images/w1/w1-s3-s2-ecoa.png", caption: "สธ.2: ปรับปรุง หป.ข้าศึก (MLCOA) & แผ่นภาพเหตุการณ์ประกอบพัฒนา หป." }],
+      5: [{ src: "images/w1/w1-s5-s2-compare.png", caption: "สธ.2: ตารางเปรียบเทียบ หป. ที่ดีที่สุดจากทัศนะการข่าวกรอง" }],
+      7: [{ src: "images/w1/w1-s7-s2-annex-b.png", caption: "สธ.2: ผนวก ข การข่าวกรอง — แผ่นภาพเหตุการณ์ & ตาราง Event Matrix" }]
+    },
+    s3: {
+      2: [{ src: "images/w1/w1-s2-s3-mission.png", caption: "สธ.3: วิเคราะห์กิจเฉพาะ-กิจสำคัญยิ่ง & ภารกิจแถลงใหม่ 5W พล.ร.21" }],
+      7: [{ src: "images/w1/w1-s7-s3-concept.png", caption: "สธ.3: แนวความคิดในการปฏิบัติ 4 ขั้น & แผนภาพยุทธการ OPORD #1" }]
+    },
+    s4: {
+      2: [{ src: "images/w1/w1-s2-s4-log-msr.png", caption: "สธ.4: วิเคราะห์ภารกิจส่งกำลังบำรุง & เส้นทางหลัก (MSR)" }],
+      3: [{ src: "images/w1/w1-s3-s4-support-map.png", caption: "สธ.4: แผนผังพื้นที่ช่วยรบ (DSA/BSA) & จุดจ่าย สป." }],
+      5: [{ src: "images/w1/w1-s5-s4-compare.png", caption: "สธ.4: ตารางเปรียบเทียบ หป. ที่ดีที่สุดจากทัศนะการส่งกำลังบำรุง" }],
+      7: [{ src: "images/w1/w1-s7-s4-opord.png", caption: "สธ.4: ผนวกการช่วยรบ คำสั่งยุทธการที่ 1 & ที่ตั้งสำคัญด้าน สกบ." }]
+    },
+    s5: {
+      2: [{ src: "images/w1/w1-s2-s5-ascope.png", caption: "สธ.5: วิเคราะห์ปัจจัยพลเรือน ASCOPE พื้นที่ จ.สระแก้ว" }],
+      3: [{ src: "images/w1/w1-s3-s5-evac-map.png", caption: "สธ.5: แผนผังเส้นทางอพยพประชาชน & กิจการพลเรือน" }],
+      5: [{ src: "images/w1/w1-s5-s5-compare.png", caption: "สธ.5: ตารางเปรียบเทียบ หป. ที่ดีที่สุดจากทัศนะกิจการพลเรือน" }],
+      7: [{ src: "images/w1/w1-s7-s5-opord.png", caption: "สธ.5: ผนวกกิจการพลเรือน คำสั่งยุทธการที่ 1 & ที่ตั้งสำคัญด้าน กจ." }]
+    },
+    spec_arty: {
+      2: [{ src: "images/w1/w1-sp-arty-fscoord.png", caption: "ป./ผปยส.: วิเคราะห์ภารกิจการยิงสนับสนุน & มาตรการประสานการยิง (FSCOORD)" }],
+      3: [{ src: "images/w1/w1-s3-arty-fires.png", caption: "ป./ผปยส.: แผนการยิงสนับสนุน ป.21 ขั้นเตรียมการ & ขั้นตั้งรับ" }],
+      5: [{ src: "images/w1/w1-s5-arty-compare.png", caption: "ป./ผปยส.: ตารางเปรียบเทียบ หป. ด้านการยิงสนับสนุน" }],
+      7: [{ src: "images/w1/w1-s7-arty-opord.png", caption: "ป./ผปยส.: ผนวกการยิงสนับสนุน ป.21 — ตารางประสานสอดคล้องเป้าหมาย (TSM)" }]
+    },
+    spec_ada: {
+      2: [{ src: "images/w1/w1-sp-ada-airipb.png", caption: "ปภอ.: การวิเคราะห์ภัยคุกคามทางอากาศ (Air IPB)" }],
+      3: [{ src: "images/w1/w1-s3-ada-plan.png", caption: "ปภอ.: ระบบอาวุธ ปตอ.พัน.215 (LAADS/Starstreak/วัลแคน) & แนวความคิด หป.1" }],
+      5: [{ src: "images/w1/w1-s5-ada-compare.png", caption: "ปภอ.: ตารางเปรียบเทียบ หป. ที่ดีที่สุดจากทัศนะการป้องกันภัยทางอากาศ" }],
+      7: [{ src: "images/w1/w1-s7-ada-opord.png", caption: "ปภอ.: ผนวกการป้องกันภัยทางอากาศ คำสั่งยุทธการที่ 1 (ปตอ.พัน.215)" }]
+    },
+    spec_eng: {
+      2: [{ src: "images/w1/w1-sp-eng-obstacles.png", caption: "ช.: วิเคราะห์ภารกิจทหารช่าง & แผนเครื่องกีดขวาง (ช.พัน.21)" }],
+      3: [{ src: "images/w1/w1-s3-eng-plan.png", caption: "ช.: การจัดเฉพาะกิจ ช.พัน.21 + ช.พัน.102 & ยุทโธปกรณ์สร้างเครื่องกีดขวาง" }],
+      5: [{ src: "images/w1/w1-s5-eng-compare.png", caption: "ช.: ตารางเปรียบเทียบ หป. ที่ดีที่สุดจากทัศนะทหารช่าง" }],
+      7: [{ src: "images/w1/w1-s7-eng-opord.png", caption: "ช.: ผนวก ช ทหารช่าง — การจัดเฉพาะกิจ & แนวความคิดวางเครื่องกีดขวางขั้นที่ 2" }]
+    },
+    spec_sig: {
+      2: [{ src: "images/w1/w1-sp-sig-pace.png", caption: "ส.: วิเคราะห์ภารกิจสื่อสาร & แผนสำรอง PACE Plan (ส.พัน.21)" }],
+      3: [{ src: "images/w1/w1-s3-sig-network.png", caption: "ส.: แนวความคิดสนับสนุนสื่อสาร หป.1 & โครงข่ายทางสาย-วิทยุถ่ายทอด" }],
+      5: [{ src: "images/w1/w1-s5-sig-compare.png", caption: "ส.: ตารางเปรียบเทียบ หป. ที่ดีที่สุดจากทัศนะการสื่อสาร" }],
+      7: [{ src: "images/w1/w1-s7-sig-opord.png", caption: "ส.: ผนวกการสื่อสาร OPORD #1 — โครงข่ายสื่อสาร หป.1 ขั้นที่ 1–2 (ส.พัน.21)" }]
+    }
+  },
 
   ROOMS: [
     {
