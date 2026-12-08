@@ -1,8 +1,8 @@
 /* ============================================================================
  * Staff OS — Usage Logging & Live Analytics Dashboard (staff-analytics.js)
- * Version: 4.4-live (Zero-Bloat Firebase RTDB REST Telemetry)
+ * Version: 4.4.1-live (Zero-Bloat Firebase RTDB REST Telemetry)
  * Backend: Firebase Realtime Database (/analytics node)
- * Triggers: Footer "📊 สถิติ" button | Shortcut Ctrl+Shift+A | URL ?stats=1
+ * Triggers: CAVALRY Popover "📊 สถิติการใช้งานจริง" | Shortcut Ctrl+Shift+A | URL ?stats=1
  * Admin Reset PIN: 2121 (matches War Room Commander PIN)
  * ============================================================================ */
 
@@ -282,19 +282,28 @@
     const st = document.createElement("style");
     st.id = "staff-analytics-style";
     st.textContent = `
-      .sa-footer-btn {
-        display: inline-flex; align-items: center; gap: 5px;
-        padding: 3px 10px; border-radius: 999px;
-        border: 1px solid rgba(212,175,55,0.42);
-        background: rgba(212,175,55,0.10);
-        color: #f5e2a6; font-size: 11.5px; font-weight: 600;
-        cursor: pointer; transition: all .2s ease;
-        font-family: inherit; line-height: 1.4;
+      .cavalry-popover::after {
+        content: '';
+        position: absolute;
+        top: -12px; left: 0; right: 0; height: 14px;
       }
-      .sa-footer-btn:hover {
-        background: rgba(212,175,55,0.24);
-        border-color: #d4af37; color: #fff;
-        transform: translateY(-1px);
+      .sa-cav-divider {
+        width: 72%; height: 1px; margin: 6px auto 6px;
+        background: linear-gradient(90deg, transparent, rgba(212,175,55,0.55), transparent);
+      }
+      .sa-cav-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        width: 100%; padding: 4px 10px; border-radius: 7px;
+        border: 1px solid rgba(212,175,55,0.50);
+        background: rgba(212,175,55,0.13);
+        color: #f6df96; font-size: 11px; font-weight: 700;
+        cursor: pointer; transition: all .18s ease;
+        font-family: inherit; line-height: 1.4; white-space: nowrap;
+      }
+      .sa-cav-btn:hover {
+        background: rgba(212,175,55,0.28);
+        border-color: #f0cf65; color: #ffffff;
+        box-shadow: 0 2px 10px rgba(212,175,55,0.28);
       }
       .sa-backdrop {
         position: fixed; inset: 0; z-index: 99999;
@@ -663,25 +672,32 @@
     });
   }
 
-  function injectFooterButton() {
-    const rightBox = document.querySelector(".staff-footer-right");
-    if (!rightBox || document.getElementById("saFooterTrigger")) return;
+  function injectCavalryStatsButton() {
+    const popover = document.getElementById("cavalryPopover") || document.querySelector(".cavalry-popover");
+    if (!popover || document.getElementById("saCavalryStatsBtn")) return;
     injectDashboardStyles();
-    const sep = document.createElement("span");
-    sep.className = "staff-footer-sep";
-    sep.setAttribute("aria-hidden", "true");
-    sep.textContent = "•";
+
+    const div = document.createElement("div");
+    div.className = "sa-cav-divider";
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.id = "saFooterTrigger";
-    btn.className = "sa-footer-btn";
-    btn.title = "เปิดดูสถิติการใช้งานจริง (Ctrl+Shift+A)";
-    btn.textContent = "📊 สถิติ";
-    btn.addEventListener("click", openDashboard);
+    btn.id = "saCavalryStatsBtn";
+    btn.className = "sa-cav-btn";
+    btn.title = "เปิดดูสถิติการใช้งานจริง (คีย์ลัด Ctrl+Shift+A)";
+    btn.textContent = "📊 สถิติการใช้งานจริง";
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const anchor = document.getElementById("cavalryCreditAnchor");
+      if (anchor) anchor.classList.remove("open");
+      const trig = document.getElementById("cavalry-credit-trigger");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+      openDashboard();
+    });
 
-    rightBox.appendChild(sep);
-    rightBox.appendChild(btn);
+    popover.appendChild(div);
+    popover.appendChild(btn);
   }
 
   /* ------------------------------------------------------------------------
@@ -690,7 +706,7 @@
   function init() {
     trackPageView();
     bindPassiveTrackers();
-    injectFooterButton();
+    injectCavalryStatsButton();
 
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
@@ -710,7 +726,7 @@
   }
 
   global.StaffAnalytics = {
-    version: "4.4-live",
+    version: "4.4.1-live",
     trackPageView: trackPageView,
     trackWarRoom: trackWarRoom,
     trackEvent: trackEvent,

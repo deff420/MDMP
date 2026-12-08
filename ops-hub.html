@@ -123,7 +123,10 @@
     .staff-header {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 1200;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
       background:
         repeating-linear-gradient(
           -45deg,
@@ -172,9 +175,7 @@
       gap: 9px;
       padding: 5px 13px 5px 9px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-left: 3px solid #d4af37;
       text-decoration: none;
@@ -541,12 +542,10 @@
        3. TACTICAL DARK SUB-NAV RAIL (8 ROOMS — FLUSH UNDER MASTER HEADER)
        ========================================================================= */
     .room-subnav {
-      position: sticky;
-      top: 97px;
-      z-index: 90;
-      background: rgba(15, 23, 35, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+      top: auto;
+      z-index: 40;
+      background: #0f1723;
       border-bottom: 1px solid rgba(212, 175, 55, 0.28);
       box-shadow: 0 4px 14px rgba(5, 10, 18, 0.22);
     }
@@ -1208,7 +1207,7 @@
     /* Right Sticky Sidebar: Live Output Binder */
     .binder-sidebar {
       position: sticky;
-      top: 152px;
+      top: 118px;
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: 13px;
@@ -1337,7 +1336,7 @@
     /* Permanent Sticky Mentor Sidebar (Right 38%) */
     .mentor-sidebar {
       position: sticky;
-      top: 148px;
+      top: 118px;
       background: var(--bg-card);
       border: 1px solid var(--r-border);
       border-radius: 14px;
@@ -1345,7 +1344,7 @@
       box-shadow: 0 6px 20px rgba(10, 16, 23, 0.07);
       display: flex;
       flex-direction: column;
-      max-height: calc(100vh - 166px);
+      max-height: calc(100vh - 134px);
     }
     .mentor-head {
       background: linear-gradient(135deg, var(--cmd-900) 0%, var(--r-dark) 100%);
@@ -2078,9 +2077,9 @@
                 <span>📙 ร่าง รส. 7 ขั้นตอน</span>
                 <span class="dropdown-sub">4 กลุ่มงาน MDMP</span>
               </a>
-              <a href="https://deff420.github.io/IPB/" target="_blank" rel="noopener" class="dropdown-item">
+              <a href="ipb.html" class="dropdown-item">
                 <span>🗺️ บทที่ 6 : IPB</span>
-                <span class="dropdown-sub">Mind Map 27 จุด ↗</span>
+                <span class="dropdown-sub">Mind Map 27 จุด</span>
               </a>
             </div>
           </div>
@@ -5124,6 +5123,72 @@ ${vals.length ? vals.join('\n') : '- ยังไม่มีข้อมูล 
       }, 350);
     });
   </script>
+<script>
+/* Staff OS v4.4.1 — Dynamic Footer Avoidance for Floating Glossary FAB (WAR ROOM) */
+(function () {
+  let rafId = null;
+
+  function findGlossaryFabs() {
+    const found = new Set();
+    document.querySelectorAll('.sos-gl-fab, #sosGlFab, .glossary-fab, #fallbackGlossaryFab, [class*="gl-fab"], [id*="glFab" i]').forEach(el => {
+      if (el && window.getComputedStyle(el).display !== "none") found.add(el);
+    });
+    if (found.size === 0 && document.body) {
+      Array.from(document.body.children).forEach(el => {
+        if (el.tagName !== "BUTTON" || el.classList.contains("staff-v4-toast")) return;
+        const st = window.getComputedStyle(el);
+        if (st.position !== "fixed" || st.display === "none") return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.width < 280 && rect.height > 0 && rect.height < 96) {
+          const nearBottomRight = (window.innerHeight - rect.bottom) < 120 && (window.innerWidth - rect.right) < 120;
+          const hasGlossaryText = /คำศัพท์|ศัพท์|คลังศัพท์|glossary/i.test(el.textContent || "");
+          if (nearBottomRight && hasGlossaryText) found.add(el);
+        }
+      });
+    }
+    return Array.from(found);
+  }
+
+  function syncFabOffset() {
+    rafId = null;
+    const footer = document.querySelector(".staff-footer");
+    if (!footer) return;
+    const fabs = findGlossaryFabs();
+    if (!fabs.length) return;
+
+    const fRect = footer.getBoundingClientRect();
+    const visibleFooterPx = Math.max(0, window.innerHeight - fRect.top);
+
+    fabs.forEach(fab => {
+      if (!fab.dataset.staffBaseBottom) {
+        const parsed = parseFloat(window.getComputedStyle(fab).bottom);
+        fab.dataset.staffBaseBottom = String(Number.isFinite(parsed) && parsed >= 0 ? parsed : 18);
+        fab.setAttribute("data-staff-fab-lifted", "1");
+      }
+      const baseBottom = parseFloat(fab.dataset.staffBaseBottom) || 18;
+      const targetBottom = visibleFooterPx > 0 ? Math.max(baseBottom, Math.ceil(visibleFooterPx) + 14) : baseBottom;
+      fab.style.setProperty("bottom", targetBottom + "px", "important");
+    });
+  }
+
+  function scheduleSync() {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(syncFabOffset);
+  }
+
+  window.addEventListener("scroll", scheduleSync, { passive: true });
+  window.addEventListener("resize", scheduleSync, { passive: true });
+  window.addEventListener("load", scheduleSync);
+  document.addEventListener("DOMContentLoaded", scheduleSync);
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    const mo = new MutationObserver(scheduleSync);
+    mo.observe(document.body, { childList: true });
+  }
+  setTimeout(scheduleSync, 150);
+  setTimeout(scheduleSync, 600);
+})();
+</script>
 <script src="staff-analytics.js" defer></script>
 </body>
 </html>
