@@ -1154,6 +1154,152 @@
     transition: all 0.15s;
   }
   .btn-warnord-inline:hover { background: #fde68a; transform: translateY(-1px); }
+
+  /* ================= v4.5 PHASE 1: DOCTRINE SYNC CARDS & TABLES ================= */
+  .doctrine-box {
+    margin: 0 18px 16px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+    border: 1px solid #bae6fd;
+    border-left: 5px solid #0284c7;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .doctrine-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .doctrine-title {
+    font-family: 'Prompt', sans-serif;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: #0c4a6e;
+  }
+  .doctrine-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    color: #0369a1;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .doctrine-table-wrap {
+    overflow-x: auto;
+    margin: 8px 0 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+  }
+  .doctrine-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+  .doctrine-table th {
+    background: #0f3d2e;
+    color: #ffffff;
+    font-family: 'Prompt', sans-serif;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .doctrine-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  .doctrine-table tr:nth-child(even) td { background: #f8fafc; }
+  .doctrine-table tr:last-child td { border-bottom: none; }
+  .doctrine-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn-doctrine-modal {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #60a5fa;
+    color: #1d4ed8;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .btn-doctrine-modal:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+  }
+  .doctrine-checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 6px 14px;
+    margin: 8px 0 6px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px dashed #93c5fd;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #1e293b;
+  }
+  .doctrine-substeps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 6px 12px;
+    margin: 8px 0 10px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.81rem;
+    color: #1e293b;
+  }
+  .doctrine-substeps-grid div {
+    padding: 3px 4px;
+    border-bottom: 1px dotted #e2e8f0;
+  }
+  .fasdc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .fasdc-card {
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+    border-top: 3px solid #0284c7;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.81rem;
+  }
+  .fasdc-card strong {
+    display: block;
+    color: #0c4a6e;
+    font-family: 'Prompt', sans-serif;
+    margin-bottom: 3px;
+  }
+  .modal-body .doctrine-table-wrap { margin: 8px 0 12px; }
+  .modal-body .doctrine-checklist { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  @media (max-width: 720px) {
+    .doctrine-box { margin-left: 12px; margin-right: 12px; }
+  }
+
   body.view-all-mode .stage-footer { display: none; }
 
   /* ================= MODALS (WARNORD POPOVER + LIGHTBOX) ================= */
@@ -2596,6 +2742,24 @@ const WARNORD_DATA = {
         <li><strong>CCIR (PIR / FFIR)</strong> และคำสั่งรวบรวมข่าวสาร/ลาดตระเวนเพิ่มเติม (ISR Tasks)</li>
         <li>ข้อจำกัดสำคัญ (Constraints / Restrictions) และการปรับปรุงตารางเวลา</li>
       </ul>
+      <h4>✅ Checklist 15 หัวข้อขั้นต่ำของ WARNORD #2 (FM 5-0 May 2022)</h4>
+      <div class="doctrine-checklist">
+        <div>1. ภารกิจแถลงใหม่ (Restated Mission 5W) ที่ ผบ. อนุมัติแล้ว</div>
+        <div>2. เจตนารมณ์ ผบ. (Commander's Intent)</div>
+        <div>3. การปรับแก้การจัดเฉพาะกิจ (Changes to Task Organization)</div>
+        <div>4. ขอบเขตพื้นที่ปฏิบัติการ (AO — แนบแผนที่/แผ่นบริวาร)</div>
+        <div>5. CCIR (PIR และ FFIR) และ EEFI</div>
+        <div>6. แนวทางการจัดการความเสี่ยง (Risk Guidance / ATP 5-19)</div>
+        <div>7. ลำดับความเร่งด่วนในการปฏิบัติของหน่วย (Priorities by Warfighting Function)</div>
+        <div>8. คำสั่งการเคลื่อนย้ายเพิ่มเติม (Movement Instructions)</div>
+        <div>9. คำสั่งลาดตระเวนและรวบรวมข่าวสาร (ISR / Security Tasks)</div>
+        <div>10. แนวทางการลวงทางยุทธวิธี (Military Deception Guidance)</div>
+        <div>11. แนวทางการสนับสนุนการรบและการส่งกำลังบำรุงขั้นต้น</div>
+        <div>12. แนวทางการบังคับบัญชาและการสื่อสาร (PACE / C2)</div>
+        <div>13. การปรับปรุงตารางแบ่งเวลาวางแผน (Updated Timeline)</div>
+        <div>14. กำหนดการซักซ้อมและตรวจความพร้อม (Rehearsal &amp; Inspection)</div>
+        <div>15. กำหนดวัน-เวลา-สถานที่ ออกคำสั่งเตือนฉบับที่ 3 / OPORD</div>
+      </div>
       <div class="modal-case-box">
         <strong>🎖️ ตัวอย่าง พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
         แจ้งภารกิจตั้งรับเอาชนะ ทส.31 บริเวณ ขนพร. → รบหน่วงเวลาไม่น้อยกว่า <strong>6 ชม.</strong> เข้าสู่แนวขั้นน้ำเงิน เพื่อดึงกำลังข้าศึกเข้าพื้นที่สังหาร <strong>ทม.ช้าง</strong> พร้อมแนบภาพสถานการณ์ IPB (SITEMP ทส.31/ทส.33) และ PIR ให้หน่วยรองเริ่มลาดตระเวน
@@ -2618,6 +2782,150 @@ const WARNORD_DATA = {
         <strong>🎖️ ตัวอย่าง พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
         แจ้งยืนยันมติอนุมัติ <strong>หป.1 (2 กรม ร. แนวหน้า + 1 กรม ร. กองหนุน)</strong> แทน หป.2 เพื่อให้ ร.211, ร.212, ร.213, ป.21, ช.พัน.21 เตรียมกำลังและการดัดแปลงภูมิประเทศล่วงหน้าก่อนรับคำสั่งยุทธการที่ 1 – พล.ร.21
       </div>
+    `
+  },
+  time_rules: {
+    title: "⏱️ กฎแบ่งเวลา 1/3 – 2/3 & รูปแบบ MDMP (DDMP / CDMP / QDMP)",
+    html: `
+      <h4>1. กฎแบ่งเวลา 1/3 – 2/3 (สัดส่วนเวลา บก. 5%–20%–25%–30%–20%)</h4>
+      <p>กองบัญชาการต้องใช้เวลาวางแผน <strong>ไม่เกิน 1/3</strong> ของเวลาที่มีทั้งหมด เพื่อส่งมอบเวลาอย่างน้อย <strong>2/3</strong> ให้หน่วยรองวางแผนคู่ขนาน เตรียมกำลัง และซักซ้อม (Rehearsal)</p>
+      <div class="doctrine-table-wrap">
+        <table class="doctrine-table">
+          <thead>
+            <tr><th>ขั้นตอน MDMP</th><th>สัดส่วนเวลา บก.</th><th>เคส พล.ร.21 (รวม 44 วัน → บก. 14 วัน / หน่วยรอง 30 วัน)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Step 1</strong> รับมอบภารกิจ</td><td><strong>5%</strong></td><td>~0.7 วัน — แจ้งเตือน ฝอ., ตั้งตารางเวลา, ออก <strong>WARNORD #1</strong></td></tr>
+            <tr><td><strong>Step 2</strong> วิเคราะห์ภารกิจ</td><td><strong>20%</strong></td><td>~2.8 วัน — ทำ IPB, สกัดกิจ/5W, กำหนด CCIR, ออก <strong>WARNORD #2</strong></td></tr>
+            <tr><td><strong>Step 3</strong> พัฒนา หป.</td><td><strong>25%</strong></td><td>~3.5 วัน — เทียบกำลัง 5:3, พัฒนา หป.1 vs หป.2 + Sketch Map</td></tr>
+            <tr><td><strong>Step 4–6</strong> วิเคราะห์/เปรียบเทียบ/อนุมัติ หป.</td><td><strong>30%</strong></td><td>~4.2 วัน — Wargame 4 ขั้น, ตารางตัดสินใจ, ผบ.อนุมัติ หป.1, ออก <strong>WARNORD #3</strong></td></tr>
+            <tr><td><strong>Step 7</strong> จัดทำและแจกจ่าย OPORD</td><td><strong>20%</strong></td><td>~2.8 วัน — พิมพ์ OPORD + ผนวกครบทุก ฝอ. แจกจ่ายให้หน่วยรองมีเวลาเต็ม 30 วัน</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>2. ตารางเปรียบเทียบรูปแบบกระบวนการวางแผน (DDMP / CDMP / QDMP)</h4>
+      <div class="doctrine-table-wrap">
+        <table class="doctrine-table">
+          <thead>
+            <tr><th>รูปแบบ</th><th>เงื่อนไขเวลา</th><th>จำนวน หป. &amp; ลักษณะการทำงาน</th><th>บทบาท ผบ.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DDMP</strong><br>(Deliberate)</td><td>เวลาเพียงพอ (เช่น วางแผนตั้งรับล่วงหน้า)</td><td>ทำครบ 7 ขั้นตอนละเอียด พัฒนา ≥ 2–3 หป. วาดภาพการรบครบ ออก OPORD สมบูรณ์</td><td>กำกับดูแลตามจุดบรรยายสรุปหลัก (Step 1, 2, 3, 6)</td></tr>
+            <tr><td><strong>CDMP</strong><br>(Compressed)</td><td>เวลาจำกัด (Compressed Time)</td><td>ทำครบ 7 ขั้นแต่ย่อขอบเขต พัฒนา 1–2 หป. วาดภาพการรบเฉพาะเหตุการณ์วิกฤต ใช้เอกสารย่อ</td><td>เข้ามามีส่วนร่วมใกล้ชิดตลอดสายพาน ชี้นำเร็วขึ้น</td></tr>
+            <tr><td><strong>QDMP</strong><br>(Quick / RDSP)</td><td>เวลาวิกฤต/เร่งด่วนมาก</td><td>พัฒนาเพียง <strong>1 หป.</strong> ตามแนวทาง ผบ. ตรวจความเสี่ยงเฉพาะจุดวิกฤต ออก FRAGO/คำสั่งวาจา</td><td>สั่งการและตัดสินใจตรงร่วมกับ เสธ./ฝอ.3 ตลอดเวลา</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  commander_guidance: {
+    title: "⭐ เปรียบเทียบแนวทาง ผบ.: Initial Guidance (ท้าย Step 1) vs Planning Guidance (ท้าย Step 2)",
+    html: `
+      <p>ผู้บังคับบัญชาออกแนวทาง 2 จังหวะสำคัญที่มีความละเอียดและวัตถุประสงค์ต่างกันชัดเจน:</p>
+      <div class="doctrine-table-wrap">
+        <table class="doctrine-table">
+          <thead>
+            <tr><th>ประเด็นเปรียบเทียบ</th><th>Initial Guidance (ท้าย Step 1)</th><th>Planning Guidance (ท้าย Step 2 — ครบ 7 ประเด็น)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>จังหวะเวลา</strong></td><td>หลังรับภารกิจและแบ่งเวลาขั้นต้น (ก่อนทำ IPB/วิเคราะห์ภารกิจเสร็จ)</td><td>หลังฟังบรรยายสรุปวิเคราะห์ภารกิจและอนุมัติภารกิจแถลงใหม่ 5W</td></tr>
+            <tr><td><strong>จุดเน้นหลัก</strong></td><td>กรอบบริหารเวลาและวิธีทำงานของ บก. ในช่วงเริ่มต้น</td><td>ทิศทางเชิงยุทธวิธีเพื่อใช้ <strong>พัฒนา หป. ใน Step 3</strong></td></tr>
+            <tr><td><strong>หัวข้อสำคัญ</strong></td>
+              <td>
+                • เลือกรูปแบบ MDMP (DDMP/CDMP/QDMP)<br>
+                • การลดเวลา (Time-saving techniques)<br>
+                • การวางแผนคู่ขนาน &amp; กำหนดส่ง WARNORD #1<br>
+                • คำสั่งลาดตระเวน/เคลื่อนย้ายเร่งด่วน<br>
+                • การประสานงานหน่วยเหนือ/ข้างเคียง
+              </td>
+              <td>
+                <strong>ครบ 7 ประเด็นหลักนิยม FM 5-0:</strong><br>
+                1. แนวทางจัดทำ <strong>หป. (COA Development)</strong> และจำนวน หป. ที่ต้องการ<br>
+                2. แนวความคิดการใช้กำลังและการปฏิบัติการแตกหัก (<strong>DO / ME</strong>)<br>
+                3. แนวทางจัดตั้งและภารกิจของ <strong>กองหนุน (Reserve)</strong><br>
+                4. แนวทางการรวบรวมข่าวสารและ <strong>CCIR / ISR</strong><br>
+                5. แนวทางการยิงสนับสนุน เครื่องกีดขวาง และ <strong>สงครามข่าวสาร/ลวง</strong><br>
+                6. แนวทางการจัดการความเสี่ยง (<strong>Risk Guidance / ATP 5-19</strong>)<br>
+                7. แนวทางการดำรงความต่อเนื่อง (<strong>Sustainment</strong>) และการบังคับบัญชา (<strong>C2</strong>)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  task_analysis: {
+    title: "🎯 ผังสกัดกิจ: กิจเฉพาะ → กิจแฝง (ตัด รปจ.) → กิจสำคัญยิ่ง สู่ภารกิจแถลงใหม่ 5W",
+    html: `
+      <h4>ขั้นตอนการวิเคราะห์กิจใน MDMP Step 2 (สธ.3 เป็นเจ้าภาพร่วมทุกสายงาน)</h4>
+      <div class="doctrine-table-wrap">
+        <table class="doctrine-table">
+          <thead>
+            <tr><th>ประเภทกิจ</th><th>แหล่งที่มา &amp; วิธีสกัด</th><th>กติกาสำคัญ (จุดออกข้อสอบ)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. กิจเฉพาะ</strong><br>(Specified Tasks)</td><td>ระบุไว้ชัดแจ้งในคำสั่ง/แผนหน่วยเหนือ (ข้อ 2 ภารกิจ, ข้อ 3 การปฏิบัติ, คำแนะนำประสาน, ผนวก)</td><td>ต้องคัดลอกและตรวจจับให้ครบทุกคำสั่งที่มอบหมายให้หน่วยเราโดยตรง</td></tr>
+            <tr><td><strong>2. กิจแฝง</strong><br>(Implied Tasks)</td><td>ไม่ได้เขียนตรงๆ ในคำสั่งหน่วยเหนือ แต่จำเป็นต้องทำเพื่อให้บรรลุกิจเฉพาะ (วิเคราะห์จากภูมิประเทศ/ข้าศึก/กำลัง)</td><td><strong>⚠️ ต้องตัดงานประจำตาม รปจ. (Routine/SOP) ออก</strong> เช่น การระวังป้องกันปกติ การส่งกำลังประจำวัน ไม่นับเป็นกิจแฝง</td></tr>
+            <tr><td><strong>3. กิจสำคัญยิ่ง</strong><br>(Essential Tasks)</td><td>คัดเลือกจากกิจเฉพาะและกิจแฝง เฉพาะกิจที่ <strong>"ถ้าไม่ทำหรือทำไม่สำเร็จ ภารกิจทั้งหน่วยจะล้มเหลวทันที"</strong></td><td>นำเฉพาะ <strong>Essential Tasks</strong> มาประกอบสร้างเป็นประโยค <strong>ภารกิจแถลงใหม่ (Restated Mission 5W)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>สูตรประกอบภารกิจแถลงใหม่ (Restated Mission — 5W)</h4>
+      <p><strong>WHO</strong> (ใคร: หน่วย) + <strong>WHEN</strong> (เมื่อใด: วัน-เวลาเริ่ม/พร้อม) + <strong>WHAT</strong> (ทำอะไร: กิจสำคัญยิ่งตามศัพท์ยุทธวิธี) + <strong>WHERE</strong> (ที่ไหน: พิกัด/แนวขั้น/พื้นที่) + <strong>WHY</strong> (ทำไม: ความมุ่งหมายด้วยคำ 15 คำ เช่น <em>เพื่อเปิดโอกาสให้ / เพื่อป้องกันไม่ให้ / เพื่อสร้างเงื่อนไข</em>)</p>
+      <div class="modal-case-box">
+        <strong>🎖️ ตัวอย่าง 5W พล.ร.21 (แผนพิทักษ์บูรพา):</strong><br>
+        <strong>WHO:</strong> พล.ร.21 • <strong>WHEN:</strong> พร้อมตั้งรับภายใน 071200 ก.พ. 68 • <strong>WHAT:</strong> ตั้งรับเอาชนะ ทส.31 บริเวณ ขนพร. และรบหน่วงเวลาไม่น้อยกว่า 6 ชม. เข้าสู่ นข.น้ำเงิน • <strong>WHERE:</strong> พื้นที่ อ.อรัญประเทศ – อ.วัฒนานคร (จ.สระแก้ว) • <strong>WHY:</strong> <em>เพื่อชักนำและทำลายกำลังข้าศึกในพื้นที่สังหาร ทม.ช้าง เปิดโอกาสให้กำลังตอบโต้ของ ทภ.1 เข้าตีโต้ตอบต่อไป</em>
+      </div>
+    `
+  },
+  ccir_matrix: {
+    title: "📡 ตารางเทียบ CCIR (PIR + FFIR) และ EEFI (OPSEC)",
+    html: `
+      <p><strong>CCIR (Commander's Critical Information Requirements)</strong> คือข่าวสารวิกฤตที่ ผบ. อนุมัติเพื่อรองรับ <strong>จุดตกลงใจ (Decision Point: DP)</strong> อย่างทันเวลา ประกอบด้วย 2 องค์ประกอบหลัก (PIR + FFIR) ส่วน <strong>EEFI</strong> แยกดูแลด้านการรักษาความปลอดภัยฝ่ายปฏิบัติการ (OPSEC):</p>
+      <div class="doctrine-table-wrap">
+        <table class="doctrine-table">
+          <thead>
+            <tr><th>หัวข้อ</th><th>เจ้าของเรื่องเสนอ</th><th>ขอบเขตข้อมูล</th><th>การนำไปใช้ในแผน</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PIR</strong><br>(Priority Intelligence Requirement)</td><td><strong>ฝอ.2 (สธ.2)</strong> เสนอ / ผบ. อนุมัติ</td><td>ข่าวกรองเกี่ยวกับ <strong>ข้าศึกและสภาพแวดล้อม (ภูมิประเทศ/อากาศ/พลเรือน)</strong> ที่ ผบ. ต้องรู้เพื่อตัดสินใจ</td><td>ผูกติดกับ <strong>NAI / TAI / จุดตกลงใจ (DP)</strong> และแปลงเป็นภารกิจลาดตระเวน (ISR Plan)</td></tr>
+            <tr><td><strong>FFIR</strong><br>(Friendly Force Information Requirement)</td><td><strong>ฝอ.3 / เสธ.</strong> (และ ฝอ.1/ฝอ.4) เสนอ / ผบ. อนุมัติ</td><td>ข่าวสารเกี่ยวกับ <strong>กำลังฝ่ายเดียวกันและขีดความสามารถหน่วยเรา</strong> (ยอดกำลังรบ, สป.3/สป.5 ต่ำกว่าเกณฑ์, สะพานขาด)</td><td>ใช้เตือนภัย <strong>War Stopper</strong> และสั่งปรับแผน/ส่งกองหนุน/ขอรับการสนับสนุนเร่งด่วน</td></tr>
+            <tr><td><strong>EEFI</strong><br>(Essential Elements of Friendly Information)</td><td><strong>ฝอ.3 / ฝอ.2 (OPSEC)</strong> เสนอ / ผบ. อนุมัติ</td><td><strong>ความลับสำคัญของฝ่ายเราที่ห้ามให้ข้าศึกรู้เด็ดขาด</strong> (เช่น ที่ตั้งกองหนุน, เวลาเข้าตีโต้, แผน ทม.ช้าง)</td><td>ไม่ได้อยู่ใน CCIR โดยตรงตาม FM 5-0 ยุคใหม่ แต่กำหนดมาตรการปกปิด (OPSEC / Deception) คู่ขนานกัน</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  coa_anatomy: {
+    title: "🗺️ โครงสร้าง COA Statement & Sketch • Operational Framework • เกณฑ์ FASDC 5 ประการ",
+    html: `
+      <h4>1. โครงร่างการปฏิบัติการ (Operational Framework — FM 3-0 / FM 5-0)</h4>
+      <div class="doctrine-table-wrap">
+        <table class="doctrine-table">
+          <thead>
+            <tr><th>มิติกรอบปฏิบัติการ</th><th>องค์ประกอบหลัก</th><th>แนวทางประยุกต์ใน Step 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ขอบเขตพื้นที่</strong></td><td><strong>AO</strong> (พื้นที่ปฏิบัติการ) • <strong>AoI</strong> (พื้นที่สนใจ) • <strong>AI / OE</strong></td><td>กำหนดแนวเขตหน่วยรองและพื้นที่ลาดตระเวนให้สอดคล้อง SITEMP</td></tr>
+            <tr><td><strong>พื้นที่เชิงลึก</strong></td><td><strong>Deep</strong> (ส่วนลึก) • <strong>Close</strong> (ระยะใกล้) • <strong>Rear</strong> (ส่วนหลัง)</td><td>กำหนดการยิงส่วนลึกชะลอ ทส.33, รบระยะใกล้ที่ ขนพร./นข.น้ำเงิน, ป้องกันพื้นที่ช่วยรบส่วนหลัง</td></tr>
+            <tr><td><strong>ลักษณะการปฏิบัติการ</strong></td><td><strong>DO</strong> (แตกหัก — 1 เดียว) • <strong>SO</strong> (สนับสนุน/เกื้อกูล) • <strong>SustO</strong> (ดำรงความต่อเนื่อง)</td><td>ระบุชัดว่าขั้นใด/พื้นที่ใดคือ Decisive Operation (เช่น ทำลายข้าศึกใน ทม.ช้าง)</td></tr>
+            <tr><td><strong>ความพยายามกำลัง</strong></td><td><strong>ME</strong> (Main Effort — 1 หน่วยต่อขั้น) • <strong>SE</strong> (Supporting Effort)</td><td>จัดสรรลำดับความเร่งด่วนการยิง (POF) และ สป. ให้หน่วยที่เป็น ME ก่อนเสมอ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>2. องค์ประกอบของ COA Statement &amp; Sketch Map</h4>
+      <ul>
+        <li><strong>COA Statement (คำแถลง หป.):</strong> ระบุความมุ่งหมายและสภาพสุดท้าย (End State), การปฏิบัติการแตกหัก (DO), การปฏิบัติการสนับสนุน (SO), การดำรงความต่อเนื่อง (SustO), ลำดับขั้น (Phasing), การจัดเฉพาะกิจ (Task Org) และภารกิจกองหนุน</li>
+        <li><strong>COA Sketch Map (ภาพสังเขป หป.):</strong> แสดงขอบเขต AO, แนวเขตหน่วยระดับต่ำลง 2 ระดับ (Array Forces), ทิศทาง/ลูกศรยุทธวิธี, แนวขั้น (PL), แนวต้านทาน, พื้นที่สังหาร (EA) และที่ตั้งกองหนุน — ต้องสอดคล้องกับคำแถลง 100%</li>
+      </ul>
+      <h4>3. เกณฑ์คัดกรองหนทางปฏิบัติ 5 ประการ (FASDC)</h4>
+      <ul>
+        <li><strong>F — Feasible (เป็นไปได้):</strong> กำลัง เวลา พื้นที่ และ สป. เพียงพอทำได้จริง</li>
+        <li><strong>A — Acceptable (ยอมรับได้):</strong> ผลลัพธ์ทางยุทธวิธีคุ้มค่ากับความเสี่ยงและการสูญเสีย</li>
+        <li><strong>S — Suitable (เหมาะสม):</strong> บรรลุภารกิจ 5W และตรงตามเจตนารมณ์ ผบ.</li>
+        <li><strong>D — Distinguishable (แตกต่างชัดเจน):</strong> แต่ละ หป. ต่างกันที่แนวคิด/การจัดกำลัง/กองหนุนจริง</li>
+        <li><strong>C — Complete (สมบูรณ์):</strong> ตอบครบ Who-What-When-Where-Why รวมถึง DO/SO/SustO และกองหนุน</li>
+      </ul>
     `
   }
 };
@@ -2721,6 +3029,35 @@ const STAGES = [
       { title: "แนวทางขั้นต้นของ ผบ. (Commander's Initial Guidance)", desc: "กรอบการทำงานสำหรับ สธ.2–สธ.3 และทุกสายงานใน Step 2", roles: ["cmd", "s3"] },
       { title: "📢 คำสั่งเตือนฉบับที่ 1 (WARNORD #1)", desc: "ส่งออกสู่หน่วยรองทุกระดับเพื่อเริ่มวางแผนคู่ขนาน", roles: ["s3"] }
     ],
+    doctrinePanel: {
+      title: "📘 เจาะลึกหลักนิยม FM 5-0 (2022) — Running Estimate 3 คอลัมน์ & การแบ่งเวลาขั้นที่ 1",
+      chip: "v4.5 Doctrine Sync • Step 1",
+      html: `
+        <p style="margin:0 0 8px;font-size:0.86rem;color:#334155;">ทุกสายงานฝ่ายอำนวยการต้องปรับปรุง <strong>ประมาณการวิ่ง (Running Estimate)</strong> ตั้งแต่วินาทีแรกรับภารกิจ โดยแปลงข้อเท็จจริงเป็นผลกระทบและข้อเสนอแนะครบ 3 คอลัมน์:</p>
+        <div class="doctrine-table-wrap">
+          <table class="doctrine-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">1. What (ข้อเท็จจริง / สถานภาพจริง)</th>
+                <th style="width:36%;">2. So What (ผลกระทบต่อภารกิจ / War Stopper)</th>
+                <th style="width:36%;">3. Recommendation (ข้อเสนอแนะเชิงปฏิบัติ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ตัวอย่าง สป.3 กองพล (สธ.4):</strong><br>น้ำมันเชื้อเพลิง (สป.3) คงคลังปัจจุบันมี <strong>200,000 ลิตร</strong></td>
+                <td>อัตราสิ้นเปลืองในการตั้งรับ–รบหน่วงและเคลื่อนย้ายยานเกราะ ทำให้ <strong>ดำรงความต่อเนื่อง (ดกย.) ได้อีกเพียง 24 ชม.</strong> (เสี่ยงเป็น War Stopper ก่อนเข้าขั้น ทม.ช้าง)</td>
+                <td>เสนอ ผบ./สธ.3 <strong>ขอรับการสนับสนุน สป.3 เร่งด่วนจาก ทภ.1 เพิ่ม 400,000 ลิตร</strong> พร้อมกำหนดลำดับความเร่งด่วนจ่ายให้หน่วย ME และกองหนุนยานเกราะก่อน</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doctrine-actions">
+          <button type="button" class="btn-doctrine-modal" onclick="openWarnordModal('time_rules')">⏱️ เปิดตารางกฎ 1/3–2/3 &amp; เทียบ DDMP / CDMP / QDMP</button>
+          <button type="button" class="btn-doctrine-modal" onclick="openWarnordModal('commander_guidance')">⭐ เทียบ Initial Guidance (Step 1) vs Planning Guidance (Step 2)</button>
+        </div>
+      `
+    },
     caseStudy: {
       flow: "รับแผน ทภ.1 ➜ แบ่งเวลา 44 วัน + WARNORD #1",
       points: [
@@ -2791,6 +3128,70 @@ const STAGES = [
       { title: "ภารกิจแถลงใหม่ (5W) + เจตนารมณ์ ผบ. + แนวทางวางแผน", desc: "กรอบบังคับสำหรับการพัฒนา หป. ใน Step 3", roles: ["cmd", "s3"] },
       { title: "ปัจจัยประเมินค่า หป. (Evaluation Criteria) + CCIR + WARNORD #2", desc: "ล็อกเกณฑ์วัดคะแนนล่วงหน้าก่อนเห็น หป. (ป้องกันอคติ) + ส่ง WARNORD #2 ให้หน่วยรอง", roles: ["cmd", "s2", "s3"] }
     ],
+    doctrinePanel: {
+      title: "📘 เจาะลึกหลักนิยม FM 5-0 (2022) — ครบ 17 กิจย่อย • จับคู่ความเสี่ยง ATP 5-19 • Checklist WARNORD #2",
+      chip: "v4.5 Doctrine Sync • Step 2 (17 Sub-steps)",
+      html: `
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:0.84rem;color:#0f3d2e;margin-bottom:4px;">📋 รายการครบทั้ง 17 กิจย่อยของการวิเคราะห์ภารกิจ (FM 5-0 May 2022)</div>
+        <div class="doctrine-substeps-grid">
+          <div><strong>1.</strong> วิเคราะห์คำสั่งหน่วยเหนือ (Analyze Higher HQ Plan/Order)</div>
+          <div><strong>2.</strong> ดำเนินกรรมวิธี IPB ขั้นต้น (Perform Initial IPB)</div>
+          <div><strong>3.</strong> ระบุกิจเฉพาะ กิจแฝง และกิจสำคัญยิ่ง (Specified/Implied/Essential)</div>
+          <div><strong>4.</strong> ทบทวนกำลังที่มีและระบุช่องว่าง (Review Available Assets &amp; Shortfalls)</div>
+          <div><strong>5.</strong> ระบุข้อจำกัด (Constraints &amp; Restrictions)</div>
+          <div><strong>6.</strong> ระบุข้อเท็จจริงสำคัญและพัฒนาสมมุติฐาน (Critical Facts &amp; Assumptions)</div>
+          <div><strong>7.</strong> เริ่มการจัดการความเสี่ยง (Begin Risk Management — ATP 5-19 ขั้น 1–2)</div>
+          <div><strong>8.</strong> พัฒนา CCIR (PIR/FFIR) และ EEFI ขั้นต้น</div>
+          <div><strong>9.</strong> พัฒนาแผนรวบรวมข่าวสารขั้นต้น (Initial Information Collection Plan)</div>
+          <div><strong>10.</strong> ปรับปรุงแผนการใช้เวลา (Update Plan for Use of Available Time)</div>
+          <div><strong>11.</strong> พัฒนาประเด็นข่าวสารและอิทธิพล (Information Themes &amp; Messages)</div>
+          <div><strong>12.</strong> พัฒนาข้อความปัญหาและภารกิจแถลงใหม่ 5W (Restated Mission)</div>
+          <div><strong>13.</strong> พัฒนาปัจจัยประเมินค่า หป. (Evaluation Criteria + Benchmark)</div>
+          <div><strong>14.</strong> บรรยายสรุปการวิเคราะห์ภารกิจ (Mission Analysis Briefing)</div>
+          <div><strong>15.</strong> พัฒนาและออกเจตนารมณ์ ผบ. ขั้นต้น (Commander's Intent)</div>
+          <div><strong>16.</strong> พัฒนาและออกแนวทางการวางแผนของ ผบ. (Planning Guidance 7 ประเด็น)</div>
+          <div><strong>17.</strong> ออกคำสั่งเตือนฉบับที่ 2 (Issue WARNORD #2 — ครบ 15 หัวข้อ)</div>
+        </div>
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:0.84rem;color:#0f3d2e;margin:10px 0 4px;">🛡️ ตารางจับคู่ 5 ขั้นตอนการจัดการความเสี่ยง (ATP 5-19) กับสายพาน MDMP 7 ขั้นตอน</div>
+        <div class="doctrine-table-wrap">
+          <table class="doctrine-table">
+            <thead>
+              <tr><th>ขั้นตอน ATP 5-19 (Risk Management)</th><th>จังหวะใน MDMP</th><th>การปฏิบัติหลักของ ผบ. และ ฝสธ.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>ขั้น 1:</strong> ระบุอันตราย (Identify Hazards)</td><td><strong>Step 1 – Step 2</strong></td><td>ทุก ฝอ. สกัดภัยคุกคามทางยุทธวิธีและอุบัติเหตุจาก IPB/Running Estimate</td></tr>
+              <tr><td><strong>ขั้น 2:</strong> ประเมินอันตราย (Assess Hazards)</td><td><strong>Step 2</strong></td><td>ประเมินโอกาสเกิด × ความรุนแรง (ระดับความเสี่ยง E/H/M/L) รายงานใน MA Brief</td></tr>
+              <tr><td><strong>ขั้น 3:</strong> พัฒนามาตรการควบคุม &amp; ตกลงใจยอมรับความเสี่ยง</td><td><strong>Step 3 – Step 6</strong></td><td>ฝังมาตรการลดเสี่ยงในแต่ละ หป. ทดสอบใน Wargame และให้ ผบ. อนุมัติความเสี่ยงคงเหลือ</td></tr>
+              <tr><td><strong>ขั้น 4:</strong> นำมาตรการควบคุมไปปฏิบัติ (Implement Controls)</td><td><strong>Step 7 (OPORD)</strong></td><td>บรรจุมาตรการควบคุมลงในคำสั่งยุทธการ/ผนวก/รปจ. และซักซ้อมก่อนรบ</td></tr>
+              <tr><td><strong>ขั้น 5:</strong> กำกับดูแลและประเมินผล (Supervise &amp; Evaluate)</td><td><strong>ขั้นปฏิบัติการ / RDSP</strong></td><td>ติดตามผลระหว่างรบและปรับมาตรการควบคุมเมื่อสถานการณ์เปลี่ยน</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:0.84rem;color:#0f3d2e;margin:10px 0 4px;">✅ Checklist 15 หัวข้อขั้นต่ำของ WARNORD #2 (ออกทันทีหลัง ผบ.อนุมัติภารกิจ 5W)</div>
+        <div class="doctrine-checklist">
+          <div>1. ภารกิจแถลงใหม่ 5W</div>
+          <div>2. เจตนารมณ์ ผบ. (Commander's Intent)</div>
+          <div>3. ปรับแก้การจัดเฉพาะกิจ (Task Org)</div>
+          <div>4. พื้นที่ปฏิบัติการ (AO) &amp; แผนที่</div>
+          <div>5. CCIR (PIR/FFIR) และ EEFI</div>
+          <div>6. แนวทางจัดการความเสี่ยง (ATP 5-19)</div>
+          <div>7. ลำดับความเร่งด่วนตามสายงาน</div>
+          <div>8. คำสั่งเคลื่อนย้ายเพิ่มเติม</div>
+          <div>9. ภารกิจลาดตระเวน/ISR/ระวังป้องกัน</div>
+          <div>10. แนวทางการลวงทางยุทธวิธี</div>
+          <div>11. แนวทางส่งกำลังบำรุงขั้นต้น</div>
+          <div>12. แนวทางสื่อสาร/บังคับบัญชา (PACE)</div>
+          <div>13. ตารางแบ่งเวลาฉบับปรับปรุง</div>
+          <div>14. กำหนดการซักซ้อม (Rehearsal)</div>
+          <div>15. กำหนดเวลาออก WARNORD #3 / OPORD</div>
+        </div>
+        <div class="doctrine-actions">
+          <button type="button" class="btn-doctrine-modal" onclick="openWarnordModal('task_analysis')">🎯 เปิดผังสกัดกิจ (Specified → Implied → Essential → 5W)</button>
+          <button type="button" class="btn-doctrine-modal" onclick="openWarnordModal('ccir_matrix')">📡 เปิดตารางเทียบ CCIR (PIR / FFIR) &amp; EEFI</button>
+          <button type="button" class="btn-doctrine-modal" onclick="openWarnordModal('commander_guidance')">⭐ ดูแนวทางวางแผน ผบ. 7 ประเด็น</button>
+        </div>
+      `
+    },
     caseStudy: {
       flow: "IPB ทส.31/ทส.33 ➜ ข้อความปัญหา & ภารกิจ 5W + WARNORD #2",
       points: [
@@ -2894,6 +3295,36 @@ const STAGES = [
       { title: "ข้อความ หป. + ภาพสังเขป (COA Statements & Sketches)", desc: "ทางเลือกที่แตกต่างกันชัดเจน (ผ่านอนุมัติ ผบ.) ส่งเข้าสู่โต๊ะวาดภาพการรบ Step 4", roles: ["s3", "cmd"] },
       { title: "แนวทางการวาดภาพการรบ (Wargaming Guidance)", desc: "ผบ. ระบุเหตุการณ์วิกฤตและ หป.ข้าศึกที่ต้องทดสอบใน Step 4", roles: ["cmd"] }
     ],
+    doctrinePanel: {
+      title: "📘 เจาะลึกหลักนิยม FM 5-0 (2022) — เกณฑ์คัดกรอง FASDC 5 ประการ & โครงร่าง Operational Framework",
+      chip: "v4.5 Doctrine Sync • Step 3",
+      html: `
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:0.84rem;color:#0f3d2e;margin-bottom:4px;">✅ เกณฑ์คัดกรองหนทางปฏิบัติ 5 ประการ (FASDC Screening Criteria)</div>
+        <div class="fasdc-grid">
+          <div class="fasdc-card"><strong>F — Feasible (เป็นไปได้)</strong>มีกำลัง เวลา พื้นที่ และ สป. เพียงพอปฏิบัติสำเร็จได้จริง</div>
+          <div class="fasdc-card"><strong>A — Acceptable (ยอมรับได้)</strong>ความได้เปรียบทางยุทธวิธีคุ้มค่ากับความเสี่ยงและการสูญเสีย</div>
+          <div class="fasdc-card"><strong>S — Suitable (เหมาะสม)</strong>บรรลุภารกิจแถลงใหม่ 5W และสอดคล้องเจตนารมณ์ ผบ.</div>
+          <div class="fasdc-card"><strong>D — Distinguishable (แตกต่างชัด)</strong>ต่างกันที่แนวคิด/การจัดกำลัง/กองหนุน ไม่ใช่แค่เปลี่ยนชื่อหน่วย</div>
+          <div class="fasdc-card"><strong>C — Complete (สมบูรณ์)</strong>ครบ 5W ครอบคลุม DO/SO/SustO, ME/SE, กองหนุน และ Sketch Map</div>
+        </div>
+        <div class="doctrine-table-wrap">
+          <table class="doctrine-table">
+            <thead>
+              <tr><th>กรอบ Operational Framework</th><th>องค์ประกอบหลัก</th><th>ตัวอย่างใช้จริง (พล.ร.21)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>พื้นที่ปฏิบัติการ</strong></td><td>AO • AoI • AI / OE</td><td>พื้นที่ อ.อรัญประเทศ – วัฒนานคร (AO) และพื้นที่ติดตาม ทส.33 (AoI)</td></tr>
+              <tr><td><strong>พื้นที่เชิงลึก</strong></td><td>Deep • Close • Rear</td><td>ยิงส่วนลึกชะลอ ทส.33 • รบระยะใกล้ ขนพร./ทม.ช้าง • คุ้มครอง DSA ส่วนหลัง</td></tr>
+              <tr><td><strong>ลักษณะการปฏิบัติการ</strong></td><td>DO (แตกหัก) • SO (สนับสนุน) • SustO (ดำรงความต่อเนื่อง)</td><td>DO = ทำลาย ทส.31 ใน ทม.ช้าง • SO = รบหน่วง 6 ชม. • SustO = ส่งกำลังตาม MSR</td></tr>
+              <tr><td><strong>ลำดับความพยายาม</strong></td><td>ME (ความพยายามหลัก) • SE (ความพยายามรอง)</td><td>กำหนด ME ชัดเจนในแต่ละขั้น (4 ขั้น) เพื่อจัดลำดับการยิง ป.21 และกองหนุน</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doctrine-actions">
+          <button type="button" class="btn-doctrine-modal" onclick="openWarnordModal('coa_anatomy')">🗺️ เปิดคู่มือโครงสร้าง COA Statement &amp; Sketch + Operational Framework</button>
+        </div>
+      `
+    },
     caseStudy: {
       flow: "เทียบกำลัง 5:3 ➜ พัฒนา หป.1 vs หป.2 (ต่างกัน 3 จุดชัด)",
       points: [
@@ -3459,6 +3890,16 @@ function renderAllStages() {
       </div>
     ` : "";
 
+    const doctrineHTML = st.doctrinePanel ? `
+      <div class="doctrine-box">
+        <div class="doctrine-head">
+          <div class="doctrine-title">${st.doctrinePanel.title}</div>
+          <span class="doctrine-chip">${st.doctrinePanel.chip}</span>
+        </div>
+        ${st.doctrinePanel.html}
+      </div>
+    ` : "";
+
     const warnordBtn = st.warnordAfter ? `
       <button type="button" class="btn-warnord-inline" onclick="openWarnordModal('${st.warnordAfter}')">
         📢 ดูคำสั่งเตือน WARNORD #${st.warnordAfter.replace('w','')} หลังขั้นนี้
@@ -3520,6 +3961,8 @@ function renderAllStages() {
             <ul class="pipe-list">${buildPipeItemsHTML(st.outputs)}</ul>
           </div>
         </div>
+
+        ${doctrineHTML}
 
         <div class="case-box">
           <div class="case-head">

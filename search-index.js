@@ -1,7 +1,7 @@
 /**
- * Staff OS — Central Knowledge Base v2.2 (Set 0 + Set 1 + Set 2A WAR ROOM)
+ * Staff OS — Central Knowledge Base v4.5 Phase 1 (W1 Doctrine Sync)
  * ฐานข้อมูลกลางสำหรับค้นหาข้ามระบบ และส่งบริบท RAG ให้ AI วิเคราะห์จริงผ่าน Cloudflare Worker v2
- * จำนวนหัวข้อทั้งหมด: 108 หัวข้อ (คลังตำรา/มายแมพ/IPB: 99 | WAR ROOM ห้องฝึก ฝอ.: 9)
+ * จำนวนหัวข้อทั้งหมด: 112 หัวข้อ (คลังตำรา/มายแมพ/IPB/FM 5-0 v4.5: 103 | WAR ROOM ห้องฝึก ฝอ.: 9)
  */
 window.STAFF_OS_SYNONYMS = {
   "เวลา": [
@@ -157,7 +157,16 @@ window.STAFF_OS_SYNONYMS = {
     "risk",
     "จัดการความเสี่ยง",
     "5 ขั้น",
-    "ตารางความเสี่ยง"
+    "ตารางความเสี่ยง",
+    "atp 5-19",
+    "risk management",
+    "crm",
+    "การจัดการความเสี่ยง",
+    "ความเสี่ยง 5 ขั้น",
+    "ระบุอันตราย",
+    "ประเมินอันตราย",
+    "มาตรการควบคุมความเสี่ยง",
+    "residual risk"
   ],
   "แถลง": [
     "briefing",
@@ -216,6 +225,54 @@ window.STAFF_OS_SYNONYMS = {
     "hpt",
     "mlcoa",
     "mdcoa"
+  ],
+  "ประมาณการวิ่ง": [
+    "running estimate",
+    "what so what recommendation",
+    "ประมาณการฝ่ายอำนวยการ",
+    "สป.3 กองพล",
+    "war stopper",
+    "ปัจจัยหยุดการรบ",
+    "ข้อจำกัดวิกฤต"
+  ],
+  "หนทางปฏิบัติ": [
+    "coa statement",
+    "coa sketch",
+    "sketch map",
+    "คำแถลง หป",
+    "ภาพสังเขป หป",
+    "fasdc",
+    "เกณฑ์ 5 ประการ",
+    "operational framework",
+    "โครงร่างการปฏิบัติการ",
+    "decisive operation",
+    "shaping operation",
+    "sustaining operation",
+    "main effort",
+    "supporting effort"
+  ],
+  "คำสั่งเตือน": [
+    "warno 1",
+    "warno 2",
+    "warno 3",
+    "warnord 2",
+    "checklist 15 หัวข้อ",
+    "parallel planning",
+    "วางแผนคู่ขนาน",
+    "initial guidance",
+    "planning guidance",
+    "แนวทางวางแผน ผบ"
+  ],
+  "เกณฑ์ประเมินค่า": [
+    "benchmark",
+    "benchmark 4 วิธี",
+    "evaluation criteria",
+    "ปัจจัยประเมินค่า",
+    "reasoning",
+    "historical",
+    "current example",
+    "averaging",
+    "ค่าเฉลี่ย"
   ]
 };
 
@@ -2291,5 +2348,117 @@ window.STAFF_OS_DB = [
     ],
     "summary": "คลังคำศัพท์และอักษรย่อทางทหารฉบับพกพา (ไทย–อังกฤษ) สำหรับสอบเสนาธิการและการฝึก บก. ค้นหาและคัดกรองตามหมวดได้ทันที",
     "snippet": "สมุดคำศัพท์ใน glossary.html รวบรวมคำศัพท์และอักษรย่อหลักนิยม ทบ. ครบทั้งสาย ADM, MDMP, IPB, การข่าว (ฝอ.2), ยุทธการ (ฝอ.3), กำลังพล (ฝอ.1), ส่งกำลังบำรุง (ฝอ.4) และคำสั่งการรบ พร้อมคำอธิบายภาษาไทยเข้าใจง่าย"
+  },
+  {
+    "id": "v45-step1-running-estimate-time",
+    "system": "W1",
+    "book": "FM 5-0 (2022) • MDMP Flow v4.5",
+    "bookColor": "#0284c7",
+    "section": "📘 Step 1 : การรับมอบภารกิจ (Receipt of Mission)",
+    "title": "Running Estimate 3 คอลัมน์, กฎแบ่งเวลา 1/3–2/3 และรูปแบบ DDMP / CDMP / QDMP",
+    "url": "mdmp-flow.html#step-1",
+    "keywords": [
+      "Running Estimate",
+      "ประมาณการวิ่ง",
+      "What So What Recommendation",
+      "War Stopper",
+      "DDMP",
+      "CDMP",
+      "QDMP",
+      "กฎ 1/3 2/3",
+      "Initial Guidance",
+      "สป.3 กองพล",
+      "Step 1"
+    ],
+    "summary": "โครงสร้างประมาณการวิ่ง 3 คอลัมน์ (What → So What → Recommendation) พร้อมตัวอย่าง สป.3 กองพล 200,000 ลิตร, ตารางแบ่งเวลา 1/3–2/3 (5%-20%-25%-30%-20%) และตารางเทียบ DDMP/CDMP/QDMP รวมถึงเทียบ Initial Guidance กับ Planning Guidance",
+    "snippet": "Step 1 รับมอบภารกิจ (FM 5-0 May 2022): ทุก ฝอ. ปรับปรุง Running Estimate 3 คอลัมน์ (What → So What → Recommendation) เช่น สป.3 คงคลัง 200,000 ลิตร ดกย. ได้อีก 24 ชม. เสนอขอเพิ่ม 400,000 ลิตร • ผบ. เลือก DDMP/CDMP/QDMP และแบ่งเวลา 1/3 บก. – 2/3 หน่วยรอง (เคส พล.ร.21: 44 วัน = บก. 14 วัน / หน่วยรอง 30 วัน)"
+  },
+  {
+    "id": "v45-step2-17substeps-risk-warno2",
+    "system": "W1",
+    "book": "FM 5-0 (2022) • MDMP Flow v4.5",
+    "bookColor": "#0284c7",
+    "section": "📘 Step 2 : การวิเคราะห์ภารกิจ (Mission Analysis)",
+    "title": "17 กิจย่อย Step 2 • จับคู่ ATP 5-19 Risk Management • ผังสกัดกิจ/CCIR • Checklist 15 หัวข้อ WARNORD #2",
+    "url": "mdmp-flow.html#step-2",
+    "keywords": [
+      "17 กิจย่อย",
+      "ATP 5-19",
+      "Risk Management",
+      "การจัดการความเสี่ยง",
+      "WARNO 2",
+      "WARNORD #2",
+      "Checklist 15 หัวข้อ",
+      "Specified",
+      "Implied",
+      "Essential",
+      "5W",
+      "CCIR",
+      "PIR",
+      "FFIR",
+      "EEFI",
+      "Planning Guidance 7 ประเด็น",
+      "Step 2"
+    ],
+    "summary": "รายการครบทั้ง 17 กิจย่อยของ Mission Analysis ตาม FM 5-0 (2022), ตารางจับคู่ 5 ขั้นตอนความเสี่ยง ATP 5-19 กับ MDMP 7 ขั้นตอน, ผังสกัด Specified/Implied(ตัด รปจ.)/Essential สู่ 5W, ตารางเทียบ PIR/FFIR/EEFI และ Checklist 15 หัวข้อขั้นต่ำของ WARNORD #2",
+    "snippet": "Step 2 วิเคราะห์ภารกิจ (17 กิจย่อย FM 5-0 2022): จับคู่ ATP 5-19 ขั้น 1–2 (ระบุ/ประเมินอันตราย) ใน Step 1–2 และขั้น 3–5 ตั้งแต่ Step 3 • สกัดกิจเฉพาะ→กิจแฝง(ตัด รปจ.)→กิจสำคัญยิ่งเป็น 5W • เทียบ PIR (ฝอ.2/NAI-DP), FFIR (ฝอ.3/เสธ.), EEFI (OPSEC) • Checklist 15 หัวข้อขั้นต่ำของ WARNORD #2"
+  },
+  {
+    "id": "v45-step3-fasdc-framework-coa",
+    "system": "W1",
+    "book": "FM 5-0 (2022) • MDMP Flow v4.5",
+    "bookColor": "#0284c7",
+    "section": "📘 Step 3 : การพัฒนาหนทางปฏิบัติ (COA Development)",
+    "title": "เกณฑ์คัดกรอง FASDC 5 ประการ • โครงร่าง Operational Framework • โครงสร้าง COA Statement & Sketch",
+    "url": "mdmp-flow.html#step-3",
+    "keywords": [
+      "FASDC",
+      "Feasible",
+      "Acceptable",
+      "Suitable",
+      "Distinguishable",
+      "Complete",
+      "Operational Framework",
+      "โครงร่างการปฏิบัติการ",
+      "COA Statement",
+      "COA Sketch",
+      "DO",
+      "SO",
+      "SustO",
+      "ME",
+      "SE",
+      "AO",
+      "AoI",
+      "Deep Close Rear",
+      "Step 3"
+    ],
+    "summary": "กรอบตรวจสอบหนทางปฏิบัติ FASDC 5 ประการ, โครงร่าง Operational Framework (AO/AoI/AI-OE, Deep/Close/Rear, DO/SO/SustO, ME/SE) และองค์ประกอบ COA Statement คู่ Sketch Map ตามหลักนิยม FM 5-0 (2022)",
+    "snippet": "Step 3 พัฒนา หป.: ทุกหนทางปฏิบัติต้องผ่านเกณฑ์ FASDC 5 ประการ (เป็นไปได้–ยอมรับได้–เหมาะสม–แตกต่างชัดเจน–สมบูรณ์) จัดวางกำลังตามกรอบ Operational Framework (AO/AoI, Deep-Close-Rear, DO/SO/SustO, ME/SE) และจัดทำ COA Statement คู่กับ Sketch Map ให้ตรงกัน 100%"
+  },
+  {
+    "id": "v45-glossary-doctrine-sync",
+    "system": "W1",
+    "book": "สมุดคำศัพท์ทางทหาร v4.5",
+    "bookColor": "#b45309",
+    "section": "📖 คลังคำศัพท์หลักนิยม FM 5-0 (2022) — 95 คำศัพท์ / 230 รายการ",
+    "title": "คำศัพท์หลักนิยมชุด v4.5 (DDMP/CDMP/QDMP, Running Estimate, War Stopper, Parallel Planning, Benchmark 4 วิธี, ATP 5-19, FASDC)",
+    "url": "glossary.html",
+    "keywords": [
+      "DDMP",
+      "CDMP",
+      "QDMP",
+      "Running Estimate",
+      "War Stopper",
+      "COA Statement",
+      "Parallel Planning",
+      "FASDC",
+      "Operational Framework",
+      "Benchmark",
+      "ATP 5-19",
+      "คำศัพท์ v4.5",
+      "glossary"
+    ],
+    "summary": "ฐานข้อมูลคำศัพท์หลักนิยมชุดอัปเกรด v4.5 ใน glossary-drawer.js และ glossary.html รวม 95 คำศัพท์ (230 รายการทั้งหมด) ครอบคลุม FM 5-0 (2022) และ ATP 5-19 พร้อม Flashcard และ Smart Hover Tooltip ทุกหน้า",
+    "snippet": "อัปเกรดฐานข้อมูลคำศัพท์กลางเป็น 95 คำศัพท์ / 230 รายการ: เพิ่ม DDMP/CDMP/QDMP, Running Estimate (3 คอลัมน์), War Stopper, COA Statement & Sketch, Parallel Planning, Operational Framework, Benchmark (4 วิธี — ค่าเฉลี่ยน้อยที่สุด) และอัปเกรด FASDC + ATP 5-19 Risk Management"
   }
 ];
