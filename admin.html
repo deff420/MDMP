@@ -463,7 +463,20 @@
     }
     .wr-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
-    /* Filters & Table */
+    /* Filters, Search & Table */
+    .search-input {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(6, 14, 12, 0.72);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-family: inherit;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold-light); }
+
     .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
     .filter-btn {
       padding: 4px 11px;
@@ -487,6 +500,7 @@
       padding: 8px 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       text-align: left;
+      vertical-align: middle;
     }
     th { color: var(--muted); font-weight: 600; font-size: 12px; }
     .badge {
@@ -499,6 +513,44 @@
     .badge.view { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
     .badge.warroom { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .badge.event { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    /* User Identity Pill & Edit Button */
+    .usr-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .usr-name { font-weight: 700; color: #f8fafc; }
+    .usr-name.named { color: #f3d98b; }
+    .usr-name.anon { color: #94a3b8; font-weight: 500; }
+    .usr-sub { font-size: 11px; color: #64748b; font-family: monospace; }
+    .alias-tag {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(212, 175, 55, 0.18);
+      color: #f3d98b;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .role-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .edit-alias-btn {
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .edit-alias-btn:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.16);
+    }
 
     .foot {
       text-align: center;
@@ -537,7 +589,7 @@
         <div class="brand-title"><span class="s">STAFF</span> <span class="o">OS</span></div>
       </div>
       <h1 class="login-sub">🔒 Admin Command Center (หลังบ้านผู้ดูแลระบบ)</h1>
-      <p class="login-desc">เข้าสู่ระบบด้วยบัญชีผู้ดูแล Firebase Authentication เพื่อดูสถิติการใช้งานจริงและตรวจสอบห้องฝึก WAR ROOM</p>
+      <p class="login-desc">เข้าสู่ระบบด้วยบัญชีผู้ดูแล Firebase Authentication เพื่อดูสถิติการใช้งานจริงและรายชื่อผู้เข้าใช้งาน</p>
 
       <form id="loginForm" autocomplete="on">
         <div class="field">
@@ -607,6 +659,32 @@
         <div class="bar-chart" id="dailyChart"></div>
       </section>
 
+      <!-- VISITORS DIRECTORY (WHO IS USING THE SYSTEM) -->
+      <section class="card">
+        <div class="card-hdr">
+          <h2>👥 ทำเนียบผู้ใช้งาน (Visitors Directory — ระบุตัวตน & ติดป้ายชื่อแอดมิน)</h2>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="card-note" id="visitorsSummaryNote"></span>
+            <input id="visitorSearchInput" class="search-input" type="search" placeholder="🔍 ค้นหาชื่อ, ตำแหน่ง, ID..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ชื่อผู้ใช้งาน (ลงทะเบียน / แท็กแอดมิน)</th>
+                <th>ตำแหน่ง ฝอ.</th>
+                <th>เข้าใช้งาน</th>
+                <th>หน้าที่ดูล่าสุด</th>
+                <th>อุปกรณ์</th>
+                <th>เข้าล่าสุด (เวลาไทย)</th>
+              </tr>
+            </thead>
+            <tbody id="visitorsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- PAGES + ROOMS/EVENTS -->
       <section class="grid-2">
         <div class="card">
@@ -661,10 +739,10 @@
             <thead>
               <tr>
                 <th>เวลา (ไทย)</th>
+                <th>ผู้ใช้งาน (ชื่อ / ID)</th>
                 <th>ประเภท</th>
                 <th>หน้า / กิจกรรม</th>
                 <th>อุปกรณ์</th>
-                <th>Visitor ID</th>
                 <th>โดเมน</th>
               </tr>
             </thead>
@@ -674,12 +752,12 @@
       </section>
 
       <div class="foot">
-        STAFF OS • Admin Command Center (v4.5.0) • Luxury Cavalry Military Edition • จัดทำโดย DEFF THANAWAT
+        STAFF OS • Admin Command Center (v4.5.1) • Luxury Cavalry Military Edition • จัดทำโดย DEFF THANAWAT
       </div>
     </main>
   </div>
 
-  <!-- Firebase Compat SDKs (v10.14.1 — matches warroom-sync.js) -->
+  <!-- Firebase Compat SDKs (v10.14.1) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -727,6 +805,7 @@
       };
 
       const EVENT_LABELS = {
+        "user_checkin": "ลงทะเบียนชื่อเข้าใช้งานครั้งแรก",
         "export_opord": "ดาวน์โหลด OPORD (.doc)",
         "export_binder": "ดาวน์โหลดแฟ้มงานห้อง ฝอ. (.doc)",
         "room_join": "เข้าร่วมห้องฝึก War Room",
@@ -735,12 +814,10 @@
         "lightbox_zoom": "ขยายดูภาพสไลด์ผลผลิตจริง"
       };
 
-      // Init Firebase
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
       const auth = firebase.auth();
       const db = firebase.database();
 
-      // DOM refs
       const loginView = document.getElementById("loginView");
       const dashboardView = document.getElementById("dashboardView");
       const loginForm = document.getElementById("loginForm");
@@ -754,9 +831,11 @@
       const statusBannerText = document.getElementById("statusBannerText");
       const lastUpdatedBadge = document.getElementById("lastUpdatedBadge");
       const btnExcludeSelf = document.getElementById("btnExcludeSelf");
+      const visitorSearchInput = document.getElementById("visitorSearchInput");
 
       let cachedData = null;
       let currentRecentFilter = "all";
+      let visitorSearchQuery = "";
 
       function escHtml(s) {
         return String(s == null ? "" : s)
@@ -846,6 +925,11 @@
       document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
       document.getElementById("btnResetStats").addEventListener("click", resetAnalytics);
 
+      visitorSearchInput.addEventListener("input", function () {
+        visitorSearchQuery = (visitorSearchInput.value || "").trim().toLowerCase();
+        if (cachedData) renderVisitorsDirectory(cachedData);
+      });
+
       document.getElementById("recentFilterBar").addEventListener("click", function (e) {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -853,8 +937,91 @@
         document.querySelectorAll("#recentFilterBar .filter-btn").forEach(function (b) {
           b.classList.toggle("active", b === btn);
         });
-        if (cachedData) renderRecentTable(cachedData.recent);
+        if (cachedData) renderRecentTable(cachedData);
       });
+
+      // Delegated click handler for Admin Alias Edit buttons
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".edit-alias-btn");
+        if (!btn) return;
+        const vid = btn.getAttribute("data-vid");
+        if (!vid) return;
+        promptEditAlias(vid);
+      });
+
+      function resolveFullVid(vidOrPrefix, data) {
+        if (!vidOrPrefix) return "";
+        const d = data || cachedData || {};
+        const visitors = d.visitors || {};
+        if (visitors[vidOrPrefix]) return vidOrPrefix;
+        const match = Object.keys(visitors).find(function (k) {
+          return k.indexOf(vidOrPrefix) === 0;
+        });
+        return match || vidOrPrefix;
+      }
+
+      function resolveUserInfo(vidOrPrefix, fallbackUserName, data) {
+        const d = data || cachedData || {};
+        const fullVid = resolveFullVid(vidOrPrefix, d);
+        const aliases = d.adminAliases || {};
+        const visitors = d.visitors || {};
+
+        let aliasObj = aliases[fullVid];
+        if (!aliasObj && fullVid) {
+          const aKey = Object.keys(aliases).find(function (k) { return k.indexOf(fullVid) === 0 || fullVid.indexOf(k) === 0; });
+          if (aKey) aliasObj = aliases[aKey];
+        }
+        const adminAlias = aliasObj && typeof aliasObj === "object" ? (aliasObj.name || "") : (typeof aliasObj === "string" ? aliasObj : "");
+
+        const vObj = visitors[fullVid] || {};
+        const selfName = vObj.userName || fallbackUserName || "";
+        const role = vObj.userRole || "";
+
+        const displayName = adminAlias || selfName || ("ผู้เยี่ยมชม (" + (fullVid ? fullVid.slice(0, 10) : "ไม่ระบุ") + ")");
+        const isNamed = Boolean(adminAlias || selfName);
+
+        return {
+          fullVid: fullVid,
+          displayName: displayName,
+          adminAlias: adminAlias,
+          selfName: selfName,
+          role: role,
+          isNamed: isNamed
+        };
+      }
+
+      function promptEditAlias(vidOrPrefix) {
+        if (!cachedData) return;
+        const fullVid = resolveFullVid(vidOrPrefix, cachedData);
+        const info = resolveUserInfo(fullVid, "", cachedData);
+        const current = info.adminAlias || info.selfName || "";
+        const msg =
+          "ตั้งชื่อกำกับสำหรับผู้ใช้งาน (ID: " + fullVid + ")\n" +
+          (info.selfName ? ("• ชื่อที่เจ้าตัวกรอกไว้: " + info.selfName + "\n") : "• เจ้าตัวยังไม่ได้กรอกชื่อ\n") +
+          "• พิมพ์ชื่อที่ต้องการแสดงในหลังบ้าน (หรือเว้นว่างแล้วกด OK เพื่อลบแท็กแอดมิน):";
+
+        const input = window.prompt(msg, current);
+        if (input === null) return;
+        const clean = input.replace(/\s+/g, " ").trim().slice(0, 48);
+
+        const ref = db.ref("analytics/adminAliases/" + fullVid);
+        const op = clean
+          ? ref.set({ name: clean, updatedAt: firebase.database.ServerValue.TIMESTAMP })
+          : ref.remove();
+
+        op.then(function () {
+          if (!cachedData.adminAliases) cachedData.adminAliases = {};
+          if (clean) {
+            cachedData.adminAliases[fullVid] = { name: clean, updatedAt: Date.now() };
+          } else {
+            delete cachedData.adminAliases[fullVid];
+          }
+          renderVisitorsDirectory(cachedData);
+          renderRecentTable(cachedData);
+        }).catch(function (err) {
+          window.alert("บันทึกป้ายชื่อไม่สำเร็จ: " + ((err && err.message) || "Permission denied"));
+        });
+      }
 
       auth.onAuthStateChanged(function (user) {
         if (user) {
@@ -874,7 +1041,7 @@
 
       function loadAllData() {
         statusBanner.classList.remove("err");
-        statusBannerText.textContent = "⏳ กำลังดึงข้อมูลสถิติสดและสถานะ WAR ROOM จาก Firebase...";
+        statusBannerText.textContent = "⏳ กำลังดึงข้อมูลสถิติสด รายชื่อผู้ใช้งาน และสถานะ WAR ROOM จาก Firebase...";
 
         Promise.all([
           db.ref("analytics/summary").once("value"),
@@ -882,6 +1049,7 @@
           db.ref("analytics/daily").once("value"),
           db.ref("analytics/devices").once("value"),
           db.ref("analytics/visitors").once("value"),
+          db.ref("analytics/adminAliases").once("value").catch(function () { return { val: function () { return {}; } }; }),
           db.ref("analytics/warroom/rooms").once("value"),
           db.ref("analytics/events").once("value"),
           db.ref("analytics/recent").limitToLast(40).once("value"),
@@ -893,14 +1061,15 @@
             daily: snaps[2].val() || {},
             devices: snaps[3].val() || {},
             visitors: snaps[4].val() || {},
-            warroomRooms: snaps[5].val() || {},
-            events: snaps[6].val() || {},
-            recent: snaps[7].val() || {},
-            liveWarrooms: snaps[8].val() || {}
+            adminAliases: snaps[5].val() || {},
+            warroomRooms: snaps[6].val() || {},
+            events: snaps[7].val() || {},
+            recent: snaps[8].val() || {},
+            liveWarrooms: snaps[9].val() || {}
           };
           cachedData = data;
           statusBanner.classList.remove("err");
-          statusBannerText.textContent = "🟢 เชื่อมต่อ Firebase สำเร็จ (โหมด Admin-Only Read Lock)";
+          statusBannerText.textContent = "🟢 เชื่อมต่อ Firebase สำเร็จ (โหมด Admin-Only Read Lock + ระบบระบุชื่อผู้ใช้งาน)";
           lastUpdatedBadge.textContent = "อัปเดตล่าสุด: " + formatBangkokTime(Date.now()) + " น.";
           renderAll(data);
         }).catch(function (err) {
@@ -918,7 +1087,12 @@
         const todayKey = getBangkokDateStr();
         const yesterdayKey = getBangkokDateStr(Date.now() - 86400 * 1000);
         const totalViews = Number(d.summary.totalViews || 0);
-        const uniqueVisitors = Object.keys(d.visitors || {}).length;
+        const visitorKeys = Object.keys(d.visitors || {});
+        const uniqueVisitors = visitorKeys.length;
+        const namedCount = visitorKeys.filter(function (k) {
+          return resolveUserInfo(k, "", d).isNamed;
+        }).length;
+
         const todayViews = Number((d.daily[todayKey] && d.daily[todayKey].views) || 0);
         const yestViews = Number((d.daily[yesterdayKey] && d.daily[yesterdayKey].views) || 0);
 
@@ -942,7 +1116,7 @@
 
         document.getElementById("kpiGrid").innerHTML =
           '<div class="kpi"><div class="kpi-lbl">ยอดเข้าชมสะสมทั้งหมด</div><div class="kpi-val">' + totalViews.toLocaleString() + '</div><div class="kpi-sub">เคลื่อนไหวล่าสุด: ' + escHtml(formatBangkokTime(d.summary.lastActive)) + ' น.</div></div>' +
-          '<div class="kpi"><div class="kpi-lbl">ผู้ใช้งานไม่ซ้ำเครื่อง (Unique)</div><div class="kpi-val">' + uniqueVisitors.toLocaleString() + '</div><div class="kpi-sub">คอมฯ ' + devDesk + ' • มือถือ ' + devMob + ' • แท็บเล็ต ' + devTab + '</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">ผู้ใช้งานไม่ซ้ำเครื่อง (Unique)</div><div class="kpi-val">' + uniqueVisitors.toLocaleString() + '</div><div class="kpi-sub">ระบุชื่อแล้ว ' + namedCount + ' / ' + uniqueVisitors + ' เครื่อง (คอมฯ ' + devDesk + ' • มือถือ ' + devMob + ')</div></div>' +
           '<div class="kpi"><div class="kpi-lbl">ยอดเข้าชมวันนี้ (' + escHtml(todayKey) + ')</div><div class="kpi-val">' + todayViews.toLocaleString() + '</div><div class="kpi-sub">' + deltaHtml + '</div></div>' +
           '<div class="kpi"><div class="kpi-lbl">เปิดห้อง WAR ROOM & ส่งออก</div><div class="kpi-val">' + warOpens.toLocaleString() + '</div><div class="kpi-sub">ส่งออก OPORD / Word Binder: ' + opordExports.toLocaleString() + ' ครั้ง</div></div>';
 
@@ -965,6 +1139,9 @@
             '</div>'
           );
         }).join("");
+
+        // Visitors Directory
+        renderVisitorsDirectory(d);
 
         // Pages ranking
         const pageList = Object.keys(d.pages || {}).map(function (k) {
@@ -1029,7 +1206,74 @@
         renderWarroomMonitor(d.liveWarrooms);
 
         // Recent table
-        renderRecentTable(d.recent);
+        renderRecentTable(d);
+      }
+
+      function renderVisitorsDirectory(d) {
+        const visitors = d.visitors || {};
+        const list = Object.keys(visitors).map(function (vid) {
+          const v = visitors[vid] || {};
+          const info = resolveUserInfo(vid, v.userName || "", d);
+          return {
+            vid: vid,
+            info: info,
+            visits: Number(v.visits || 0),
+            lastPage: v.lastPage || "-",
+            device: v.device || "-",
+            lastSeen: Number(v.lastSeen || 0)
+          };
+        }).sort(function (a, b) {
+          return b.lastSeen - a.lastSeen;
+        });
+
+        const filtered = visitorSearchQuery
+          ? list.filter(function (item) {
+              const hay = [
+                item.info.displayName,
+                item.info.selfName,
+                item.info.adminAlias,
+                item.info.role,
+                item.vid,
+                item.device,
+                item.lastPage
+              ].join(" ").toLowerCase();
+              return hay.indexOf(visitorSearchQuery) !== -1;
+            })
+          : list;
+
+        const namedTotal = list.filter(function (x) { return x.info.isNamed; }).length;
+        document.getElementById("visitorsSummaryNote").textContent =
+          "ทั้งหมด " + list.length + " เครื่อง • ระบุชื่อแล้ว " + namedTotal + " คน";
+
+        const tbody = document.getElementById("visitorsTableBody");
+        tbody.innerHTML = filtered.length ? filtered.map(function (item) {
+          const info = item.info;
+          const pageObj = PAGE_META[item.lastPage];
+          const pageLabel = pageObj ? pageObj.label : item.lastPage;
+          const roleLabel = info.role ? (ROOM_LABELS[info.role] || info.role.toUpperCase()) : "—";
+          const subParts = [item.vid.slice(0, 14)];
+          if (info.adminAlias && info.selfName && info.adminAlias !== info.selfName) {
+            subParts.push("เจ้าตัวกรอก: " + info.selfName);
+          }
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="usr-cell">' +
+                  '<span class="usr-name ' + (info.isNamed ? 'named' : 'anon') + '">' + escHtml(info.displayName) + '</span>' +
+                  (info.adminAlias ? '<span class="alias-tag" title="ชื่อที่แอดมินติดป้ายกำกับ">🏷️ แท็กแอดมิน</span>' : '') +
+                  '<button type="button" class="edit-alias-btn" data-vid="' + escHtml(item.vid) + '" title="ตั้งหรือแก้ไขป้ายชื่อผู้ใช้งาน">✏️ ชื่อ</button>' +
+                '</div>' +
+                '<div class="usr-sub">' + escHtml(subParts.join(" • ")) + '</div>' +
+              '</td>' +
+              '<td>' + (info.role ? '<span class="role-pill">' + escHtml(roleLabel) + '</span>' : '<span style="color:#64748b">—</span>') + '</td>' +
+              '<td style="font-weight:700;color:#e2e8f0">' + item.visits.toLocaleString() + ' ครั้ง</td>' +
+              '<td>' + escHtml(pageLabel) + '</td>' +
+              '<td style="color:#94a3b8">' + escHtml(item.device) + '</td>' +
+              '<td style="white-space:nowrap;color:#94a3b8">' + escHtml(formatBangkokTime(item.lastSeen)) + '</td>' +
+            '</tr>'
+          );
+        }).join("") : '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px">ไม่พบรายชื่อผู้ใช้งานที่ตรงกับคำค้นหา</td></tr>';
       }
 
       function renderWarroomMonitor(liveRooms) {
@@ -1064,8 +1308,9 @@
         box.innerHTML = cards;
       }
 
-      function renderRecentTable(recentObj) {
-        const allItems = Object.keys(recentObj || {}).map(function (k) {
+      function renderRecentTable(d) {
+        const recentObj = d.recent || {};
+        const allItems = Object.keys(recentObj).map(function (k) {
           return recentObj[k];
         }).filter(Boolean).sort(function (a, b) {
           return (b.ts || 0) - (a.ts || 0);
@@ -1083,13 +1328,21 @@
         tbody.innerHTML = filtered.length ? filtered.map(function (item) {
           const tp = item.type === "warroom" ? "warroom" : (item.type === "event" ? "event" : "view");
           const tpTxt = tp === "warroom" ? "WAR ROOM" : (tp === "event" ? "ACTION" : "PAGE");
+          const uInfo = resolveUserInfo(item.vid || "", item.userName || "", d);
+
           return (
             '<tr>' +
               '<td style="white-space:nowrap;color:#94a3b8">' + escHtml(formatBangkokTime(item.ts)) + '</td>' +
+              '<td>' +
+                '<div class="usr-cell">' +
+                  '<span class="usr-name ' + (uInfo.isNamed ? 'named' : 'anon') + '">' + escHtml(uInfo.displayName) + '</span>' +
+                  (uInfo.fullVid ? '<button type="button" class="edit-alias-btn" data-vid="' + escHtml(uInfo.fullVid) + '" title="ตั้งหรือแก้ไขป้ายชื่อ">✏️</button>' : '') +
+                '</div>' +
+                '<div class="usr-sub">' + escHtml((uInfo.fullVid || item.vid || "-").slice(0, 14)) + '</div>' +
+              '</td>' +
               '<td><span class="badge ' + tp + '">' + tpTxt + '</span></td>' +
               '<td>' + escHtml(item.detail || item.page || "-") + '</td>' +
               '<td style="color:#94a3b8">' + escHtml(item.device || "-") + '</td>' +
-              '<td style="color:#64748b;font-family:monospace;font-size:11.5px">' + escHtml(item.vid || "-") + '</td>' +
               '<td style="color:#64748b;font-size:11.5px">' + escHtml(item.host || "-") + '</td>' +
             '</tr>'
           );
@@ -1099,21 +1352,26 @@
       function exportCsv() {
         if (!cachedData) return;
         const d = cachedData;
-        const rows = [["Category", "Key", "Label", "Count", "LastActive_TH"]];
+        const rows = [["Category", "Key", "Label", "Count", "Extra", "LastActive_TH"]];
+        Object.keys(d.visitors || {}).forEach(function (vid) {
+          const v = d.visitors[vid] || {};
+          const u = resolveUserInfo(vid, v.userName || "", d);
+          rows.push(["Visitor", vid, u.displayName, v.visits || 0, (u.role || v.device || ""), formatBangkokTime(v.lastSeen)]);
+        });
         Object.keys(d.pages || {}).forEach(function (k) {
           const p = d.pages[k] || {};
-          rows.push(["Page", k, p.label || k, p.views || 0, formatBangkokTime(p.lastActive)]);
+          rows.push(["Page", k, p.label || k, p.views || 0, p.group || "", formatBangkokTime(p.lastActive)]);
         });
         Object.keys(d.warroomRooms || {}).forEach(function (k) {
           const r = d.warroomRooms[k] || {};
-          rows.push(["WarRoom", k, r.label || k, r.opens || 0, formatBangkokTime(r.lastActive)]);
+          rows.push(["WarRoom", k, r.label || k, r.opens || 0, "", formatBangkokTime(r.lastActive)]);
         });
         Object.keys(d.events || {}).forEach(function (k) {
           const e = d.events[k] || {};
-          rows.push(["Event", k, e.label || k, e.count || 0, formatBangkokTime(e.lastActive)]);
+          rows.push(["Event", k, e.label || k, e.count || 0, "", formatBangkokTime(e.lastActive)]);
         });
         Object.keys(d.daily || {}).sort().forEach(function (k) {
-          rows.push(["Daily", k, k, (d.daily[k] && d.daily[k].views) || 0, ""]);
+          rows.push(["Daily", k, k, (d.daily[k] && d.daily[k].views) || 0, "", ""]);
         });
 
         const csv = "\uFEFF" + rows.map(function (r) {
