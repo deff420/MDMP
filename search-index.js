@@ -1,7 +1,8 @@
 /**
- * Staff OS — Central Knowledge Base v4.5 Phase 1 (W1 Doctrine Sync)
- * ฐานข้อมูลกลางสำหรับค้นหาข้ามระบบ และส่งบริบท RAG ให้ AI วิเคราะห์จริงผ่าน Cloudflare Worker v2
- * จำนวนหัวข้อทั้งหมด: 112 หัวข้อ (คลังตำรา/มายแมพ/IPB/FM 5-0 v4.5: 103 | WAR ROOM ห้องฝึก ฝอ.: 9)
+ * Staff OS — Central Knowledge Base v4.5 Final (W1 Doctrine Sync + W2 Command Suite)
+ * ฐานข้อมูลกลางสำหรับค้นหาข้ามระบบ (Ctrl + K) และส่งบริบท RAG ให้ AI วิเคราะห์จริงผ่าน Cloudflare Worker v2
+ * จำนวนหัวข้อทั้งหมด: 118 หัวข้อ (คลังความรู้ W1 / FM 5-0 v4.5: 103 | WAR ROOM W2 + 6 โมดูลใหม่ v4.5: 15)
+ * กลุ่มคำพ้องความหมาย (Synonyms): 24 กลุ่ม
  */
 window.STAFF_OS_SYNONYMS = {
   "เวลา": [
@@ -166,7 +167,11 @@ window.STAFF_OS_SYNONYMS = {
     "ระบุอันตราย",
     "ประเมินอันตราย",
     "มาตรการควบคุมความเสี่ยง",
-    "residual risk"
+    "residual risk",
+    "risk matrix",
+    "เกณฑ์เสี่ยงคงเหลือ",
+    "มาตรการควบคุม",
+    "4x4"
   ],
   "แถลง": [
     "briefing",
@@ -233,7 +238,9 @@ window.STAFF_OS_SYNONYMS = {
     "สป.3 กองพล",
     "war stopper",
     "ปัจจัยหยุดการรบ",
-    "ข้อจำกัดวิกฤต"
+    "ข้อจำกัดวิกฤต",
+    "การ์ด 3 ช่อง",
+    "mentor sidebar"
   ],
   "หนทางปฏิบัติ": [
     "coa statement",
@@ -261,7 +268,10 @@ window.STAFF_OS_SYNONYMS = {
     "วางแผนคู่ขนาน",
     "initial guidance",
     "planning guidance",
-    "แนวทางวางแผน ผบ"
+    "แนวทางวางแผน ผบ",
+    "warno #2",
+    "checklist 15 ข้อ",
+    "export warno"
   ],
   "เกณฑ์ประเมินค่า": [
     "benchmark",
@@ -272,7 +282,53 @@ window.STAFF_OS_SYNONYMS = {
     "historical",
     "current example",
     "averaging",
-    "ค่าเฉลี่ย"
+    "ค่าเฉลี่ย",
+    "5 ช่อง",
+    "evaluation criteria builder",
+    "decision matrix"
+  ],
+  "เกณฑ์เสี่ยง": [
+    "atp 5-19",
+    "risk matrix",
+    "risk assessment",
+    "ความน่าจะเป็น",
+    "ความรุนแรง",
+    "สูงมาก",
+    "เกณฑ์เสี่ยงคงเหลือ",
+    "residual risk",
+    "มาตรการควบคุม",
+    "control measure",
+    "ประเมินความเสี่ยง",
+    "4x4",
+    "4×4"
+  ],
+  "ไทม์ไลน์คู่ขนาน": [
+    "parallel timeline",
+    "ตารางเวลาคู่ขนาน",
+    "ว.-2",
+    "ว.+3",
+    "แสงสว่าง",
+    "แสงจันทร์",
+    "bmnt",
+    "eent",
+    "ประเทศเจ้าภาพ",
+    "synchronization",
+    "ห้วงเวลาปฏิบัติการ",
+    "operational timeline"
+  ],
+  "เกณฑ์มาตรฐาน": [
+    "benchmark",
+    "4 วิธี",
+    "ประวัติศาสตร์",
+    "ทฤษฎี",
+    "หลักนิยม",
+    "ประสบการณ์",
+    "ค่าเฉลี่ย",
+    "evaluation criteria 5 ช่อง",
+    "นิยาม",
+    "วิธีวัด",
+    "มาตรฐาน",
+    "น้ำหนัก"
   ]
 };
 
@@ -2460,5 +2516,166 @@ window.STAFF_OS_DB = [
     ],
     "summary": "ฐานข้อมูลคำศัพท์หลักนิยมชุดอัปเกรด v4.5 ใน glossary-drawer.js และ glossary.html รวม 95 คำศัพท์ (230 รายการทั้งหมด) ครอบคลุม FM 5-0 (2022) และ ATP 5-19 พร้อม Flashcard และ Smart Hover Tooltip ทุกหน้า",
     "snippet": "อัปเกรดฐานข้อมูลคำศัพท์กลางเป็น 95 คำศัพท์ / 230 รายการ: เพิ่ม DDMP/CDMP/QDMP, Running Estimate (3 คอลัมน์), War Stopper, COA Statement & Sketch, Parallel Planning, Operational Framework, Benchmark (4 วิธี — ค่าเฉลี่ยน้อยที่สุด) และอัปเกรด FASDC + ATP 5-19 Risk Management"
+  },
+  {
+    "id": "w2-v45-risk-matrix",
+    "system": "W2",
+    "book": "WAR ROOM ห้อง ฝอ.3 (v4.5)",
+    "bookColor": "#991b1b",
+    "section": "ops-hub.html?room=s3&step=2 : โมดูลที่ 1 — ตารางประเมินเกณฑ์เสี่ยง (ATP 5-19)",
+    "title": "ตารางประเมินเกณฑ์เสี่ยง (Risk Assessment Matrix — ATP 5-19) คำนวณสีอัตโนมัติ 4×4 + มาตรการควบคุมและเกณฑ์เสี่ยงคงเหลือ",
+    "url": "ops-hub.html?room=s3&step=2",
+    "keywords": [
+      "Risk Matrix",
+      "ATP 5-19",
+      "เกณฑ์เสี่ยง",
+      "ความน่าจะเป็น",
+      "ความรุนแรง",
+      "Residual Risk",
+      "เกณฑ์เสี่ยงคงเหลือ",
+      "มาตรการควบคุม",
+      "4x4",
+      "ฝอ.3",
+      "Step 2",
+      "WAR ROOM",
+      "v4.5"
+    ],
+    "summary": "เครื่องมือประเมินความเสี่ยงตามหลักนิยม ATP 5-19 ในห้อง ฝอ.3 ขั้นที่ 2 คำนวณระดับความเสี่ยงเริ่มต้น (ต่ำ–สูงมาก) อัตโนมัติจากตาราง 4×4 ระบุมาตรการควบคุม (Controls) และคำนวณเกณฑ์เสี่ยงคงเหลือ (Residual Risk) พร้อมซิงก์เข้า WARNO #2",
+    "snippet": "โมดูลที่ 1 (Risk Assessment Matrix — ATP 5-19) ใน ops-hub.html ห้อง ฝอ.3 ขั้นวิเคราะห์ภารกิจ: ระบุอันตราย (Hazard) เลือกระดับความน่าจะเป็น (บ่อยครั้ง–ไม่น่าเกิดขึ้น) และความรุนแรง (หายนะ–เล็กน้อย) ระบบคำนวณสีและระดับความเสี่ยงเริ่มต้น (สูงมาก/สูง/ปานกลาง/ต่ำ) พร้อมกรอกมาตรการควบคุมเพื่อคำนวณเกณฑ์เสี่ยงคงเหลือ (Residual Risk) และเชื่อมผลเข้าสู่ร่าง WARNO #2 โดยอัตโนมัติ"
+  },
+  {
+    "id": "w2-v45-eval-criteria",
+    "system": "W2",
+    "book": "WAR ROOM ห้อง ฝอ.3 (v4.5)",
+    "bookColor": "#1d4ed8",
+    "section": "ops-hub.html?room=s3&step=2 : โมดูลที่ 2 — ตารางสร้างเกณฑ์ประเมินค่า หป. 5 ช่อง",
+    "title": "ตารางสร้างเกณฑ์ประเมินค่า หป. 5 ช่อง (Evaluation Criteria Builder) พร้อม Preset สธ.3 และปุ่มซิงก์เข้า Decision Matrix ขั้นที่ 5",
+    "url": "ops-hub.html?room=s3&step=2",
+    "keywords": [
+      "Evaluation Criteria",
+      "เกณฑ์ประเมินค่า",
+      "5 ช่อง",
+      "นิยาม",
+      "วิธีวัด",
+      "มาตรฐาน",
+      "Benchmark",
+      "น้ำหนัก",
+      "Decision Matrix",
+      "Step 2",
+      "Step 5",
+      "สธ.3",
+      "WAR ROOM",
+      "v4.5"
+    ],
+    "summary": "ตัวช่วยสร้างเกณฑ์ประเมินค่า หป. ครบ 5 คอลัมน์ตามหลักนิยม (ชื่อเกณฑ์, นิยาม, วิธีวัด, มาตรฐาน/Benchmark 4 วิธี, น้ำหนัก) พร้อมเตือนอัตโนมัติเมื่อเลือกค่าเฉลี่ย (Mean) และปุ่มซิงก์เกณฑ์+น้ำหนักตรงเข้าตาราง Decision Matrix ในขั้นที่ 5 ทันที",
+    "snippet": "โมดูลที่ 2 (COA Evaluation Criteria Builder) ใน ops-hub.html ห้อง ฝอ.3 ขั้นที่ 2: สร้างตารางเกณฑ์ประเมินค่าครบ 5 ช่อง ได้แก่ ชื่อเกณฑ์ (Short Title), นิยาม (Definition), หน่วยวัด/วิธีวัด (Unit of Measure), มาตรฐานเปรียบเทียบ (Benchmark 4 วิธี: ประวัติศาสตร์/ทฤษฎี-หลักนิยม/ประสบการณ์/ค่าเฉลี่ย พร้อมป้ายเตือนหลักนิยมหากเลือกค่าเฉลี่ย) และสูตรคำนวณ/น้ำหนัก กดปุ่มเดียวเพื่อส่งเกณฑ์และน้ำหนักเข้าตารางเปรียบเทียบ หป. (Decision Matrix) ในขั้นที่ 5 อัตโนมัติ"
+  },
+  {
+    "id": "w2-v45-mission-intent-benchmark",
+    "system": "W2",
+    "book": "WAR ROOM ห้อง ผบ./เสธ. & ฝอ.3 (v4.5)",
+    "bookColor": "#b45309",
+    "section": "ops-hub.html?room=cmd&step=2 : โมดูลที่ 3 — ตรวจภารกิจ 5W & เจตนารมณ์ ผบ.",
+    "title": "ตัวตรวจร่างภารกิจ 5W & เจตนารมณ์ ผบ. (Mission Statement & Commander's Intent Validator) ซิงก์ข้ามห้อง ฝอ.3 ↔ ผบ./เสธ.",
+    "url": "ops-hub.html?room=cmd&step=2",
+    "keywords": [
+      "5W",
+      "Mission Statement",
+      "ภารกิจแถลงใหม่",
+      "เจตนารมณ์ ผบ",
+      "Commander Intent",
+      "ผลลัพธ์ 4 ด้าน",
+      "End State",
+      "Key Tasks",
+      "Purpose",
+      "ตรวจซ้ำ Why",
+      "ซิงก์ข้ามห้อง",
+      "WAR ROOM",
+      "v4.5"
+    ],
+    "summary": "ระบบร่างและตรวจสอบภารกิจแถลงใหม่ครบ 5W (Who, What, When, Where, Why) พร้อมระบบตรวจจับคำเชื่อมซ้ำและตรวจสอบเจตนารมณ์ ผบ. ครบ 3 องค์ประกอบ + สภาวะสุดท้าย 4 ด้าน (ข้าศึก, ฝ่ายเรา, ภูมิประเทศ, พลเรือน) ซิงก์ข้อมูล 2 ทิศทางระหว่างห้อง ผบ./เสธ. กับ ฝอ.3",
+    "snippet": "โมดูลที่ 3 (Mission Statement 5W & Commander's Intent Validator) ใน ops-hub.html ขั้นที่ 2: ตรวจความครบถ้วนของ 5W (ใคร-ทำอะไร-เมื่อใด-ที่ไหน-เพื่ออะไร) แจ้งเตือนเมื่อระบุ Why ซ้ำซ้อนหรือไม่ชัดเจน พร้อมกรอบตรวจสอบเจตนารมณ์ ผบ. (Expanded Purpose, Key Tasks, End State 4 มิติ: ข้าศึก/ฝ่ายเรา/ภูมิประเทศ/พลเรือน) และปุ่มซิงก์ข้ามห้องระหว่าง ฝอ.3 กับ ผบ./เสธ. ทันที"
+  },
+  {
+    "id": "w2-v45-warno2-generator",
+    "system": "W2",
+    "book": "WAR ROOM ห้อง ฝอ.3 (v4.5)",
+    "bookColor": "#047857",
+    "section": "ops-hub.html?room=s3&step=2 : โมดูลที่ 4 — WARNO #2 Checklist 15 ข้อ & Auto-Generator",
+    "title": "WARNO #2 Checklist 15 หัวข้อ & ระบบสร้างร่างคำสั่งเตือน ฉบับที่ 2 อัตโนมัติ + Export Word (.doc)",
+    "url": "ops-hub.html?room=s3&step=2",
+    "keywords": [
+      "WARNO 2",
+      "WARNO #2",
+      "WARNORD",
+      "คำสั่งเตือนฉบับที่ 2",
+      "15 หัวข้อ",
+      "Checklist",
+      "Auto-Generator",
+      "Export Word",
+      "doc",
+      "FM 5-0",
+      "Step 2",
+      "WAR ROOM",
+      "v4.5"
+    ],
+    "summary": "รายการตรวจสอบ WARNO #2 ครบ 15 หัวข้อขั้นต่ำตาม FM 5-0 (2022) พร้อมปุ่มดึงข้อมูล 5W, เจตนารมณ์ ผบ., ผล IPB, เกณฑ์เสี่ยง และห้วงเวลาจากทุกห้องมาประกอบเป็นร่างคำสั่งเตือนฉบับที่ 2 อัตโนมัติ คัดลอกหรือดาวน์โหลดเป็นไฟล์ Word (.doc) ฟอนต์ TH SarabunPSK ได้ทันที",
+    "snippet": "โมดูลที่ 4 (WARNO #2 Checklist & Auto-Generator) ใน ops-hub.html ห้อง ฝอ.3 ขั้นที่ 2: ติ๊กเช็กความครบถ้วน 15 หัวข้อขั้นต่ำของคำสั่งเตือนฉบับที่ 2 ตามหลักนิยม FM 5-0 กดปุ่มดึงข้อมูลล่าสุดเพื่อสังเคราะห์ร่าง WARNO #2 จากภารกิจ 5W, เจตนารมณ์ ผบ., ข่าวกรอง/IPB, เกณฑ์เสี่ยง ATP 5-19 และไทม์ไลน์ปฏิบัติการ พร้อมปุ่มคัดลอกและ Export เป็นไฟล์ Word (.doc) ใช้งานใน บก. ได้ทันที"
+  },
+  {
+    "id": "w2-v45-running-estimate",
+    "system": "W2",
+    "book": "WAR ROOM แถบพี่เลี้ยงทุกห้อง (v4.5)",
+    "bookColor": "#0f766e",
+    "section": "ops-hub.html?room=s3&step=1 : โมดูลที่ 5 — การ์ดประมาณการต่อเนื่อง 3 ช่อง (Running Estimate)",
+    "title": "การ์ดประมาณการต่อเนื่อง 3 ช่อง (Running Estimate: What → So What → Recommendation) ในแถบพี่เลี้ยงทุกห้อง ฝอ. (Step 0–7)",
+    "url": "ops-hub.html?room=s3&step=1",
+    "keywords": [
+      "Running Estimate",
+      "ประมาณการต่อเนื่อง",
+      "ประมาณการวิ่ง",
+      "What",
+      "So What",
+      "Recommendation",
+      "ข้อเท็จจริง",
+      "ผลกระทบ",
+      "ข้อเสนอแนะ",
+      "Mentor Sidebar",
+      "แถบพี่เลี้ยง",
+      "WAR ROOM",
+      "v4.5"
+    ],
+    "summary": "การ์ดบันทึก Running Estimate แบบ 3 ช่องต่อเนื่อง (What ข้อเท็จจริง/สถานภาพ → So What ผลกระทบต่อภารกิจ → Recommendation ข้อเสนอแนะต่อ ผบ.) ฝังอยู่ในแถบพี่เลี้ยงของทุกห้อง ฝอ. (ผบ./เสธ., ฝอ.1–5, ฝอ.พิเศษ) ตลอดขั้นที่ 0–7 บันทึกและซิงก์อัตโนมัติ",
+    "snippet": "โมดูลที่ 5 (Running Estimate 3-Column Card) ใน ops-hub.html แถบพี่เลี้ยงทุกห้อง: ฝึกวิธีคิดฝ่ายอำนวยการตามหลักนิยม FM 5-0 ด้วยโครงสร้าง 3 ช่อง What (ข้อเท็จจริงและสมมติฐานที่เปลี่ยนไป) → So What (ผลกระทบต่อการปฏิบัติ/ข้อจำกัด/โอกาส) → Recommendation (ข้อเสนอแนะเชิงรุกให้ ผบ. ตกลงใจ) เชื่อมโยงต่อเนื่องทุกขั้นตอนของ MDMP"
+  },
+  {
+    "id": "w2-v45-parallel-timeline",
+    "system": "W2",
+    "book": "WAR ROOM ศูนย์บัญชาการ (v4.5)",
+    "bookColor": "#4338ca",
+    "section": "ops-hub.html?room=hub : โมดูลที่ 6 — ตารางเวลาปฏิบัติการคู่ขนาน (ว.-2 ถึง ว.+3)",
+    "title": "ตารางเวลาปฏิบัติการคู่ขนาน (Parallel Operational Timeline ว.-2 ถึง ว.+3) เทียบ 5 แถว หน่วยเหนือ / หน่วยเรา / ข้าศึก / แสงสว่าง / พลเรือน",
+    "url": "ops-hub.html?room=hub",
+    "keywords": [
+      "Parallel Timeline",
+      "ตารางเวลาคู่ขนาน",
+      "Operational Timeline",
+      "ว.-2",
+      "ว.+3",
+      "หน่วยเหนือ",
+      "หน่วยเรา",
+      "ข้าศึก",
+      "แสงสว่าง",
+      "แสงจันทร์",
+      "BMNT",
+      "EENT",
+      "ประเทศเจ้าภาพ",
+      "พลเรือน",
+      "Synchronization",
+      "WAR ROOM",
+      "v4.5"
+    ],
+    "summary": "ตารางเวลาปฏิบัติการคู่ขนานในหน้าศูนย์บัญชาการ (Hub) แสดงห้วงเวลา ว.-2 ถึง ว.+3 เปรียบเทียบพร้อมกัน 5 มิติ (หน่วยเหนือ, หน่วยเรา, ข้าศึก, ข้อมูลแสงสว่าง/BMNT–EENT/ข้างขึ้น-ข้างแรม, และกิจกรรมพลเรือน/ประเทศเจ้าภาพ) ช่วยประสานสอดคล้องทั้ง บก. และซิงก์เข้า WARNO #2",
+    "snippet": "โมดูลที่ 6 (Parallel Operational Timeline) ใน ops-hub.html หน้าศูนย์บัญชาการ (Hub): ตารางเวลาคู่ขนาน 6 ห้วงเวลา (ว.-2, ว.-1, วัน ว., ว.+1, ว.+2, ว.+3) เทียบครบ 5 แถว ได้แก่ การปฏิบัติของหน่วยเหนือ, การปฏิบัติของหน่วยเรา (MDMP/ซักซ้อม/เคลื่อนย้าย), การปฏิบัติที่คาดของข้าศึก, ข้อมูลแสงสว่างและดวงจันทร์ (BMNT/EENT), และปัจจัยพลเรือน/ประเทศเจ้าภาพ เพื่อป้องกันจุดบอดด้านห้วงเวลา"
   }
 ];

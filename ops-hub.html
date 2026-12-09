@@ -40,7 +40,7 @@
       --text-main: #1c1912;
       --text-muted: #5a5346;
 
-      /* W1 Compatibility CSS Variables (for staff-search.js / glossary-drawer.js) */
+      /* W1 Compatibility CSS Variables (for staff-search.js?v=4.5 / glossary-drawer.js?v=4.5) */
       --bg: var(--bg-page);
       --surface: var(--bg-card);
       --surface-soft: var(--bg-soft);
@@ -1711,7 +1711,7 @@
       margin-left: 2px;
     }
 
-    /* Fallback Floating Glossary Button (Hidden automatically if W1 glossary-drawer.js loads) */
+    /* Fallback Floating Glossary Button (Hidden automatically if W1 glossary-drawer.js?v=4.5 loads) */
     .fab-glossary {
       position: fixed;
       right: 18px;
@@ -2625,7 +2625,7 @@
     </div>
   </footer>
 
-  <!-- Fallback Floating Glossary Button (Hidden if W1 glossary-drawer.js mounts) -->
+  <!-- Fallback Floating Glossary Button (Hidden if W1 glossary-drawer.js?v=4.5 mounts) -->
   <button type="button" id="fallbackGlossaryFab" class="fab-glossary" onclick="openGlossary()">📖 สมุดคำศัพท์</button>
 
   <!-- Generic Modal (Glossary / Briefing Cue Card / Map Preview) -->
@@ -2645,9 +2645,9 @@
   <!-- =========================================================================
        SHARED W1 SCRIPTS (Graceful auto-integration when hosted with W1 on GitHub)
        ========================================================================= -->
-  <script src="search-index.js" defer></script>
-  <script src="staff-search.js" defer></script>
-  <script src="glossary-drawer.js" defer></script>
+  <script src="search-index.js?v=4.5" defer></script>
+  <script src="staff-search.js?v=4.5" defer></script>
+  <script src="glossary-drawer.js?v=4.5" defer></script>
   <script src="warroom-sync.js"></script>
 
   <!-- =========================================================================
@@ -4868,7 +4868,8 @@
     }
 
     function exportWordDoc(filename, text) {
-      const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'TH SarabunPSK',Sarabun,sans-serif;font-size:16pt;line-height:1.5;}</style></head><body><pre style="font-family:'TH SarabunPSK',Sarabun,sans-serif;white-space:pre-wrap;">${text}</pre></body></html>`;
+      const safeText = String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'TH SarabunPSK',Sarabun,sans-serif;font-size:16pt;line-height:1.5;}</style></head><body><pre style="font-family:'TH SarabunPSK',Sarabun,sans-serif;white-space:pre-wrap;">${safeText}</pre></body></html>`;
       const blob = new Blob(['﻿', html], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -6204,7 +6205,7 @@ ${tlSummary}
         openRoom(state.currentView || 'hub');
       }
 
-      // 4. Graceful check for W1 external widgets (staff-search.js & glossary-drawer.js)
+      // 4. Graceful check for W1 external widgets (staff-search.js?v=4.5 & glossary-drawer.js?v=4.5)
       setTimeout(() => {
         const searchMount = document.getElementById('staff-search-mount');
         if (searchMount && searchMount.children.length === 0) {
