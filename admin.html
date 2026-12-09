@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>STAFF OS — Admin Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07120e;
+      --bg-panel: #0d1f19;
+      --bg-card: rgba(15, 34, 27, 0.88);
+      --gold: #d4af37;
+      --gold-light: #f3d98b;
+      --gold-soft: rgba(212, 175, 55, 0.22);
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #f87171;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(29, 68, 52, 0.42), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(212, 175, 55, 0.12), transparent 36%),
+        linear-gradient(155deg, #06100c 0%, #0b1914 48%, #09131b 100%);
+      color: var(--text);
+      font-family: "Sarabun", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ---- LOGIN GATE ---- */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: min(440px, 100%);
+      background: linear-gradient(165deg, rgba(16, 38, 30, 0.96) 0%, rgba(10, 20, 28, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-top: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 32px 28px 26px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .brand-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .brand-title .s { color: #ffffff; }
+    .brand-title .o { color: var(--gold-light); }
+    .login-sub {
+      text-align: center;
+      font-family: "Prompt", sans-serif;
+      font-size: 14px;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .login-desc {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(6, 14, 12, 0.72);
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .field input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(243, 217, 139, 0.7);
+      background: linear-gradient(135deg, #c69c25 0%, #9b7313 100%);
+      color: #0b1410;
+      font-family: "Prompt", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s, filter 0.18s;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .login-err {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      color: #fecaca;
+      font-size: 13px;
+    }
+    .login-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .login-foot a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .login-foot a:hover { text-decoration: underline; }
+
+    /* ---- DASHBOARD HEADER ---- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(100deg, #0d1f19 0%, #132a22 52%, #1d4434 100%);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px 6px 11px;
+      border-radius: 6px 10px 10px 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-left: 3px solid var(--gold);
+      text-decoration: none;
+    }
+    .brand-pill .txt {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+    }
+    .brand-pill .txt .s { color: #fff; }
+    .brand-pill .txt .o { color: var(--gold-light); }
+    .tb-title {
+      font-family: "Prompt", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .tb-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .tb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-light);
+    }
+    .btn.active-toggle {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+    .btn.danger {
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+    .btn.danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #f87171;
+    }
+    .admin-chip {
+      font-size: 12px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 600;
+    }
+
+    /* ---- MAIN CONTAINER ---- */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+    }
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 13px;
+      color: #d1fae5;
+    }
+    .status-banner.err {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+    .kpi-lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .kpi-val {
+      font-family: "Montserrat", "Prompt", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+      line-height: 1.1;
+    }
+    .kpi-sub { font-size: 12.5px; color: #94a3b8; margin-top: 6px; }
+    .delta-up { color: #6ee7b7; font-weight: 700; }
+    .delta-down { color: #fca5a5; font-weight: 700; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .card-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0;
+      font-family: "Prompt", sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .card-note { font-size: 12px; color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Bar Chart */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 155px;
+      padding: 12px 4px 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .bar-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .bar-val { font-size: 11px; color: #cbd5e1; font-weight: 700; }
+    .bar {
+      width: 100%;
+      max-width: 38px;
+      min-height: 4px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #f3d98b 0%, #b48a1e 100%);
+      transition: height 0.35s ease;
+    }
+    .bar.today {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+    .bar-lbl { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+    /* Progress Bars */
+    .rank-row { margin-bottom: 11px; }
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .rank-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .grp-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+    .grp-tag.w2 {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+    .rank-num { color: var(--gold-light); font-weight: 700; flex-shrink: 0; }
+    .track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #d4af37);
+    }
+    .fill.war { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+
+    /* Pills & War Room Monitor */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .pill strong { color: var(--gold-light); }
+
+    .wr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .wr-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .wr-code {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      color: #7dd3fc;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wr-online {
+      font-family: "Sarabun", sans-serif;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .wr-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Filters & Table */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .badge.view { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge.warroom { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .badge.event { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(209, 250, 229, 0.45);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INLINE CAVALRY SABERS SYMBOL -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="cavalry-sabers-icon" viewBox="0 0 160 104">
+        <g fill="none" stroke="#f3d98b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 86 C54 64, 96 42, 142 18" />
+          <path d="M138 86 C106 64, 64 42, 18 18" />
+          <path d="M16 74 L34 92" />
+          <path d="M144 74 L126 92" />
+          <circle cx="80" cy="52" r="7" fill="#d4af37" stroke="#0d1f19" stroke-width="2.5" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       1. ADMIN LOGIN VIEW (Firebase Email/Password Authentication)
+       ====================================================================== -->
+  <main id="loginView" class="login-wrap">
+    <section class="login-card" aria-label="Admin Login">
+      <div class="brand-lockup">
+        <svg width="40" height="26" viewBox="0 0 160 104" aria-hidden="true">
+          <use href="#cavalry-sabers-icon"></use>
+        </svg>
+        <div class="brand-title"><span class="s">STAFF</span> <span class="o">OS</span></div>
+      </div>
+      <h1 class="login-sub">🔒 Admin Command Center (หลังบ้านผู้ดูแลระบบ)</h1>
+      <p class="login-desc">เข้าสู่ระบบด้วยบัญชีผู้ดูแล Firebase Authentication เพื่อดูสถิติการใช้งานจริงและตรวจสอบห้องฝึก WAR ROOM</p>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="adminEmail">อีเมลผู้ดูแลระบบ (Admin Email)</label>
+          <input id="adminEmail" type="email" required placeholder="admin@example.com" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="adminPassword">รหัสผ่าน (Password)</label>
+          <input id="adminPassword" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button id="loginBtn" type="submit" class="btn-primary">เข้าสู่ระบบผู้ดูแล (Sign In)</button>
+        <div id="loginError" class="login-err hidden" role="alert"></div>
+      </form>
+
+      <div class="login-foot">
+        <span>Protected by Firebase Auth</span>
+        <a href="index.html">← กลับหน้าหลัก Staff OS</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       2. AUTHENTICATED ADMIN DASHBOARD VIEW
+       ====================================================================== -->
+  <div id="dashboardView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="tb-left">
+          <a href="index.html" class="brand-pill" title="กลับหน้าหลัก Staff OS">
+            <svg width="28" height="18" viewBox="0 0 160 104" aria-hidden="true">
+              <use href="#cavalry-sabers-icon"></use>
+            </svg>
+            <span class="txt"><span class="s">STAFF</span> <span class="o">OS</span></span>
+          </a>
+          <div>
+            <h1 class="tb-title">🛡️ Admin Command Center — ศูนย์สถิติ & ดูแลหลังบ้าน</h1>
+            <div class="tb-sub" id="statusSub">กำลังตรวจสอบสิทธิ์ผู้ดูแลระบบ...</div>
+          </div>
+        </div>
+
+        <div class="tb-actions">
+          <span class="admin-chip" id="adminEmailBadge">Admin</span>
+          <button type="button" class="btn" id="btnExcludeSelf" title="เปิดไว้เพื่อให้การเปิดเว็บจากเครื่องนี้ไม่ถูกนับรวมในสถิติผู้ใช้">🚫 ไม่นับเครื่องนี้: ปิด</button>
+          <button type="button" class="btn" id="btnRefresh">🔄 รีเฟรช</button>
+          <button type="button" class="btn" id="btnExportCsv">📥 ส่งออก CSV</button>
+          <button type="button" class="btn danger" id="btnResetStats">🗑️ ล้างสถิติ</button>
+          <button type="button" class="btn" id="btnSignOut">🚪 ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="statusBanner" class="status-banner">
+        <span id="statusBannerText">⏳ กำลังโหลดข้อมูลจาก Firebase Realtime Database...</span>
+        <span id="lastUpdatedBadge"></span>
+      </div>
+
+      <!-- KPI ROW -->
+      <section class="kpis" id="kpiGrid"></section>
+
+      <!-- DAILY TREND -->
+      <section class="card">
+        <div class="card-hdr">
+          <h2>📈 แนวโน้มยอดเข้าชมรายวัน (14 วันล่าสุด • เวลาไทย UTC+7)</h2>
+          <span class="card-note">แท่งสีเขียว = วันนี้</span>
+        </div>
+        <div class="bar-chart" id="dailyChart"></div>
+      </section>
+
+      <!-- PAGES + ROOMS/EVENTS -->
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-hdr">
+            <h2>📄 สถิติแยกตามหน้าเว็บ (W1 คลังความรู้ + W2 WAR ROOM)</h2>
+            <span class="card-note" id="pagesTotalNote"></span>
+          </div>
+          <div id="pagesList"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-hdr">
+              <h2>⚔️ ความนิยมห้องฝึก WAR ROOM</h2>
+              <span class="card-note">ยอดเปิดใช้งานรายสายงาน</span>
+            </div>
+            <div id="roomsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr">
+              <h2>⚡ การใช้งานเครื่องมือเด่น & อุปกรณ์</h2>
+            </div>
+            <div class="pill-row" id="eventsList" style="margin-bottom:12px;"></div>
+            <div class="pill-row" id="devicesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE WAR ROOM MONITOR -->
+      <section class="card">
+        <div class="card-hdr">
+          <h2>🛰️ ตรวจสอบห้องฝึก WAR ROOM ที่ใช้งานอยู่ (Live Rooms Monitor)</h2>
+          <span class="card-note" id="wrMonitorNote">กำลังตรวจสอบโหนด /warroom...</span>
+        </div>
+        <div class="wr-grid" id="warroomMonitor"></div>
+      </section>
+
+      <!-- RECENT ACTIVITY TABLE -->
+      <section class="card">
+        <div class="card-hdr">
+          <h2>🕒 บันทึกการเข้าใช้งานล่าสุด (30 รายการ)</h2>
+          <div class="filter-bar" id="recentFilterBar">
+            <button type="button" class="filter-btn active" data-filter="all">ทั้งหมด</button>
+            <button type="button" class="filter-btn" data-filter="view">PAGE</button>
+            <button type="button" class="filter-btn" data-filter="warroom">WAR ROOM</button>
+            <button type="button" class="filter-btn" data-filter="event">ACTION</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>เวลา (ไทย)</th>
+                <th>ประเภท</th>
+                <th>หน้า / กิจกรรม</th>
+                <th>อุปกรณ์</th>
+                <th>Visitor ID</th>
+                <th>โดเมน</th>
+              </tr>
+            </thead>
+            <tbody id="recentTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="foot">
+        STAFF OS • Admin Command Center (v4.5.0) • Luxury Cavalry Military Edition • จัดทำโดย DEFF THANAWAT
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase Compat SDKs (v10.14.1 — matches warroom-sync.js) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAujBPdDCUqSU5ZF_2cvYjYXtPkTRp_TZE",
+        authDomain: "staff-os-mdmp.firebaseapp.com",
+        databaseURL: "https://staff-os-mdmp-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "staff-os-mdmp",
+        storageBucket: "staff-os-mdmp.firebasestorage.app",
+        messagingSenderId: "580759585341",
+        appId: "1:580759585341:web:e5dc46b542a460d2ad6054"
+      };
+
+      const EXCLUDE_KEY = "staff_os_exclude_analytics";
+
+      const PAGE_META = {
+        "index": { label: "หน้าหลัก มายแมพ MDMP", group: "W1" },
+        "mdmp-flow": { label: "สายพาน MDMP 7 ขั้นตอน (56 ภาพ)", group: "W1" },
+        "glossary": { label: "สมุดคำศัพท์ & เครื่องหมายทางทหาร", group: "W1" },
+        "ns100-9": { label: "ตำรา นส. 100-9", group: "W1" },
+        "rs101-5": { label: "ตำรา รส. 101-5", group: "W1" },
+        "mdmp-7steps": { label: "ร่าง รส. 4 กลุ่มงาน 7 ขั้นตอน", group: "W1" },
+        "ipb": { label: "มายแมพเจาะลึก IPB", group: "W1" },
+        "ops-hub": { label: "WAR ROOM ศูนย์บัญชาการฝึก ฝอ.", group: "W2" },
+        "ops-adm": { label: "คู่มือห้อง ADM", group: "W2" },
+        "ops-s1": { label: "คู่มือห้อง ฝอ.1 กำลังพล", group: "W2" },
+        "ops-s2": { label: "คู่มือห้อง ฝอ.2 การข่าว", group: "W2" },
+        "ops-s3": { label: "คู่มือห้อง ฝอ.3 ยุทธการ", group: "W2" }
+      };
+
+      const ROOM_LABELS = {
+        "hub": "ศูนย์บัญชาการรวม (HQ Hub)",
+        "cmd": "ผบ. / เสธ. (+ Step 0 ADM)",
+        "s1": "สธ.1 กำลังพล",
+        "s2": "สธ.2 การข่าว & IPB",
+        "s3": "สธ.3 ยุทธการ",
+        "s4": "สธ.4 ส่งกำลังบำรุง",
+        "s5": "สธ.5 กิจการพลเรือน",
+        "special": "ฝอ.พิเศษ (ป./ปภอ./ช./ส.)"
+      };
+
+      const EVENT_LABELS = {
+        "export_opord": "ดาวน์โหลด OPORD (.doc)",
+        "export_binder": "ดาวน์โหลดแฟ้มงานห้อง ฝอ. (.doc)",
+        "room_join": "เข้าร่วมห้องฝึก War Room",
+        "ai_search": "ค้นหา / ถาม AI วิเคราะห์สด",
+        "glossary_drawer": "เปิดปุ่มลอยคำศัพท์ด่วน",
+        "lightbox_zoom": "ขยายดูภาพสไลด์ผลผลิตจริง"
+      };
+
+      // Init Firebase
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      const auth = firebase.auth();
+      const db = firebase.database();
+
+      // DOM refs
+      const loginView = document.getElementById("loginView");
+      const dashboardView = document.getElementById("dashboardView");
+      const loginForm = document.getElementById("loginForm");
+      const loginBtn = document.getElementById("loginBtn");
+      const loginError = document.getElementById("loginError");
+      const adminEmailInput = document.getElementById("adminEmail");
+      const adminPasswordInput = document.getElementById("adminPassword");
+      const adminEmailBadge = document.getElementById("adminEmailBadge");
+      const statusSub = document.getElementById("statusSub");
+      const statusBanner = document.getElementById("statusBanner");
+      const statusBannerText = document.getElementById("statusBannerText");
+      const lastUpdatedBadge = document.getElementById("lastUpdatedBadge");
+      const btnExcludeSelf = document.getElementById("btnExcludeSelf");
+
+      let cachedData = null;
+      let currentRecentFilter = "all";
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\x22/g, "&quot;");
+      }
+
+      function getBangkokDateStr(ts) {
+        const d = new Date((ts || Date.now()) + 7 * 3600 * 1000);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function formatBangkokTime(ts) {
+        if (!ts) return "-";
+        try {
+          const d = new Date(Number(ts) + 7 * 3600 * 1000);
+          return d.toISOString().slice(5, 10).replace("-", "/") + " " + d.toISOString().slice(11, 19);
+        } catch (e) {
+          return "-";
+        }
+      }
+
+      function updateExcludeButtonUI() {
+        let on = false;
+        try { on = localStorage.getItem(EXCLUDE_KEY) === "1"; } catch (e) {}
+        btnExcludeSelf.textContent = on ? "🚫 ไม่นับเครื่องนี้: เปิดอยู่" : "🚫 ไม่นับเครื่องนี้: ปิด";
+        btnExcludeSelf.classList.toggle("active-toggle", on);
+      }
+
+      btnExcludeSelf.addEventListener("click", function () {
+        try {
+          const next = localStorage.getItem(EXCLUDE_KEY) === "1" ? "0" : "1";
+          localStorage.setItem(EXCLUDE_KEY, next);
+        } catch (e) {}
+        updateExcludeButtonUI();
+      });
+
+      function showLoginError(msg) {
+        loginError.textContent = msg;
+        loginError.classList.remove("hidden");
+      }
+
+      function mapAuthError(err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          return "อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง";
+        }
+        if (code === "auth/too-many-requests") {
+          return "ลองเข้าสู่ระบบผิดหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่";
+        }
+        if (code === "auth/network-request-failed") {
+          return "ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้";
+        }
+        if (code === "auth/operation-not-allowed") {
+          return "ยังไม่ได้เปิดใช้งาน Email/Password Sign-in ใน Firebase Console (Authentication → Sign-in method)";
+        }
+        return "เข้าสู่ระบบไม่สำเร็จ: " + (err && err.message ? err.message : code || "Unknown error");
+      }
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        loginError.classList.add("hidden");
+        const email = adminEmailInput.value.trim();
+        const password = adminPasswordInput.value;
+        if (!email || !password) return;
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = "กำลังตรวจสอบสิทธิ์...";
+
+        auth.signInWithEmailAndPassword(email, password)
+          .catch(function (err) {
+            showLoginError(mapAuthError(err));
+          })
+          .finally(function () {
+            loginBtn.disabled = false;
+            loginBtn.textContent = "เข้าสู่ระบบผู้ดูแล (Sign In)";
+          });
+      });
+
+      document.getElementById("btnSignOut").addEventListener("click", function () {
+        auth.signOut();
+      });
+
+      document.getElementById("btnRefresh").addEventListener("click", loadAllData);
+      document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+      document.getElementById("btnResetStats").addEventListener("click", resetAnalytics);
+
+      document.getElementById("recentFilterBar").addEventListener("click", function (e) {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        currentRecentFilter = btn.getAttribute("data-filter") || "all";
+        document.querySelectorAll("#recentFilterBar .filter-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        if (cachedData) renderRecentTable(cachedData.recent);
+      });
+
+      auth.onAuthStateChanged(function (user) {
+        if (user) {
+          loginView.classList.add("hidden");
+          dashboardView.classList.remove("hidden");
+          adminEmailBadge.textContent = "👤 " + (user.email || "Admin");
+          statusSub.textContent = "เข้าสู่ระบบหลังบ้านสำเร็จ • สิทธิ์อ่านฐานข้อมูลเฉพาะผู้ดูแลระบบ";
+          updateExcludeButtonUI();
+          loadAllData();
+        } else {
+          cachedData = null;
+          dashboardView.classList.add("hidden");
+          loginView.classList.remove("hidden");
+          adminPasswordInput.value = "";
+        }
+      });
+
+      function loadAllData() {
+        statusBanner.classList.remove("err");
+        statusBannerText.textContent = "⏳ กำลังดึงข้อมูลสถิติสดและสถานะ WAR ROOM จาก Firebase...";
+
+        Promise.all([
+          db.ref("analytics/summary").once("value"),
+          db.ref("analytics/pages").once("value"),
+          db.ref("analytics/daily").once("value"),
+          db.ref("analytics/devices").once("value"),
+          db.ref("analytics/visitors").once("value"),
+          db.ref("analytics/warroom/rooms").once("value"),
+          db.ref("analytics/events").once("value"),
+          db.ref("analytics/recent").limitToLast(40).once("value"),
+          db.ref("warroom").once("value").catch(function () { return { val: function () { return null; } }; })
+        ]).then(function (snaps) {
+          const data = {
+            summary: snaps[0].val() || {},
+            pages: snaps[1].val() || {},
+            daily: snaps[2].val() || {},
+            devices: snaps[3].val() || {},
+            visitors: snaps[4].val() || {},
+            warroomRooms: snaps[5].val() || {},
+            events: snaps[6].val() || {},
+            recent: snaps[7].val() || {},
+            liveWarrooms: snaps[8].val() || {}
+          };
+          cachedData = data;
+          statusBanner.classList.remove("err");
+          statusBannerText.textContent = "🟢 เชื่อมต่อ Firebase สำเร็จ (โหมด Admin-Only Read Lock)";
+          lastUpdatedBadge.textContent = "อัปเดตล่าสุด: " + formatBangkokTime(Date.now()) + " น.";
+          renderAll(data);
+        }).catch(function (err) {
+          statusBanner.classList.add("err");
+          const msg = (err && err.message) || "Permission denied";
+          if (msg.toLowerCase().includes("permission")) {
+            statusBannerText.textContent = "⛔ บัญชีนี้ไม่มีสิทธิ์อ่านโหนด /analytics กรุณาตรวจอีเมลใน Firebase Rules ให้ตรงกับบัญชีที่ล็อกอิน";
+          } else {
+            statusBannerText.textContent = "⚠️ โหลดข้อมูลไม่สำเร็จ: " + msg;
+          }
+        });
+      }
+
+      function renderAll(d) {
+        const todayKey = getBangkokDateStr();
+        const yesterdayKey = getBangkokDateStr(Date.now() - 86400 * 1000);
+        const totalViews = Number(d.summary.totalViews || 0);
+        const uniqueVisitors = Object.keys(d.visitors || {}).length;
+        const todayViews = Number((d.daily[todayKey] && d.daily[todayKey].views) || 0);
+        const yestViews = Number((d.daily[yesterdayKey] && d.daily[yesterdayKey].views) || 0);
+
+        let deltaHtml = "เมื่อวาน: " + yestViews.toLocaleString() + " ครั้ง";
+        if (yestViews > 0) {
+          const diffPct = Math.round(((todayViews - yestViews) / yestViews) * 100);
+          deltaHtml += diffPct >= 0
+            ? ' • <span class="delta-up">▲ +' + diffPct + "%</span>"
+            : ' • <span class="delta-down">▼ ' + diffPct + "%</span>";
+        }
+
+        const warOpens = Object.values(d.warroomRooms || {}).reduce(function (acc, r) {
+          return acc + Number((r && r.opens) || 0);
+        }, 0);
+        const opordExports = Number((d.events.export_opord && d.events.export_opord.count) || 0)
+          + Number((d.events.export_binder && d.events.export_binder.count) || 0);
+
+        const devDesk = Number(d.devices.desktop || 0);
+        const devMob = Number(d.devices.mobile || 0);
+        const devTab = Number(d.devices.tablet || 0);
+
+        document.getElementById("kpiGrid").innerHTML =
+          '<div class="kpi"><div class="kpi-lbl">ยอดเข้าชมสะสมทั้งหมด</div><div class="kpi-val">' + totalViews.toLocaleString() + '</div><div class="kpi-sub">เคลื่อนไหวล่าสุด: ' + escHtml(formatBangkokTime(d.summary.lastActive)) + ' น.</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">ผู้ใช้งานไม่ซ้ำเครื่อง (Unique)</div><div class="kpi-val">' + uniqueVisitors.toLocaleString() + '</div><div class="kpi-sub">คอมฯ ' + devDesk + ' • มือถือ ' + devMob + ' • แท็บเล็ต ' + devTab + '</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">ยอดเข้าชมวันนี้ (' + escHtml(todayKey) + ')</div><div class="kpi-val">' + todayViews.toLocaleString() + '</div><div class="kpi-sub">' + deltaHtml + '</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">เปิดห้อง WAR ROOM & ส่งออก</div><div class="kpi-val">' + warOpens.toLocaleString() + '</div><div class="kpi-sub">ส่งออก OPORD / Word Binder: ' + opordExports.toLocaleString() + ' ครั้ง</div></div>';
+
+        // 14-day chart
+        const dayKeys = [];
+        for (let i = 13; i >= 0; i--) {
+          dayKeys.push(getBangkokDateStr(Date.now() - i * 86400 * 1000));
+        }
+        const dayVals = dayKeys.map(function (k) { return Number((d.daily[k] && d.daily[k].views) || 0); });
+        const maxDay = Math.max.apply(null, dayVals.concat([1]));
+        document.getElementById("dailyChart").innerHTML = dayKeys.map(function (k, idx) {
+          const v = dayVals[idx];
+          const hPx = Math.max(4, Math.round((v / maxDay) * 105));
+          const isToday = k === todayKey;
+          return (
+            '<div class="bar-col" title="' + k + ': ' + v + ' ครั้ง">' +
+              '<div class="bar-val">' + v + '</div>' +
+              '<div class="bar' + (isToday ? ' today' : '') + '" style="height:' + hPx + 'px"></div>' +
+              '<div class="bar-lbl">' + k.slice(5) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        // Pages ranking
+        const pageList = Object.keys(d.pages || {}).map(function (k) {
+          const p = d.pages[k] || {};
+          const meta = PAGE_META[k] || {};
+          return {
+            key: k,
+            label: p.label || meta.label || k,
+            group: p.group || meta.group || "OTHER",
+            views: Number(p.views || 0)
+          };
+        }).sort(function (a, b) { return b.views - a.views; });
+        const sumPages = pageList.reduce(function (acc, p) { return acc + p.views; }, 0) || 1;
+        const maxPage = Math.max(pageList[0] ? pageList[0].views : 1, 1);
+        document.getElementById("pagesTotalNote").textContent = pageList.length + " หน้าที่มีการเข้าชม";
+
+        document.getElementById("pagesList").innerHTML = pageList.length ? pageList.map(function (p) {
+          const barPct = Math.round((p.views / maxPage) * 100);
+          const sharePct = Math.round((p.views / sumPages) * 100);
+          const grpCls = p.group === "W2" ? "grp-tag w2" : "grp-tag";
+          return (
+            '<div class="rank-row">' +
+              '<div class="rank-top">' +
+                '<span class="rank-name"><span class="' + grpCls + '">' + escHtml(p.group) + '</span>' + escHtml(p.label) + ' <span style="color:#64748b;font-size:11.5px">(' + escHtml(p.key) + ')</span></span>' +
+                '<span class="rank-num">' + p.views.toLocaleString() + ' <span style="color:#94a3b8;font-weight:500;font-size:11.5px">(' + sharePct + '%)</span></span>' +
+              '</div>' +
+              '<div class="track"><div class="fill' + (p.group === "W2" ? ' war' : '') + '" style="width:' + barPct + '%"></div></div>' +
+            '</div>'
+          );
+        }).join("") : '<div class="card-note">ยังไม่มีข้อมูลการเข้าชมหน้าเว็บ</div>';
+
+        // War Room rooms ranking
+        const roomList = Object.keys(d.warroomRooms || {}).map(function (k) {
+          const r = d.warroomRooms[k] || {};
+          return { key: k, label: r.label || ROOM_LABELS[k] || k, opens: Number(r.opens || 0) };
+        }).sort(function (a, b) { return b.opens - a.opens; });
+        const maxRoom = Math.max(roomList[0] ? roomList[0].opens : 1, 1);
+        document.getElementById("roomsList").innerHTML = roomList.length ? roomList.map(function (r) {
+          const pct = Math.round((r.opens / maxRoom) * 100);
+          return (
+            '<div class="rank-row">' +
+              '<div class="rank-top"><span class="rank-name">' + escHtml(r.label) + '</span><span class="rank-num">' + r.opens.toLocaleString() + '</span></div>' +
+              '<div class="track"><div class="fill war" style="width:' + pct + '%"></div></div>' +
+            '</div>'
+          );
+        }).join("") : '<div class="card-note">ยังไม่มีประวัติเข้าห้องฝึก WAR ROOM</div>';
+
+        // Events & Devices
+        const evKeys = Object.keys(d.events || {});
+        document.getElementById("eventsList").innerHTML = evKeys.length ? evKeys.map(function (k) {
+          const ev = d.events[k] || {};
+          return '<span class="pill">' + escHtml(ev.label || EVENT_LABELS[k] || k) + ': <strong>' + Number(ev.count || 0).toLocaleString() + '</strong></span>';
+        }).join("") : '<span class="pill">ยังไม่มีบันทึกกิจกรรมพิเศษ</span>';
+
+        const totalDev = (devDesk + devMob + devTab) || 1;
+        document.getElementById("devicesList").innerHTML =
+          '<span class="pill">💻 Desktop: <strong>' + devDesk + '</strong> (' + Math.round((devDesk / totalDev) * 100) + '%)</span>' +
+          '<span class="pill">📱 Mobile: <strong>' + devMob + '</strong> (' + Math.round((devMob / totalDev) * 100) + '%)</span>' +
+          '<span class="pill">📟 Tablet: <strong>' + devTab + '</strong> (' + Math.round((devTab / totalDev) * 100) + '%)</span>';
+
+        // Live WAR ROOM monitor
+        renderWarroomMonitor(d.liveWarrooms);
+
+        // Recent table
+        renderRecentTable(d.recent);
+      }
+
+      function renderWarroomMonitor(liveRooms) {
+        const codes = Object.keys(liveRooms || {});
+        const note = document.getElementById("wrMonitorNote");
+        const box = document.getElementById("warroomMonitor");
+        if (!codes.length) {
+          note.textContent = "ยังไม่มีห้องฝึกที่สร้างไว้ในระบบ";
+          box.innerHTML = '<div class="card-note">ยังไม่มีข้อมูลห้องฝึกในโหนด /warroom</div>';
+          return;
+        }
+        let totalOnline = 0;
+        const cards = codes.map(function (code) {
+          const room = liveRooms[code] || {};
+          const presence = room.presence || {};
+          const onlineArr = Object.values(presence).filter(Boolean);
+          totalOnline += onlineArr.length;
+          const names = onlineArr.map(function (m) {
+            return escHtml((m.name || "ไม่ระบุชื่อ") + (m.role ? " (" + m.role.toUpperCase() + ")" : ""));
+          }).join(", ");
+          const lastUpdate = (room.state && room.state.updatedAt) || (room.meta && room.meta.updatedAt) || 0;
+          const archiveCount = Object.keys(room.archives || {}).length;
+          return (
+            '<div class="wr-card">' +
+              '<div class="wr-code"><span>' + escHtml(code) + '</span><span class="wr-online">ออนไลน์ ' + onlineArr.length + ' คน</span></div>' +
+              '<div class="wr-meta">' + (onlineArr.length ? ('👥 ' + names) : 'ไม่มีผู้ใช้งานออนไลน์ขณะนี้') + '</div>' +
+              '<div class="wr-meta">📦 Archive: ' + archiveCount + ' รอบ • อัปเดต: ' + escHtml(formatBangkokTime(lastUpdate)) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+        note.textContent = "พบ " + codes.length + " ห้องฝึก • กำลังออนไลน์รวม " + totalOnline + " คน";
+        box.innerHTML = cards;
+      }
+
+      function renderRecentTable(recentObj) {
+        const allItems = Object.keys(recentObj || {}).map(function (k) {
+          return recentObj[k];
+        }).filter(Boolean).sort(function (a, b) {
+          return (b.ts || 0) - (a.ts || 0);
+        });
+
+        const filtered = (currentRecentFilter === "all"
+          ? allItems
+          : allItems.filter(function (item) {
+              const tp = item.type === "warroom" ? "warroom" : (item.type === "event" ? "event" : "view");
+              return tp === currentRecentFilter;
+            })
+        ).slice(0, 30);
+
+        const tbody = document.getElementById("recentTableBody");
+        tbody.innerHTML = filtered.length ? filtered.map(function (item) {
+          const tp = item.type === "warroom" ? "warroom" : (item.type === "event" ? "event" : "view");
+          const tpTxt = tp === "warroom" ? "WAR ROOM" : (tp === "event" ? "ACTION" : "PAGE");
+          return (
+            '<tr>' +
+              '<td style="white-space:nowrap;color:#94a3b8">' + escHtml(formatBangkokTime(item.ts)) + '</td>' +
+              '<td><span class="badge ' + tp + '">' + tpTxt + '</span></td>' +
+              '<td>' + escHtml(item.detail || item.page || "-") + '</td>' +
+              '<td style="color:#94a3b8">' + escHtml(item.device || "-") + '</td>' +
+              '<td style="color:#64748b;font-family:monospace;font-size:11.5px">' + escHtml(item.vid || "-") + '</td>' +
+              '<td style="color:#64748b;font-size:11.5px">' + escHtml(item.host || "-") + '</td>' +
+            '</tr>'
+          );
+        }).join("") : '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px">ไม่มีรายการในหมวดนี้</td></tr>';
+      }
+
+      function exportCsv() {
+        if (!cachedData) return;
+        const d = cachedData;
+        const rows = [["Category", "Key", "Label", "Count", "LastActive_TH"]];
+        Object.keys(d.pages || {}).forEach(function (k) {
+          const p = d.pages[k] || {};
+          rows.push(["Page", k, p.label || k, p.views || 0, formatBangkokTime(p.lastActive)]);
+        });
+        Object.keys(d.warroomRooms || {}).forEach(function (k) {
+          const r = d.warroomRooms[k] || {};
+          rows.push(["WarRoom", k, r.label || k, r.opens || 0, formatBangkokTime(r.lastActive)]);
+        });
+        Object.keys(d.events || {}).forEach(function (k) {
+          const e = d.events[k] || {};
+          rows.push(["Event", k, e.label || k, e.count || 0, formatBangkokTime(e.lastActive)]);
+        });
+        Object.keys(d.daily || {}).sort().forEach(function (k) {
+          rows.push(["Daily", k, k, (d.daily[k] && d.daily[k].views) || 0, ""]);
+        });
+
+        const csv = "\uFEFF" + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/\x22/g, '""') + '"'; }).join(",");
+        }).join("\n");
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "staff-os-admin-analytics-" + getBangkokDateStr() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      }
+
+      function resetAnalytics() {
+        const confirmTxt = window.prompt('พิมพ์คำว่า RESET เพื่อยืนยันล้างข้อมูลสถิติทั้งหมดบน Firebase (ไม่สามารถกู้คืนได้):');
+        if (confirmTxt === null) return;
+        if (confirmTxt.trim().toUpperCase() !== "RESET") {
+          window.alert("ยกเลิกการล้างข้อมูล (ข้อความยืนยันไม่ตรงกับ RESET)");
+          return;
+        }
+        db.ref("analytics").remove()
+          .then(function () {
+            window.alert("ล้างข้อมูลสถิติเรียบร้อยแล้ว ระบบจะเริ่มนับใหม่ตั้งแต่ 0");
+            loadAllData();
+          })
+          .catch(function (err) {
+            window.alert("ล้างข้อมูลไม่สำเร็จ: " + (err && err.message || "Permission denied"));
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
